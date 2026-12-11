@@ -1,0 +1,1742 @@
+[
+  {
+    "slug": "follow-through",
+    "zh": "跟随与重叠动作",
+    "en": "Follow-Through & Overlapping",
+    "aliases": [
+      "惯性拖尾",
+      "部件延迟停下",
+      "不要一起刹停"
+    ],
+    "category": "motion",
+    "tags": [
+      "迪士尼十二法则",
+      "物理惯性",
+      "自然感"
+    ],
+    "plain": "主体停住时，附属元素因惯性多走一拍再回落；不同部件错开几帧启停，告别僵硬急停。",
+    "when": "卡片滑入到位后，里面的标题和图标总像焊死在一块铁板上一起刹停，显得很机械时。",
+    "scene": "卡片滑进来停住后，里面的图标和文字能不能带一点惯性，晚半拍轻轻落稳？",
+    "prompt": "使用跟随与重叠动作（Follow-Through & Overlapping Action）：外层容器先以 cubic-bezier(0.22, 1, 0.36, 1) 落位，内部标题延迟 40ms、角标延迟 80ms 轻微越过目标 4px 后柔和回落，避免所有元素同步死停。",
+    "related": [
+      "overshoot-spring",
+      "stagger",
+      "anticipation"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/follow-through",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "squash-and-stretch",
+    "zh": "挤压与拉伸",
+    "en": "Squash & Stretch",
+    "aliases": [
+      "落地压扁",
+      "加速拉长",
+      "果冻弹性"
+    ],
+    "category": "motion",
+    "tags": [
+      "迪士尼十二法则",
+      "重量感",
+      "体积守恒"
+    ],
+    "plain": "物体加速时沿运动方向拉长、触底或急停时压扁，同时保持总面积/体积不变，赋予重量和生命力。",
+    "when": "做图标弹跳、气泡弹出或角色落地动效，觉得像塑料块缺乏重量感时。",
+    "scene": "小球砸到地面时别硬邦邦反弹，要有一瞬间的压扁蓄力再拉长弹起来。",
+    "prompt": "加入克制的挤压与拉伸（Squash & Stretch）：下落加速阶段 scaleY(1.14) scaleX(0.88)，触底瞬间压缩至 scaleY(0.76) scaleX(1.24) 并保持体积守恒，随后以弹性曲线恢复 1:1。",
+    "related": [
+      "anticipation",
+      "overshoot-spring",
+      "micro-interaction"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/squash-and-stretch",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "kinetic-blur",
+    "zh": "动态模糊",
+    "en": "Motion Blur",
+    "aliases": [
+      "运动拖影",
+      "高速虚影",
+      "快门拖尾"
+    ],
+    "category": "motion",
+    "tags": [
+      "高速位移",
+      "电影快门",
+      "丝滑度"
+    ],
+    "plain": "高速移动的物体沿运动方向产生方向性模糊，模拟真实 180° 快门角，消除低帧率下的频闪割裂感。",
+    "when": "文字横飞或镜头快速切换时，画面一顿一顿发涩、像幻灯片抽帧一样时。",
+    "scene": "卡片快速划过屏幕时太干涩了，想要电影里那种顺滑的速度拖影感。",
+    "prompt": "在高速位移中段叠加方向性动态模糊（Motion Blur，模拟 180° 快门角），位移峰值模糊半径约 6–10px，起止减速阶段迅速归零，保持落位后边缘锐利。",
+    "related": [
+      "whip-pan",
+      "speed-ramp",
+      "ease-in-out"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/kinetic-blur",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "morphing",
+    "zh": "形态补间",
+    "en": "Path Morphing",
+    "aliases": [
+      "形状变形",
+      "平滑变身",
+      "矢量融合"
+    ],
+    "category": "motion",
+    "tags": [
+      "矢量动画",
+      "SVG",
+      "无缝转场"
+    ],
+    "plain": "把一个图形的轮廓锚点连续插值变成另一个图形，替代生硬的淡出淡入，让视觉焦点不断裂。",
+    "when": "播放键变暂停键、菜单横杠变叉号，或数据柱状图切折线图想做得极度丝滑时。",
+    "scene": "这个图标切换别只是淡入淡出，能不能像液态一样直接变形过去？",
+    "prompt": "采用矢量形态补间（Path Morphing）：统一源图形与目标图形的锚点数与绕行方向，在 320ms 内用 ease-in-out 连续插值路径顶点，消除切换断层。",
+    "related": [
+      "shared-element-transition",
+      "micro-interaction",
+      "ease-in-out"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/morphing",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "speed-ramp",
+    "zh": "变速曲线",
+    "en": "Speed Ramp",
+    "aliases": [
+      "快慢动作切换",
+      "抽帧变速",
+      "时间重映射"
+    ],
+    "category": "motion",
+    "tags": [
+      "剪辑节奏",
+      "呼吸感",
+      "时间轴"
+    ],
+    "plain": "在同一段连续镜头中平滑拉高播放速度（3x–6x），在关键动作瞬间骤降为慢动作（0.3x–0.5x），制造强烈呼吸感。",
+    "when": "整支视频一直匀速播显得平淡像 PPT，想在转场处加速、核心画面处优雅放慢定格时。",
+    "scene": "前面过渡部分快速掠过，到主角抬头的瞬间丝滑放慢，留出情绪呼吸。",
+    "prompt": "对镜头施加 S 型变速曲线（Speed Ramp）：前 0.6s 加速至 400% 跳过冗余位移，在动作峰值前 0.15s 用贝塞尔曲线平滑回落至 40% 慢放 1.2s，配合音频低通滤波下潜。",
+    "related": [
+      "beat-sync",
+      "ease-in-out",
+      "whip-pan"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/speed-ramp",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "secondary-action",
+    "zh": "次级动作",
+    "en": "Secondary Action",
+    "aliases": [
+      "伴随反馈",
+      "环境联动",
+      "细微余波"
+    ],
+    "category": "motion",
+    "tags": [
+      "细节质感",
+      "高级感",
+      "层次"
+    ],
+    "plain": "主动作执行时触发的轻量伴随反应（如文字落位时细线延展、开关拨动时微光晕染），烘托主动作而不喧宾夺主。",
+    "when": "页面动效逻辑都对了，但总觉得太素、不够精致耐看时。",
+    "scene": "主标题出来以后，能不能在旁边顺手带一条极细的下标线滑开呼应一下？",
+    "prompt": "为主动效配一个克制的次级动作（Secondary Action）：主元素位移完成至 70% 时，触发一条 1px 引导线从左向右 240ms 延展并伴随 8% 透明度呼吸，严禁抢夺主视觉焦点。",
+    "related": [
+      "micro-interaction",
+      "follow-through",
+      "stagger"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/secondary-action",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "whip-pan",
+    "zh": "甩镜转场",
+    "en": "Whip Pan",
+    "aliases": [
+      "极速横摇",
+      "甩镜头切换",
+      "动感划切"
+    ],
+    "category": "camera",
+    "tags": [
+      "无缝转场",
+      "节奏感",
+      "运镜"
+    ],
+    "plain": "摄影机在镜头末尾极速横向甩动拉出强烈动态模糊，下一镜头以同方向高速甩入并刹停，藏住剪辑点。",
+    "when": "两个场景之间想快速、有能量地切换，又不想用廉价的 PPT 翻页特效时。",
+    "scene": "从咖啡馆画面猛地往右一甩，无缝接进晚上的街头场景。",
+    "prompt": "使用同向甩镜转场（Whip Pan）：前镜头最后 6 帧向右急加速横摇并叠加强水平动态模糊，后镜头前 6 帧以相同方向与速度甩入后用 ease-out 稳住，配合短促空气呼啸声（whoosh）。",
+    "related": [
+      "kinetic-blur",
+      "match-cut",
+      "speed-ramp"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/whip-pan",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "jump-cut",
+    "zh": "跳切",
+    "en": "Jump Cut",
+    "aliases": [
+      "同机位跳剪",
+      "抽掉废话",
+      "快节奏跳跃"
+    ],
+    "category": "camera",
+    "tags": [
+      "口播剪辑",
+      "时间压缩",
+      "新浪潮"
+    ],
+    "plain": "保持机位和景别几乎不变，直接剪掉中间片段，让主体在画面中瞬间跳跃，传递紧迫感、时间流逝或利落节奏。",
+    "when": "口播停顿太拖沓，或者想在 3 秒内表现桌面上一步步搭好模型的演变过程时。",
+    "scene": "不用换机位，直接把中间多余的停顿和过程咔咔剪掉，让节奏变脆。",
+    "prompt": "采用利落的跳切（Jump Cut）：锁定机位与构图，精准裁除气口与冗余动作，每段停留 0.4–1.2s，必要时在关键句轻微放大 105% 强化重音。",
+    "related": [
+      "beat-sync",
+      "match-cut",
+      "j-cut-l-cut"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/jump-cut",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "establishing-shot",
+    "zh": "定场镜头",
+    "en": "Establishing Shot",
+    "aliases": [
+      "开篇大远景",
+      "交代环境",
+      "空间建立"
+    ],
+    "category": "camera",
+    "tags": [
+      "叙事结构",
+      "景别",
+      "开场"
+    ],
+    "plain": "段落开头的远景或全景镜头，用 2–4 秒交代故事发生的地点、天气与时代，让观众建立空间坐标后再切入近景。",
+    "when": "视频一上来直接贴脸特写，观众完全不知道主角在哪、是什么时间天气时。",
+    "scene": "开头先给一个雨夜东京街角便利店的全景，再切到店里玻璃窗上的雨滴。",
+    "prompt": "以 3 秒定场镜头（Establishing Shot）开篇：采用 24mm 广角全景交代建筑外观、雨夜氛围与周边街景，保持镜头极慢推近，随后自然切入室内中近景。",
+    "related": [
+      "dolly-in-out",
+      "long-take",
+      "leading-lines"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/establishing-shot",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "dutch-angle",
+    "zh": "荷兰角",
+    "en": "Dutch Angle",
+    "aliases": [
+      "倾斜构图",
+      "歪镜头",
+      "失衡张力"
+    ],
+    "category": "camera",
+    "tags": [
+      "情绪表达",
+      "张力",
+      "悬疑"
+    ],
+    "plain": "刻意将摄影机绕光轴倾斜 8°–20°，打破水平线稳定感，直接向观众传递不安、压迫、醉意或危机逼近的情绪。",
+    "when": "拍反派登场、系统崩溃报警或心理失衡瞬间，觉得平拍太四平八稳缺乏紧张感时。",
+    "scene": "把地平线稍微拍歪一点，让整个画面透出一股不对劲的压迫和悬疑感。",
+    "prompt": "采用克制的荷兰角（Dutch Angle）：摄影机向右倾斜 12°，配合低机位仰拍与紧凑前景压迫感，突出画面失衡与危机感。",
+    "related": [
+      "low-key-lighting",
+      "dolly-zoom",
+      "leading-lines"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/dutch-angle",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "split-screen",
+    "zh": "分屏叙事",
+    "en": "Split Screen",
+    "aliases": [
+      "同框对比",
+      "双视窗",
+      "左右对照"
+    ],
+    "category": "camera",
+    "tags": [
+      "对比表达",
+      "信息密度",
+      "版式"
+    ],
+    "plain": "在同一画幅内用清晰分割线并置两个或多个独立画面，用于改前改后对比、双线同步推进或实景与数据对照。",
+    "when": "想同时展示“加技能前 vs 加技能后”或“代码运行 vs 画面变化”，来回切换太费眼神时。",
+    "scene": "把屏幕一分为二，左边放旧版效果，右边同步放新版效果，让差距一眼看穿。",
+    "prompt": "使用对称分屏叙事（Split Screen）：以 2px 细线将 16:9 画幅左右平分，左侧标注“Before”、右侧标注“After”，两画面时间轴严格同步，关键节点同时定格对比。",
+    "related": [
+      "bento-grid",
+      "match-cut",
+      "visual-hierarchy"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/split-screen",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "smash-cut",
+    "zh": "硬撞剪辑",
+    "en": "Smash Cut",
+    "aliases": [
+      "反差硬切",
+      "骤停切入",
+      "戏剧冲突剪辑"
+    ],
+    "category": "camera",
+    "tags": [
+      "情绪反差",
+      "声画冲击",
+      "转场"
+    ],
+    "plain": "不做任何渐变过渡，直接从极静切入极闹、从极暗切入极亮或从特写骤切大远景，用强烈视听反差抓住注意力。",
+    "when": "铺垫完一个安静悬念后想瞬间引爆高潮，怕淡入淡出把情绪泄掉时。",
+    "scene": "上一秒还是安静黑屏里的心跳声，下一秒毫无过渡直接炸进明亮喧闹的画面。",
+    "prompt": "使用硬撞剪辑（Smash Cut）：前镜头结尾 0.3s 音频骤然抽空留白，随后无过渡直接硬切入高亮度、强动态主画面，并在切点精确落下一记低频重鼓。",
+    "related": [
+      "j-cut-l-cut",
+      "beat-sync",
+      "jump-cut"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/smash-cut",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "chiaroscuro",
+    "zh": "明暗对照法",
+    "en": "Chiaroscuro",
+    "aliases": [
+      "强明暗对比",
+      "油画暗调光影",
+      "卡拉瓦乔光"
+    ],
+    "category": "lighting",
+    "tags": [
+      "古典油画",
+      "戏剧张力",
+      "雕塑感"
+    ],
+    "plain": "源自文艺复兴油画的极端明暗布局：大面积深邃阴影吞没次要背景，仅用单一方向光雕刻出主体高光与体积感。",
+    "when": "画面灰蒙蒙一片到处都亮、缺乏视觉焦点和电影厚重感时。",
+    "scene": "背景彻底压进深暗影里，只留一束斜光照亮人物侧脸和桌上的关键道具。",
+    "prompt": "运用古典明暗对照法（Chiaroscuro）：70% 画面沉入深邃暗部，仅保留单一硬质侧上方主光雕刻主体高光与轮廓体积，避免均匀平光，突出戏剧厚重感。",
+    "related": [
+      "rembrandt-lighting",
+      "low-key-lighting",
+      "rim-light"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/chiaroscuro",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "practical-lighting",
+    "zh": "场景实景光",
+    "en": "Practical Lighting",
+    "aliases": [
+      "画内光源",
+      "灯箱台灯照亮",
+      "真实环境光源"
+    ],
+    "category": "lighting",
+    "tags": [
+      "沉浸感",
+      "雨夜便利店",
+      "写实氛围"
+    ],
+    "plain": "直接用画面中能看见的真实灯具（台灯、便利店冷白灯箱、霓虹牌、屏幕微光）作为主照明来源，让光影有据可依。",
+    "when": "画面虽然亮着但说不出光从哪来，看起来像摄影棚假打光时。",
+    "scene": "别凭空打亮房间，让便利店招牌的冷白灯箱和桌上暖黄台灯自然照亮人物。",
+    "prompt": "以场景实景光（Practical Lighting）主导照明：由画面内可见的暖色台灯（2700K）与窗外便利店冷白灯箱（6000K）自然投射冷暖对比光，阴影方向严格服从真实灯位。",
+    "related": [
+      "neon-noir",
+      "golden-hour",
+      "three-point-lighting"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/practical-lighting",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "ambient-occlusion",
+    "zh": "环境光遮蔽",
+    "en": "Ambient Occlusion",
+    "aliases": [
+      "接触阴影",
+      "缝隙暗角",
+      "落地不发飘"
+    ],
+    "category": "lighting",
+    "tags": [
+      "三维渲染",
+      "空间真实",
+      "材质细节"
+    ],
+    "plain": "物体彼此贴近的缝隙、墙角和底部接触面因环境漫反射光难以进入而形成的柔和深影，是画面“扎根落地”的关键。",
+    "when": "三维场景或 UI 卡片看起来浮在空中、像贴纸一样发飘不真实时。",
+    "scene": "杯子放桌上、家具靠墙角的地方太飘了，需要那种自然沉下去的细微接触暗影。",
+    "prompt": "强化环境光遮蔽（Ambient Occlusion）：在物体接触面、建筑墙角与结构凹槽处保留细腻柔和的短距暗影衰减，消除模型悬浮感，增强空间体块咬合度。",
+    "related": [
+      "chiaroscuro",
+      "isometric",
+      "specular-highlight"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/ambient-occlusion",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "subsurface-scattering",
+    "zh": "次表面散射",
+    "en": "Subsurface Scattering",
+    "aliases": [
+      "透光质感",
+      "半透明暖光",
+      "耳廓透红"
+    ],
+    "category": "lighting",
+    "tags": [
+      "材质光学",
+      "皮肤/玉石/纸张",
+      "温润感"
+    ],
+    "plain": "光线穿透半透明材质（皮肤、树叶、和纸、玉石、蜡烛）表层后在内部散射再透出，形成温润柔和的内发光边缘。",
+    "when": "人物皮肤、绿叶或灯笼纸渲染出来像冷冰冰的硬塑料时。",
+    "scene": "逆光下树叶和纸灯笼边缘要有那种暖暖的、光透进去散开的温润质感。",
+    "prompt": "为半透明材质开启次表面散射（Subsurface Scattering / SSS）：逆光照射下在人物耳廓、树叶叶脉或和纸表面呈现温润的暖色透光衰减，告别死板的塑料漫反射。",
+    "related": [
+      "rim-light",
+      "golden-hour",
+      "practical-lighting"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/subsurface-scattering",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "neon-noir",
+    "zh": "霓虹黑色电影光",
+    "en": "Neon Noir",
+    "aliases": [
+      "雨夜霓虹",
+      "冷暖撞色夜景",
+      "赛博暗调"
+    ],
+    "category": "lighting",
+    "tags": [
+      "雨夜氛围",
+      "冷暖撞色",
+      "电影质感"
+    ],
+    "plain": "融合经典黑色电影的深暗影调与现代城市霓虹（青蓝/品红/琥珀），借湿润地面与玻璃倒影拉满夜间氛围。",
+    "when": "画或拍城市雨夜、深夜街角、独行人物，想兼顾沉静情绪和浓郁色彩层次时。",
+    "scene": "深夜刚下过雨的街角，暗处压得沉稳，湿沥青地面映着便利店冷青和远处琥珀色灯影。",
+    "prompt": "采用霓虹黑色电影光（Neon Noir）：深沉暗部压实细节，以冷青色灯箱与暖琥珀招牌形成克制冷暖对撞，雨湿路面拉出纵向镜面高光倒影，空气带微弱雾气光晕。",
+    "related": [
+      "practical-lighting",
+      "specular-highlight",
+      "low-key-lighting"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/neon-noir",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "specular-highlight",
+    "zh": "镜面高光",
+    "en": "Specular Highlight",
+    "aliases": [
+      "材质反光点",
+      "湿滑高光",
+      "金属锐利反光"
+    ],
+    "category": "lighting",
+    "tags": [
+      "材质辨识",
+      "质感",
+      "光学"
+    ],
+    "plain": "光线在光滑表面（金属、湿路面、瓷器、玻璃）上按反射角集中弹出的锐利亮斑，瞬间区分哑光与光滑材质。",
+    "when": "画面里的金属、雨后地面或玻璃看起来灰扑扑的，分不清材质软硬干湿时。",
+    "scene": "让雨后的柏油路和金属栏杆边缘亮起一点锐利的反光，材质质感一下就出来了。",
+    "prompt": "精准刻画镜面高光（Specular Highlight）：在湿润表面、玻璃边缘与金属倒角上保留紧凑锐利的高光带，与周围哑光墙面的柔和漫反射形成清晰材质对比。",
+    "related": [
+      "neon-noir",
+      "rim-light",
+      "ambient-occlusion"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/specular-highlight",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "frame-within-a-frame",
+    "zh": "框中框构图",
+    "en": "Frame Within a Frame",
+    "aliases": [
+      "画中画框",
+      "门窗取景",
+      "建筑框景"
+    ],
+    "category": "composition",
+    "tags": [
+      "建筑感",
+      "纵深",
+      "视线聚焦"
+    ],
+    "plain": "利用场景中现成的门洞、窗格、廊柱或橱窗作为内层画框，把主体天然框在中央，一眼拉出强烈空间纵深与窥视感。",
+    "when": "拍建筑室内或街道人物觉得画面太直白平淡、缺少层次感时。",
+    "scene": "隔着便利店雨滴玻璃窗框往里拍，用窗框自然把里面的人物框出来。",
+    "prompt": "运用框中框构图（Frame Within a Frame）：以暗部前景门框/窗格形成天然几何边界，将视线牢牢聚向明亮中景主体，增强建筑空间纵深与叙事感。",
+    "related": [
+      "foreground-framing",
+      "leading-lines",
+      "symmetrical-composition"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/frame-within-a-frame",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "symmetrical-composition",
+    "zh": "中心对称构图",
+    "en": "Symmetrical Composition",
+    "aliases": [
+      "中轴对称",
+      "韦斯安德森构图",
+      "建筑仪式感"
+    ],
+    "category": "composition",
+    "tags": [
+      "秩序感",
+      "建筑摄影",
+      "仪式感"
+    ],
+    "plain": "沿画面垂直或水平中轴严格对称排布建筑、线条与主体，瞬间传递庄严、秩序、冷静克制与极强的设计仪式感。",
+    "when": "展示建筑立面、产品英雄页或开篇定场画面，想一眼稳住气场时。",
+    "scene": "机位正对走廊或建筑正中，左右完全对称，做出那种极致克制的秩序美学。",
+    "prompt": "采用严格中心对称构图（Symmetrical Composition）：镜头正对建筑/场景中轴线，水平线绝对平直，左右几何体块与光影均衡呼应，营造克制庄重的视觉张力。",
+    "related": [
+      "frame-within-a-frame",
+      "leading-lines",
+      "negative-space"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/symmetrical-composition",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "foreground-framing",
+    "zh": "前景遮挡层次",
+    "en": "Foreground Framing",
+    "aliases": [
+      "虚化前景",
+      "三层景深",
+      "借前景拉纵深"
+    ],
+    "category": "composition",
+    "tags": [
+      "三维纵深",
+      "临场感",
+      "景别"
+    ],
+    "plain": "刻意在镜头边缘放入离相机很近的虚化前景（雨滴、绿植、桌角、栏杆），构建“前虚—中实—后虚”的三层立体空间。",
+    "when": "画面虽然有主体和背景，但贴成一张平面明信片、缺乏身临其境的临场感时。",
+    "scene": "在镜头左下角留一点虚化的桌面和杯子边缘，让人感觉就像坐在旁边看一样。",
+    "prompt": "加入克制的前景遮挡层次（Foreground Framing）：在画面底部或侧边占 15% 面积引入虚化前景元素（如雨滴玻璃或绿植剪影），配合清晰中景主体与柔和远景，拉开三层纵深。",
+    "related": [
+      "shallow-depth-of-field",
+      "frame-within-a-frame",
+      "parallax"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/foreground-framing",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "cel-shading",
+    "zh": "三渲二",
+    "en": "Cel Shading / Toon Rendering",
+    "aliases": [
+      "赛璐璐着色",
+      "二次元渲染",
+      "卡通色块光影"
+    ],
+    "category": "typography",
+    "tags": [
+      "风格化",
+      "二次元",
+      "三维动画"
+    ],
+    "plain": "用三维模型获得准确透视与运镜，但把连续渐变明暗离散成 2–3 档硬边缘色块并辅以手绘轮廓线，呈现日式动画质感。",
+    "when": "想保留三维场景自由运镜，又不想要冰冷油腻的写实游戏引擎质感时。",
+    "scene": "用三维搭好雨夜便利店，但光影别做写实渐变，要像新海诚或日式动画那样干净的色块明暗。",
+    "prompt": "采用精致的三渲二风格（Cel Shading）：保留三维空间准确透视，明暗过渡压缩为两档硬边缘阶梯色块，暗部带微妙冷蓝环境色偏向，物体边缘配 1px 细腻墨色描边。",
+    "related": [
+      "woodblock-print",
+      "rim-light",
+      "practical-lighting"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/cel-shading",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "woodblock-print",
+    "zh": "木刻版画质感",
+    "en": "Woodblock Print Aesthetic",
+    "aliases": [
+      "浮世绘刀刻",
+      "套色版画",
+      "纸纹木刻"
+    ],
+    "category": "typography",
+    "tags": [
+      "东方美学",
+      "纹理",
+      "高对比"
+    ],
+    "plain": "以利落的刀刻线条、大块平涂套色、极轻微的套印错位以及温润宣纸/木纹肌理构成的传统手工版画视觉语言。",
+    "when": "做文化题材、艺术海报或风格化短片，厌倦了千篇一律的光滑矢量和 AI 塑料感时。",
+    "scene": "画面要有木刻版画那种利落的刀锋线条、温润纸肌理和克制的套色感。",
+    "prompt": "采用东方木刻版画质感（Woodblock Print）：以高对比墨黑刀刻轮廓线勾勒形体，限用 3–4 种低饱和矿物套色平涂并保留极细微套印偏移，叠加柔和宣纸纤维与木纹肌理。",
+    "related": [
+      "cel-shading",
+      "color-60-30-10",
+      "negative-space"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/woodblock-print",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "editorial-grid",
+    "zh": "瑞士网格排版",
+    "en": "Swiss / Editorial Grid",
+    "aliases": [
+      "杂志栏线排版",
+      "国际主义版式",
+      "编辑级排版"
+    ],
+    "category": "typography",
+    "tags": [
+      "版面秩序",
+      "可读性",
+      "高级感"
+    ],
+    "plain": "以严格的隐形多栏网格、0.5px 极细发丝分隔线、非对称留白与清晰字号层级组织信息，让内容像艺术画册般耐读。",
+    "when": "页面元素一多就显得杂乱廉价，或者到处塞满厚重阴影卡片时。",
+    "scene": "去掉那些花里胡哨的投影卡片，用干净的杂志栏线、克制字号差和留白来排。",
+    "prompt": "采用瑞士网格排版（Swiss Editorial Grid）：建立 12 栏隐形对齐基准，以极细发丝线替代厚重卡片边框，中文无衬线标题搭配衬线斜体副标，保留 30%+ 呼吸留白。",
+    "related": [
+      "visual-hierarchy",
+      "bento-grid",
+      "negative-space"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/editorial-grid",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "sidechain-ducking",
+    "zh": "侧链闪避",
+    "en": "Sidechain Ducking",
+    "aliases": [
+      "人声一出来音乐变小",
+      "配乐自动让位",
+      "防人声被盖住"
+    ],
+    "category": "audio",
+    "tags": [
+      "混音",
+      "人声清晰度",
+      "视频配乐"
+    ],
+    "plain": "用人声或底鼓的音量作为触发信号，在它发声的瞬间自动把背景音乐压低 6–12 dB，停顿处再丝滑抬回。",
+    "when": "口播配了 BGM 后人声发闷听不清，手动关键帧拉音量又太机械时。",
+    "scene": "只要我一开口说话，背景音乐就自动温柔压低一点，我停顿换气时音乐再自然浮上来。",
+    "prompt": "对背景音乐施加侧链闪避（Sidechain Ducking）：以人声轨作为触发源，Threshold -24dB、Ratio 4:1、Attack 15ms、Release 220ms，人声出现时自动压低配乐 8dB，保持通透贴耳不抢戏。",
+    "related": [
+      "audio-dropout",
+      "low-pass-filter",
+      "beat-sync"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/sidechain-ducking",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "low-pass-filter",
+    "zh": "低通滤波",
+    "en": "Low-Pass Filter (LPF)",
+    "aliases": [
+      "闷罐水下感",
+      "隔墙听音乐",
+      "滤掉高频"
+    ],
+    "category": "audio",
+    "tags": [
+      "情绪过渡",
+      "声场空间",
+      "频段塑形"
+    ],
+    "plain": "切掉高于截止频率的明亮高频，只保留温厚低频，瞬间制造隔墙、水下、回忆闪回或蓄力下潜的听觉氛围。",
+    "when": "想在视频开场或回忆片段里营造抽离感，随后再把频率扫开迎来高潮时。",
+    "scene": "前两秒音乐像隔着雨夜玻璃窗听见一样闷闷的，进正片瞬间豁然清亮起来。",
+    "prompt": "在转场前 1.5s 对配乐施加低通滤波（Low-Pass Filter）扫频：截止频率从 600Hz 平滑扫升至 18kHz，配合镜头推近营造由远及近、由闷转亮的沉浸感。",
+    "related": [
+      "riser-sfx",
+      "speed-ramp",
+      "sidechain-ducking"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/low-pass-filter",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "foley-sound",
+    "zh": "Foley 拟音",
+    "en": "Foley Sound Design",
+    "aliases": [
+      "真实物理音效",
+      "脚步倒水翻书声",
+      "画面质感音效"
+    ],
+    "category": "audio",
+    "tags": [
+      "电影声音",
+      "真实感",
+      "细节"
+    ],
+    "plain": "与画面动作严丝合缝的日常物理拟音（雨滴敲玻璃、翻纸、机械键盘、衣料摩擦），让视觉瞬间拥有可触摸的重量。",
+    "when": "画面很精致但静音播放感太重，或者只放干巴巴的电子合成音显得塑料时。",
+    "scene": "别用廉价白噪合成拟音，配上真实的翻页纸声、雨滴轻敲橱窗和低沉杯底落桌声。",
+    "prompt": "叠加克制的 Foley 拟音层：严格对齐画面物理动作，选用真实录制的纸张摩擦、微弱雨声与木质触碰音效，混音电平控制在 -22 LUFS 以下，严禁粗糙白噪合成。",
+    "related": [
+      "room-tone",
+      "reverb-space",
+      "sub-drop"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/foley-sound",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "room-tone",
+    "zh": "环境底噪",
+    "en": "Room Tone / Ambience",
+    "aliases": [
+      "空气感底声",
+      "消除死寂断层",
+      "空间环境声"
+    ],
+    "category": "audio",
+    "tags": [
+      "真实空间",
+      "剪辑衔接",
+      "沉浸感"
+    ],
+    "plain": "录制并铺底的极轻微真实空间空气声（微弱空调声、远街雨声、夜风），用于缝合剪辑切口，避免人声停顿处掉进真空死寂。",
+    "when": "剪掉口播气口后，切点处突然彻底静音显得像断网一样生硬时。",
+    "scene": "人声停顿的地方别彻底死寂，铺一层极轻的雨夜便利店微弱环境底声把整段缝起来。",
+    "prompt": "全片底层贯通一条低电平真实环境底噪（Room Tone，-34dB 左右），平滑跨越所有剪辑切点，消除数码真空死寂感并建立统一空间感。",
+    "related": [
+      "foley-sound",
+      "j-cut-l-cut",
+      "reverb-space"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/room-tone",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "riser-sfx",
+    "zh": "升调铺垫",
+    "en": "Riser / Swell",
+    "aliases": [
+      "能量拉升音效",
+      "高潮前蓄力",
+      "反向镲片"
+    ],
+    "category": "audio",
+    "tags": [
+      "情绪张力",
+      "转场预告",
+      "节拍"
+    ],
+    "plain": "音量、音高或高频亮度持续上扬的 1–3 秒过渡音效，把观众情绪托到顶点，为下一拍的切镜或重击做铺垫。",
+    "when": "从平静介绍切入核心大招画面，觉得直接切太突兀、缺少期待感时。",
+    "scene": "揭晓结果前两秒来一段慢慢往上托的弦乐或空气拉升声，在最高点咔嚓一停再切画面。",
+    "prompt": "在关键转场前 1.8s 放入克制的升调铺垫（Riser / Reverse Cymbal Swell），在切点前 120ms 骤然截断留出微弱气口，随后精准落入主画面重击。",
+    "related": [
+      "sub-drop",
+      "audio-dropout",
+      "smash-cut"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/riser-sfx",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "sub-drop",
+    "zh": "低频重击",
+    "en": "Sub Drop / Impact Hit",
+    "aliases": [
+      "低音砸地",
+      "电影重低音",
+      "定版落地声"
+    ],
+    "category": "audio",
+    "tags": [
+      "冲击力",
+      "定格",
+      "电影预告"
+    ],
+    "plain": "集中在 40–90Hz 的浑厚下潜低频冲击音，落在片名出现、数据跳变或硬切瞬间，带来胸腔共鸣的厚重定版感。",
+    "when": "大标题砸出来或画面硬切时觉得轻飘飘没分量、压不住场子时。",
+    "scene": "主标题落位的瞬间配一记沉稳不炸耳的低频重击，稳稳压住整帧画面。",
+    "prompt": "在大标题定格瞬间叠加一记低频重击（Sub Drop，基频 65Hz→35Hz 下潜，衰减 900ms），避免刺耳高频炸音，营造克制厚重的电影定版分量。",
+    "related": [
+      "riser-sfx",
+      "smash-cut",
+      "beat-sync"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/sub-drop",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "stereo-width",
+    "zh": "声场宽度",
+    "en": "Stereo Width / Imaging",
+    "aliases": [
+      "左右声道包裹感",
+      "人声居中乐器拉宽",
+      "立体声空间"
+    ],
+    "category": "audio",
+    "tags": [
+      "混音空间",
+      "包裹感",
+      "层次"
+    ],
+    "plain": "把人声和低频稳稳锁在中央（Mono），将环境声、弦乐与和声向左右两侧舒展推开，避免所有声音挤成一团。",
+    "when": "人声和伴奏全堆在正中间打架、戴耳机听着很窄很挤时。",
+    "scene": "把口播稳稳放在正中，环境雨声和氛围合成器往左右耳轻轻推开，做出包裹感。",
+    "prompt": "优化立体声声场宽度（Stereo Imaging）：人声与 120Hz 以下低频严格居中单声道，氛围铺底与环境细节通过 Mid-Side 处理适度展宽，留出中央清晰人声通道。",
+    "related": [
+      "reverb-space",
+      "sidechain-ducking",
+      "room-tone"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/stereo-width",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "reverb-space",
+    "zh": "混响空间",
+    "en": "Reverb & Spatial Decay",
+    "aliases": [
+      "大厅回声",
+      "干声润色",
+      "空间残响"
+    ],
+    "category": "audio",
+    "tags": [
+      "空间感",
+      "空气感",
+      "声学"
+    ],
+    "plain": "声音在物理空间墙壁间反射形成的尾音残响，用衰减时间（RT60）与预延迟直接告诉大脑主体身处小房间还是大教堂。",
+    "when": "配音或乐器干巴巴贴在耳膜上，跟画面里宽阔的建筑或雨夜街道格格不入时。",
+    "scene": "给这段独白加一点点极克制的空间残响，让它听起来真正在这个建筑空间里发声。",
+    "prompt": "为人声/乐器发送轻量自然板式/房间混响（Reverb）：Pre-delay 25ms 保持吐字清晰，Decay 0.9s，Mix 8–12%，切掉 200Hz 以下混响泥泞低频。",
+    "related": [
+      "stereo-width",
+      "room-tone",
+      "foley-sound"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/reverb-space",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "dynamic-compression",
+    "zh": "动态压缩",
+    "en": "Dynamic Range Compression",
+    "aliases": [
+      "压平忽大忽小",
+      "声音更稳重贴耳",
+      "音量一致性"
+    ],
+    "category": "audio",
+    "tags": [
+      "人声处理",
+      "母带",
+      "响度"
+    ],
+    "plain": "自动压低过响的尖峰、抬升过轻的气声细节，缩小最大与最小音量差，让人声稳重饱满、在手机外放也字字清晰。",
+    "when": "配音一会儿太小声听不见、一会儿爆音刺耳，缺乏专业播客的稳重质感时。",
+    "scene": "把人声忽大忽小的波动压稳一点，句尾下沉的地方也能清清楚楚听见。",
+    "prompt": "对人声施加温和动态压缩（Ratio 3:1、Soft Knee、增益衰减 3–5dB），目标集成响度稳定在 -14 LUFS、真峰值不超过 -1.0 dBTP，稳重自然无呼吸抽吸感。",
+    "related": [
+      "de-essing",
+      "sidechain-ducking",
+      "room-tone"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/dynamic-compression",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "de-essing",
+    "zh": "人声去齿音",
+    "en": "De-Essing",
+    "aliases": [
+      "消除刺耳嘶嘶声",
+      "柔化 s/c/x 音",
+      "保护耳朵"
+    ],
+    "category": "audio",
+    "tags": [
+      "人声精修",
+      "听感舒适",
+      "配音"
+    ],
+    "plain": "专门针对 5–9kHz 频段动态衰减“s / sh / c / x”等尖锐齿音，在不让声音发闷的前提下消除刺耳金属嘶嘶声。",
+    "when": "配音或 TTS 朗读中高频齿音尖利扎耳、听久了耳朵发累时。",
+    "scene": "这段配音里“是、思、息”的嘶嘶声有点扎耳，柔和压一下齿音但别把声音弄闷。",
+    "prompt": "在人声链中加入动态去齿音（De-Esser）：聚焦 6.5kHz 窄带，仅在齿音爆发时衰减 3–4dB，保留其余频段空气感与自然度。",
+    "related": [
+      "dynamic-compression",
+      "low-pass-filter",
+      "reverb-space"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/de-essing",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "audio-dropout",
+    "zh": "音频留白静默",
+    "en": "Audio Dropout / Beat Cut",
+    "aliases": [
+      "突然消音一拍",
+      "静音反差",
+      "抽空配乐"
+    ],
+    "category": "audio",
+    "tags": [
+      "节奏反差",
+      "注意力抓手",
+      "高级剪辑"
+    ],
+    "plain": "在音乐行进中刻意抽空配乐 0.25–0.8 秒制造短暂静默，随后在强拍重新炸入，瞬间把走神的观众注意力拉回画面。",
+    "when": "整段配乐从头满到尾听觉疲劳，想在金句或反转前制造一记惊艳顿挫时。",
+    "scene": "说到这句核心结论前，把背景音乐咔地抽空半秒只留干人声，说完下一拍音乐再砸进来。",
+    "prompt": "在核心金句或反转切点前设计 0.4s 音频留白静默（Audio Dropout）：果断切停 BGM 与鼓点，仅留清晰人声或极微弱环境残响，下一小节重拍瞬间全频回归。",
+    "related": [
+      "smash-cut",
+      "riser-sfx",
+      "beat-sync"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/audio-dropout",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "bpm-grid",
+    "zh": "BPM 节拍网格",
+    "en": "BPM & Downbeat Grid",
+    "aliases": [
+      "音乐小节对齐",
+      "强拍踩点",
+      "四四拍结构"
+    ],
+    "category": "audio",
+    "tags": [
+      "剪辑结构",
+      "节奏规划",
+      "配乐"
+    ],
+    "plain": "以音乐每分钟拍数（BPM）和每 4/8 小节的强拍（Downbeat）为骨架编排镜头时长，让视觉换幕与乐句起承转合天然咬合。",
+    "when": "画面剪辑老是跟音乐各走各的、看着别扭却说不清差在哪几帧时。",
+    "scene": "先按这首曲子的 BPM 划出每 4 小节强拍网格，所有大转场和标题都严丝合缝落在强拍上。",
+    "prompt": "按配乐 BPM 建立小节节拍网格（Downbeat Grid）：常规镜头占 1–2 小节，情绪转折与大标题严格落在第 1 拍强拍（误差 < 1 帧），拒绝随意非乐句切点。",
+    "related": [
+      "beat-sync",
+      "speed-ramp",
+      "audio-dropout"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/bpm-grid",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "exposed-concrete",
+    "zh": "清水混凝土",
+    "en": "Exposed Concrete / Béton Brut",
+    "aliases": [
+      "安藤忠雄水泥墙",
+      "素面水泥",
+      "对拉螺栓孔"
+    ],
+    "category": "architecture",
+    "tags": [
+      "建筑材质",
+      "极简主义",
+      "光影载体"
+    ],
+    "plain": "拆模后不做涂装修饰、直接裸露模板拼缝、对拉螺栓孔与细微气泡肌理的素面混凝土，是极佳的漫反射光影画布。",
+    "when": "建筑或三维空间想要安藤忠雄式的冷静沉静气质，而不是塑料感白墙时。",
+    "scene": "墙面用细腻的清水混凝土，能隐约看见规整的模板分缝和螺栓孔，斜阳打上去质感极静。",
+    "prompt": "墙体采用细腻的清水混凝土（Exposed Concrete / Fair-faced Concrete）：保留规整模板接缝、对称拉杆孔洞与柔和哑光矿物微孔肌理，搭配锐利斜射自然光带。",
+    "related": [
+      "brutalism",
+      "brise-soleil",
+      "ambient-occlusion"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/exposed-concrete",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "brutalism",
+    "zh": "粗野主义",
+    "en": "Brutalism",
+    "aliases": [
+      "巨构混凝土美学",
+      "厚重几何体块",
+      "雕塑感建筑"
+    ],
+    "category": "architecture",
+    "tags": [
+      "建筑流派",
+      "几何张力",
+      "纪念碑感"
+    ],
+    "plain": "以宏大裸露的混凝土悬挑、重复几何结构、深邃凹窗阴影与诚实建构逻辑著称的建筑风格，自带庄严科幻压迫感。",
+    "when": "构思未来感纪念碑、反乌托邦建筑或极强视觉重量感的空间场景时。",
+    "scene": "想要那种巨型裸露混凝土体块、强烈几何重复和深邃阴影的纪念碑式压迫美学。",
+    "prompt": "采用粗野主义建筑语言（Brutalism）：宏大悬挑几何体块、裸露浇筑混凝土纹理、深凹格栅阴影与低机位仰拍，强化纪念碑般的秩序与力量感。",
+    "related": [
+      "exposed-concrete",
+      "massing",
+      "symmetrical-composition"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/brutalism",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "brise-soleil",
+    "zh": "光影格栅",
+    "en": "Brise-Soleil / Louver Shadow",
+    "aliases": [
+      "遮阳百叶光影",
+      "条纹斜影",
+      "建筑光影切片"
+    ],
+    "category": "architecture",
+    "tags": [
+      "自然采光",
+      "建筑立面",
+      "时间流动"
+    ],
+    "plain": "建筑外立面或中庭的固定遮阳格栅/百叶，将刺眼直射阳光切割成富有韵律的几何光带，随日照角度在室内缓缓游走。",
+    "when": "室内空间显得太平、想用自然光直接画出高级几何韵律和时间感时。",
+    "scene": "午后阳光穿过建筑外立面的竖向格栅，在地板和墙面上切出一排排斜斜的柔和光影条纹。",
+    "prompt": "引入建筑光影格栅（Brise-Soleil）：午后低角度暖阳穿过规整木质/混凝土百叶，在室内地面与墙面投射清晰柔和的平行几何光影带，强化空间韵律。",
+    "related": [
+      "golden-hour",
+      "exposed-concrete",
+      "double-height"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/brise-soleil",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "double-height",
+    "zh": "通高空间",
+    "en": "Double-Height Space",
+    "aliases": [
+      "两层挑空",
+      "高耸中庭",
+      "垂直空间感"
+    ],
+    "category": "architecture",
+    "tags": [
+      "空间尺度",
+      "建筑设计",
+      "通透感"
+    ],
+    "plain": "打通上下两层及以上楼板形成的垂直挑空区域，配以大面落地高窗与悬挑楼梯，瞬间拔高空间呼吸感与气场。",
+    "when": "室内空间显得局促压抑，想营造美术馆、现代图书馆或精品住宅的豁然开朗感时。",
+    "scene": "入口一进来是一个两层挑空的通高空间，整面落地窗把天光从高处洒下来。",
+    "prompt": "塑造通高空间（Double-Height Space）：两层挑空垂直尺度，配贯通高窗、极简悬挑楼梯与悬垂线性吊灯，用垂直构图拉满空间呼吸感。",
+    "related": [
+      "brise-soleil",
+      "frame-within-a-frame",
+      "symmetrical-composition"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/double-height",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "exploded-axonometric",
+    "zh": "轴测爆炸图",
+    "en": "Exploded Axonometric",
+    "aliases": [
+      "建筑分层拆解图",
+      "产品结构分解",
+      "等距拆解"
+    ],
+    "category": "architecture",
+    "tags": [
+      "BIM / CAD",
+      "结构解说",
+      "科普动画"
+    ],
+    "plain": "在无近大远小畸变的轴测视角下，将建筑楼层或产品外壳沿垂直轴线有序拉开并配虚线对齐，一眼看透内部构造层级。",
+    "when": "做建筑方案汇报、BIM 节点展示或硬件产品结构拆解动画时。",
+    "scene": "把这栋建筑从屋顶、楼板、幕墙到核心筒按层垂直拉开，用细虚线标出装配关系。",
+    "prompt": "采用标准轴测爆炸图（Exploded Axonometric）：45°/30° 无透视畸变视角，将屋顶、结构层、设备管线与基础沿 Z 轴错峰展开，配 0.5px 细虚线对齐轴线与简洁引出标注。",
+    "related": [
+      "isometric",
+      "massing",
+      "editorial-grid"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/exploded-axonometric",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "massing",
+    "zh": "体块穿插",
+    "en": "Architectural Massing",
+    "aliases": [
+      "建筑体量推敲",
+      "白模体块关系",
+      "高低错落轮廓"
+    ],
+    "category": "architecture",
+    "tags": [
+      "方案构思",
+      "BIM",
+      "比例尺"
+    ],
+    "plain": "撇开繁杂立面装饰，先用纯净几何体块的叠加、切挖、悬挑与咬合确立建筑整体比例、天际线与光影大关系。",
+    "when": "建筑或场景设计初期容易陷入抠窗框细节，需要先把宏观体量比例定稳时。",
+    "scene": "先别急着贴材质，用素白体块把这几个建筑方盒子的高低错落和悬挑咬合关系推敲漂亮。",
+    "prompt": "呈现建筑体块穿插研究（Architectural Massing）：素雅白模/木模质感，聚焦主副体量的退台、切挖与悬挑咬合，用 45° 斜射硬光清晰勾勒体块阴影层次。",
+    "related": [
+      "brutalism",
+      "exploded-axonometric",
+      "ambient-occlusion"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/massing",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "engawa",
+    "zh": "日式缘侧",
+    "en": "Engawa (Transitional Veranda)",
+    "aliases": [
+      "灰空间外廊",
+      "半室外木廊",
+      "室内外过渡带"
+    ],
+    "category": "architecture",
+    "tags": [
+      "东方建筑",
+      "灰空间",
+      "雨夜氛围"
+    ],
+    "plain": "日本传统建筑中连接室内榻榻米与室外庭院的深出檐木质半室外走廊，既是遮风避雨的“灰空间”，也是框景赏雨的绝佳视点。",
+    "when": "设计东方庭院、雨夜场景或需要温柔衔接室内与自然的过渡空间时。",
+    "scene": "深出檐下的木质外廊半明半暗，人坐在木地板边缘看着檐外细雨和庭院绿植。",
+    "prompt": "构建日式缘侧灰空间（Engawa）：温润原木外廊搭配深出檐阴影，障子门微透室内暖光，向外自然框出雨湿石径与庭院绿意，营造静谧的室内外过渡。",
+    "related": [
+      "frame-within-a-frame",
+      "karesansui",
+      "practical-lighting"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/engawa",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "roughness-map",
+    "zh": "材质粗糙度",
+    "en": "Surface Roughness (PBR)",
+    "aliases": [
+      "哑光与光滑对比",
+      "磨损反光差异",
+      "告别塑料感"
+    ],
+    "category": "architecture",
+    "tags": [
+      "PBR 渲染",
+      "三维真实感",
+      "材质"
+    ],
+    "plain": "决定光线在物体表面散射程度的物理参数（0 像镜面、1 像粉笔）；在表面加入细微粗糙度变化（指纹、水渍、磨损）是消灭 CG 塑料感的核心。",
+    "when": "三维渲染的地板、金属或桌面反光太死板均匀，一眼假得像塑料玩具时。",
+    "scene": "木地板和柏油路别做成均匀反光，让踩踏磨损处和雨水打湿处光滑一点、干的地方哑光一点。",
+    "prompt": "精细控制 PBR 材质粗糙度变化（Roughness Variation）：在路面、金属与石材表面叠加微妙的干湿/磨损粗糙度贴图（0.15–0.75 过渡），打破均匀反光，消除塑料 CG 感。",
+    "related": [
+      "specular-highlight",
+      "normal-map",
+      "ambient-occlusion"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/roughness-map",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "normal-map",
+    "zh": "法线贴图",
+    "en": "Normal Map",
+    "aliases": [
+      "表面微凹凸",
+      "低模高细节",
+      "光影微纹理"
+    ],
+    "category": "architecture",
+    "tags": [
+      "三维渲染",
+      "性能优化",
+      "表面细节"
+    ],
+    "plain": "不增加任何真实几何多边形，仅用 RGB 贴图记录每个像素的表面朝向偏移，就能让光线在平面上算出逼真的砖缝、织物和石材微凹凸。",
+    "when": "场景需要丰富的砖石、布料或纸张微凹凸质感，但又不能让模型面数爆炸卡死显存时。",
+    "scene": "保持轻量低面数模型，用法线贴图把石材细孔和纸张纤维在斜光下的凹凸质感骗出来。",
+    "prompt": "配合轻量几何体使用细腻法线贴图（Normal Map）：在砖缝、织物经纬与宣纸表面呈现精准微凹凸受光反应，兼顾电影级近景细节与低显存实时渲染效率。",
+    "related": [
+      "roughness-map",
+      "ambient-occlusion",
+      "global-illumination"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/normal-map",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "global-illumination",
+    "zh": "全局光照",
+    "en": "Global Illumination (GI)",
+    "aliases": [
+      "间接光漫反射",
+      "环境溢色",
+      "柔和自然天光"
+    ],
+    "category": "architecture",
+    "tags": [
+      "物理渲染",
+      "真实光影",
+      "建筑表现"
+    ],
+    "plain": "不仅算光源直射，还模拟光线在墙面、地板和家具间多次反弹形成的柔和间接光与自然“溢色”（Color Bleeding），让暗部透气不死黑。",
+    "when": "室内渲染的阴影黑成死块、灯光生硬像舞台聚光灯，缺少自然空气感时。",
+    "scene": "阳光照在木地板上后，要把一点点暖暖的间接光自然反弹到白色天花板和墙角暗部里。",
+    "prompt": "开启物理全局光照（Global Illumination）：准确计算多次间接光反弹与微妙环境溢色，让室内暗部通透富有层次，避免生硬死黑阴影。",
+    "related": [
+      "ambient-occlusion",
+      "practical-lighting",
+      "brise-soleil"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/global-illumination",
+      "fit": "contain"
+    }
+  },
+  {
+    "slug": "terrazzo-microcement",
+    "zh": "微水泥与水磨石",
+    "en": "Microcement & Terrazzo",
+    "aliases": [
+      "无缝侘寂地面",
+      "碎石骨料质感",
+      "现代极简饰面"
+    ],
+    "category": "architecture",
+    "tags": [
+      "室内设计",
+      "现代材质",
+      "肌理"
+    ],
+    "plain": "微水泥以极简无缝的手工批刮雾面肌理营造侘寂整体感；水磨石则将彩色天然碎石骨料打磨入水泥基体，在素雅中透出精致节奏。",
+    "when": "现代咖啡馆、美术馆或极简住宅空间想摆脱传统亮面瓷砖缝隙，做出温润高级感时。",
+    "scene": "地面做成无缝低饱和暖灰微水泥，吧台台面配温润细颗粒水磨石，干净又不单调。",
+    "prompt": "地面与墙面采用无缝暖灰微水泥（Microcement）呈现柔和手工批刮哑光肌理，局部台面点缀细骨料天然水磨石（Terrazzo），保持低饱和克制质感。",
+    "related": [
+      "exposed-concrete",
+      "roughness-map",
+      "negative-space"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/terrazzo-microcement",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "karesansui",
+    "zh": "枯山水留白",
+    "en": "Karesansui (Zen Dry Garden)",
+    "aliases": [
+      "砂纹石组",
+      "东方极简禅意",
+      "以简驭繁"
+    ],
+    "category": "architecture",
+    "tags": [
+      "东方美学",
+      "景观建筑",
+      "留白"
+    ],
+    "plain": "以极简白砂耙出的涟漪纹路象征沧海、以非对称置石象征山岳，用大片克制留白激发观者内心的无限空间想象。",
+    "when": "画面或界面元素堆得太满喘不过气，想用东方极简意境做减法时。",
+    "scene": "大面积留白只铺细腻纹理，用三两块非对称核心视觉锚点稳住整幅画面的禅意平衡。",
+    "prompt": "借鉴枯山水留白美学（Karesansui）：80% 画幅保持纯净低噪细腻肌理，仅在黄金非对称节点置入 2–3 处克制视觉锚点，形成静谧深远的东方张力。",
+    "related": [
+      "negative-space",
+      "engawa",
+      "woodblock-print"
+    ],
+    "ref": {
+      "status": "ok",
+      "src": "refs/karesansui",
+      "fit": "cover"
+    }
+  },
+  {
+    "slug": "idempotency",
+    "zh": "幂等性",
+    "en": "Idempotency",
+    "aliases": [
+      "重复执行不出错",
+      "点两次只扣一次",
+      "安全重试"
+    ],
+    "category": "code",
+    "tags": [
+      "后端可靠性",
+      "防重复",
+      "工程铁律"
+    ],
+    "plain": "同一个操作无论执行 1 次还是因网络超时重试 10 次，最终系统状态完全一致，绝不会产生重复扣款、重复建单或脏数据。",
+    "when": "写支付、同步脚本、文件导入或 Agent 工具调用，担心重试把数据写重时。",
+    "scene": "这个同步接口万一网络卡顿被重试了两遍，绝对不能给我生成两条重复记录。",
+    "prompt": "将写入/同步接口设计为严格幂等（Idempotent）：引入唯一幂等键（Idempotency-Key）或基于内容哈希的 Upsert，确保重复调用产生完全一致的状态且无副作用。",
+    "related": [
+      "atomic-write",
+      "edge-case",
+      "state"
+    ]
+  },
+  {
+    "slug": "debounce-throttle",
+    "zh": "防抖与节流",
+    "en": "Debounce & Throttle",
+    "aliases": [
+      "停手后再搜索",
+      "限制高频触发",
+      "滚动不卡顿"
+    ],
+    "category": "code",
+    "tags": [
+      "前端性能",
+      "高频事件",
+      "丝滑交互"
+    ],
+    "plain": "防抖（Debounce）等用户停止连续操作 N 毫秒后再执行一次（如搜索输入）；节流（Throttle）保证每 N 毫秒最多执行一次（如滚动/拖拽）。",
+    "when": "用户在搜索框快速打字或狂拉滚动条，导致接口狂发请求、页面瞬间卡死时。",
+    "scene": "别每敲一个字母就重算全表，等我停手 180 毫秒后再触发搜索，滚动监听也节流到每帧一次。",
+    "prompt": "对高频事件施加防抖与节流（Debounce / Throttle）：搜索输入使用 180ms Debounce，滚动与尺寸监听使用 `requestAnimationFrame` 节流，避免主线程抖动与无效请求。",
+    "related": [
+      "optimistic-ui",
+      "backpressure",
+      "scroll-driven-animation"
+    ]
+  },
+  {
+    "slug": "finite-state-machine",
+    "zh": "有限状态机",
+    "en": "Finite State Machine (FSM)",
+    "aliases": [
+      "显式状态流转",
+      "杜绝非法状态",
+      "告别一堆 boolean"
+    ],
+    "category": "code",
+    "tags": [
+      "架构清晰",
+      "Bug 克星",
+      "可控流转"
+    ],
+    "plain": "用一组互斥的明确状态（如 `idle / loading / ready / error`）和受控转换表替代满屏 `isLoading && !isError && hasData` 布尔地狱。",
+    "when": "组件或任务流里挂了五六个 `isXxx` 布尔开关，老出现“既在加载又报错”的诡异状态时。",
+    "scene": "把这堆互相打架的布尔标记重构成一个清晰的有限状态机，只允许合法路径流转。",
+    "prompt": "用显式有限状态机（FSM）重构状态逻辑：定义互斥状态枚举与严格转换表，杜绝非法状态组合，确保每个事件在当前状态下的行为完全可预测。",
+    "related": [
+      "state",
+      "edge-case",
+      "fail-closed"
+    ]
+  },
+  {
+    "slug": "backpressure",
+    "zh": "背压控制",
+    "en": "Backpressure",
+    "aliases": [
+      "下游慢时上游减速",
+      "防止内存撑爆",
+      "流式限流"
+    ],
+    "category": "code",
+    "tags": [
+      "系统稳定",
+      "流式处理",
+      "并发"
+    ],
+    "plain": "当消费者处理速度跟不上生产者时，通过有界队列向上游反向施压减速，防止待处理数据无限堆积把内存直接 OOM 撑爆。",
+    "when": "批量抓图、流式转码或并发调 Agent 时，任务一下子全涌进来把内存或接口打爆时。",
+    "scene": "别一口气把 500 个请求全发出去，加个并发上限和有界队列，下游消化完一个上游再喂一个。",
+    "prompt": "为批处理/流式管线引入背压控制（Backpressure）：采用固定并发池（如 maxConcurrency = 6）与有界队列，下游消费受阻时自动暂停上游读取，杜绝内存泄漏与限流雪崩。",
+    "related": [
+      "debounce-throttle",
+      "atomic-write",
+      "idempotency"
+    ]
+  },
+  {
+    "slug": "atomic-write",
+    "zh": "原子写入",
+    "en": "Atomic Write / WAL",
+    "aliases": [
+      "先写临时文件再替换",
+      "断电不损坏数据",
+      "防半截坏文件"
+    ],
+    "category": "code",
+    "tags": [
+      "数据安全",
+      "持久化",
+      "可靠性"
+    ],
+    "plain": "写入配置文件或状态数据时，先完整写进 `.tmp` 临时文件并落盘，再通过操作系统原子 `rename` 瞬间替换目标文件，断电崩溃绝不留半截损坏 JSON。",
+    "when": "程序写一半崩溃或被强杀，导致本地 `state.json` 变成半截乱码打不开时。",
+    "scene": "保存本地配置和词库状态时别直接覆写原文件，先写临时文件再原子重命名替换。",
+    "prompt": "持久化写入一律采用原子写入（Atomic Write）：先写入同目录 `.tmp` 文件并刷盘，再调用 `fs.renameSync` 原子替换目标文件，防止异常中断损坏原有数据。",
+    "related": [
+      "idempotency",
+      "fail-closed",
+      "revert"
+    ]
+  },
+  {
+    "slug": "unidirectional-isolation",
+    "zh": "单向依赖隔离",
+    "en": "Unidirectional Layering",
+    "aliases": [
+      "分层解耦",
+      "禁止循环依赖",
+      "内核不碰外层"
+    ],
+    "category": "code",
+    "tags": [
+      "微内核架构",
+      "降熵",
+      "可维护性"
+    ],
+    "plain": "把系统严格划分为内环到外环，只允许外层调用内层、严禁内层反向引用外层或跨层偷渡，从根源消灭牵一发动全身的意大利面代码。",
+    "when": "项目越写越大、改一个 UI 按钮竟然牵连底层存储报错、文件互相循环 import 时。",
+    "scene": "把数据存储、核心业务逻辑和 UI 外壳拆成单向依赖，内层永远不知道外层 UI 的存在。",
+    "prompt": "贯彻单向依赖隔离（Unidirectional Layering）：底层数据与协议核心保持零 UI 依赖，外层适配壳单向调用内核接口，并配置静态导入检查禁止反向引用与循环依赖。",
+    "related": [
+      "component",
+      "minimal-repro",
+      "ablation"
+    ]
+  },
+  {
+    "slug": "red-teaming",
+    "zh": "对抗性审查",
+    "en": "Adversarial Review / Red-Teaming",
+    "aliases": [
+      "找茬证伪",
+      "红队攻防",
+      "反方挑刺"
+    ],
+    "category": "ai",
+    "tags": [
+      "质量把关",
+      "防盲区",
+      "多 Agent"
+    ],
+    "plain": "在交付高风险方案或结论前，刻意指派无路径依赖的独立视角专门寻找逻辑漏洞、边界失效与反例，能扛住证伪的结论才放行。",
+    "when": "AI 一本正经给出看似完美的方案，但担心它顺着你的假设编造或藏着致命隐患时。",
+    "scene": "别顺着我夸这个方案好，切到红队挑刺视角，专门找它最容易翻车的 3 个漏洞。",
+    "prompt": "执行一轮无路径依赖的对抗性审查（Adversarial Red-Teaming）：假设当前方案必然失败，从边界条件、安全权限与真实一手证据三个维度强力证伪，只保留经得起反驳的结论。",
+    "related": [
+      "pre-mortem",
+      "hallucination",
+      "eval-benchmark"
+    ]
+  },
+  {
+    "slug": "eval-benchmark",
+    "zh": "评估基准",
+    "en": "Eval / Benchmark Suite",
+    "aliases": [
+      "量化验收题库",
+      "别靠感觉说变好了",
+      "回归测试集"
+    ],
+    "category": "ai",
+    "tags": [
+      "工程化 AI",
+      "可衡量",
+      "防退化"
+    ],
+    "plain": "用一组覆盖典型与边界场景的固定测试用例 + 明确评分标准，量化对比改 Prompt、换模型或删 Skill 前后的真实胜率，告别“感觉变强了”。",
+    "when": "改了一大通提示词或装了一堆 Skill，不确定到底是变好了还是悄悄变差了时。",
+    "scene": "别凭感觉夸新版更好，拿 10 个真实历史任务跑一遍对照评估，看通过率和耗时数字说话。",
+    "prompt": "建立轻量评估基准（Eval Suite）：抽取 10–20 个含正反边界的真实样本，以统一断言/Rubric 量化对比改动前后的通过率与错误类型，拒绝主观盲猜。",
+    "related": [
+      "ablation",
+      "regression",
+      "red-teaming"
+    ]
+  },
+  {
+    "slug": "guardrails",
+    "zh": "安全护栏",
+    "en": "Guardrails",
+    "aliases": [
+      "确定性底线拦截",
+      "不可逆操作确认",
+      "权限防线"
+    ],
+    "category": "ai",
+    "tags": [
+      "AI 安全",
+      "可控性",
+      "边界"
+    ],
+    "plain": "在模型输入、工具调用与输出边界架设确定性代码校验（白名单、格式校验、不可逆动作人工确认），绝不把安全底线寄托在“口头叮嘱模型别犯错”上。",
+    "when": "让 Agent 拥有删文件、发消息、改配置或花钱权限，怕它某天抽风闯祸时。",
+    "scene": "别光在提示词里求它小心，在代码层加上硬性白名单校验和不可逆操作前强制暂停确认。",
+    "prompt": "在工具执行边界实施确定性安全护栏（Guardrails）：用代码层 Schema 校验、路径沙盒与不可逆操作人工审批门禁兜底，不依赖纯自然语言约束保障安全。",
+    "related": [
+      "fail-closed",
+      "structured-output",
+      "red-teaming"
+    ]
+  },
+  {
+    "slug": "tool-routing",
+    "zh": "工具路由",
+    "en": "Tool Routing / Dispatch",
+    "aliases": [
+      "按任务分流工具",
+      "该调谁不该调谁",
+      "防误触发"
+    ],
+    "category": "ai",
+    "tags": [
+      "Agent 架构",
+      "效率",
+      "低干扰"
+    ],
+    "plain": "根据任务意图与边界条件精准决定调用哪个专用工具、子代理或直接回答，既不拿大炮打蚊子，也不让不相关工具污染上下文。",
+    "when": "给 Agent 挂了几十个工具后，简单问答老是误调重型工具或选错渠道时。",
+    "scene": "写明清晰的分流边界：普通文本问答绝不触发浏览器，只有视觉交互页面才派独立子代理。",
+    "prompt": "设计清晰的工具路由规则（Tool Routing）：为每个工具声明精确的“触发条件”与“禁止触发的反例（Negative Triggers）”，复杂隔离任务下沉至独立子代理执行。",
+    "related": [
+      "agent",
+      "mcp",
+      "context-engineering"
+    ]
+  },
+  {
+    "slug": "reranking",
+    "zh": "检索重排",
+    "en": "Reranking",
+    "aliases": [
+      "粗筛后精排",
+      "把最准的顶到第一",
+      "RAG 提准"
+    ],
+    "category": "ai",
+    "tags": [
+      "搜索质量",
+      "RAG",
+      "信噪比"
+    ],
+    "plain": "先用快速检索召回 Top-30 候选，再用更精细的相关度模型/打分函数二次精排，只把最精准的 Top-5 喂进上下文，大幅减少噪音幻觉。",
+    "when": "知识库或代码库一搜出来几十条似是而非的片段，把真正有用的答案淹没在中间时。",
+    "scene": "别把初筛的 30 条结果全塞进上下文，先按精确匹配和语义相关性重排，只喂最准的前 5 条。",
+    "prompt": "采用两阶段检索重排（Retrieve & Rerank）：第一阶段宽召回候选集，第二阶段按标题/别名/语义相关度精细重排并截断至 Top-5，最大化上下文信噪比。",
+    "related": [
+      "context-engineering",
+      "context-window",
+      "hallucination"
+    ]
+  },
+  {
+    "slug": "fail-closed",
+    "zh": "失败关闭",
+    "en": "Fail-Closed",
+    "aliases": [
+      "校验不过宁可拦截",
+      "宁停勿错",
+      "零静默放行"
+    ],
+    "category": "ai",
+    "tags": [
+      "安全工程",
+      "零容忍",
+      "可靠系统"
+    ],
+    "plain": "当权限校验、格式解析或外部依赖出现异常、超时或未知状态时，系统默认拒绝执行并明确报错，绝不静默降级偷偷放行。",
+    "when": "担心安全检查或验收脚本报错后，程序 catch 住错误悄悄继续往下跑造成事故时。",
+    "scene": "只要校验器没跑通或返回未知状态，宁可立刻停下来报错，也绝不假装通过往下放行。",
+    "prompt": "遵循失败关闭原则（Fail-Closed）：权限校验、前置门禁或关键依赖发生异常、超时或不确定状态时，一律阻断并显式报告失败原因，严禁静默 catch 后放行。",
+    "related": [
+      "guardrails",
+      "atomic-write",
+      "finite-state-machine"
+    ]
+  }
+]

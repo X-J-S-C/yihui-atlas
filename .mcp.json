@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "yihui-atlas": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/server.cjs", "--data_dir=${CLAUDE_PLUGIN_DATA}"]
+    }
+  }
+}

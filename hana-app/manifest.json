@@ -1,0 +1,66 @@
+{
+  "manifestVersion": 2,
+  "id": "yihui-atlas",
+  "name": "意会图鉴",
+  "version": "3.0.0",
+  "description": "136 个精选视觉、动效、镜头、光线、构图、排版、声音、建筑空间、代码、产品与 AI 协作专业术语图鉴（124 张高清参考图 + 全库 136 个 60fps 交互式实时演示），纯离线零外网、按需零常驻占用。",
+  "entry": "index.js",
+  "icon": "assets/icon.svg",
+  "minAppVersion": "1.0.11-beta",
+  "activation": {
+    "mode": "on-demand",
+    "tools": [
+      {
+        "name": "match_yihui_terms",
+        "description": "Search the local Yihui Atlas (136 curated terms across motion, camera, lighting, composition, typography, code, product, ai, audio, and architecture) by plain-language description or keyword, returning precise terminology and prompt templates.",
+        "sessionPermission": {
+          "readOnly": true
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Plain-language description or keyword to match"
+            },
+            "category": {
+              "type": "string",
+              "description": "Optional category: motion, camera, lighting, composition, typography, code, product, ai, audio, architecture, custom"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 15,
+              "description": "Max results (default 6)"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "app/tools.expose-to-model",
+    "app/session.start-turn",
+    "app/ui.clipboard-write"
+  ],
+  "contributes": {
+    "cards": [
+      {
+        "id": "panel",
+        "title": "意会图鉴",
+        "description": "136 个跨领域视觉/动效/镜头/光线/声音/建筑/代码与 AI 专业词，全库配备 60fps 交互式实时演示、大白话检索、多选直发改写与私有词沉淀。",
+        "route": "/panel.html",
+        "realization": "page",
+        "siteNavEntry": true,
+        "cardForm": "flush",
+        "titlebar": "translucent",
+        "face": {
+          "image": "assets/cover.webp"
+        }
+      }
+    ]
+  }
+}

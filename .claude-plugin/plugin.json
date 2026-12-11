@@ -1,0 +1,8 @@
+{
+  "name": "yihui-atlas",
+  "version": "3.0.0",
+  "description": "检索设计、运镜、动效、工程与 AI 协作术语并组合提示词。",
+  "author": { "name": "X-J-S-C" },
+  "repository": "https://github.com/X-J-S-C/hana-yihui-atlas",
+  "mcpServers": "./.mcp.json"
+}
