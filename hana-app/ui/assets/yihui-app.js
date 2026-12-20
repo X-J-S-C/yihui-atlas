@@ -1,753 +1,127 @@
-import { hana } from './sdk.js';
-import { renderVisual, mountVisual, hasLiveDemo, getLiveDemoCount, escapeHtml } from './yihui-visuals.js';
+import{hana as y}from"./sdk.js";import*as ie from"./yihui-visuals.js";var J="https://github.com/X-J-S-C/yihui-atlas",F="3.1.0";function S(o,f=1200){return String(o||"").trim().slice(0,f)}function X(o,f,p){let v=new URLSearchParams;v.set("template",o),f&&v.set("labels",f);for(let[e,g]of Object.entries(p)){let h=String(g||"").trim();h&&v.set(e,h)}let b=`${J}/issues/new?${v.toString()}`;if(b.length<=6e3)return{issueUrl:b,urlTruncated:!1};let c=new URLSearchParams;c.set("template",o),f&&c.set("labels",f);for(let[e,g]of Object.entries(p)){let h=String(g||"").trim();h&&c.set(e,h.slice(0,240))}return{issueUrl:`${J}/issues/new?${c.toString()}`,urlTruncated:!0}}function W({zh:o="",en:f="",category:p="\u5176\u4ED6 / \u5F85\u5B9A",plain:v="",when:b="",refUrl:c="",note:e="",hostName:g="\u672A\u77E5\u5BBF\u4E3B"}={}){let h=S(o,80),k=S(f,120),L=S(p,60)||"\u5176\u4ED6 / \u5F85\u5B9A",C=S(v,800),E=S(b,800),I=S(c,500),x=S(e,800),B=`[\u8350\u8BCD] ${h}${k?` (${k})`:""}`,q=[`### \u63A8\u8350\u65B0\u8BCD\u6761\uFF1A${h}${k?` (${k})`:""}`,"",`- **\u5206\u7C7B**\uFF1A${L}`,`- **\u6765\u6E90\u7AEF**\uFF1A${g} \xB7 v${F}`,`- **\u5927\u767D\u8BDD\u89E3\u91CA**\uFF1A${C}`,E?`- **\u4EC0\u4E48\u65F6\u5019\u7528**\uFF1A${E}`:"",I?`- **\u53C2\u8003\u56FE\u6216\u51FA\u5904\u94FE\u63A5**\uFF1A${I}`:"",x?`- **\u8865\u5145\u8BF4\u660E**\uFF1A${x}`:""].filter(O=>O!=null).join(`
+`).replace(/\n{3,}/g,`
 
-const state = {
-  categories: [],
-  terms: [],
-  favorites: new Set(),
-  selected: new Set(),
-  activeCategory: 'all',
-  query: '',
-  detailSlug: null,
-  detailVisualMode: 'ref',
-  lastSyncedAt: null,
-  loading: true,
-  syncing: false,
-  addModalOpen: false,
-};
+`).trim(),{issueUrl:R,urlTruncated:U}=X("new-term.yml","new-term",{title:B,"term-zh":h,"term-en":k,category:L,plain:C,scene:E,"ref-url":I,notes:x?`${x}
 
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
-}
+\u6765\u6E90\u7AEF\uFF1A${g} \xB7 v${F}`:`\u6765\u6E90\u7AEF\uFF1A${g} \xB7 v${F}`});return{title:B,markdown:q,issueUrl:R,urlTruncated:U}}function K({kind:o="\u8BCD\u6761\u7EA0\u9519",hostName:f="\u672A\u77E5\u5BBF\u4E3B",termRef:p="",summary:v="",detail:b=""}={}){let c=S(o,40)||"\u95EE\u9898\u4E0E\u5EFA\u8BAE",e=S(p,120),g=S(v,120),h=S(b,1500),k=`[\u53CD\u9988\xB7${c}] ${g||e||"\u4F53\u9A8C\u5EFA\u8BAE"}`,L=[`### ${c}\uFF1A${g||"\uFF08\u672A\u586B\u6458\u8981\uFF09"}`,"",`- **\u4F7F\u7528\u7AEF**\uFF1A${f}`,`- **\u7248\u672C**\uFF1Av${F}`,e?`- **\u76F8\u5173\u8BCD\u6761**\uFF1A${e}`:"","",h||"\uFF08\u5F85\u8865\u5145\u8BE6\u60C5\uFF09"].filter(I=>I!=null).join(`
+`).replace(/\n{3,}/g,`
 
-function getRefImgUrl(term) {
-  if (!term?.ref?.src) return null;
-  return `./assets/refs/${term.slug}.webp`;
-}
-
-function applyThemeFromSnapshot(snap) {
-  if (!snap) return;
-  const isDark =
-    snap.appearance === 'dark' ||
-    (typeof snap.theme === 'string' && /dark|night|obsidian|noir/i.test(snap.theme));
-  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-}
-
-function applyPayload(payload) {
-  if (!payload) return;
-  if (Array.isArray(payload.categories)) state.categories = payload.categories;
-  if (Array.isArray(payload.terms)) state.terms = payload.terms;
-  if (Array.isArray(payload.favorites)) state.favorites = new Set(payload.favorites);
-  if (payload.lastSyncedAt !== undefined) state.lastSyncedAt = payload.lastSyncedAt;
-  state.loading = false;
-  renderAll();
-}
-
-function filterByQuery(list) {
-  const q = state.query.trim().toLowerCase();
-  if (!q) return list;
-  const tokens = q.split(/\s+/).filter(Boolean);
-  return list.filter((t) => {
-    const hay = [
-      t.zh || '',
-      t.en || '',
-      t.slug || '',
-      ...(t.aliases || []),
-      ...(t.tags || []),
-      t.plain || '',
-      t.definition || '',
-      t.scene || '',
-      t.when || '',
-    ]
-      .join(' ')
-      .toLowerCase();
-    return tokens.every((tok) => hay.includes(tok));
-  });
-}
-
-function getCategoryMeta(catId) {
-  const found = state.categories.find((c) => c.id === catId);
-  if (found) {
-    const m = found.label.match(/^(\d+)\s*(.*)$/);
-    return {
-      id: found.id,
-      num: m ? m[1] : '',
-      zh: m ? m[2] : found.label,
-      en: found.en || '',
-    };
-  }
-  return { id: catId, num: '', zh: catId, en: '' };
-}
-
-function renderSidebar() {
-  const sidebar = document.getElementById('sidebar');
-  const mobile = document.getElementById('mobile-cats');
-  const favBtn = document.getElementById('fav-top-btn');
-  if (favBtn) favBtn.textContent = `${state.favorites.size > 0 ? '★' : '☆'} ${state.favorites.size}`;
-
-  const counts = {};
-  for (const t of state.terms) counts[t.category] = (counts[t.category] || 0) + 1;
-  const visibleCats = state.categories.filter((c) => c.id !== 'custom' || (counts.custom || 0) > 0);
-
-  if (sidebar) {
-    sidebar.innerHTML = [
-      `<button class="nav-item ${state.activeCategory === 'all' ? 'active' : ''}" data-cat="all">
-        <span>全部</span><span class="nav-count">${state.terms.length}</span>
-      </button>`,
-      ...visibleCats.map((c) => {
-        const m = getCategoryMeta(c.id);
-        return `<button class="nav-item ${state.activeCategory === c.id ? 'active' : ''}" data-cat="${escapeHtml(c.id)}">
-          <span>${escapeHtml(m.zh)}</span><span class="nav-count">${counts[c.id] || 0}</span>
-        </button>`;
-      }),
-      `<div class="nav-divider"></div>`,
-      `<button class="nav-item ${state.activeCategory === 'saved' ? 'active' : ''}" data-cat="saved">
-        <span>收藏</span><span class="nav-count">${state.favorites.size}</span>
-      </button>`,
-    ].join('');
-  }
-
-  if (mobile) {
-    const chips = [
-      { id: 'all', label: `全部 ${state.terms.length}` },
-      ...visibleCats.map((c) => {
-        const m = getCategoryMeta(c.id);
-        return { id: c.id, label: `${m.zh} ${counts[c.id] || 0}` };
-      }),
-      { id: 'saved', label: `★ 收藏 ${state.favorites.size}` },
-    ];
-    mobile.innerHTML = chips
-      .map(
-        (c) =>
-          `<button class="mobile-chip ${state.activeCategory === c.id ? 'active' : ''}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
-      )
-      .join('');
-  }
-}
-
-function renderCardHtml(t) {
-  const isFav = state.favorites.has(t.slug);
-  const isSel = state.selected.has(t.slug);
-  const imgUrl = getRefImgUrl(t);
-  const fitCover = t.ref?.fit === 'cover';
-  const sceneText = t.scene || t.when || t.plain || '';
-
-  return `<article class="term-card ${isSel ? 'selected' : ''}" data-slug="${escapeHtml(t.slug)}">
-    <div class="card-frame ${fitCover ? 'fit-cover' : ''}">
-      ${
-        imgUrl
-          ? `<img class="card-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(t.zh)}" loading="lazy" decoding="async" data-fallback="1" />
-             <div class="card-fallback" style="display:none">${renderVisual(t)}</div>`
-          : `<div class="card-fallback">${renderVisual(t)}</div>`
-      }
-      <div class="frame-actions ${isFav || isSel ? 'has-active' : ''}">
-        <button class="float-btn fav ${isFav ? 'active' : ''}" data-action="fav" data-slug="${escapeHtml(t.slug)}" title="收藏">${isFav ? '★' : '☆'}</button>
-        <button class="float-btn sel ${isSel ? 'active' : ''}" data-action="select" data-slug="${escapeHtml(t.slug)}" title="加入选词篮">${isSel ? '✓' : '+'}</button>
+`).trim(),{issueUrl:C,urlTruncated:E}=X("feedback.yml","feedback",{title:k,client:f,version:`v${F}`,"term-ref":e,summary:g,details:h});return{title:k,markdown:L,issueUrl:C,urlTruncated:E}}function Q(o){let{renderVisual:f,mountVisual:p,hasLiveDemo:v,getLiveDemoCount:b,escapeHtml:c}=o.visuals,e={categories:[],terms:[],favorites:new Set,selected:new Set,activeCategory:"all",query:"",detailSlug:null,detailVisualMode:"ref",loading:!0,addModalOpen:!1,aiModalOpen:!1,feedbackModalOpen:!1,feedbackTab:"new-term",capabilities:{attach:!1,send:!1}};function g(t){let n=document.getElementById("toast");n&&(n.textContent=t,n.classList.add("show"),clearTimeout(g._t),g._t=setTimeout(()=>n.classList.remove("show"),2400))}function h(t){return o.getRefImgUrl?o.getRefImgUrl(t):null}function k(){typeof o.onLayoutChanged=="function"&&requestAnimationFrame(()=>o.onLayoutChanged())}function L(t){if(t){if(Array.isArray(t.categories)&&(e.categories=t.categories),Array.isArray(t.terms)&&(e.terms=t.terms),Array.isArray(t.favorites)&&(e.favorites=new Set(t.favorites)),t.initialFilter){if(t.initialFilter.category&&(e.activeCategory=t.initialFilter.category),t.initialFilter.query!==void 0){e.query=t.initialFilter.query;let n=document.getElementById("search-input");n&&(n.value=e.query)}t.initialFilter.slug&&(e.detailSlug=t.initialFilter.slug)}e.loading=!1,T()}}function C(t){let n=e.query.trim().toLowerCase();if(!n)return t;let a=n.split(/\s+/).filter(Boolean);return t.filter(u=>{let s=[u.zh||"",u.en||"",u.slug||"",...u.aliases||[],...u.tags||[],u.plain||"",u.definition||"",u.scene||"",u.when||""].join(" ").toLowerCase();return a.every(r=>s.includes(r))})}function E(t){let n=e.categories.find(a=>a.id===t);if(n){let a=n.label.match(/^(\d+)\s*(.*)$/);return{id:n.id,num:a?a[1]:"",zh:a?a[2]:n.label,en:n.en||""}}return{id:t,num:"",zh:t,en:""}}function I(){let t=document.getElementById("sidebar"),n=document.getElementById("mobile-cats"),a=document.getElementById("fav-top-btn");a&&(a.textContent=`${e.favorites.size>0?"\u2605":"\u2606"} ${e.favorites.size}`);let u={};for(let r of e.terms)u[r.category]=(u[r.category]||0)+1;let s=e.categories.filter(r=>r.id!=="custom"||(u.custom||0)>0);if(t){let r=[`<button class="nav-item ${e.activeCategory==="all"?"active":""}" data-cat="all">
+          <span>\u5168\u90E8</span><span class="nav-count">${e.terms.length}</span>
+        </button>`,...s.map(i=>{let l=E(i.id);return`<button class="nav-item ${e.activeCategory===i.id?"active":""}" data-cat="${c(i.id)}">
+            <span>${c(l.zh)}</span><span class="nav-count">${u[i.id]||0}</span>
+          </button>`}),'<div class="nav-divider"></div>',`<button class="nav-item ${e.activeCategory==="saved"?"active":""}" data-cat="saved">
+          <span>\u6536\u85CF</span><span class="nav-count">${e.favorites.size}</span>
+        </button>`];t.innerHTML=r.join("")}if(n){let r=[{id:"all",label:`\u5168\u90E8 ${e.terms.length}`},...s.map(i=>{let l=E(i.id);return{id:i.id,label:`${l.zh} ${u[i.id]||0}`}}),{id:"saved",label:`\u2605 \u6536\u85CF ${e.favorites.size}`}];n.innerHTML=r.map(i=>`<button class="mobile-chip ${e.activeCategory===i.id?"active":""}" data-cat="${c(i.id)}">${c(i.label)}</button>`).join("")}}function x(t){let n=e.favorites.has(t.slug),a=e.selected.has(t.slug),u=h(t),s=t.ref?.fit==="cover",r=t.scene||t.when||t.plain||"";return`<article class="term-card ${a?"selected":""}" data-slug="${c(t.slug)}">
+      <div class="card-frame ${s?"fit-cover":""}">
+        ${u?`<img class="card-img" src="${c(u)}" alt="${c(t.zh)}" loading="lazy" decoding="async" data-fallback="1" />
+               <div class="card-fallback" style="display:none">${f(t)}</div>`:`<div class="card-fallback">${f(t)}</div>`}
+        <div class="frame-actions ${n||a?"has-active":""}">
+          <button class="float-btn fav ${n?"active":""}" data-action="fav" data-slug="${c(t.slug)}" title="\u6536\u85CF">${n?"\u2605":"\u2606"}</button>
+          <button class="float-btn sel ${a?"active":""}" data-action="select" data-slug="${c(t.slug)}" title="\u52A0\u5165\u9009\u8BCD\u7BEE">${a?"\u2713":"+"}</button>
+        </div>
       </div>
-    </div>
-    <div class="card-text">
-      <h3 class="term-zh">${escapeHtml(t.zh)}</h3>
-      <div class="term-en">${escapeHtml(t.en || '')}</div>
-      <p class="term-scene">${escapeHtml(sceneText)}</p>
-    </div>
-  </article>`;
-}
-
-let activeCardCleanups = [];
-let activeDrawerCleanup = null;
-
-function cleanupCardVisuals() {
-  for (const fn of activeCardCleanups) {
-    try { fn(); } catch {}
-  }
-  activeCardCleanups = [];
-}
-
-function cleanupDrawerVisual() {
-  if (activeDrawerCleanup) {
-    try { activeDrawerCleanup(); } catch {}
-    activeDrawerCleanup = null;
-  }
-}
-
-function renderContent() {
-  const container = document.getElementById('content');
-  if (!container) return;
-  cleanupCardVisuals();
-
-  if (state.loading) {
-    container.innerHTML = `<div class="empty-state">正在载入词库…</div>`;
-    return;
-  }
-
-  let sections = [];
-  if (state.activeCategory === 'saved') {
-    const items = filterByQuery(state.terms.filter((t) => state.favorites.has(t.slug)));
-    sections = [{ num: '★', zh: '收藏词条', en: 'Saved', items }];
-  } else if (state.activeCategory !== 'all') {
-    const m = getCategoryMeta(state.activeCategory);
-    const items = filterByQuery(state.terms.filter((t) => t.category === state.activeCategory));
-    sections = [{ num: m.num, zh: m.zh, en: m.en, items }];
-  } else {
-    for (const c of state.categories) {
-      const items = filterByQuery(state.terms.filter((t) => t.category === c.id));
-      if (items.length === 0) continue;
-      const m = getCategoryMeta(c.id);
-      sections.push({ num: m.num, zh: m.zh, en: m.en, items });
-    }
-  }
-
-  const totalShown = sections.reduce((sum, s) => sum + s.items.length, 0);
-  if (totalShown === 0) {
-    container.innerHTML = `<div class="empty-state">没有匹配的词条，试试换个大白话或点击右上角「+ 新增词条」~</div>`;
-    return;
-  }
-
-  const showMasthead = state.activeCategory === 'all' && !state.query.trim();
-  const realImgCount = state.terms.filter((t) => getRefImgUrl(t)).length;
-  const mastheadHtml = showMasthead
-    ? `<header class="masthead">
-        <div>
-          <div class="mast-kicker">意会图鉴 · YIHUI ATLAS · 写给 AI 的画面词典</div>
-          <h2 class="mast-title">只可意会，<br>现在也能<em>言传</em>。</h2><span class="mast-seal">意</span>
-          <p class="mast-sub">${state.terms.length} 个精选专业词 · ${realImgCount} 张真实参考图 · ${getLiveDemoCount()} 个 60fps 实时演示 · 纯离线零外网</p>
-        </div>
-        <div class="mast-quick">
-          <button class="quick-pill" data-cat="lighting">电影感布光</button>
-          <button class="quick-pill" data-cat="motion">丝滑物理动效</button>
-          <button class="quick-pill" data-cat="audio">声音与配乐</button>
-          <button class="quick-pill" data-cat="architecture">建筑与空间</button>
-        </div>
-      </header>`
-    : '';
-
-  container.innerHTML = mastheadHtml + sections
-    .map(
-      (sec) => `<section class="section-block">
-        <div class="section-head">
-          ${sec.num ? `<span class="sec-num">${escapeHtml(sec.num)}</span>` : ''}
-          <h2 class="sec-zh">${escapeHtml(sec.zh)}</h2>
-          <span class="sec-en">${escapeHtml(sec.en)}</span>
-          <span class="sec-count">${sec.items.length} 词</span>
-        </div>
-        <div class="card-grid">
-          ${sec.items.map(renderCardHtml).join('')}
-        </div>
-      </section>`
-    )
-    .join('');
-
-  container.querySelectorAll('img[data-fallback]').forEach((img) => {
-    img.addEventListener('error', () => {
-      img.style.display = 'none';
-      const fb = img.nextElementSibling;
-      if (fb) {
-        fb.style.display = 'block';
-        const card = img.closest('.term-card');
-        const term = state.terms.find((x) => x.slug === card?.dataset.slug);
-        if (term) activeCardCleanups.push(mountVisual(fb, term, ''));
-      }
-    });
-  });
-
-  container.querySelectorAll('.term-card').forEach((card) => {
-    const fb = card.querySelector('.card-fallback');
-    if (fb && fb.style.display !== 'none' && fb.querySelector('.vstage')) {
-      const term = state.terms.find((x) => x.slug === card.dataset.slug);
-      if (term) activeCardCleanups.push(mountVisual(fb, term, getRefImgUrl(term) || ''));
-    }
-  });
-}
-
-function renderBasket() {
-  const bar = document.getElementById('basket-bar');
-  if (!bar) return;
-  const items = state.terms.filter((t) => state.selected.has(t.slug));
-  if (items.length === 0) {
-    bar.classList.remove('show');
-    return;
-  }
-  const prevNote = document.getElementById('basket-note')?.value || '';
-  bar.classList.add('show');
-  const names = items.map((t) => `<span class="basket-tag">${escapeHtml(t.zh)}</span>`).join('');
-  bar.innerHTML = `
-    <div class="basket-left">
-      <span class="basket-count">已选 ${items.length} 词</span>
-      <div class="basket-tags">${names}</div>
-    </div>
-    <input id="basket-note" class="basket-input" type="text" placeholder="补充一句你的任务或画面（可选）…" value="${escapeHtml(prevNote)}" />
-    <div class="basket-actions">
-      <button class="btn btn-ghost" data-basket="clear">清空</button>
-      <button class="btn" data-basket="copy">复制提示词</button>
-      <button class="btn btn-accent" data-basket="emit">发给小花改写</button>
-    </div>
-  `;
-}
-
-function renderDrawer() {
-  const overlay = document.getElementById('drawer-overlay');
-  const panel = document.getElementById('drawer-panel');
-  if (!overlay || !panel) return;
-  cleanupDrawerVisual();
-  const term = state.terms.find((t) => t.slug === state.detailSlug);
-  if (!term) {
-    overlay.classList.remove('open');
-    return;
-  }
-  overlay.classList.add('open');
-  const isFav = state.favorites.has(term.slug);
-  const isSel = state.selected.has(term.slug);
-  const imgUrl = getRefImgUrl(term);
-  const canLive = hasLiveDemo(term.slug);
-  const fitCover = term.ref?.fit === 'cover';
-  const showRef = imgUrl && (!canLive || state.detailVisualMode === 'ref');
-  const m = getCategoryMeta(term.category);
-  const relatedTerms = (term.related || [])
-    .map((s) => state.terms.find((x) => x.slug === s))
-    .filter(Boolean);
-
-  panel.innerHTML = `
-    <div class="drawer-head">
-      <div>
-        <span class="drawer-cat">${escapeHtml(m.num ? `${m.num} ${m.zh}` : m.zh)}</span>
-        <h2 class="drawer-title">${escapeHtml(term.zh)}</h2>
-        <div class="drawer-en">${escapeHtml(term.en || '')}</div>
+      <div class="card-text">
+        <h3 class="term-zh">${c(t.zh)}</h3>
+        <div class="term-en">${c(t.en||"")}</div>
+        <p class="term-scene">${c(r)}</p>
       </div>
-      <button class="icon-close" data-drawer="close" title="关闭">✕</button>
-    </div>
-
-    <div class="drawer-visual-wrap ${showRef && fitCover ? 'fit-cover' : ''}">
-      ${
-        showRef
-          ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(term.zh)}" data-drawer-img="1" />`
-          : `<div class="card-fallback">${renderVisual(term, imgUrl)}</div>`
-      }
-      ${
-        imgUrl && canLive
-          ? `<div class="visual-tabs">
-              <button class="visual-tab ${state.detailVisualMode === 'ref' ? 'active' : ''}" data-vmode="ref">参考图</button>
-              <button class="visual-tab ${state.detailVisualMode === 'live' ? 'active' : ''}" data-vmode="live">实时动效</button>
-            </div>`
-          : ''
-      }
-    </div>
-    ${term.ref?.look ? `<div class="drawer-caption">看点：${escapeHtml(term.ref.look)}</div>` : ''}
-
-    <div class="drawer-actions">
-      <button class="btn ${isSel ? 'btn-accent' : 'btn-primary'}" data-action="select" data-slug="${escapeHtml(term.slug)}">
-        ${isSel ? '✓ 已在选词篮' : '+ 加入选词篮'}
-      </button>
-      <button class="btn" data-action="fav" data-slug="${escapeHtml(term.slug)}">
-        ${isFav ? '★ 已收藏' : '☆ 收藏'}
-      </button>
-      <button class="btn" data-drawer="copy-term">复制术语</button>
-      ${term.isCustom ? `<button class="btn btn-danger" data-drawer="delete-custom">删除</button>` : ''}
-    </div>
-
-    <div class="drawer-block ${term.definition ? 'plain-layer' : ''}">
-      <div class="blk-lbl">${term.definition ? '大白话' : '一句话解释'}</div>
-      <p class="blk-text">${escapeHtml(term.plain || '')}</p>
-    </div>
-    ${term.aliases?.length ? `<div class="drawer-block"><div class="blk-lbl">${term.definition ? '怎么搜' : '大白话别名'}</div><div class="alias-row">${term.aliases.map(a => `<span class="alias-pill">${escapeHtml(a)}</span>`).join('')}</div></div>` : ''}
-    ${term.definition ? `
-      <div class="drawer-block"><div class="blk-lbl">什么时候用</div><p class="blk-text">${escapeHtml(term.when || '')}</p></div>
-      <div class="drawer-block"><div class="blk-lbl">生活里的例子</div><p class="blk-text">${escapeHtml(term.scene || '')}</p></div>
-      <details class="drawer-block definition-layer"><summary class="blk-lbl">专业定义</summary><p class="blk-text">${escapeHtml(term.definition)}</p></details>
-    ` : (term.when || term.scene ? `<div class="drawer-block"><div class="blk-lbl">典型场景</div><p class="blk-text">${escapeHtml(term.when || term.scene)}</p></div>` : '')}
-    ${
-      term.prompt
-        ? `<div class="drawer-block">
-            <div class="blk-head">
-              <span class="blk-lbl">可直接套用的 Prompt</span>
-              <button class="btn" style="padding:3px 9px;font-size:11.5px" data-drawer="copy-prompt">复制</button>
+    </article>`}let B=[],q=null;function R(){for(let t of B)try{t()}catch{}B=[]}function U(){if(q){try{q()}catch{}q=null}}function O(){let t=document.getElementById("content");if(!t)return;if(R(),e.loading){t.innerHTML='<div class="empty-state">\u6B63\u5728\u8F7D\u5165\u8BCD\u5E93\u2026</div>';return}let n=[];if(e.activeCategory==="saved")n=[{num:"\u2605",zh:"\u6536\u85CF\u8BCD\u6761",en:"Saved",items:C(e.terms.filter(l=>e.favorites.has(l.slug)))}];else if(e.activeCategory!=="all"){let i=E(e.activeCategory),l=C(e.terms.filter(d=>d.category===e.activeCategory));n=[{num:i.num,zh:i.zh,en:i.en,items:l}]}else{let i=e.categories.map(l=>l.id);for(let l of i){let d=C(e.terms.filter(A=>A.category===l));if(d.length===0)continue;let m=E(l);n.push({num:m.num,zh:m.zh,en:m.en,items:d})}}if(n.reduce((i,l)=>i+l.items.length,0)===0){t.innerHTML='<div class="empty-state">\u6CA1\u6709\u5339\u914D\u7684\u8BCD\u6761\u3002\u53EF\u4EE5\u6362\u4E2A\u65E5\u5E38\u8BF4\u6CD5\uFF0C\u6216\u70B9\u51FB\u9876\u680F\u300C\u53CD\u9988\u300D\u5411\u6211\u4EEC\u63A8\u8350\u65B0\u8BCD\u3002</div>';return}let u=e.activeCategory==="all"&&!e.query.trim(),s=e.terms.filter(i=>h(i)).length,r=u?`<header class="masthead">
+          <div class="mast-copy">
+            <div class="mast-kicker">\u610F\u4F1A\u56FE\u9274 \xB7 YIHUI ATLAS \xB7 \u5199\u7ED9 AI \u7684\u753B\u9762\u8BCD\u5178</div>
+            <div class="mast-title-row">
+              <h2 class="mast-title">\u53EA\u53EF\u610F\u4F1A\uFF0C<br>\u73B0\u5728\u4E5F\u80FD<em>\u8A00\u4F20</em>\u3002</h2>
+              <span class="mast-seal" aria-hidden="true">\u610F</span>
             </div>
-            <pre class="prompt-box">${escapeHtml(term.prompt)}</pre>
-          </div>`
-        : ''
-    }
-    ${
-      relatedTerms.length
-        ? `<div class="drawer-block"><div class="blk-lbl">关联词条</div><div class="related-row">${relatedTerms
-            .map(
-              (r) =>
-                `<button class="rel-chip" data-open-slug="${escapeHtml(r.slug)}">${escapeHtml(r.zh)}<span>${escapeHtml(r.en)}</span></button>`
-            )
-            .join('')}</div></div>`
-        : ''
-    }
-  `;
+            <p class="mast-sub">${e.terms.length} \u4E2A\u8BCD\u6761 \xB7 ${s} \u5F20\u53C2\u8003\u56FE \xB7 ${b()} \u4E2A\u5B9E\u65F6\u6F14\u793A \xB7 \u7EAF\u79BB\u7EBF\u96F6\u5916\u7F51</p>
+          </div>
+          <div class="mast-quick">
+            <button class="quick-pill" data-cat="lighting">\u7535\u5F71\u611F\u5E03\u5149</button>
+            <button class="quick-pill" data-cat="motion">\u7269\u7406\u52A8\u6548</button>
+            <button class="quick-pill" data-cat="audio">\u58F0\u97F3\u4E0E\u914D\u4E50</button>
+            <button class="quick-pill" data-cat="architecture">\u5EFA\u7B51\u4E0E\u7A7A\u95F4</button>
+          </div>
+        </header>`:"";t.innerHTML=r+n.map(i=>`<section class="section-block">
+            <div class="section-head">
+              ${i.num?`<span class="sec-num">${c(i.num)}</span>`:""}
+              <h2 class="sec-zh">${c(i.zh)}</h2>
+              <span class="sec-en">${c(i.en)}</span>
+              <span class="sec-count">${i.items.length} \u8BCD</span>
+            </div>
+            <div class="card-grid">
+              ${i.items.map(x).join("")}
+            </div>
+          </section>`).join(""),t.querySelectorAll("img[data-fallback]").forEach(i=>{i.addEventListener("error",()=>{i.style.display="none";let l=i.nextElementSibling;if(l){l.style.display="block";let d=i.closest(".term-card"),m=e.terms.find(A=>A.slug===d?.dataset.slug);m&&B.push(p(l,m,""))}})}),t.querySelectorAll(".term-card").forEach(i=>{let l=i.querySelector(".card-fallback");if(l&&l.style.display!=="none"&&l.querySelector(".vstage")){let d=e.terms.find(m=>m.slug===i.dataset.slug);d&&B.push(p(l,d,h(d)||""))}})}function Y(){let t=document.getElementById("basket-bar");if(!t)return;let n=e.terms.filter(s=>e.selected.has(s.slug));if(n.length===0){t.classList.remove("show");return}let a=document.getElementById("basket-note")?.value||"";t.classList.add("show");let u=n.map(s=>`<span class="basket-tag">${c(s.zh)}</span>`).join("");t.innerHTML=`
+      <div class="basket-left">
+        <span class="basket-count">\u5DF2\u9009 ${n.length} \u8BCD</span>
+        <div class="basket-tags">${u}</div>
+      </div>
+      <input id="basket-note" class="basket-input" type="text" placeholder="\u8865\u5145\u4E00\u53E5\u4F60\u7684\u4EFB\u52A1\u6216\u753B\u9762\uFF08\u53EF\u9009\uFF09\u2026" value="${c(a)}" />
+      <div class="basket-actions">
+        <button class="btn btn-ghost" data-basket="clear">\u6E05\u7A7A</button>
+        <button class="btn" data-basket="copy">\u590D\u5236\u63D0\u793A\u8BCD</button>
+        ${e.capabilities.attach?'<button class="btn" data-basket="attach">\u6302\u5165\u5BF9\u8BDD</button>':""}
+        ${e.capabilities.send?'<button class="btn btn-accent" data-basket="send">\u53D1\u7ED9 AI \u6539\u5199</button>':""}
+      </div>
+    `}function z(){let t=document.getElementById("drawer-overlay"),n=document.getElementById("drawer-panel");if(!t||!n)return;U();let a=e.terms.find($=>$.slug===e.detailSlug);if(!a){t.classList.remove("open");return}t.classList.add("open");let u=e.favorites.has(a.slug),s=e.selected.has(a.slug),r=h(a),i=v(a.slug),l=a.ref?.fit==="cover",d=r&&(!i||e.detailVisualMode==="ref"),m=E(a.category),A=(a.related||[]).map($=>e.terms.find(se=>se.slug===$)).filter(Boolean),ne=a.scene&&a.scene.trim()!==(a.when||"").trim();if(n.innerHTML=`
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-cat">${c(m.num?`${m.num} ${m.zh}`:m.zh)}</span>
+          <h2 class="drawer-title">${c(a.zh)}</h2>
+          <div class="drawer-en">${c(a.en||"")}</div>
+        </div>
+        <button class="icon-close" data-drawer="close" title="\u5173\u95ED">\u2715</button>
+      </div>
 
-  panel.querySelector('img[data-drawer-img]')?.addEventListener('error', () => {
-    state.detailVisualMode = 'live';
-    renderDrawer();
-  });
+      <div class="drawer-visual-wrap ${d?l?"fit-cover":"":"is-live"}">
+        ${d?`<img src="${c(r)}" alt="${c(a.zh)}" data-drawer-img="1" />`:`<div class="card-fallback">${f(a,r)}</div>`}
+      </div>
+      ${a.ref?.look||r&&i?`<div class="drawer-visual-bar">
+              ${a.ref?.look?`<div class="drawer-caption">\u770B\u70B9\uFF1A${c(a.ref.look)}</div>`:"<span></span>"}
+              ${r&&i?`<div class="visual-tabs">
+                      <button class="visual-tab ${e.detailVisualMode==="ref"?"active":""}" data-vmode="ref">\u53C2\u8003\u56FE</button>
+                      <button class="visual-tab ${e.detailVisualMode==="live"?"active":""}" data-vmode="live">\u5B9E\u65F6\u6F14\u793A</button>
+                    </div>`:""}
+            </div>`:""}
 
-  if (!showRef) {
-    const vwrap = panel.querySelector('.drawer-visual-wrap .card-fallback');
-    if (vwrap) {
-      activeDrawerCleanup = mountVisual(vwrap, term, imgUrl || '');
-    }
-  }
-}
+      <div class="drawer-actions">
+        <button class="btn ${s?"btn-accent":"btn-primary"}" data-action="select" data-slug="${c(a.slug)}">
+          ${s?"\u2713 \u5DF2\u5728\u9009\u8BCD\u7BEE":"+ \u52A0\u5165\u9009\u8BCD\u7BEE"}
+        </button>
+        <button class="btn" data-action="fav" data-slug="${c(a.slug)}">
+          ${u?"\u2605 \u5DF2\u6536\u85CF":"\u2606 \u6536\u85CF"}
+        </button>
+        <button class="btn" data-drawer="copy-term">\u590D\u5236\u672F\u8BED</button>
+        ${a.isCustom?'<button class="btn btn-danger" data-drawer="delete-custom">\u5220\u9664</button>':""}
+      </div>
 
-function renderAll() {
-  renderSidebar();
-  renderContent();
-  renderBasket();
-  renderDrawer();
-}
+      <div class="drawer-block plain-layer">
+        <div class="blk-lbl">\u5927\u767D\u8BDD</div>
+        <p class="blk-text">${c(a.plain||"")}</p>
+      </div>
+      ${a.aliases?.length?`<div class="drawer-block"><div class="blk-lbl">\u600E\u4E48\u641C</div><div class="alias-row">${a.aliases.map($=>`<span class="alias-pill">${c($)}</span>`).join("")}</div></div>`:""}
+      ${a.when?`<div class="drawer-block"><div class="blk-lbl">\u4EC0\u4E48\u65F6\u5019\u7528</div><p class="blk-text">${c(a.when)}</p></div>`:""}
+      ${ne?`<div class="drawer-block"><div class="blk-lbl">\u753B\u9762\u4F8B\u5B50</div><p class="blk-text">${c(a.scene)}</p></div>`:""}
+      ${a.definition?`<details class="drawer-block definition-layer">
+              <summary class="blk-lbl">\u4E13\u4E1A\u5B9A\u4E49</summary>
+              <p class="blk-text">${c(a.definition)}</p>
+            </details>`:""}
+      ${a.prompt?`<div class="drawer-block">
+              <div class="blk-head">
+                <span class="blk-lbl">\u53C2\u8003\u8868\u8FBE</span>
+                <button class="btn btn-sm" data-drawer="copy-prompt">\u590D\u5236</button>
+              </div>
+              <pre class="prompt-box">${c(a.prompt)}</pre>
+            </div>`:""}
+      ${A.length?`<div class="drawer-block"><div class="blk-lbl">\u5173\u8054\u8BCD\u6761</div><div class="related-row">${A.map($=>`<button class="rel-chip" data-open-slug="${c($.slug)}">${c($.zh)}<span>${c($.en)}</span></button>`).join("")}</div></div>`:""}
+      <div class="drawer-foot">
+        <button class="drawer-feedback-link" data-drawer="report-term">\u89C9\u5F97\u8FD9\u4E2A\u8BCD\u6761\u54EA\u91CC\u4E0D\u51C6\u786E\uFF1F\u70B9\u8FD9\u91CC\u7EA0\u9519\u6216\u8865\u5145</button>
+      </div>
+    `,n.querySelector("img[data-drawer-img]")?.addEventListener("error",()=>{e.detailVisualMode="live",z()}),!d){let $=n.querySelector(".drawer-visual-wrap .card-fallback");$&&(q=p($,a,r||""))}}function T(){I(),O(),Y(),z(),k()}function V(t){let n=document.getElementById("basket-note")?.value?.trim()||"",a=t.map(s=>`- **${s.zh} (${s.en})**\uFF1A${s.plain}${s.definition?`
+  \u4E13\u4E1A\u5B9A\u4E49\uFF1A${s.definition}`:""}${s.prompt?`
+  \u53C2\u8003\u8868\u8FBE\uFF1A${s.prompt}`:""}`),u=n?`
 
-async function apiJson(path, options = {}) {
-  const res = await hana.api.fetch(path, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-    ...options,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.ok === false) {
-    throw new Error(data.error || `HTTP ${res.status}`);
-  }
-  return data;
-}
+\u6211\u7684\u539F\u59CB\u9700\u6C42\uFF1A${n}`:"";return`\u8BF7\u7ED3\u5408\u4EE5\u4E0B\u4E13\u4E1A\u672F\u8BED\u6765\u5904\u7406\u6216\u6539\u5199\u6211\u7684\u9700\u6C42\uFF1A
 
-function patchCardDom(slug) {
-  const card = document.querySelector(`#content .term-card[data-slug="${CSS.escape(slug)}"]`);
-  if (!card) return;
-  const isFav = state.favorites.has(slug);
-  const isSel = state.selected.has(slug);
-  card.classList.toggle('selected', isSel);
-  const actWrap = card.querySelector('.frame-actions');
-  if (actWrap) actWrap.classList.toggle('has-active', isFav || isSel);
-  const favBtn = card.querySelector('.float-btn.fav');
-  if (favBtn) {
-    favBtn.classList.toggle('active', isFav);
-    favBtn.textContent = isFav ? '★' : '☆';
-  }
-  const selBtn = card.querySelector('.float-btn.sel');
-  if (selBtn) {
-    selBtn.classList.toggle('active', isSel);
-    selBtn.textContent = isSel ? '✓' : '+';
-  }
-}
-
-async function toggleFavorite(slug) {
-  if (state.favorites.has(slug)) state.favorites.delete(slug);
-  else state.favorites.add(slug);
-  if (state.activeCategory === 'saved') {
-    renderAll();
-  } else {
-    patchCardDom(slug);
-    renderSidebar();
-    if (state.detailSlug === slug) renderDrawer();
-  }
-  try {
-    await apiJson('/favorite', { method: 'POST', body: JSON.stringify({ slug }) });
-  } catch (e) {
-    showToast('收藏同步失败：' + e.message);
-  }
-}
-
-function buildSelectedPrompt(items) {
-  const note = document.getElementById('basket-note')?.value?.trim() || '';
-  const lines = items.map(
-    (t) => `- **${t.zh} (${t.en})**：${t.plain}${t.definition ? `\n  专业定义：${t.definition}` : ""}${t.prompt ? `\n  参考写法：${t.prompt}` : ''}`
-  );
-  const taskLine = note ? `\n\n我的原始需求：${note}` : '';
-  return `请结合以下专业术语与隐性规范来处理/改写我的需求：\n\n${lines.join('\n')}${taskLine}`;
-}
-
-async function copyText(text, label = '已复制') {
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast(label);
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    ta.remove();
-    showToast(label);
-  }
-}
-
-async function emitSelectedToHana() {
-  const items = state.terms.filter((t) => state.selected.has(t.slug));
-  if (!items.length) return;
-  const prompt = buildSelectedPrompt(items);
-  try {
-    await hana.emit('vibe_terms_apply', {
-      terms: items.map((t) => ({ slug: t.slug, zh: t.zh, en: t.en })),
-      prompt,
-    });
-    showToast('已发送给当前小花对话');
-  } catch {
-    await copyText(prompt, '已复制到剪贴板（请在扩展权限中开启会话触发以直发）');
-  }
-}
-
-async function syncRemote() {
-  if (state.syncing) return;
-  state.syncing = true;
-  const btn = document.getElementById('sync-btn');
-  if (btn) btn.textContent = '同步中…';
-  try {
-    const data = await apiJson('/sync', { method: 'POST', body: '{}' });
-    applyPayload(data);
-    showToast('已同步 vibe.wlongai.com 最新词库');
-  } catch {
-    showToast('同步失败（继续使用本地离线词库）');
-  } finally {
-    state.syncing = false;
-    if (btn) btn.textContent = '同步官网';
-  }
-}
-
-function openAddModal(open) {
-  state.addModalOpen = open;
-  document.getElementById('add-modal')?.classList.toggle('open', open);
-}
-
-function bindEvents() {
-  const search = document.getElementById('search-input');
-  search?.addEventListener('input', (e) => {
-    state.query = e.target.value;
-    renderContent();
-  });
-
-  document.getElementById('brand-reset')?.addEventListener('click', () => {
-    state.activeCategory = 'all';
-    state.query = '';
-    if (search) search.value = '';
-    renderAll();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  document.getElementById('fav-top-btn')?.addEventListener('click', () => {
-    state.activeCategory = state.activeCategory === 'saved' ? 'all' : 'saved';
-    renderAll();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== search && !state.addModalOpen) {
-      e.preventDefault();
-      search?.focus();
-    }
-    if (e.key === 'Escape') {
-      if (state.addModalOpen) openAddModal(false);
-      else if (state.detailSlug) {
-        state.detailSlug = null;
-        renderDrawer();
-      }
-    }
-  });
-
-  const handleCatClick = (e) => {
-    const btn = e.target.closest('[data-cat]');
-    if (!btn) return;
-    state.activeCategory = btn.dataset.cat;
-    renderAll();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-  document.getElementById('sidebar')?.addEventListener('click', handleCatClick);
-  document.getElementById('mobile-cats')?.addEventListener('click', handleCatClick);
-
-  document.getElementById('sync-btn')?.addEventListener('click', syncRemote);
-  document.getElementById('add-btn')?.addEventListener('click', () => openAddModal(true));
-  document.getElementById('add-cancel')?.addEventListener('click', () => openAddModal(false));
-
-  const aiModal = document.getElementById('ai-read-modal');
-  document.getElementById('ai-read-btn')?.addEventListener('click', () => aiModal?.classList.add('open'));
-  document.getElementById('ai-read-close')?.addEventListener('click', () => aiModal?.classList.remove('open'));
-  aiModal?.addEventListener('click', (e) => {
-    if (e.target === aiModal) aiModal.classList.remove('open');
-    const cp = e.target.closest('[data-copy-ai]');
-    if (cp) {
-      const id = cp.dataset.copyAi === 'local' ? 'ai-prompt-local' : 'ai-prompt-web';
-      const txt = document.getElementById(id)?.textContent || '';
-      copyText(txt, '已复制「给 AI 读」口令，填上你的任务发给 AI 即可');
-    }
-  });
-
-  document.getElementById('add-form')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const zh = String(fd.get('zh') || '').trim();
-    const plain = String(fd.get('plain') || '').trim();
-    if (!zh || !plain) return;
-    const aliases = String(fd.get('aliases') || '')
-      .split(/[,，\s]+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    try {
-      const data = await apiJson('/custom-term', {
-        method: 'POST',
-        body: JSON.stringify({
-          zh,
-          en: String(fd.get('en') || '').trim(),
-          category: String(fd.get('category') || 'custom'),
-          plain,
-          when: String(fd.get('when') || '').trim(),
-          prompt: String(fd.get('prompt') || '').trim(),
-          aliases,
-        }),
-      });
-      applyPayload(data);
-      e.target.reset();
-      openAddModal(false);
-      showToast(`已新增私有词条「${zh}」`);
-    } catch (err) {
-      showToast('保存失败：' + err.message);
-    }
-  });
-
-  document.getElementById('content')?.addEventListener('click', (e) => {
-    const quick = e.target.closest('[data-cat]');
-    if (quick) {
-      state.activeCategory = quick.dataset.cat;
-      renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const act = e.target.closest('[data-action]');
-    if (act) {
-      e.stopPropagation();
-      const slug = act.dataset.slug;
-      if (act.dataset.action === 'fav') toggleFavorite(slug);
-      if (act.dataset.action === 'select') {
-        if (state.selected.has(slug)) state.selected.delete(slug);
-        else state.selected.add(slug);
-        patchCardDom(slug);
-        renderBasket();
-        if (state.detailSlug === slug) renderDrawer();
-      }
-      return;
-    }
-    const card = e.target.closest('[data-slug]');
-    if (card) {
-      state.detailSlug = card.dataset.slug;
-      state.detailVisualMode = 'ref';
-      renderDrawer();
-    }
-  });
-
-  document.getElementById('basket-bar')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-basket]');
-    if (!btn) return;
-    const act = btn.dataset.basket;
-    const items = state.terms.filter((t) => state.selected.has(t.slug));
-    if (act === 'clear') {
-      state.selected.clear();
-      renderAll();
-    } else if (act === 'copy') {
-      copyText(buildSelectedPrompt(items), `已复制 ${items.length} 个词条提示词`);
-    } else if (act === 'emit') {
-      emitSelectedToHana();
-    }
-  });
-
-  document.getElementById('drawer-overlay')?.addEventListener('click', async (e) => {
-    if (e.target.id === 'drawer-overlay' || e.target.closest('[data-drawer="close"]')) {
-      state.detailSlug = null;
-      renderDrawer();
-      return;
-    }
-    const vmode = e.target.closest('[data-vmode]');
-    if (vmode) {
-      state.detailVisualMode = vmode.dataset.vmode;
-      renderDrawer();
-      return;
-    }
-    const rel = e.target.closest('[data-open-slug]');
-    if (rel) {
-      state.detailSlug = rel.dataset.openSlug;
-      state.detailVisualMode = 'ref';
-      renderDrawer();
-      return;
-    }
-    const act = e.target.closest('[data-action]');
-    if (act) {
-      const slug = act.dataset.slug;
-      if (act.dataset.action === 'fav') toggleFavorite(slug);
-      if (act.dataset.action === 'select') {
-        if (state.selected.has(slug)) state.selected.delete(slug);
-        else state.selected.add(slug);
-        renderAll();
-      }
-      return;
-    }
-    const term = state.terms.find((t) => t.slug === state.detailSlug);
-    if (!term) return;
-    if (e.target.closest('[data-drawer="copy-term"]')) {
-      copyText(`${term.zh} (${term.en})`, '已复制专业术语');
-    } else if (e.target.closest('[data-drawer="copy-prompt"]')) {
-      copyText(term.prompt || `${term.zh} (${term.en})`, '已复制 Prompt');
-    } else if (e.target.closest('[data-drawer="delete-custom"]')) {
-      try {
-        const data = await apiJson(`/custom-term/${encodeURIComponent(term.slug)}`, { method: 'DELETE' });
-        state.detailSlug = null;
-        state.selected.delete(term.slug);
-        applyPayload(data);
-        showToast('已删除自定义词条');
-      } catch (err) {
-        showToast('删除失败：' + err.message);
-      }
-    }
-  });
-}
-
-function syncTitlebarInteractiveRegions() {
-  if (typeof hana?.surface?.setInteractiveRegions !== 'function') return;
-  const selectors = ['#brand-reset', '.search-wrap', '#ai-read-btn', '#add-btn', '#fav-top-btn'];
-  const regions = [];
-  for (const sel of selectors) {
-    const el = document.querySelector(sel);
-    if (!el) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) {
-      regions.push({
-        x: Math.round(r.left),
-        y: Math.round(r.top),
-        width: Math.round(r.width),
-        height: Math.round(r.height),
-      });
-    }
-  }
-  try {
-    hana.surface.setInteractiveRegions(regions);
-  } catch {
-    // Ignore on surfaces without titlebar support
-  }
-}
-
-async function boot() {
-  document.documentElement.classList.add('hana-host');
-  bindEvents();
-  try {
-    if (hana.theme?.getSnapshot) applyThemeFromSnapshot(hana.theme.getSnapshot());
-    if (hana.theme?.subscribe) hana.theme.subscribe(applyThemeFromSnapshot);
-    await hana.ready();
-    syncTitlebarInteractiveRegions();
-    let resizeRaf = 0;
-    window.addEventListener('resize', () => {
-      if (resizeRaf) return;
-      resizeRaf = requestAnimationFrame(() => {
-        resizeRaf = 0;
-        syncTitlebarInteractiveRegions();
-      });
-    });
-    const data = await apiJson('/data', { method: 'GET' });
-    applyPayload(data);
-    requestAnimationFrame(syncTitlebarInteractiveRegions);
-  } catch (err) {
-    console.error('[yihui-atlas-hana] boot error:', err);
-    const content = document.getElementById('content');
-    if (content) content.innerHTML = `<div class="empty-state">载入词库失败：${escapeHtml(err.message)}</div>`;
-  }
-}
-
-boot();
+${a.join(`
+`)}${u}`}async function M(t,n="\u5DF2\u590D\u5236"){try{await o.copyText(t),g(n)}catch{let a=document.createElement("textarea");a.value=t,a.style.position="fixed",a.style.opacity="0",document.body.appendChild(a),a.select(),document.execCommand("copy"),a.remove(),g(n)}}async function Z(t,n){try{if(await o.openExternal(t)){g("\u5DF2\u5728\u6D4F\u89C8\u5668\u6253\u5F00 GitHub \u63D0\u4EA4\u9875\uFF0C\u6838\u5BF9\u540E\u70B9\u786E\u8BA4\u5373\u53EF");return}}catch{}n?await M(n,"\u5F53\u524D\u7A97\u53E3\u65E0\u6CD5\u76F4\u63A5\u8DF3\u5916\u94FE\uFF0C\u5DF2\u4E3A\u4F60\u590D\u5236\u53CD\u9988\u5185\u5BB9"):await M(t,"\u5DF2\u590D\u5236 GitHub \u63D0\u4EA4\u94FE\u63A5\uFF0C\u7C98\u8D34\u5230\u6D4F\u89C8\u5668\u6253\u5F00\u5373\u53EF")}async function N(t){e.favorites.has(t)?e.favorites.delete(t):e.favorites.add(t),T();try{let n=await o.toggleFavorite(t);Array.isArray(n)&&(e.favorites=new Set(n))}catch(n){g("\u6536\u85CF\u540C\u6B65\u5931\u8D25\uFF1A"+n.message)}}function w(t,n,a){e[n]=a,document.getElementById(t)?.classList.toggle("open",a),k()}function _(t){e.feedbackTab=t==="general"?"general":"new-term",document.querySelectorAll("[data-fb-tab]").forEach(n=>{n.classList.toggle("active",n.dataset.fbTab===e.feedbackTab)}),document.getElementById("fb-form-new-term")?.classList.toggle("active",e.feedbackTab==="new-term"),document.getElementById("fb-form-general")?.classList.toggle("active",e.feedbackTab==="general")}function D(t="new-term",n=null){if(_(t),n){let a=document.querySelector('#fb-form-general input[name="termRef"]');a&&(a.value=`${n.zh} (${n.slug})`)}w("feedback-modal","feedbackModalOpen",!0)}function G(){let t=o.getHostName?o.getHostName():"\u672A\u77E5\u7AEF";if(e.feedbackTab==="new-term"){let r=document.getElementById("fb-form-new-term"),i=new FormData(r),l=String(i.get("zh")||"").trim(),d=String(i.get("plain")||"").trim();return!l||!d?(g("\u8BF7\u5148\u586B\u5199\u300C\u4E2D\u6587\u672F\u8BED\u300D\u548C\u300C\u5927\u767D\u8BDD\u89E3\u91CA\u300D"),null):W({zh:l,en:i.get("en"),category:i.get("category"),plain:d,when:i.get("when"),refUrl:i.get("refUrl"),note:i.get("note"),hostName:t})}let n=document.getElementById("fb-form-general"),a=new FormData(n),u=String(a.get("summary")||"").trim(),s=String(a.get("detail")||"").trim();return!u&&!s?(g("\u8BF7\u5148\u586B\u5199\u300C\u4E00\u53E5\u8BDD\u6458\u8981\u300D\u6216\u300C\u8BE6\u7EC6\u8BF4\u660E\u300D"),null):K({kind:a.get("kind"),hostName:t,termRef:a.get("termRef"),summary:u,detail:s})}function ee(){let t=document.getElementById("search-input");t?.addEventListener("input",s=>{e.query=s.target.value,O()}),document.getElementById("brand-reset")?.addEventListener("click",()=>{e.activeCategory="all",e.query="",t&&(t.value=""),T(),window.scrollTo({top:0,behavior:"smooth"})}),document.getElementById("fav-top-btn")?.addEventListener("click",()=>{e.activeCategory=e.activeCategory==="saved"?"all":"saved",T()}),document.addEventListener("keydown",s=>{let r=e.addModalOpen||e.aiModalOpen||e.feedbackModalOpen;s.key==="/"&&document.activeElement!==t&&!r&&(s.preventDefault(),t?.focus()),s.key==="Escape"&&(e.feedbackModalOpen?w("feedback-modal","feedbackModalOpen",!1):e.aiModalOpen?w("ai-read-modal","aiModalOpen",!1):e.addModalOpen?w("add-modal","addModalOpen",!1):e.detailSlug&&(e.detailSlug=null,z()))});let n=s=>{let r=s.target.closest("[data-cat]");r&&(e.activeCategory=r.dataset.cat,T(),window.scrollTo({top:0,behavior:"smooth"}))};document.getElementById("sidebar")?.addEventListener("click",n),document.getElementById("mobile-cats")?.addEventListener("click",n),document.getElementById("add-btn")?.addEventListener("click",()=>w("add-modal","addModalOpen",!0)),document.getElementById("add-cancel")?.addEventListener("click",()=>w("add-modal","addModalOpen",!1)),document.getElementById("add-modal")?.addEventListener("click",s=>{s.target.id==="add-modal"&&w("add-modal","addModalOpen",!1)});let a=document.getElementById("ai-read-modal");document.getElementById("ai-read-btn")?.addEventListener("click",()=>w("ai-read-modal","aiModalOpen",!0)),document.getElementById("ai-read-close")?.addEventListener("click",()=>w("ai-read-modal","aiModalOpen",!1)),a?.addEventListener("click",s=>{s.target===a&&w("ai-read-modal","aiModalOpen",!1);let r=s.target.closest("[data-copy-ai]");if(r){let i=r.dataset.copyAi==="local"?"ai-prompt-local":"ai-prompt-web",l=document.getElementById(i)?.textContent||"";M(l,"\u5DF2\u590D\u5236\u53E3\u4EE4\uFF0C\u8865\u4E0A\u4F60\u7684\u4EFB\u52A1\u53D1\u7ED9 AI \u5373\u53EF")}});let u=document.getElementById("feedback-modal");document.getElementById("feedback-btn")?.addEventListener("click",()=>D("new-term")),document.getElementById("feedback-close")?.addEventListener("click",()=>w("feedback-modal","feedbackModalOpen",!1)),u?.addEventListener("click",s=>{s.target===u&&w("feedback-modal","feedbackModalOpen",!1);let r=s.target.closest("[data-fb-tab]");r&&_(r.dataset.fbTab)}),document.getElementById("fb-copy-btn")?.addEventListener("click",async()=>{let s=G();s&&await M(s.markdown,"\u5DF2\u590D\u5236\u53CD\u9988\u5185\u5BB9\uFF0C\u53EF\u76F4\u63A5\u53D1\u7FA4\u6216\u8D34\u5230 GitHub")}),document.getElementById("fb-github-btn")?.addEventListener("click",async()=>{let s=G();s&&(s.urlTruncated&&await M(s.markdown,"\u5185\u5BB9\u8F83\u957F\uFF0C\u5DF2\u622A\u65AD\u94FE\u63A5\u5E76\u590D\u5236\u5B8C\u6574\u6B63\u6587"),await Z(s.issueUrl,s.markdown))}),document.getElementById("add-form")?.addEventListener("submit",async s=>{s.preventDefault();let r=new FormData(s.target),i=String(r.get("zh")||"").trim(),l=String(r.get("plain")||"").trim();if(!i||!l)return;let d=String(r.get("aliases")||"").split(/[,，\s]+/).map(m=>m.trim()).filter(Boolean);try{let m=await o.addCustomTerm({zh:i,en:String(r.get("en")||"").trim(),category:String(r.get("category")||"custom"),plain:l,when:String(r.get("when")||"").trim(),prompt:String(r.get("prompt")||"").trim(),aliases:d});m&&L(m),s.target.reset(),w("add-modal","addModalOpen",!1),g(`\u5DF2\u65B0\u589E\u79C1\u6709\u8BCD\u6761\u300C${i}\u300D`)}catch(m){g("\u4FDD\u5B58\u5931\u8D25\uFF1A"+m.message)}}),document.getElementById("content")?.addEventListener("click",s=>{let r=s.target.closest("[data-cat]");if(r){e.activeCategory=r.dataset.cat,T(),window.scrollTo({top:0,behavior:"smooth"});return}let i=s.target.closest("[data-action]");if(i){s.stopPropagation();let d=i.dataset.slug;i.dataset.action==="fav"&&N(d),i.dataset.action==="select"&&(e.selected.has(d)?e.selected.delete(d):e.selected.add(d),T());return}let l=s.target.closest("[data-slug]");l&&(e.detailSlug=l.dataset.slug,e.detailVisualMode="ref",z())}),document.getElementById("basket-bar")?.addEventListener("click",async s=>{let r=s.target.closest("[data-basket]");if(!r)return;let i=r.dataset.basket,l=e.terms.filter(d=>e.selected.has(d.slug));if(i==="clear")e.selected.clear(),T();else if(i==="copy")await M(V(l),`\u5DF2\u590D\u5236 ${l.length} \u4E2A\u8BCD\u6761\u63D0\u793A\u8BCD`);else if(i==="attach"&&o.attachContext)try{await o.attachContext(l),g(`\u5DF2\u5C06 ${l.length} \u4E2A\u8BCD\u6761\u6302\u5165\u5BF9\u8BDD\u4E0A\u4E0B\u6587`)}catch(d){g("\u6302\u5165\u4E0A\u4E0B\u6587\u5931\u8D25\uFF1A"+d.message)}else if(i==="send"&&o.sendToChat)try{let d=V(l);await o.sendToChat(l,d),g("\u5DF2\u53D1\u9001\u5230\u5F53\u524D\u5BF9\u8BDD")}catch(d){g("\u53D1\u9001\u5931\u8D25\uFF1A"+d.message)}}),document.getElementById("drawer-overlay")?.addEventListener("click",async s=>{if(s.target.id==="drawer-overlay"||s.target.closest('[data-drawer="close"]')){e.detailSlug=null,z();return}let r=s.target.closest("[data-vmode]");if(r){e.detailVisualMode=r.dataset.vmode,z();return}let i=s.target.closest("[data-open-slug]");if(i){e.detailSlug=i.dataset.openSlug,e.detailVisualMode="ref",z();return}let l=s.target.closest("[data-action]");if(l){let m=l.dataset.slug;l.dataset.action==="fav"&&N(m),l.dataset.action==="select"&&(e.selected.has(m)?e.selected.delete(m):e.selected.add(m),T());return}let d=e.terms.find(m=>m.slug===e.detailSlug);if(d){if(s.target.closest('[data-drawer="copy-term"]'))await M(`${d.zh} (${d.en})`,"\u5DF2\u590D\u5236\u4E13\u4E1A\u672F\u8BED");else if(s.target.closest('[data-drawer="copy-prompt"]'))await M(d.prompt||`${d.zh} (${d.en})`,"\u5DF2\u590D\u5236\u53C2\u8003\u8868\u8FBE");else if(s.target.closest('[data-drawer="report-term"]'))D("general",d);else if(s.target.closest('[data-drawer="delete-custom"]'))try{let m=await o.deleteCustomTerm(d.slug);e.detailSlug=null,e.selected.delete(d.slug),m&&L(m),g("\u5DF2\u5220\u9664\u79C1\u6709\u8BCD\u6761")}catch(m){g("\u5220\u9664\u5931\u8D25\uFF1A"+m.message)}}})}async function te(){ee();try{let t=await o.init({applyPayload:L,onToolInput:ae});if(t&&(e.capabilities={attach:!!t.attach,send:!!t.send}),e.terms.length===0){let n=await o.loadData();n&&L(n)}else T()}catch(t){console.error("[yihui-atlas] boot error:",t);let n=document.getElementById("content");n&&(n.innerHTML=`<div class="empty-state">\u521D\u59CB\u5316\u5931\u8D25\uFF1A${c(t.message)}</div>`)}}function ae(t){t?.query&&(e.query=t.query),t?.category&&(e.activeCategory=t.category),t?.slug&&(e.detailSlug=t.slug)}return{boot:te,applyPayload:L,openFeedbackModal:D,state:e}}function j(o){let f=document.documentElement;o?.theme&&typeof o.theme=="string"&&f.setAttribute("data-theme",o.theme);let p=o?.appearance==="dark"||typeof o?.theme=="string"&&/dark|night|obsidian|noir|midnight/i.test(o.theme)||!o?.appearance&&!o?.theme&&window.matchMedia?.("(prefers-color-scheme: dark)")?.matches;f.setAttribute("data-color-scheme",p?"dark":"light"),f.style.colorScheme=p?"dark":"light"}function P(){if(typeof y?.surface?.setInteractiveRegions!="function")return;let o=["#brand-reset",".search-wrap","#ai-read-btn","#feedback-btn","#add-btn","#fav-top-btn"],f=[];for(let p of o){let v=document.querySelector(p);if(!v)continue;let b=v.getBoundingClientRect();b.width>0&&b.height>0&&f.push({x:Math.round(b.left),y:Math.round(b.top),width:Math.round(b.width),height:Math.round(b.height)})}try{y.surface.setInteractiveRegions(f)}catch{}}async function H(o,f={}){let p={headers:{"Content-Type":"application/json",...f.headers||{}},...f},v,b=!1;try{b=typeof y?.api?.fetch=="function"}catch{b=!1}b?v=await y.api.fetch(o,p):v=await fetch(o.startsWith("/")?`.${o}`:o,p);let c=await v.json().catch(()=>({}));if(!v.ok||c?.ok===!1)throw new Error(c?.error||`HTTP ${v.status}`);return c}var oe=Q({visuals:ie,getHostName(){return"\u5C0F\u82B1 (Hana)"},getRefImgUrl(o){return o?.ref?.src?`./assets/refs/${o.slug}.webp`:null},onLayoutChanged(){P()},async init(){document.documentElement.classList.add("hana-host"),y.theme?.getSnapshot&&j(y.theme.getSnapshot()),y.theme?.subscribe&&y.theme.subscribe(j),await y.ready(),y.theme?.getSnapshot&&j(y.theme.getSnapshot()),P();let o=0;return window.addEventListener("resize",()=>{o||(o=requestAnimationFrame(()=>{o=0,P()}))}),{attach:!1,send:typeof y?.session?.startTurn=="function"}},async loadData(){return await H("/data",{method:"GET"})},async toggleFavorite(o){return(await H("/favorite",{method:"POST",body:JSON.stringify({slug:o})})).favorites||null},async addCustomTerm(o){return await H("/custom-term",{method:"POST",body:JSON.stringify(o)})},async deleteCustomTerm(o){return await H(`/custom-term/${encodeURIComponent(o)}`,{method:"DELETE"})},async copyText(o){if(typeof y?.clipboard?.writeText=="function"){await y.clipboard.writeText(o);return}await navigator.clipboard.writeText(o)},async openExternal(o){return!!window.open(o,"_blank","noopener,noreferrer")},async sendToChat(o,f){if(typeof y?.session?.startTurn=="function"){await y.session.startTurn({text:f});return}throw new Error("\u5F53\u524D\u9875\u9762\u4E0D\u652F\u6301\u76F4\u53D1\u5BF9\u8BDD")}});oe.boot();

@@ -1210,11 +1210,11 @@ function drawFSM(ctx, w, h, t, state) {
   };
 
   const edges = [
-    { from: 'IDLE', to: 'LOADING', label: 'fetch', curve: -18 },
-    { from: 'LOADING', to: 'READY', label: 'ok', curve: -18 },
-    { from: 'LOADING', to: 'ERROR', label: 'fail', curve: 22 },
-    { from: 'ERROR', to: 'LOADING', label: 'retry', curve: -22 },
-    { from: 'READY', to: 'IDLE', label: 'reset', curve: 28 },
+    { from: 'IDLE', to: 'LOADING', label: 'fetch', curve: -24, lx: -10, ly: -8 },
+    { from: 'LOADING', to: 'READY', label: 'ok', curve: -24, lx: 10, ly: -8 },
+    { from: 'LOADING', to: 'ERROR', label: 'fail', curve: 34, lx: 14, ly: 0 },
+    { from: 'ERROR', to: 'LOADING', label: 'retry', curve: -34, lx: -16, ly: 0 },
+    { from: 'READY', to: 'IDLE', label: 'reset', curve: 18, lx: 0, ly: 10 },
   ];
 
   // Deterministic state tour: IDLE -> LOADING -> READY -> IDLE -> LOADING -> ERROR -> LOADING
@@ -1281,15 +1281,41 @@ function drawFSM(ctx, w, h, t, state) {
     drawArrowHead(ctx, p2.x, p2.y, ang, compact ? 5 : 6.5, isAct ? nodes[e.to].col : 'rgba(255,255,255,0.28)');
 
     if (!compact) {
+      const tx = mid.x + (e.lx || 0);
+      const ty = mid.y + (e.ly || 0);
       ctx.font = `600 8.5px ${MONO}`;
+      const tw = ctx.measureText(e.label).width;
+      roundRect(ctx, tx - tw / 2 - 4, ty - 6, tw + 8, 12, 3);
+      ctx.fillStyle = 'rgba(13, 18, 17, 0.86)';
+      ctx.fill();
       ctx.fillStyle = isAct ? C.text : C.muted;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(e.label, mid.x, mid.y - 6);
+      ctx.fillText(e.label, tx, ty + 0.5);
     }
   });
 
-  // Draw 4 state nodes
+  // Glowing state token gliding ONLY along the active edge (fades cleanly at node borders so labels stay 100% legible)
+  const activeEdge = edges[curStep.edgeIdx];
+  const tokAlpha = smoothstep(0.08, 0.22, moveT) * (1 - smoothstep(0.78, 0.92, moveT));
+  if (tokAlpha > 0.02) {
+    const tok = evalEdge(activeEdge, moveT);
+    const tokCol = nodes[curStep.to].col;
+    ctx.save();
+    ctx.globalAlpha = tokAlpha;
+    ctx.shadowColor = tokCol;
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(tok.x, tok.y, compact ? 3.8 : 5.0, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = tokCol;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw 4 state nodes (always on top of edge/token so state labels remain crisp)
   Object.values(nodes).forEach((nd) => {
     const isCurrent = nd.label === activeStateName;
     ctx.save();
@@ -1316,22 +1342,6 @@ function drawFSM(ctx, w, h, t, state) {
     ctx.textBaseline = 'middle';
     ctx.fillText(nd.label, nd.x, nd.y + 0.5);
   });
-
-  // Glowing state token gliding ONLY along the active valid edge
-  const activeEdge = edges[curStep.edgeIdx];
-  const tok = evalEdge(activeEdge, moveT);
-  const tokCol = nodes[curStep.to].col;
-  ctx.save();
-  ctx.shadowColor = tokCol;
-  ctx.shadowBlur = 14;
-  ctx.beginPath();
-  ctx.arc(tok.x, tok.y, compact ? 4.2 : 5.5, 0, Math.PI * 2);
-  ctx.fillStyle = '#ffffff';
-  ctx.fill();
-  ctx.strokeStyle = tokCol;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.restore();
 
   if (!compact) {
     drawBadge(ctx, `FSM · ${curStep.from} → ${curStep.to} (${activeEdge.label})`, w, h, true);
@@ -1548,8 +1558,8 @@ function drawAtomicWrite(ctx, w, h, t, state) {
   const swapped = phase >= 0.58;
   const swapFlash = swapped ? Math.exp(-(phase - 0.58) * 11) : 0;
 
-  const pad = compact ? 12 : 22;
-  const cardW = compact ? w * 0.40 : w * 0.37;
+  const pad = compact ? 10 : Math.min(20, Math.round(w * 0.045));
+  const cardW = compact ? w * 0.38 : w * 0.355;
   const cardH = compact ? 68 : 88;
   const topY = compact ? 18 : 26;
 
@@ -1609,17 +1619,18 @@ function drawAtomicWrite(ctx, w, h, t, state) {
   ctx.stroke();
   drawArrowHead(ctx, arrX2, midY, 0, compact ? 6 : 8, arrActive ? C.emerald : 'rgba(255,255,255,0.25)');
 
-  ctx.font = `700 ${compact ? 7 : 9}px ${MONO}`;
+  const gapW = Math.max(24, arrX2 - arrX1 - 4);
+  ctx.font = `700 ${compact ? 7 : 8.5}px ${MONO}`;
   ctx.fillStyle = arrActive ? C.emerald : C.muted;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'bottom';
-  ctx.fillText('rename()', (arrX1 + arrX2) / 2, midY - 6);
+  ctx.fillText('rename()', (arrX1 + arrX2) / 2, midY - 6, gapW);
 
   if (!compact) {
-    ctx.font = `600 8px ${MONO}`;
+    ctx.font = `600 7.5px ${MONO}`;
     ctx.fillStyle = arrActive ? '#a7f3d0' : C.muted;
     ctx.textBaseline = 'top';
-    ctx.fillText('1 atomic op', (arrX1 + arrX2) / 2, midY + 6);
+    ctx.fillText(gapW < 56 ? 'atomic op' : '1 atomic op', (arrX1 + arrX2) / 2, midY + 6, gapW);
   }
 
   // Right Card: state.json (live pointer target)

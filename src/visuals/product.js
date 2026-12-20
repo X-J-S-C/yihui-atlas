@@ -926,9 +926,10 @@ export const DEMOS = {
     drawClauseRow(line1, heroY + (compact ? 6 : 10), 0);
     drawClauseRow(line2, heroY + (compact ? 28 : 40), 2);
 
-    // Secondary muted stories from Atlassian reference (when drawer size)
-    if (!compact) {
-      const divY = heroY + 66;
+    // Secondary muted stories from Atlassian reference (only when vertical space clears bottom badge)
+    if (!compact && h >= 220) {
+      const divY = heroY + 62;
+      const maxSecW = Math.max(60, cw - 36);
       ctx.strokeStyle = 'rgba(28, 26, 23, 0.08)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -936,10 +937,12 @@ export const DEMOS = {
       ctx.lineTo(padX + cw - 20, divY);
       ctx.stroke();
 
-      ctx.font = `400 10.5px ${FONT_SANS}`;
+      ctx.font = `400 10px ${FONT_SANS}`;
       ctx.fillStyle = '#8c8881';
-      ctx.fillText('• 作为 Sascha，我想组织自己的工作，以便能更有掌控感。', startX, divY + 18);
-      ctx.fillText('• 作为一名经理，我希望能了解同事们的工作进展，以便更好汇报。', startX, divY + 37);
+      ctx.fillText('• 作为 Sascha，我想组织自己的工作，以便能更有掌控感。', startX, divY + 16, maxSecW);
+      if (divY + 34 < padTop + ch - 10) {
+        ctx.fillText('• 作为一名经理，我希望能了解同事们的工作进展，以便更好汇报。', startX, divY + 32, maxSecW);
+      }
     }
 
     const badgeMap = ['WHO · 作为 Max', 'WHAT · 邀请我的朋友', 'WHY · 一起享用服务', 'USER STORY · WHO + WHAT + WHY'];
@@ -1115,18 +1118,19 @@ export const DEMOS = {
 
     drawCard(ctx, padX, padTop, cw, ch, 11);
 
-    const items = [
+    const allItems = [
       { text: '返回与搜索词完全匹配的所有产品', tag: '' },
       { text: '输入至少三个字符时返回模糊匹配', tag: '≥ 3 字符', key: true },
       { text: '清晰有序展示名称、图像和价格', tag: '' },
       { text: '支持分页，每页最多显示 20 条结果', tag: '≤ 20 条/页', key: true },
       { text: '无结果时显示提示与后续步骤', tag: '' },
     ];
+    const items = compact ? allItems.slice(0, 3) : allItems;
 
     // Automated QA runner cycle: 7.5s total; at t=1.2s, items 0..1 are passed & item 2 is scanning
     const cycle = (t + 1.0 + state.clickCount * 1.5) % 7.5;
-    const passedCount = Math.min(5, Math.floor(cycle / 1.05));
-    const scanningIdx = passedCount < 5 ? passedCount : -1;
+    const passedCount = Math.min(allItems.length, Math.floor(cycle / 1.05));
+    const scanningIdx = passedCount < items.length ? passedCount : -1;
 
     // Header bar with live pass progress
     const hh = compact ? 22 : 26;
@@ -1217,18 +1221,15 @@ export const DEMOS = {
         ctx.stroke();
       }
 
-      // Criterion text
-      ctx.fillStyle = isPassed ? '#1c1a17' : isScanning ? '#1e40af' : '#78716c';
-      ctx.font = `${item.key ? 600 : 400} ${compact ? 8.5 : 11}px ${FONT_SANS}`;
-      ctx.textBaseline = 'middle';
-      ctx.fillText(item.text, cx + r + 8, midY + 0.5);
-
-      // Key measurable callout pill (≥ 3 字符 / ≤ 20 条/页)
-      if (item.tag && !compact) {
+      // Key measurable callout pill (≥ 3 字符 / ≤ 20 条/页) — compute width first so main text never collides
+      const showTag = Boolean(item.tag && !compact && w >= 330);
+      let tagReserve = 12;
+      if (showTag) {
         ctx.font = `600 9px ${FONT_MONO}`;
         const tw = ctx.measureText(item.tag).width;
         const pw = tw + 10;
-        const px = padX + cw - pw - 12;
+        const px = padX + cw - pw - 10;
+        tagReserve = pw + 18;
         roundRect(ctx, px, midY - 8, pw, 16, 4);
         ctx.fillStyle = isPassed ? 'rgba(16, 185, 129, 0.16)' : 'rgba(217, 119, 6, 0.14)';
         ctx.fill();
@@ -1237,6 +1238,14 @@ export const DEMOS = {
         ctx.fillText(item.tag, px + pw / 2, midY + 0.5);
         ctx.textAlign = 'left';
       }
+
+      // Criterion text constrained cleanly before any right-hand tag
+      const txtX = cx + r + 8;
+      const maxTxtW = Math.max(40, padX + cw - txtX - tagReserve);
+      ctx.fillStyle = isPassed ? '#1c1a17' : isScanning ? '#1e40af' : '#78716c';
+      ctx.font = `${item.key ? 600 : 400} ${compact ? 8.5 : 10.5}px ${FONT_SANS}`;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(item.text, txtX, midY + 0.5, maxTxtW);
     });
 
     ctx.restore();

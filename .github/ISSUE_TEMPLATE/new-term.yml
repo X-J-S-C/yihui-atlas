@@ -1,0 +1,71 @@
+name: 推荐新词条
+description: 向意会图鉴投稿一个新的专业术语，帮助词库越来越完善
+title: "[荐词] "
+labels: ["new-term"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢一起完善意会图鉴。尽量用日常大白话描述这个词，方便大家不用背术语也能搜到。
+  - type: input
+    id: term-zh
+    attributes:
+      label: 中文术语
+      placeholder: 例如：长镜头
+    validations:
+      required: true
+  - type: input
+    id: term-en
+    attributes:
+      label: 英文术语
+      placeholder: 例如：Long Take
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议分类
+      options:
+        - "01 动效节奏"
+        - "02 镜头与剪辑"
+        - "03 光线"
+        - "04 构图与景深"
+        - "05 排版与风格"
+        - "06 写代码"
+        - "07 做产品"
+        - "08 跟 AI 协作"
+        - "09 声音与配乐"
+        - "10 建筑与空间"
+        - "其他 / 待定"
+      default: 10
+    validations:
+      required: true
+  - type: textarea
+    id: plain
+    attributes:
+      label: 大白话解释
+      description: 用一两句普通人一看就懂的话说清效果或机制。
+      placeholder: 摄影机一镜到底不剪辑，跟着人物走过几个空间……
+    validations:
+      required: true
+  - type: textarea
+    id: scene
+    attributes:
+      label: 什么时候用 / 典型场景
+      placeholder: 想增强沉浸感、让观众觉得时间是连贯流淌的时候。
+    validations:
+      required: false
+  - type: input
+    id: ref-url
+    attributes:
+      label: 参考图或出处链接
+      placeholder: https://...
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明
+      description: 可选：常见别名、容易混淆的对比词，或你觉得顺手的表达。
+    validations:
+      required: false

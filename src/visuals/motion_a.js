@@ -1055,24 +1055,27 @@ export const DEMOS = {
         ? revealGlobal
         : clamp((revealGlobal - i * 0.14) / 0.72, 0, 1);
 
-      // --- 1) SKELETON LAYER (exact MUI grey blocks) ---
+      // --- 1) SKELETON LAYER (crisp editorial warm-stone placeholders) ---
       if (localReveal < 0.99) {
         ctx.save();
         ctx.globalAlpha = 1 - localReveal;
 
-        // Thumbnail grey rect
-        roundRect(ctx, cx, padTop, cardW, thumbH, 3);
-        ctx.fillStyle = '#e0e0e0';
+        // Thumbnail stone rect with hairline border
+        roundRect(ctx, cx, padTop, cardW, thumbH, 5);
+        ctx.fillStyle = '#cbc4b8';
         ctx.fill();
+        ctx.strokeStyle = 'rgba(28, 26, 23, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
 
-        // Line 1 (full width rounded grey bar)
+        // Line 1 (full width rounded bar)
         roundRect(ctx, cx, bar1Y, cardW, bar1H, 4);
-        ctx.fillStyle = '#e2e2e2';
+        ctx.fillStyle = '#d3cdc2';
         ctx.fill();
 
-        // Line 2 (60% width rounded grey bar)
+        // Line 2 (60% width rounded bar)
         roundRect(ctx, cx, bar2Y, cardW * 0.6, bar2H, 4);
-        ctx.fillStyle = '#e2e2e2';
+        ctx.fillStyle = '#dad4ca';
         ctx.fill();
 
         // Clip to the 3 skeleton shapes & paint angled shimmer wave
@@ -1368,6 +1371,9 @@ export const DEMOS = {
 
     // Support direct click toggling OR automatic 3.8s tactile demo loop
     const custom = state.custom;
+    if (custom.lastClick === undefined) {
+      custom.lastClick = state.clickCount;
+    }
     if (custom.lastClick !== state.clickCount) {
       custom.lastClick = state.clickCount;
       custom.manualMode = true;

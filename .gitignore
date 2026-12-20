@@ -1,7 +1,8 @@
 node_modules/
 dist/
 release/
-.env
-.env.*
 *.bak
-*.log
+.tmp/
+verify_*.png
+.DS_Store
+Thumbs.db

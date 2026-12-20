@@ -7,7 +7,6 @@ export const name = "yihui-atlas";
 
 const APP_DIR = dirname(fileURLToPath(import.meta.url));
 const BASE_TERMS_PATH = join(APP_DIR, "data", "terms.json");
-const EXTENDED_TERMS_PATH = join(APP_DIR, "data", "extended_terms.json");
 
 const CATEGORIES = [
   { id: "motion", label: "01 动效节奏", en: "Motion" },
@@ -41,14 +40,12 @@ async function readState(sdk) {
       return {
         favorites: Array.isArray(raw.favorites) ? raw.favorites : [],
         customTerms: Array.isArray(raw.customTerms) ? raw.customTerms : [],
-        syncedTerms: Array.isArray(raw.syncedTerms) ? raw.syncedTerms : null,
-        lastSyncedAt: raw.lastSyncedAt || null,
       };
     }
   } catch {
     // ignore
   }
-  return { favorites: [], customTerms: [], syncedTerms: null, lastSyncedAt: null };
+  return { favorites: [], customTerms: [] };
 }
 
 async function writeState(sdk, state) {
@@ -57,12 +54,10 @@ async function writeState(sdk, state) {
 
 function getAllTerms(state) {
   const base = readJsonFile(BASE_TERMS_PATH, []);
-  const cachedExtras = state.syncedTerms || [];
-  const extended = readJsonFile(EXTENDED_TERMS_PATH, []);
   const custom = (state.customTerms || []).map((t) => ({ ...t, isCustom: true }));
   const seen = new Set();
   const merged = [];
-  for (const list of [custom, base, extended, cachedExtras]) {
+  for (const list of [custom, base]) {
     for (const item of list) {
       if (!item?.slug || seen.has(item.slug)) continue;
       seen.add(item.slug);
@@ -113,18 +108,17 @@ async function buildPayload(sdk) {
     categories: CATEGORIES,
     terms: getAllTerms(state),
     favorites: state.favorites,
-    lastSyncedAt: state.lastSyncedAt,
   };
 }
 
 export default defineApp(async (sdk) => {
-  await sdk.logger.info("yihui-atlas v2 App loaded");
+  await sdk.logger.info("yihui-atlas v3.1.0 App loaded");
 
   // 1. Model-callable lightweight term matcher
   await sdk.tools.register({
     name: "match_yihui_terms",
     description:
-      "Search the local Yihui Atlas (136 curated terms across motion, camera, lighting, composition, typography, code, product, ai, audio, and architecture) by plain-language description or keyword, returning precise terminology and prompt templates.",
+      "Search the local Yihui Atlas (160 curated terms across motion, camera, lighting, composition, typography, code, product, ai, audio, and architecture) by plain-language description or keyword, returning precise terminology and prompt templates.",
     sessionPermission: { readOnly: true },
     parameters: {
       type: "object",

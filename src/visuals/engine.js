@@ -88,9 +88,10 @@ export function roundRect(ctx, x, y, w, h, r) {
 // Draw image with cover or contain fit inside target rect (dx, dy, dw, dh),
 // optionally cropping a normalized source rect {sx, sy, sw, sh} in 0..1.
 export function drawImageFit(ctx, img, dx, dy, dw, dh, opts = {}) {
-  if (!img || !img.naturalWidth) return;
-  const iw = img.naturalWidth;
-  const ih = img.naturalHeight;
+  if (!img) return;
+  const iw = img.naturalWidth || img.width || 0;
+  const ih = img.naturalHeight || img.height || 0;
+  if (!iw || !ih) return;
   const sx = (opts.sx ?? 0) * iw;
   const sy = (opts.sy ?? 0) * ih;
   const sw = (opts.sw ?? 1) * iw;
@@ -138,6 +139,7 @@ export function drawBadge(ctx, text, w, h, dark = true) {
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.fillStyle = dark ? 'rgba(245, 242, 235, 0.88)' : 'rgba(28, 26, 23, 0.78)';
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, bx + padX, by + bh / 2 + 0.5);
   ctx.restore();

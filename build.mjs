@@ -7,10 +7,10 @@ const distDir = path.join(root, 'dist');
 const refsDir = path.join(root, 'data', 'refs');
 fs.mkdirSync(distDir, { recursive: true });
 
-// 0. Build embedded base64 map for all cached official thumbnails (CSP-free & 100% offline)
+// 0. Embed all offline reference images as base64 data URLs (zero network requests)
 const embeddedRefs = {};
 if (fs.existsSync(refsDir)) {
-  for (const file of fs.readdirSync(refsDir)) {
+  for (const file of fs.readdirSync(refsDir).sort()) {
     if (!file.endsWith('.webp')) continue;
     const slug = file.slice(0, -5);
     const b64 = fs.readFileSync(path.join(refsDir, file)).toString('base64');
@@ -18,9 +18,9 @@ if (fs.existsSync(refsDir)) {
   }
 }
 
-// 1. Bundle browser UI JS and inline into single self-contained dist/app.html
+// 1. Bundle Antigravity / Claude Desktop MCP App UI into single self-contained dist/app.html
 const uiResult = await esbuild.build({
-  entryPoints: [path.join(root, 'src', 'app.js')],
+  entryPoints: [path.join(root, 'src', 'adapters', 'mcp-app.js')],
   bundle: true,
   minify: true,
   format: 'iife',
@@ -35,7 +35,7 @@ const safeJs = (refsScript + jsCode).replace(/<\/script/gi, '<\\/script');
 const finalHtml = htmlTemplate.replace('<!-- INLINE_SCRIPT -->', () => `<script>${safeJs}</script>`);
 fs.writeFileSync(path.join(distDir, 'app.html'), finalHtml, 'utf8');
 
-// 2. Bundle MCP server into single dist/server.cjs
+// 2. Bundle MCP server into single dist/server.cjs (Antigravity + Claude Desktop)
 await esbuild.build({
   entryPoints: [path.join(root, 'src', 'server.js')],
   bundle: true,
@@ -51,34 +51,54 @@ console.log(
   `Built dist/app.html (${(htmlSize / 1024).toFixed(1)} KB, ${Object.keys(embeddedRefs).length} embedded thumbs) and dist/server.cjs (${(srvSize / 1024).toFixed(1)} KB)`
 );
 
-// 3. Auto-sync shared terms, thumbnails, and visuals to Hana-CN v2 App if installed
+// 3. Auto-sync shared glossary, thumbnails, visuals, and bundled UI adapter to Hana App v2
 const hanaAppDir = path.join(root, 'hana-app');
 if (fs.existsSync(hanaAppDir)) {
-  fs.mkdirSync(path.join(hanaAppDir, 'data'), { recursive: true });
-  fs.mkdirSync(path.join(hanaAppDir, 'ui', 'assets', 'refs'), { recursive: true });
-  for (const f of ['terms.json', 'extended_terms.json']) {
-    const srcF = path.join(root, 'data', f);
-    if (fs.existsSync(srcF)) fs.copyFileSync(srcF, path.join(hanaAppDir, 'data', f));
-  }
+  const hanaDataDir = path.join(hanaAppDir, 'data');
+  const hanaAssetsDir = path.join(hanaAppDir, 'ui', 'assets');
+  const hanaRefsDir = path.join(hanaAssetsDir, 'refs');
+  fs.mkdirSync(hanaDataDir, { recursive: true });
+  fs.mkdirSync(hanaRefsDir, { recursive: true });
+
+  fs.copyFileSync(path.join(root, 'data', 'terms.json'), path.join(hanaDataDir, 'terms.json'));
+  const oldExt = path.join(hanaDataDir, 'extended_terms.json');
+  if (fs.existsSync(oldExt)) fs.unlinkSync(oldExt);
+
   if (fs.existsSync(refsDir)) {
-    for (const file of fs.readdirSync(refsDir)) {
-      if (file.endsWith('.webp')) {
-        fs.copyFileSync(path.join(refsDir, file), path.join(hanaAppDir, 'ui', 'assets', 'refs', file));
+    const validRefs = new Set(fs.readdirSync(refsDir).filter((f) => f.endsWith('.webp')));
+    for (const oldFile of fs.readdirSync(hanaRefsDir)) {
+      if (oldFile.endsWith('.webp') && !validRefs.has(oldFile)) {
+        fs.unlinkSync(path.join(hanaRefsDir, oldFile));
       }
     }
+    for (const file of validRefs) {
+      fs.copyFileSync(path.join(refsDir, file), path.join(hanaRefsDir, file));
+    }
   }
+
   await esbuild.build({
     entryPoints: [path.join(root, 'src', 'visuals', 'index.js')],
     bundle: true,
     minify: true,
     format: 'esm',
     target: ['es2022'],
-    outfile: path.join(hanaAppDir, 'ui', 'assets', 'yihui-visuals.js'),
+    outfile: path.join(hanaAssetsDir, 'yihui-visuals.js'),
   });
+
+  await esbuild.build({
+    entryPoints: [path.join(root, 'src', 'adapters', 'hana-app.js')],
+    bundle: true,
+    minify: true,
+    format: 'esm',
+    target: ['es2022'],
+    external: ['./sdk.js', './yihui-visuals.js'],
+    outfile: path.join(hanaAssetsDir, 'yihui-app.js'),
+  });
+
   const hanaHtml = htmlTemplate.replace(
     '<!-- INLINE_SCRIPT -->',
     '<script type="module" src="./assets/yihui-app.js"></script>'
   );
   fs.writeFileSync(path.join(hanaAppDir, 'ui', 'panel.html'), hanaHtml, 'utf8');
-  console.log(`Synced shared glossary & visuals to ${hanaAppDir}`);
+  console.log(`Synced single-source glossary, visuals & UI adapter to ${hanaAppDir}`);
 }

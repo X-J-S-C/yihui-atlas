@@ -260,9 +260,9 @@ function drawContextWindow(ctx, w, h, t, state) {
   const compact = w < 300;
   const padX = compact ? 10 : 16;
 
-  // Cycle progress 0..1 across 3 turns
+  // Cycle progress 0..1 across 3 turns (starts with Turn 1 already active for rich initial contrast)
   const cycleDur = 7.5;
-  const rawP = state.pointer.inside ? state.pointer.x : ((t % cycleDur) / cycleDur);
+  const rawP = state.pointer.inside ? state.pointer.x : (((t + 2.4) % cycleDur) / cycleDur);
 
   const topLineY = compact ? 20 : 28;
   const clipLineY = h - (compact ? 34 : 44);
@@ -1256,7 +1256,7 @@ function drawHallucination(ctx, w, h, t, state) {
   ctx.restore();
 
   const nFlagged = models.filter((m) => p > m.scanAt + 0.08).length;
-  drawBadge(ctx, `Hallucinated: ${nFlagged}/3 · Confident but Wrong`, w, h, false);
+  drawBadge(ctx, compact ? `Hallucinated: ${nFlagged}/3` : `Hallucinated: ${nFlagged}/3 · Confident but Wrong`, w, h, false);
 }
 
 // ============================================================================

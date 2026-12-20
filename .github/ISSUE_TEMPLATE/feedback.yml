@@ -1,0 +1,40 @@
+name: 问题与建议
+description: 词条纠错、显示异常或体验建议
+title: "[反馈] "
+labels: ["feedback"]
+body:
+  - type: input
+    id: client
+    attributes:
+      label: 使用端
+      placeholder: 反重力 (Antigravity) / 小花 (Hana) / Claude 桌面端
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: 版本号
+      placeholder: v3.1.0
+    validations:
+      required: false
+  - type: input
+    id: term-ref
+    attributes:
+      label: 相关词条（如适用）
+      placeholder: 伦勃朗光 (rembrandt-lighting)
+    validations:
+      required: false
+  - type: input
+    id: summary
+    attributes:
+      label: 一句话摘要
+      placeholder: 某个演示在窄屏下被裁切
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 详细说明
+      description: 写下你看到的情况、复现步骤或希望怎么调整。
+    validations:
+      required: true

@@ -426,26 +426,29 @@ export const DEMOS = {
         c.h = lerp(c.h, th, k);
       }
 
-      // Draw card content
+      // Draw card content (clipped strictly inside card to prevent text overflow)
+      ctx.save();
       roundRect(ctx, c.x, c.y, c.w, c.h, 4);
       ctx.fillStyle = '#faf9f6';
       ctx.fill();
       ctx.strokeStyle = 'rgba(30,28,26,0.08)';
       ctx.lineWidth = 1;
       ctx.stroke();
+      ctx.clip();
 
       const tx0 = c.x + (compact ? 5 : 8);
-      const titleSize = clamp(Math.min(c.h * 0.24, c.w * 0.14), 8, 12.5);
+      const maxTxtW = Math.max(12, c.w - (compact ? 10 : 14));
+      const titleSize = clamp(Math.min(c.h * 0.24, c.w * 0.135), 8, 12.5);
       ctx.font = `700 ${titleSize}px ${SANS}`;
       ctx.fillStyle = PAPER_INK;
       ctx.textBaseline = 'top';
-      ctx.fillText(item.title, tx0, c.y + (compact ? 4 : 7));
+      ctx.fillText(item.title, tx0, c.y + (compact ? 4 : 7), maxTxtW);
 
       // Body copy or clean skeleton lines depending on space
       if (c.h > 44 && !compact) {
         ctx.font = `400 ${clamp(titleSize * 0.72, 7.5, 9)}px ${SANS}`;
         ctx.fillStyle = PAPER_MUTED;
-        ctx.fillText(item.desc, tx0, c.y + 7 + titleSize + 4, c.w - 14);
+        ctx.fillText(item.desc, tx0, c.y + 7 + titleSize + 4, maxTxtW);
       } else if (c.h > 26) {
         roundRect(ctx, tx0, c.y + titleSize + 7, Math.max(18, c.w * 0.72), 3, 1.5);
         ctx.fillStyle = 'rgba(30,28,26,0.14)';
@@ -459,10 +462,11 @@ export const DEMOS = {
         ctx.font = `600 ${linkFont}px ${SANS}`;
         ctx.fillStyle = '#1d70b8';
         const linkTxt = c.w < 92 ? `Browse ${item.title.toLowerCase()}` : item.link;
-        ctx.fillText(linkTxt, tx0, linkY, c.w - 10);
-        const lw = Math.min(ctx.measureText(linkTxt).width, c.w - 10);
+        ctx.fillText(linkTxt, tx0, linkY, maxTxtW);
+        const lw = Math.min(ctx.measureText(linkTxt).width, maxTxtW);
         ctx.fillRect(tx0, linkY + linkFont + 1, lw, 1);
       }
+      ctx.restore();
     });
 
     ctx.restore();

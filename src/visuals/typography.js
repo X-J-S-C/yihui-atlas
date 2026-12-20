@@ -380,18 +380,33 @@ function drawLineHeight(ctx, w, h, t, state) {
   ctx.fillStyle = '#fbf9f5';
   ctx.fillRect(0, 0, w, h);
 
-  const lines = [
-    'Far out in the uncharted',
-    'backwaters of the',
-    'unfashionable end of the',
-    'western spiral arm of the',
-    'Galaxy lies a small',
-    'unregarded yellow sun.',
-  ];
+  const lines = compact
+    ? [
+        'Far out in the',
+        'uncharted back-',
+        'waters of the',
+        'western spiral',
+        'arm lies a sun.',
+      ]
+    : [
+        'Far out in the uncharted',
+        'backwaters of the',
+        'unfashionable end of the',
+        'western spiral arm of the',
+        'Galaxy lies a small',
+        'unregarded yellow sun.',
+      ];
 
   // Center hairline divider
-  const midX = w * 0.49;
-  drawLine(ctx, midX, 16, midX, h - 34, 'rgba(28, 26, 23, 0.1)', 1);
+  const midX = Math.round(w * 0.49);
+  const leftX = compact ? 10 : 14;
+  const rx = midX + (compact ? 8 : 12);
+  const leftColW = Math.max(36, midX - leftX - (compact ? 6 : 10));
+  const calX = w - (compact ? 9 : 18);
+  const rightColW = Math.max(36, calX - rx - (compact ? 6 : 8));
+  const clipBottom = h - (compact ? 22 : 28);
+
+  drawLine(ctx, midX, 14, midX, clipBottom, 'rgba(28, 26, 23, 0.1)', 1);
 
   // Animated right-column line-height: 1.05x -> 1.60x (dwell) -> 2.15x -> 1.05x
   let lh;
@@ -406,36 +421,59 @@ function drawLineHeight(ctx, w, h, t, state) {
     else lh = lerp(2.15, 1.05, easeInOutCubic((cyc - 0.82) / 0.18));
   }
 
-  const fontSize = clamp(w * 0.032, 9.5, 14.5);
-  const topY = compact ? 28 : 34;
+  // Fit font size cleanly to the narrower column so lines never collide across the divider
+  let fontSize = compact ? clamp(w * 0.042, 8, 9.6) : clamp(w * 0.031, 10.5, 14.2);
+  const maxTextW = Math.min(leftColW, rightColW);
+  ctx.save();
+  ctx.font = `${fontSize}px ${FONT_SERIF}`;
+  let widest = 0;
+  for (const line of lines) widest = Math.max(widest, ctx.measureText(line).width);
+  if (widest > maxTextW && widest > 0) {
+    fontSize = Math.max(6.8, fontSize * (maxTextW / widest) * 0.96);
+  }
+  ctx.restore();
+
+  const topY = compact ? 23 : 33;
+  const isOptimal = lh >= 1.45 && lh <= 1.75;
 
   // Column headers
   ctx.save();
-  ctx.font = `600 ${compact ? 8 : 9}px ${FONT_MONO}`;
-  ctx.fillStyle = 'rgba(28, 26, 23, 0.45)';
+  ctx.font = `600 ${compact ? 7.5 : 9}px ${FONT_MONO}`;
+  ctx.fillStyle = 'rgba(28, 26, 23, 0.48)';
   ctx.textBaseline = 'top';
-  ctx.fillText('FIXED 1.08×', 14, 11);
+  ctx.fillText('FIXED 1.08×', leftX, compact ? 9 : 11, leftColW);
 
-  const isOptimal = lh >= 1.45 && lh <= 1.75;
   ctx.fillStyle = isOptimal ? '#15803d' : '#c93b2b';
-  ctx.fillText(`LIVE ${lh.toFixed(2)}×${isOptimal ? ' · IDEAL' : ''}`, midX + 12, 11);
+  const liveHeader = compact
+    ? `LIVE ${lh.toFixed(2)}×`
+    : `LIVE ${lh.toFixed(2)}×${isOptimal ? ' · IDEAL' : ''}`;
+  ctx.fillText(liveHeader, rx, compact ? 9 : 11, Math.max(36, w - rx - 8));
   ctx.restore();
 
-  // Left column (fixed tight 1.08x matching reference left)
+  // Left column (fixed tight 1.08x, hard-clipped inside left half)
   const leftLH = fontSize * 1.08;
   ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, topY - 4, midX - 4, clipBottom - (topY - 4));
+  ctx.clip();
   ctx.font = `${fontSize}px ${FONT_SERIF}`;
   ctx.fillStyle = 'rgba(28, 26, 23, 0.78)';
   ctx.textBaseline = 'alphabetic';
   for (let i = 0; i < lines.length; i++) {
-    ctx.fillText(lines[i], 14, topY + fontSize + i * leftLH);
+    const ly = topY + fontSize + i * leftLH;
+    if (ly > clipBottom - 2) break;
+    ctx.fillText(lines[i], leftX, ly, leftColW);
   }
   ctx.restore();
 
-  // Right column (animated leading + red baseline & leading measurement calipers)
+  // Right column (animated leading + baseline & leading measurement calipers, hard-clipped inside right half)
   const rightLH = fontSize * lh;
-  const rx = midX + 12;
-  const maxLines = Math.min(lines.length, Math.floor((h - topY - 26) / rightLH) + 1);
+  const maxLines = Math.min(lines.length, Math.floor((clipBottom - topY - fontSize) / rightLH) + 1);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(midX + 2, topY - 4, w - midX - 2, clipBottom - (topY - 4));
+  ctx.clip();
 
   // Shaded leading band between line 0 and line 1
   if (maxLines >= 2) {
@@ -443,41 +481,39 @@ function drawLineHeight(ctx, w, h, t, state) {
     const b1 = b0 + rightLH;
     const capTop1 = b1 - fontSize * 0.72;
 
-    // Subtle coral highlight in the inter-line breathing gap
+    // Subtle coral/green highlight in the inter-line breathing gap
     ctx.fillStyle = isOptimal ? 'rgba(21, 128, 61, 0.09)' : 'rgba(201, 59, 43, 0.09)';
-    ctx.fillRect(rx - 2, b0 + 2, w - rx - 14, Math.max(0, capTop1 - b0 - 2));
+    ctx.fillRect(rx - 2, b0 + 1.5, Math.max(10, calX - rx - 3), Math.max(0, capTop1 - b0 - 1.5));
 
     // Baseline hairlines for line 1 and line 2
     const calColor = isOptimal ? 'rgba(21, 128, 61, 0.7)' : 'rgba(201, 59, 43, 0.75)';
-    drawLine(ctx, rx - 3, b0, w - 14, b0, calColor, 1, [3, 2]);
-    drawLine(ctx, rx - 3, b1, w - 14, b1, calColor, 1, [3, 2]);
+    drawLine(ctx, rx - 2, b0, calX + 2, b0, calColor, 1, [3, 2]);
+    drawLine(ctx, rx - 2, b1, calX + 2, b1, calColor, 1, [3, 2]);
 
     // Vertical double-arrow caliper on right margin
-    const cx = w - 18;
-    drawLine(ctx, cx, b0, cx, b1, calColor, 1.2);
+    drawLine(ctx, calX, b0, calX, b1, calColor, 1.2);
     ctx.fillStyle = calColor;
     ctx.beginPath();
-    ctx.moveTo(cx, b0);
-    ctx.lineTo(cx - 2.5, b0 + 4);
-    ctx.lineTo(cx + 2.5, b0 + 4);
+    ctx.moveTo(calX, b0);
+    ctx.lineTo(calX - 2.3, b0 + 3.8);
+    ctx.lineTo(calX + 2.3, b0 + 3.8);
     ctx.closePath();
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(cx, b1);
-    ctx.lineTo(cx - 2.5, b1 - 4);
-    ctx.lineTo(cx + 2.5, b1 - 4);
+    ctx.moveTo(calX, b1);
+    ctx.lineTo(calX - 2.3, b1 - 3.8);
+    ctx.lineTo(calX + 2.3, b1 - 3.8);
     ctx.closePath();
     ctx.fill();
   }
 
-  ctx.save();
   ctx.font = `${fontSize}px ${FONT_SERIF}`;
   ctx.fillStyle = '#181614';
   ctx.textBaseline = 'alphabetic';
   for (let i = 0; i < maxLines; i++) {
     const ly = topY + fontSize + i * rightLH;
-    if (ly > h - 10) break;
-    ctx.fillText(lines[i], rx, ly);
+    if (ly > clipBottom - 2) break;
+    ctx.fillText(lines[i], rx, ly, rightColW);
   }
   ctx.restore();
 
@@ -1078,9 +1114,10 @@ function drawLetterSpacing(ctx, w, h, t, state) {
     { em: 0.0, label: '0.00em' },
     { em: 0.26, label: '+0.26em' },
   ];
-  const refSize = clamp(w * 0.036, 10.5, 14);
-  const startY = h * 0.58;
-  const stepY = (h * 0.84 - startY) / 2;
+  const refSize = clamp(w * 0.036, 10, 14);
+  const startY = compact ? h * 0.54 : h * 0.58;
+  const endY = compact ? h - 32 : h * 0.84;
+  const stepY = (endY - startY) / 2;
 
   for (let i = 0; i < presets.length; i++) {
     const p = presets[i];

@@ -1,4 +1,4 @@
-// Unified 136-term 60fps Canvas visual registry & lifecycle manager.
+// Unified 160-term 60fps Canvas visual registry & lifecycle manager.
 import { mountCanvas } from './engine.js';
 import { DEMOS as MOTION_A } from './motion_a.js';
 import { DEMOS as MOTION_B } from './motion_b.js';
@@ -14,6 +14,10 @@ import { DEMOS as CODE_A } from './code_a.js';
 import { DEMOS as CODE_B } from './code_b.js';
 import { DEMOS as AI_A } from './ai_a.js';
 import { DEMOS as AI_B } from './ai_b.js';
+import { DEMOS as EXP_MOTION_LIGHT } from './exp_motion_light.js';
+import { DEMOS as EXP_FRAME_TYPE } from './exp_frame_type.js';
+import { DEMOS as EXP_PRODUCT_CRAFT } from './exp_product_craft.js';
+import { DEMOS as EXP_ARCH_SYS } from './exp_arch_sys.js';
 
 export const ALL_DEMOS = {
   ...MOTION_A,
@@ -30,6 +34,10 @@ export const ALL_DEMOS = {
   ...CODE_B,
   ...AI_A,
   ...AI_B,
+  ...EXP_MOTION_LIGHT,
+  ...EXP_FRAME_TYPE,
+  ...EXP_PRODUCT_CRAFT,
+  ...EXP_ARCH_SYS,
 };
 
 export function hasLiveDemo(slug) {

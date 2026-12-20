@@ -118,7 +118,7 @@ export const DEMOS = {
     const compact = w < 300;
     const pad = Math.max(10, Math.round(w * 0.036));
     const topY = Math.max(10, Math.round(h * 0.07));
-    const bottomReserve = 34;
+    const bottomReserve = compact ? 26 : 34;
     const availH = h - topY - bottomReserve;
 
     // 7.2s cycle: 0..0.44 planning (read-only), 0.44..0.60 human approval gate, 0.60..0.92 executing edits, 0.92..1.0 reset
@@ -138,8 +138,8 @@ export const DEMOS = {
     const rightX = gateX + gateW + gap;
 
     // Top-half cards + bottom human-gate choice strip (matching exact ref wording!)
-    const choiceH = compact ? 38 : 48;
-    const panelH = availH - choiceH - 8;
+    const choiceH = compact ? 30 : 48;
+    const panelH = availH - choiceH - (compact ? 5 : 8);
 
     // --- LEFT PANEL: ① READ-ONLY PLAN ---
     roundRect(ctx, leftX, topY, sideW, panelH, 8);
@@ -149,39 +149,41 @@ export const DEMOS = {
     ctx.lineWidth = !isApproved ? 1.5 : 1;
     ctx.stroke();
 
-    // Header
+    // Header (keep clear of lock icon on narrower tiles)
     ctx.fillStyle = '#1c1a17';
-    ctx.font = `700 ${compact ? 9 : 10.5}px ${FONT_SANS}`;
+    ctx.font = `700 ${compact ? 8.5 : 10}px ${FONT_SANS}`;
     ctx.textBaseline = 'top';
-    ctx.fillText(compact ? '① PLAN' : '① PLAN · READ-ONLY', leftX + 9, topY + 8);
-    drawLockIcon(ctx, leftX + sideW - 14, topY + 13, compact ? 9 : 11, true, '#b45309');
+    const planTitle = sideW < 138 ? '① PLAN' : '① PLAN · READ-ONLY';
+    ctx.fillText(planTitle, leftX + (compact ? 7 : 9), topY + 8, Math.max(24, sideW - (compact ? 25 : 30)));
+    drawLockIcon(ctx, leftX + sideW - (compact ? 12 : 14), topY + 13, compact ? 9 : 11, true, '#b45309');
 
     // Read-only step lines
-    const planSteps = [
-      { label: 'read src/auth.ts', done: planProg > 0.22 },
-      { label: 'trace dependencies', done: planProg > 0.52 },
-      { label: 'draft 3-step plan', done: planProg > 0.82 },
+    const allPlanSteps = [
+      { label: 'read src/auth.ts', short: 'read auth.ts', done: planProg > 0.22 },
+      { label: 'trace dependencies', short: 'trace deps', done: planProg > 0.52 },
+      { label: 'draft 3-step plan', short: 'draft plan', done: planProg > 0.82 },
     ];
-    const rowStart = topY + (compact ? 25 : 30);
-    const rowStep = Math.min(20, (panelH - (compact ? 32 : 40)) / 3);
+    const planSteps = compact ? allPlanSteps.slice(0, 2) : allPlanSteps;
+    const rowStart = topY + (compact ? 22 : 30);
+    const rowStep = Math.min(20, (panelH - (compact ? 26 : 40)) / planSteps.length);
     planSteps.forEach((s, i) => {
       const ry = rowStart + i * rowStep;
       const active = !isApproved && Math.floor(planProg * 3) === i;
       if (active) {
-        roundRect(ctx, leftX + 6, ry - 2, sideW - 12, rowStep - 2, 4);
+        roundRect(ctx, leftX + 5, ry - 2, sideW - 10, rowStep - 2, 4);
         ctx.fillStyle = 'rgba(217, 119, 6, 0.10)';
         ctx.fill();
       }
       ctx.beginPath();
-      ctx.arc(leftX + 13, ry + 5, 3, 0, Math.PI * 2);
+      ctx.arc(leftX + (compact ? 11 : 13), ry + 5, compact ? 2.2 : 3, 0, Math.PI * 2);
       ctx.fillStyle = s.done ? '#d97706' : 'rgba(28, 26, 23, 0.18)';
       ctx.fill();
 
-      ctx.font = `500 ${compact ? 8 : 9.5}px ${FONT_MONO}`;
+      ctx.font = `500 ${compact ? 7.4 : 9.5}px ${FONT_MONO}`;
       ctx.fillStyle = s.done || active ? '#2c2925' : 'rgba(28, 26, 23, 0.38)';
       ctx.textBaseline = 'middle';
-      const txt = compact ? s.label.slice(0, 14) : s.label;
-      ctx.fillText(txt, leftX + 21, ry + 5.5);
+      const txt = compact ? s.short : s.label;
+      ctx.fillText(txt, leftX + (compact ? 17 : 20), ry + 5.5, Math.max(24, sideW - (compact ? 22 : 26)));
     });
 
     // --- CENTER GATE: APPROVE ---
@@ -201,7 +203,7 @@ export const DEMOS = {
 
     // Gate node
     const gateScale = isApproved ? 1 + 0.12 * Math.sin(clamp((cycle - 0.48) * 14) * Math.PI) : 1;
-    const gateR = Math.min(gateW * 0.42, compact ? 14 : 18) * gateScale;
+    const gateR = Math.min(gateW * 0.42, compact ? 13 : 18) * gateScale;
     ctx.beginPath();
     ctx.arc(gCx, gCy, gateR, 0, Math.PI * 2);
     ctx.fillStyle = isApproved ? '#059669' : '#fbf9f5';
@@ -217,10 +219,11 @@ export const DEMOS = {
     ctx.fillText(isApproved ? '✓' : '?', gCx, gCy + 0.5);
     ctx.textAlign = 'left';
 
-    ctx.font = `600 ${compact ? 7 : 8}px ${FONT_MONO}`;
+    ctx.font = `600 ${compact ? 6.8 : 8}px ${FONT_MONO}`;
     ctx.fillStyle = isApproved ? '#047857' : '#8a7f70';
     ctx.textAlign = 'center';
-    ctx.fillText(isApproved ? 'APPROVED' : 'GATE', gCx, gCy + gateR + 10);
+    const gateText = compact ? (isApproved ? 'OK' : 'GATE') : (isApproved ? 'APPROVED' : 'GATE');
+    ctx.fillText(gateText, gCx, gCy + gateR + (compact ? 8 : 10), gateW + gap);
     ctx.textAlign = 'left';
 
     // Traveling approval pulse
@@ -241,32 +244,35 @@ export const DEMOS = {
     ctx.stroke();
 
     ctx.fillStyle = isApproved ? '#1c1a17' : 'rgba(28, 26, 23, 0.42)';
-    ctx.font = `700 ${compact ? 9 : 10.5}px ${FONT_SANS}`;
+    ctx.font = `700 ${compact ? 8.5 : 10}px ${FONT_SANS}`;
     ctx.textBaseline = 'top';
-    ctx.fillText(compact ? '② EXECUTE' : '② EXECUTE EDITS', rightX + 9, topY + 8);
-    drawLockIcon(ctx, rightX + sideW - 14, topY + 13, compact ? 9 : 11, !isApproved, isApproved ? '#059669' : '#9ca3af');
+    const execTitle = sideW < 138 ? '② EXEC' : '② EXECUTE EDITS';
+    ctx.fillText(execTitle, rightX + (compact ? 7 : 9), topY + 8, Math.max(24, sideW - (compact ? 25 : 30)));
+    drawLockIcon(ctx, rightX + sideW - (compact ? 12 : 14), topY + 13, compact ? 9 : 11, !isApproved, isApproved ? '#059669' : '#9ca3af');
 
-    const execSteps = [
-      { label: '+ patch auth.ts', threshold: 0.15 },
-      { label: '+ add unit test', threshold: 0.50 },
-      { label: '✓ 24/24 passed', threshold: 0.82 },
+    const allExecSteps = [
+      { label: '+ patch auth.ts', short: '+ patch', threshold: 0.15 },
+      { label: '+ add unit test', short: '+ unit test', threshold: 0.50 },
+      { label: '✓ 24/24 passed', short: '✓ 24/24 ok', threshold: 0.82 },
     ];
+    const execSteps = compact ? allExecSteps.slice(0, 2) : allExecSteps;
     execSteps.forEach((s, i) => {
       const ry = rowStart + i * rowStep;
       const lit = isApproved && execProg >= s.threshold;
       if (lit) {
-        roundRect(ctx, rightX + 6, ry - 2, sideW - 12, rowStep - 2, 4);
+        roundRect(ctx, rightX + 5, ry - 2, sideW - 10, rowStep - 2, 4);
         ctx.fillStyle = 'rgba(16, 185, 129, 0.10)';
         ctx.fill();
       }
-      ctx.font = `600 ${compact ? 8 : 9.5}px ${FONT_MONO}`;
+      ctx.font = `600 ${compact ? 7.4 : 9.5}px ${FONT_MONO}`;
       ctx.fillStyle = lit ? '#047857' : 'rgba(28, 26, 23, 0.24)';
       ctx.textBaseline = 'middle';
-      ctx.fillText(compact ? s.label.slice(0, 14) : s.label, rightX + 11, ry + 5.5);
+      const txt = compact ? s.short : s.label;
+      ctx.fillText(txt, rightX + (compact ? 8 : 10), ry + 5.5, Math.max(24, sideW - (compact ? 14 : 18)));
     });
 
     // --- BOTTOM HUMAN APPROVAL PROMPT (Exact reference motif!) ---
-    const choiceY = topY + panelH + 8;
+    const choiceY = topY + panelH + (compact ? 5 : 8);
     roundRect(ctx, pad, choiceY, w - pad * 2, choiceH, 8);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
@@ -287,14 +293,14 @@ export const DEMOS = {
         ctx.fill();
       }
       ctx.beginPath();
-      ctx.arc(pad + 15, oy + optH / 2, 3, 0, Math.PI * 2);
+      ctx.arc(pad + 14, oy + optH / 2, compact ? 2.5 : 3, 0, Math.PI * 2);
       ctx.fillStyle = o.selected ? o.accent : 'rgba(28, 26, 23, 0.25)';
       ctx.fill();
 
-      ctx.font = `${o.selected ? 700 : 500} ${compact ? 9 : 10.5}px ${FONT_SANS}`;
+      ctx.font = `${o.selected ? 700 : 500} ${compact ? 8.3 : 10.5}px ${FONT_SANS}`;
       ctx.fillStyle = o.selected ? '#1c1a17' : 'rgba(28, 26, 23, 0.45)';
       ctx.textBaseline = 'middle';
-      ctx.fillText(o.text, pad + 24, oy + optH / 2 + 0.5);
+      ctx.fillText(o.text, pad + 22, oy + optH / 2 + 0.5, Math.max(40, w - pad * 2 - 30));
     });
 
     const status = !isApproved ? 'PLAN MODE · WRITES LOCKED' : execProg < 0.85 ? 'APPROVED · APPLYING EDITS' : 'EDITS VERIFIED ✓';

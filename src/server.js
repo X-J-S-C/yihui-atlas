@@ -6,7 +6,6 @@ import { z } from 'zod';
 
 const APP_URI = 'ui://yihui-atlas/app.html';
 const RESOURCE_MIME_TYPE = 'text/html;profile=mcp-app';
-const REMOTE_TERMS_URL = 'https://vibe.wlongai.com/terms.json';
 
 function parseArg(prefix) {
   const found = process.argv.find((a) => a.startsWith(prefix));
@@ -18,7 +17,6 @@ const PLUGIN_ROOT = path.resolve(SCRIPT_DIR, '..');
 const DATA_DIR = parseArg('--data_dir=') || path.join(PLUGIN_ROOT, 'data');
 const STATE_PATH = path.join(DATA_DIR, 'state.json');
 const BUNDLED_TERMS_PATH = path.join(PLUGIN_ROOT, 'data', 'terms.json');
-const EXTENDED_TERMS_PATH = path.join(PLUGIN_ROOT, 'data', 'extended_terms.json');
 const APP_HTML_PATH = process.env.YIHUI_ATLAS_HTML || path.join(SCRIPT_DIR, 'app.html');
 
 const CATEGORIES = [
@@ -46,14 +44,12 @@ function loadState() {
       return {
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
         customTerms: Array.isArray(parsed.customTerms) ? parsed.customTerms : [],
-        syncedTerms: Array.isArray(parsed.syncedTerms) ? parsed.syncedTerms : null,
-        lastSyncedAt: parsed.lastSyncedAt || null,
       };
     }
   } catch {
     // ignore corrupted state and fallback to defaults
   }
-  return { favorites: [], customTerms: [], syncedTerms: null, lastSyncedAt: null };
+  return { favorites: [], customTerms: [] };
 }
 
 function saveState(state) {
@@ -71,25 +67,12 @@ function loadBundledTerms() {
   }
 }
 
-function loadExtendedTerms() {
-  try {
-    if (fs.existsSync(EXTENDED_TERMS_PATH)) {
-      return JSON.parse(fs.readFileSync(EXTENDED_TERMS_PATH, 'utf8'));
-    }
-  } catch {
-    // ignore
-  }
-  return [];
-}
-
 function getAllTerms(state) {
   const base = loadBundledTerms();
-  const cachedExtras = state.syncedTerms || [];
-  const extended = loadExtendedTerms();
   const custom = (state.customTerms || []).map((t) => ({ ...t, isCustom: true }));
   const seen = new Set();
   const merged = [];
-  for (const list of [custom, base, extended, cachedExtras]) {
+  for (const list of [custom, base]) {
     for (const item of list) {
       if (!item?.slug || seen.has(item.slug)) continue;
       seen.add(item.slug);
@@ -141,14 +124,13 @@ function buildPayload(initialFilter = {}) {
     categories: CATEGORIES,
     terms,
     favorites: state.favorites,
-    lastSyncedAt: state.lastSyncedAt,
     initialFilter,
   };
 }
 
 const server = new McpServer({
   name: 'yihui-atlas',
-  version: '3.0.0',
+  version: '3.1.0',
 });
 
 // UI Resource
@@ -162,9 +144,6 @@ server.registerResource(
     _meta: {
       ui: {
         prefersBorder: false,
-        csp: {
-          resourceDomains: ['https://vibe.wlongai.com'],
-        },
       },
     },
   },
@@ -191,10 +170,11 @@ server.registerTool(
       'Open the interactive Yihui Atlas UI (visual motion/camera/lighting/composition/code/AI terminology picker with live demos, favorites, and prompt composer). All arguments are optional.',
     inputSchema: {
       query: z.string().optional().describe('Optional search query to pre-filter terms'),
-      category: z.string().optional().describe('Optional category id: motion, camera, lighting, composition, typography, code, product, ai, custom'),
+      category: z.string().optional().describe('Optional category id: motion, camera, lighting, composition, typography, code, product, ai, audio, architecture, custom'),
       slug: z.string().optional().describe('Optional term slug to open directly in detail drawer'),
     },
     _meta: {
+      'ui/resourceUri': APP_URI,
       ui: {
         resourceUri: APP_URI,
       },
@@ -229,7 +209,7 @@ server.registerTool(
   {
     title: '匹配专业术语',
     description:
-      'Search local Yihui Atlas terms (motion, camera, lighting, composition, typography, code, product, AI) by plain-language description or keyword, returning precise terminology and prompt templates.',
+      'Search local Yihui Atlas terms (motion, camera, lighting, composition, typography, code, product, ai, audio, architecture) by plain-language description or keyword, returning precise terminology and prompt templates.',
     inputSchema: {
       query: z.string().describe('Plain-language description or keyword to match'),
       category: z.string().optional().describe('Optional category filter'),
@@ -367,35 +347,6 @@ server.registerTool(
     const payload = buildPayload({});
     return {
       content: [{ type: 'text', text: `Deleted custom term ${slug}.` }],
-      structuredContent: payload,
-    };
-  }
-);
-
-server.registerTool(
-  'glossary_sync_remote',
-  {
-    title: 'Sync Remote Terms',
-    description: 'Internal app tool to refresh glossary terms from vibe.wlongai.com/terms.json.',
-    inputSchema: {},
-    _meta: { ui: { visibility: ['app'] } },
-  },
-  async () => {
-    const res = await fetch(REMOTE_TERMS_URL, { signal: AbortSignal.timeout(12000) });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} fetching ${REMOTE_TERMS_URL}`);
-    }
-    const data = await res.json();
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error('Unexpected terms.json format');
-    }
-    const state = loadState();
-    state.syncedTerms = data;
-    state.lastSyncedAt = new Date().toISOString();
-    saveState(state);
-    const payload = buildPayload({});
-    return {
-      content: [{ type: 'text', text: `Synced ${data.length} terms from vibe.wlongai.com.` }],
       structuredContent: payload,
     };
   }

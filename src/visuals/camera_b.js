@@ -1012,55 +1012,81 @@ function drawSmashCut(ctx, w, h, t, state) {
   const img = state.img;
   const compact = w < 300;
 
-  // 4.0s cycle: 0.00..0.46 Quiet Dark Void -> 0.46..0.92 Instant Radiant Smash -> 0.92..1.00 Hard Cut Back
+  // 4.0s cycle: 0.00..0.44 Calm Stillness -> 0.44..0.92 Instant Radiant Smash -> 0.92..1.00 Hard Cut Back
   const cycle = 4.0;
-  let u = (t % cycle) / cycle;
+  let u = ((t + 0.7) % cycle) / cycle;
   if (state.pointer.inside) {
     // Hovering right half slams into bright shot; left half holds dark silence
-    u = state.pointer.x > 0.5 ? 0.46 + (state.pointer.x - 0.5) * 0.4 : state.pointer.x * 0.44;
+    u = state.pointer.x > 0.5 ? 0.44 + (state.pointer.x - 0.5) * 0.4 : state.pointer.x * 0.42;
   }
 
-  const isImpact = u >= 0.46 && u < 0.92;
-  const impactAge = isImpact ? (u - 0.46) * cycle : 0; // seconds since 0-frame slam
+  const isImpact = u >= 0.44 && u < 0.92;
+  const impactAge = isImpact ? (u - 0.44) * cycle : 0; // seconds since 0-frame slam
 
   if (!isImpact) {
-    // --- PHASE A: QUIET DARK BREATHING FRAME ---
-    ctx.fillStyle = '#090a0d';
+    // --- PHASE A: CALM STILLNESS BEAT (atmospheric low-key room + quiet waveform, never dead blank) ---
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0d1320');
+    bg.addColorStop(0.55, '#131c2e');
+    bg.addColorStop(1, '#090c14');
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle dark breathing ambient glow
+    // Subtle cool moonlit window pane silhouette to anchor visual depth before the hard slam
+    const winW = w * 0.24;
+    const winH = h * 0.44;
+    const winX = w * 0.14;
+    const winY = h * 0.14;
     const breath = Math.sin(t * 2.2) * 0.5 + 0.5;
-    const rad = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.55);
-    rad.addColorStop(0, `rgba(38, 44, 58, ${0.18 + breath * 0.08})`);
+    const winGrad = ctx.createLinearGradient(winX, winY, winX + winW, winY + winH);
+    winGrad.addColorStop(0, `rgba(148, 197, 255, ${0.22 + breath * 0.06})`);
+    winGrad.addColorStop(1, 'rgba(56, 84, 130, 0.06)');
+    ctx.fillStyle = winGrad;
+    roundRect(ctx, winX, winY, winW, winH, 3);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(148, 197, 255, 0.18)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Soft radial moonlit haze
+    const rad = ctx.createRadialGradient(w * 0.5, h * 0.52, 4, w * 0.5, h * 0.52, w * 0.56);
+    rad.addColorStop(0, `rgba(96, 138, 198, ${0.18 + breath * 0.07})`);
     rad.addColorStop(1, 'rgba(9, 10, 13, 0)');
     ctx.fillStyle = rad;
     ctx.fillRect(0, 0, w, h);
 
-    // Calm ambient flatline audio waveform
+    // Calm ambient waveform + cut-point countdown rail
     ctx.save();
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
-    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = 'rgba(186, 214, 248, 0.72)';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    const midY = h * 0.5;
+    const midY = h * 0.54;
     for (let x = 24; x <= w - 24; x += 3) {
       const nx = (x - 24) / (w - 48);
       const env = Math.sin(nx * Math.PI);
-      const y = midY + Math.sin(x * 0.09 + t * 3.5) * 2.5 * env;
+      const y = midY + Math.sin(x * 0.09 + t * 3.5) * 4.2 * env;
       if (x === 24) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
-    // Subtle calm label
+    // Cut-marker progress line approaching 0f hard cut
+    const calmFrac = clamp(u / 0.44);
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.2)';
+    ctx.fillRect(24, midY + 22, w - 48, 3);
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillRect(24, midY + 22, (w - 48) * calmFrac, 3);
+
+    // Crisp calm label
     ctx.font = `600 ${compact ? 9 : 11}px ${MONO}`;
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.62)';
+    ctx.fillStyle = 'rgba(219, 234, 254, 0.88)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('SILENCE · -48 dB', w * 0.5, midY - 20);
+    ctx.fillText('SCENE A · QUIET STILLNESS (-48 dB)', w * 0.5, midY - 22);
     ctx.textAlign = 'left';
     ctx.restore();
 
-    drawBadge(ctx, 'QUIET · -48 dB', w, h, true);
+    drawBadge(ctx, 'QUIET BEAT · -48 dB', w, h, true);
     return;
   }
 
