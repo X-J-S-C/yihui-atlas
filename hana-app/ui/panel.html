@@ -1476,7 +1476,90 @@
 
     @media (min-width: 1280px) { .topbar { padding-inline: 32px; } .search-wrap { margin-inline: auto; } }
     @media (max-width: 720px) { .topbar { gap: 8px; } .top-actions { gap: 3px; } .top-actions .btn { padding-inline: 8px; } .search-wrap { max-width: none; } }
-    @media (max-width: 560px) { .topbar { flex-wrap: wrap; } .search-wrap { order: 3; flex-basis: 100%; } .top-actions { margin-left: auto; } .drawer-panel { width: 100%; } }  </style>
+    @media (max-width: 560px) { .topbar { flex-wrap: wrap; } .search-wrap { order: 3; flex-basis: 100%; } .top-actions { margin-left: auto; } .drawer-panel { width: 100%; } }
+
+    /* Claude Desktop native profile: semantic surfaces, compact density, no paper treatment */
+    :root.claude-desktop-host {
+      --atlas-serif: var(--atlas-sans);
+      --atlas-overlay: color-mix(in srgb, var(--atlas-text-1) 44%, transparent);
+      --atlas-shadow-paper: none;
+    }
+    :root.claude-desktop-host .topbar {
+      min-height: 52px;
+      padding: 8px 16px;
+      gap: 12px;
+      background: var(--atlas-bg);
+      border-bottom-color: var(--atlas-border);
+    }
+    :root.claude-desktop-host .brand { gap: 8px; }
+    :root.claude-desktop-host .brand-mark {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: var(--atlas-text-1); color: var(--atlas-bg);
+      box-shadow: none; transform: none; font-family: var(--atlas-sans); font-size: 11px;
+    }
+    :root.claude-desktop-host .brand h1 {
+      font-family: var(--atlas-sans); font-size: 15px; font-weight: 500; letter-spacing: 0;
+    }
+    :root.claude-desktop-host .brand h1::after { display: none; }
+    :root.claude-desktop-host .search-wrap input {
+      min-height: 36px; border-radius: 8px;
+      background: var(--atlas-bg-elev); border-color: var(--atlas-border);
+    }
+    :root.claude-desktop-host .btn { border-radius: 8px; padding: 6px 10px; }
+    :root.claude-desktop-host .btn-primary { background: var(--atlas-text-1); color: var(--atlas-bg); border-color: var(--atlas-text-1); }
+    :root.claude-desktop-host .btn-accent { background: var(--atlas-accent); color: var(--atlas-on-accent); border-color: var(--atlas-accent); }
+    :root.claude-desktop-host .layout { max-width: 1180px; padding: 18px 20px 76px; gap: 24px; }
+    :root.claude-desktop-host .sidebar { width: 142px; top: 66px; }
+    :root.claude-desktop-host .nav-item { border-radius: 8px; border-width: 1px; }
+    :root.claude-desktop-host .nav-item.active { border: 1px solid var(--atlas-border); background: var(--atlas-accent-soft); }
+    :root.claude-desktop-host .content { gap: 28px; }
+    :root.claude-desktop-host .masthead {
+      padding: 16px 0 14px; border-top: 0; border-bottom: 1px solid var(--atlas-border);
+      margin-bottom: 0; align-items: flex-start;
+    }
+    :root.claude-desktop-host .mast-kicker { margin-bottom: 6px; letter-spacing: .08em; color: var(--atlas-text-2); }
+    :root.claude-desktop-host .mast-title { font-size: 26px; line-height: 1.18; letter-spacing: -.02em; font-weight: 500; }
+    :root.claude-desktop-host .mast-sub { margin-top: 7px; letter-spacing: 0; color: var(--atlas-text-2); }
+    :root.claude-desktop-host .mast-seal { display: none; }
+    :root.claude-desktop-host .mast-quick { margin-top: 0; gap: 6px; }
+    :root.claude-desktop-host .section-head { padding-bottom: 8px; border-bottom-color: var(--atlas-border); }
+    :root.claude-desktop-host .section-head::after { display: none; }
+    :root.claude-desktop-host .sec-num { color: var(--atlas-text-2); background: transparent; padding: 0; font-size: 12px; letter-spacing: 0; }
+    :root.claude-desktop-host .sec-zh { font-family: var(--atlas-sans); font-size: 18px; font-weight: 500; letter-spacing: 0; }
+    :root.claude-desktop-host .card-grid { gap: 18px 14px; }
+    :root.claude-desktop-host .card-frame {
+      border-radius: 10px; border-color: var(--atlas-border); background: var(--atlas-frame);
+      box-shadow: none;
+    }
+    :root.claude-desktop-host .card-frame::before,
+    :root.claude-desktop-host .card-frame::after { display: none; }
+    :root.claude-desktop-host .term-card:hover .card-frame { background: var(--atlas-frame-hover); border-color: var(--atlas-border-strong); }
+    :root.claude-desktop-host .term-card.selected .card-frame { box-shadow: 0 0 0 2px var(--atlas-accent); }
+    :root.claude-desktop-host .term-zh { font-family: var(--atlas-sans); font-weight: 500; letter-spacing: 0; }
+    :root.claude-desktop-host .term-en { font-family: var(--atlas-sans); font-style: normal; }
+    :root.claude-desktop-host .drawer-overlay { background: var(--atlas-overlay); backdrop-filter: none; }
+    :root.claude-desktop-host .drawer-panel {
+      width: min(500px, 94vw); padding: 22px 24px 28px; gap: 16px;
+      background: var(--atlas-bg-elev); border-left-color: var(--atlas-border); box-shadow: none;
+    }
+    :root.claude-desktop-host .drawer-head { padding-bottom: 12px; }
+    :root.claude-desktop-host .drawer-title { font-family: var(--atlas-sans); font-size: 22px; font-weight: 500; letter-spacing: 0; }
+    :root.claude-desktop-host .drawer-visual-wrap { border-radius: 10px; border-color: var(--atlas-border); }
+    :root.claude-desktop-host .drawer-actions { padding: 0 0 12px; }
+    :root.claude-desktop-host .drawer-block { gap: 6px; padding-bottom: 12px; }
+    :root.claude-desktop-host .blk-lbl { color: var(--atlas-text-2); letter-spacing: 0; }
+    :root.claude-desktop-host .blk-text { line-height: 1.65; }
+    :root.claude-desktop-host .basket-bar { background: var(--atlas-bg-elev); border-color: var(--atlas-border); box-shadow: none; }
+    :root.claude-desktop-host .modal-overlay { background: var(--atlas-overlay); backdrop-filter: none; }
+    :root.claude-desktop-host .modal-card { border-radius: 12px; box-shadow: none; background: var(--atlas-bg-elev); }
+    :root.claude-desktop-host .modal-card h3 { font-family: var(--atlas-sans); font-weight: 500; letter-spacing: 0; }
+    :root.claude-desktop-host .fb-tab.active { box-shadow: none; }
+    @media (max-width: 720px) {
+      :root.claude-desktop-host .topbar { padding-inline: 12px; }
+      :root.claude-desktop-host .layout { padding: 14px 14px 76px; }
+      :root.claude-desktop-host .card-grid { gap: 14px 10px; }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">

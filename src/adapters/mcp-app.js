@@ -9,20 +9,19 @@ function applyFallbackSystemTheme() {
   document.documentElement.style.colorScheme = scheme;
 }
 
-function applyMcpHostContext(ctx) {
+function applyAtlasHostTheme(ctx) {
   if (!ctx) return;
-  if (ctx.theme) {
+  if (ctx.theme === 'dark' || ctx.theme === 'light') {
     applyDocumentTheme(ctx.theme);
-    const scheme = ctx.theme === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-color-scheme', scheme);
-    document.documentElement.style.colorScheme = scheme;
+    document.documentElement.setAttribute('data-color-scheme', ctx.theme);
+    document.documentElement.style.colorScheme = ctx.theme;
   }
-  if (ctx.styles?.variables) {
-    applyHostStyleVariables(ctx.styles.variables);
-  }
-  if (ctx.styles?.css?.fonts) {
-    applyHostFonts(ctx.styles.css.fonts);
-  }
+  if (ctx.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
+  if (ctx.styles?.css?.fonts) applyHostFonts(ctx.styles.css.fonts);
+}
+
+function applyMcpHostContext(ctx) {
+  applyAtlasHostTheme(ctx);
 }
 
 const app = new App({ name: '意会图鉴', version: '3.1.0' }, {});
@@ -61,7 +60,10 @@ const atlas = createAtlasApp({
       applyMcpHostContext(app.getHostContext());
       const hv = typeof app.getHostVersion === 'function' ? app.getHostVersion() : null;
       if (hv?.name) {
-        if (/claude/i.test(hv.name)) detectedHost = 'Claude 桌面端';
+        if (/claude/i.test(hv.name)) {
+          detectedHost = 'Claude 桌面端';
+          document.documentElement.classList.add('claude-desktop-host');
+        }
         else if (/antigravity/i.test(hv.name)) detectedHost = '反重力 (Antigravity)';
         else detectedHost = hv.name;
       }
