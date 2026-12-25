@@ -2,7 +2,7 @@
 
 > 本文件归档项目从早期对话原型到正式三端单仓的全部历史脉络，方便后续接手时快速对齐背景。
 
-## 1. 当前定位（v3.1.0）
+## 1. 当前定位（v3.2.0）
 - **品牌**：意会图鉴 · Yihui Atlas
 - **Slogan**：只可意会，现在也能言传。
 - **公开仓库**：`https://github.com/X-J-S-C/yihui-atlas`（GitHub Issues 已开启，作为社区荐词与反馈入口）
@@ -27,3 +27,6 @@
    - 从散落的 `Videos\12.0\` 收拢为正式单仓；
    - 合并 `terms.json` 与 `extended_terms.json` 为单一 160 词库（配 159 张离线参考图与 160 个 60fps 实时演示），补齐全部缺失的专业定义，彻底清除旧外链 `vibe.wlongai.com` 与 `glossary_sync_remote`；
    - 抽出 `src/ui/app-core.js`、`src/ui/feedback.js` 与双宿主适配器，实现方案 A（纯离线预填 GitHub Issue + 一键复制兜底）用户反馈与荐词功能。
+6. **三端宿主升级与统一发行打包（2026-12-25，v3.2.0）**
+   - 升级三端版本号至 `3.2.0`，适配 Claude Desktop 原生 MCP Apps 渲染与 `.mcpb`（MCP Bundle）一键安装规范；
+   - 新增 `tools/pack_release.mjs`（`npm run pack`），统一产出 Antigravity `.zip`、Hana App v2 `.zip` + `.entry.json` 与 Claude Desktop `.mcpb` 三端发行包。

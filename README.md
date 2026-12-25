@@ -29,6 +29,20 @@ npm run build
 - `dist/server.cjs`：供 Antigravity 与 Claude Desktop 共用的单文件 stdio MCP Server
 - `hana-app/data/terms.json`、`hana-app/ui/panel.html`、`hana-app/ui/assets/yihui-app.js`、`hana-app/ui/assets/yihui-visuals.js`：自动同步到小花端
 
+### 三端统一发行打包（v3.2.0）
+
+在完成 `npm run build` 后，可执行：
+
+```bash
+npm run pack
+```
+
+将在 `release/` 目录生成三端标准发行产物：
+
+- `release/yihui-atlas-antigravity-v3.2.0.zip`（Antigravity 插件包）
+- `release/app-yihui-atlas-3.2.0.zip` + `release/app-yihui-atlas-3.2.0.entry.json`（Hana App v2 离线包与清单）
+- `release/yihui-atlas-claude-desktop-v3.2.0.mcpb`（Claude Desktop 一键安装包）
+
 ## 社区反馈与推荐新词条
 
 词库会随着真实使用持续补充。点击界面顶栏的 **「反馈」**，即可切换：

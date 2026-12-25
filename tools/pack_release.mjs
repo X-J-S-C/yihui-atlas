@@ -1,0 +1,214 @@
+#!/usr/bin/env node
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+
+function readJson(filePath) {
+  return JSON.parse(fs.readFileSync(filePath, "utf8"));
+}
+
+function assertExists(relPath) {
+  const abs = path.join(ROOT, relPath);
+  if (!fs.existsSync(abs)) {
+    throw new Error(`Missing required build artifact: ${relPath}. Run "npm run build" first.`);
+  }
+  return abs;
+}
+
+function copyFileTo(srcAbs, destAbs) {
+  fs.mkdirSync(path.dirname(destAbs), { recursive: true });
+  fs.copyFileSync(srcAbs, destAbs);
+}
+
+function copyDirTo(srcAbs, destAbs) {
+  if (!fs.existsSync(srcAbs)) return;
+  fs.cpSync(srcAbs, destAbs, { recursive: true });
+}
+
+function createZip(stageDir, outZipPath) {
+  fs.mkdirSync(path.dirname(outZipPath), { recursive: true });
+  if (fs.existsSync(outZipPath)) {
+    fs.unlinkSync(outZipPath);
+  }
+  if (process.platform === "win32") {
+    execFileSync("tar.exe", ["-a", "-cf", outZipPath, "-C", stageDir, "."], {
+      stdio: "inherit",
+    });
+  } else {
+    execFileSync("zip", ["-r", "-q", outZipPath, "."], {
+      cwd: stageDir,
+      stdio: "inherit",
+    });
+  }
+}
+
+function sha256AndSize(filePath) {
+  const buf = fs.readFileSync(filePath);
+  const sha256 = createHash("sha256").update(buf).digest("hex");
+  return { sha256, size: buf.length };
+}
+
+function loadIconDataUri() {
+  const candidates = [
+    path.join(ROOT, "assets", "icon-512.png"),
+    path.join(ROOT, "assets", "icon.png"),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) {
+      return `data:image/png;base64,${fs.readFileSync(p).toString("base64")}`;
+    }
+  }
+  const svgPath = path.join(ROOT, "hana-app", "assets", "icon.svg");
+  if (fs.existsSync(svgPath)) {
+    return `data:image/svg+xml;base64,${fs.readFileSync(svgPath).toString("base64")}`;
+  }
+  return "";
+}
+
+function main() {
+  const pkg = readJson(path.join(ROOT, "package.json"));
+  const version = pkg.version;
+  if (!version) {
+    throw new Error("package.json is missing version");
+  }
+
+  assertExists("dist/app.html");
+  assertExists("dist/server.cjs");
+  assertExists("hana-app/ui/panel.html");
+
+  const releaseDir = path.join(ROOT, "release");
+  fs.mkdirSync(releaseDir, { recursive: true });
+
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "yihui-atlas-pack-"));
+  try {
+    // 1. Antigravity plugin zip
+    const agStage = path.join(tmpRoot, "antigravity");
+    const agTop = path.join(agStage, "yihui-atlas");
+    for (const rel of [
+      "plugin.json",
+      "mcp_config.json",
+      "dist/app.html",
+      "dist/server.cjs",
+      "data/terms.json",
+      "README.md",
+    ]) {
+      const src = path.join(ROOT, rel);
+      if (fs.existsSync(src)) {
+        copyFileTo(src, path.join(agTop, rel));
+      }
+    }
+    const agZip = path.join(releaseDir, `yihui-atlas-antigravity-v${version}.zip`);
+    createZip(agStage, agZip);
+
+    // 2. Hana App v2 zip + entry.json
+    const hanaStage = path.join(tmpRoot, "hana-app");
+    const hanaRoot = path.join(ROOT, "hana-app");
+    for (const file of ["index.js", "manifest.json", "README.md"]) {
+      const src = path.join(hanaRoot, file);
+      if (fs.existsSync(src)) {
+        copyFileTo(src, path.join(hanaStage, file));
+      }
+    }
+    for (const dir of ["assets", "data", "sdk", "ui"]) {
+      copyDirTo(path.join(hanaRoot, dir), path.join(hanaStage, dir));
+    }
+    const hanaZipName = `app-yihui-atlas-${version}.zip`;
+    const hanaZip = path.join(releaseDir, hanaZipName);
+    createZip(hanaStage, hanaZip);
+    const { sha256, size } = sha256AndSize(hanaZip);
+
+    const hanaManifest = readJson(path.join(hanaRoot, "manifest.json"));
+    const entryJson = {
+      kind: "app",
+      id: hanaManifest.id || "yihui-atlas",
+      name: hanaManifest.name || "意会图鉴",
+      publisher: "X-J-S-C",
+      description: hanaManifest.description || "",
+      version,
+      permissions: (hanaManifest.capabilities || []).map((capability) => ({ capability })),
+      compatibility: {
+        minAppVersion: hanaManifest.minAppVersion || "1.0.11",
+      },
+      icon: loadIconDataUri(),
+      archive: {
+        url: `{{BASE_URL}}/${hanaZipName}`,
+        sha256,
+        size,
+        format: "zip",
+      },
+    };
+    const hanaEntryPath = path.join(releaseDir, `app-yihui-atlas-${version}.entry.json`);
+    fs.writeFileSync(hanaEntryPath, `${JSON.stringify(entryJson, null, 2)}\n`, "utf8");
+
+    // 3. Claude Desktop .mcpb (MCP Bundle)
+    const mcpbStage = path.join(tmpRoot, "claude-desktop");
+    for (const rel of ["dist/server.cjs", "dist/app.html", "data/terms.json", "README.md"]) {
+      copyFileTo(path.join(ROOT, rel), path.join(mcpbStage, rel));
+    }
+    const iconSrc = path.join(ROOT, "assets", "icon-512.png");
+    const hasIcon = fs.existsSync(iconSrc);
+    if (hasIcon) {
+      copyFileTo(iconSrc, path.join(mcpbStage, "icon.png"));
+    }
+
+    const mcpbManifest = {
+      manifest_version: "0.3",
+      name: "yihui-atlas",
+      display_name: "意会图鉴 · Yihui Atlas",
+      version,
+      description:
+        "160 个跨领域视觉、动效、镜头、光线、构图、排版、声音、建筑空间、代码、产品与 AI 协作专业术语图鉴（纯离线、零外网）。",
+      author: {
+        name: "X-J-S-C",
+        url: "https://github.com/X-J-S-C/yihui-atlas",
+      },
+      repository: {
+        type: "git",
+        url: "https://github.com/X-J-S-C/yihui-atlas",
+      },
+      ...(hasIcon ? { icon: "icon.png" } : {}),
+      server: {
+        type: "node",
+        entry_point: "dist/server.cjs",
+        mcp_config: {
+          command: "node",
+          args: ["${__dirname}/dist/server.cjs", "--data_dir=${__dirname}/data"],
+        },
+      },
+      tools: [
+        {
+          name: "open_yihui_atlas",
+          description: "打开意会图鉴交互式 MCP App 视图（60fps 实时演示与术语检索）",
+        },
+        {
+          name: "match_yihui_terms",
+          description: "按大白话或关键词检索本地 160 个专业术语，返回大白话、专业定义与参考表达",
+        },
+      ],
+    };
+    fs.writeFileSync(
+      path.join(mcpbStage, "manifest.json"),
+      `${JSON.stringify(mcpbManifest, null, 2)}\n`,
+      "utf8"
+    );
+    const mcpbPath = path.join(releaseDir, `yihui-atlas-claude-desktop-v${version}.mcpb`);
+    createZip(mcpbStage, mcpbPath);
+
+    console.log("Packed release artifacts:");
+    console.log(`- ${path.relative(ROOT, agZip)}`);
+    console.log(`- ${path.relative(ROOT, hanaZip)}`);
+    console.log(`- ${path.relative(ROOT, hanaEntryPath)}`);
+    console.log(`- ${path.relative(ROOT, mcpbPath)}`);
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+}
+
+main();
