@@ -112,7 +112,7 @@ async function buildPayload(sdk) {
 }
 
 export default defineApp(async (sdk) => {
-  await sdk.logger.info("yihui-atlas v3.2.0 App loaded");
+  await sdk.logger.info("yihui-atlas v3.1.1 App loaded");
 
   // 1. Model-callable lightweight term matcher
   await sdk.tools.register({

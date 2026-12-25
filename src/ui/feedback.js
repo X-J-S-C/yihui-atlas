@@ -1,5 +1,5 @@
 export const REPO_URL = 'https://github.com/X-J-S-C/yihui-atlas';
-export const APP_VERSION = '3.2.0';
+export const APP_VERSION = '3.1.1';
 const MAX_URL_LENGTH = 6000;
 
 function trimField(v, max = 1200) {

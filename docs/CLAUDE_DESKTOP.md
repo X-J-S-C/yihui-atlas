@@ -5,7 +5,7 @@
 - **`open_yihui_atlas`**：打开交互式图鉴界面（`ui://yihui-atlas/app.html`，`text/html;profile=mcp-app`）
 - **`match_yihui_terms`**：按大白话或关键词检索本地 160 个术语，返回大白话、专业定义与参考表达
 
-> 当前 Claude Desktop 已原生支持 MCP Apps 内嵌视图渲染；`v3.2.0` 已针对 Claude 桌面端完成原生视觉与交互适配，可直接在对话内展开 60fps 实时演示画布与术语卡片。
+> 当前 Claude Desktop 已原生支持 MCP Apps 内嵌视图渲染；`v3.1.1` 已针对 Claude 桌面端完成原生视觉与交互适配，可直接在对话内展开 60fps 实时演示画布与术语卡片。
 
 ---
 
@@ -13,10 +13,10 @@
 
 ### 方式一：`.mcpb` 一键安装（推荐）
 
-直接使用发行包 `release/yihui-atlas-claude-desktop-v3.2.0.mcpb`（可通过 `npm run pack` 生成）：
+直接使用发行包 `release/yihui-atlas-claude-desktop-v3.1.1.mcpb`（可通过 `npm run pack` 生成）：
 
 1. 打开 Claude Desktop，进入 **Settings → Extensions**（或直接双击 `.mcpb` 文件）。
-2. 选择 `release/yihui-atlas-claude-desktop-v3.2.0.mcpb` 完成一键安装并启用。
+2. 选择 `release/yihui-atlas-claude-desktop-v3.1.1.mcpb` 完成一键安装并启用。
 3. 无需手动编辑配置文件，开箱即用。
 
 ### 方式二：手动挂载 `claude_desktop_config.json`

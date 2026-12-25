@@ -130,7 +130,7 @@ function buildPayload(initialFilter = {}) {
 
 const server = new McpServer({
   name: 'yihui-atlas',
-  version: '3.2.0',
+  version: '3.1.1',
 });
 
 // UI Resource

@@ -24,7 +24,7 @@ function applyMcpHostContext(ctx) {
   applyAtlasHostTheme(ctx);
 }
 
-const app = new App({ name: '意会图鉴', version: '3.2.0' }, {});
+const app = new App({ name: '意会图鉴', version: '3.1.1' }, {});
 let connected = false;
 let detectedHost = 'Antigravity / Claude Desktop';
 
