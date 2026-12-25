@@ -38,9 +38,18 @@ function createZip(stageDir, outZipPath) {
     fs.unlinkSync(outZipPath);
   }
   if (process.platform === "win32") {
-    execFileSync("tar.exe", ["-a", "-cf", outZipPath, "-C", stageDir, "."], {
-      stdio: "inherit",
-    });
+    const tmpZip = path.join(
+      os.tmpdir(),
+      `yihui-pack-${Date.now()}-${Math.random().toString(36).slice(2)}.zip`
+    );
+    try {
+      execFileSync("tar.exe", ["-a", "-cf", tmpZip, "-C", stageDir, "."], {
+        stdio: "inherit",
+      });
+      fs.copyFileSync(tmpZip, outZipPath);
+    } finally {
+      if (fs.existsSync(tmpZip)) fs.unlinkSync(tmpZip);
+    }
   } else {
     execFileSync("zip", ["-r", "-q", outZipPath, "."], {
       cwd: stageDir,
