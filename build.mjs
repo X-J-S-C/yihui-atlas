@@ -64,6 +64,11 @@ if (fs.existsSync(hanaAppDir)) {
   const oldExt = path.join(hanaDataDir, 'extended_terms.json');
   if (fs.existsSync(oldExt)) fs.unlinkSync(oldExt);
 
+  const hanaRootIcon = path.join(hanaAppDir, 'assets', 'icon.svg');
+  if (fs.existsSync(hanaRootIcon)) {
+    fs.copyFileSync(hanaRootIcon, path.join(hanaAssetsDir, 'icon.svg'));
+  }
+
   if (fs.existsSync(refsDir)) {
     const validRefs = new Set(fs.readdirSync(refsDir).filter((f) => f.endsWith('.webp')));
     for (const oldFile of fs.readdirSync(hanaRefsDir)) {

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { crc32, deflateRawSync } from "node:zlib";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -32,30 +32,91 @@ function copyDirTo(srcAbs, destAbs) {
   fs.cpSync(srcAbs, destAbs, { recursive: true });
 }
 
+function collectFiles(dir, baseDir = dir, out = []) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      collectFiles(fullPath, baseDir, out);
+    } else if (entry.isFile()) {
+      const relPosix = path.relative(baseDir, fullPath).split(path.sep).join("/");
+      out.push({ fullPath, relPosix });
+    }
+  }
+  return out;
+}
+
 function createZip(stageDir, outZipPath) {
   fs.mkdirSync(path.dirname(outZipPath), { recursive: true });
   if (fs.existsSync(outZipPath)) {
     fs.unlinkSync(outZipPath);
   }
-  if (process.platform === "win32") {
-    const tmpZip = path.join(
-      os.tmpdir(),
-      `yihui-pack-${Date.now()}-${Math.random().toString(36).slice(2)}.zip`
-    );
-    try {
-      execFileSync("tar.exe", ["-a", "-cf", tmpZip, "-C", stageDir, "."], {
-        stdio: "inherit",
-      });
-      fs.copyFileSync(tmpZip, outZipPath);
-    } finally {
-      if (fs.existsSync(tmpZip)) fs.unlinkSync(tmpZip);
-    }
-  } else {
-    execFileSync("zip", ["-r", "-q", outZipPath, "."], {
-      cwd: stageDir,
-      stdio: "inherit",
-    });
+  const files = collectFiles(stageDir);
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const { fullPath, relPosix } of files) {
+    const nameBuf = Buffer.from(relPosix, "utf8");
+    const raw = fs.readFileSync(fullPath);
+    const compressed = deflateRawSync(raw);
+    const useDeflate = compressed.length < raw.length;
+    const payload = useDeflate ? compressed : raw;
+    const method = useDeflate ? 8 : 0;
+    const crc = crc32(raw) >>> 0;
+
+    // Local file header (30 bytes + filename)
+    const lfh = Buffer.alloc(30);
+    lfh.writeUInt32LE(0x04034b50, 0);
+    lfh.writeUInt16LE(20, 4); // version needed: 2.0
+    lfh.writeUInt16LE(0x0800, 6); // UTF-8 filename flag
+    lfh.writeUInt16LE(method, 8);
+    lfh.writeUInt16LE(0, 10); // mod time
+    lfh.writeUInt16LE(0x5421, 12); // mod date
+    lfh.writeUInt32LE(crc, 14);
+    lfh.writeUInt32LE(payload.length, 18);
+    lfh.writeUInt32LE(raw.length, 22);
+    lfh.writeUInt16LE(nameBuf.length, 26);
+    lfh.writeUInt16LE(0, 28); // extra len
+
+    localParts.push(lfh, nameBuf, payload);
+
+    // Central directory header (46 bytes + filename)
+    const cdh = Buffer.alloc(46);
+    cdh.writeUInt32LE(0x02014b50, 0);
+    cdh.writeUInt16LE(20, 4); // version made by
+    cdh.writeUInt16LE(20, 6); // version needed
+    cdh.writeUInt16LE(0x0800, 8); // UTF-8 filename flag
+    cdh.writeUInt16LE(method, 10);
+    cdh.writeUInt16LE(0, 12);
+    cdh.writeUInt16LE(0x5421, 14);
+    cdh.writeUInt32LE(crc, 16);
+    cdh.writeUInt32LE(payload.length, 20);
+    cdh.writeUInt32LE(raw.length, 24);
+    cdh.writeUInt16LE(nameBuf.length, 28);
+    cdh.writeUInt16LE(0, 30); // extra len
+    cdh.writeUInt16LE(0, 32); // comment len
+    cdh.writeUInt16LE(0, 34); // disk start
+    cdh.writeUInt16LE(0, 36); // internal attrs
+    cdh.writeUInt32LE(0, 38); // external attrs
+    cdh.writeUInt32LE(offset, 42); // local header offset
+
+    centralParts.push(cdh, nameBuf);
+    offset += lfh.length + nameBuf.length + payload.length;
   }
+
+  const centralBuf = Buffer.concat(centralParts);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(0, 4);
+  eocd.writeUInt16LE(0, 6);
+  eocd.writeUInt16LE(files.length, 8);
+  eocd.writeUInt16LE(files.length, 10);
+  eocd.writeUInt32LE(centralBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+  eocd.writeUInt16LE(0, 20);
+
+  fs.writeFileSync(outZipPath, Buffer.concat([...localParts, centralBuf, eocd]));
 }
 
 function sha256AndSize(filePath) {
@@ -103,6 +164,7 @@ function main() {
     for (const rel of [
       "plugin.json",
       "mcp_config.json",
+      "assets/logo.svg",
       "dist/app.html",
       "dist/server.cjs",
       "data/terms.json",

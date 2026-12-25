@@ -478,6 +478,8 @@ export function createAtlasApp(adapter) {
       try {
         ta.select();
         ok = document.execCommand('copy') === true;
+      } catch {
+        ok = false;
       } finally {
         ta.remove();
       }
