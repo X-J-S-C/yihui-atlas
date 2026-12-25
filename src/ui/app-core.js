@@ -467,16 +467,26 @@ export function createAtlasApp(adapter) {
     try {
       await adapter.copyText(text);
       showToast(label);
+      return true;
     } catch {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      showToast(label);
+      let ok = false;
+      try {
+        ta.select();
+        ok = document.execCommand('copy') === true;
+      } finally {
+        ta.remove();
+      }
+      if (ok) {
+        showToast(label);
+        return true;
+      }
+      showToast('当前窗口限制自动复制，请手动选择复制');
+      return false;
     }
   }
 

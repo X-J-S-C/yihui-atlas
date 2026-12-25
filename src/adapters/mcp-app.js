@@ -24,7 +24,7 @@ function applyMcpHostContext(ctx) {
   applyAtlasHostTheme(ctx);
 }
 
-const app = new App({ name: '意会图鉴', version: '3.1.0' }, {});
+const app = new App({ name: '意会图鉴', version: '3.2.0' }, {});
 let connected = false;
 let detectedHost = 'Antigravity / Claude Desktop';
 
@@ -117,11 +117,16 @@ const atlas = createAtlasApp({
     return !!win;
   },
   async attachContext(items) {
+    const uiMeta = (t) => ({
+      label: `术语: ${t.zh}`,
+      description: t.plain,
+      ...(items.length >= 2 ? { group: { label: `意会图鉴 (${items.length} 词)` } } : {}),
+    });
     await app.updateModelContext({
       content: items.map((t) => ({
         type: 'text',
         text: `[意会] ${t.zh} (${t.en}): ${t.plain}${t.definition ? ` | 定义: ${t.definition}` : ''}${t.prompt ? ` | 参考: ${t.prompt}` : ''}`,
-        _meta: { 'com.google.antigravity/ui': { label: `术语: ${t.zh}` } },
+        _meta: { 'com.google.antigravity/ui': uiMeta(t) },
       })),
     });
   },

@@ -130,7 +130,7 @@ function buildPayload(initialFilter = {}) {
 
 const server = new McpServer({
   name: 'yihui-atlas',
-  version: '3.1.0',
+  version: '3.2.0',
 });
 
 // UI Resource
@@ -174,13 +174,14 @@ server.registerTool(
       slug: z.string().optional().describe('Optional term slug to open directly in detail drawer'),
     },
     _meta: {
+      // 仅作旧宿主向后兼容保留（避免破坏老版本宿主）
       'ui/resourceUri': APP_URI,
       ui: {
         resourceUri: APP_URI,
       },
       'com.google.antigravity/ui': {
         entrypoints: [
-          { type: 'aux_pane', title: '意会图鉴' },
+          { type: 'aux_pane', title: '意会图鉴', hideFloatingComposer: true },
           { type: 'global', title: '意会图鉴' },
         ],
       },
