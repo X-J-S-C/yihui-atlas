@@ -18,7 +18,7 @@ import {
   springEval,
   roundRect,
   drawBadge,
-  drawImageFit,
+
 } from './engine.js';
 
 const PAPER_BG = '#f4efe6';
@@ -80,56 +80,7 @@ function drawClerestoryLight(ctx, w, h, t, state) {
   const elevRad = (elevDeg * Math.PI) / 180;
 
   ctx.save();
-  if (state && state.img && state.img.naturalWidth > 0) {
-    // Real clerestory gallery photograph with soft breathing zenith glow
-    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover' });
-
-    const breathe = 0.14 + 0.08 * Math.sin(t * 0.9);
-    const zen = ctx.createRadialGradient(
-      w * lerp(0.28, 0.52, phase),
-      h * 0.08,
-      1,
-      w * lerp(0.36, 0.56, phase),
-      h * 0.24,
-      Math.max(1, Math.hypot(w, h) * 0.65)
-    );
-    zen.addColorStop(0, `rgba(255, 232, 186, ${breathe + 0.12})`);
-    zen.addColorStop(0.45, `rgba(255, 224, 168, ${breathe * 0.55})`);
-    zen.addColorStop(1, 'rgba(20, 18, 16, 0)');
-    ctx.fillStyle = zen;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle edge darkening for editorial contrast
-    const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.max(1, Math.min(w, h) * 0.32), w * 0.5, h * 0.5, Math.max(1, Math.hypot(w, h) * 0.62));
-    vig.addColorStop(0, 'rgba(18, 16, 14, 0)');
-    vig.addColorStop(1, 'rgba(18, 16, 14, 0.28)');
-    ctx.fillStyle = vig;
-    ctx.fillRect(0, 0, w, h);
-
-    // Restrained architectural photography framing ticks
-    const tickPad = compact ? 10 : 18;
-    const tickLen = compact ? 8 : 14;
-    ctx.strokeStyle = 'rgba(252, 248, 240, 0.52)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    // TL
-    ctx.moveTo(tickPad, tickPad + tickLen); ctx.lineTo(tickPad, tickPad); ctx.lineTo(tickPad + tickLen, tickPad);
-    // TR
-    ctx.moveTo(w - tickPad - tickLen, tickPad); ctx.lineTo(w - tickPad, tickPad); ctx.lineTo(w - tickPad, tickPad + tickLen);
-    // BL
-    ctx.moveTo(tickPad, h - tickPad - tickLen); ctx.lineTo(tickPad, h - tickPad); ctx.lineTo(tickPad + tickLen, h - tickPad);
-    // BR
-    ctx.moveTo(w - tickPad - tickLen, h - tickPad); ctx.lineTo(w - tickPad, h - tickPad); ctx.lineTo(w - tickPad, h - tickPad - tickLen);
-    ctx.stroke();
-
-    if (!compact) {
-      drawBadge(ctx, `CLERESTORY · ALT ${Math.round(elevDeg)}°`, w, h, true);
-    }
-    ctx.restore();
-    return;
-  }
-
-  // Fallback: refined fair-faced concrete gallery section study (no black boxes, no stick figure)
+  // Concrete gallery section: the sun angle controls the light entering the high windows.
   const baseBg = ctx.createLinearGradient(0, 0, 0, h);
   baseBg.addColorStop(0, '#dad5cc');
   baseBg.addColorStop(0.55, '#e8e3da');
@@ -287,110 +238,13 @@ function drawClerestoryLight(ctx, w, h, t, state) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Cantilever — 悬挑结构 (Fallingwater Photo + Live Structural Tension / Moment Overlay)
+// 2. Cantilever — anchor, load and bending moment
 // ---------------------------------------------------------------------------
 function drawCantilever(ctx, w, h, t, state) {
   const compact = isCompact(state, w);
   const loadPhase = getPointerX(state, 0.5 + 0.5 * Math.sin(t * 0.95));
   const deflect = lerp(0, compact ? 2.8 : 5.0, loadPhase);
 
-  if (state && state.img && (state.img.naturalWidth || state.img.width)) {
-    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover' });
-    // Refined moody architectural blueprint glaze so structural diagram lines stay razor-sharp
-    const glaze = ctx.createLinearGradient(0, 0, w, h);
-    glaze.addColorStop(0, 'rgba(16, 18, 20, 0.54)');
-    glaze.addColorStop(0.55, 'rgba(16, 18, 20, 0.34)');
-    glaze.addColorStop(1, 'rgba(14, 15, 17, 0.62)');
-    ctx.fillStyle = glaze;
-    ctx.fillRect(0, 0, w, h);
-
-    // Structural schematic aligned with Fallingwater's iconic left-to-right overhanging terrace
-    const anchorX = w * 0.72;
-    const slabY = h * 0.52;
-    const tipX = w * 0.14;
-    const voidY = h * 0.74;
-
-    ctx.save();
-    // Anchor stone core highlight bracket on right
-    ctx.strokeStyle = 'rgba(244, 239, 230, 0.55)';
-    ctx.lineWidth = 1.4;
-    ctx.setLineDash([4, 3]);
-    ctx.strokeRect(anchorX, h * 0.24, w * 0.20, h * 0.56);
-    ctx.setLineDash([]);
-
-    // Upper-fiber vermilion tension vector along cantilevered slab (flexes slightly with load)
-    ctx.strokeStyle = VERMILION_DARK;
-    ctx.lineWidth = compact ? 2.2 : 3.0;
-    ctx.beginPath();
-    ctx.moveTo(anchorX + w * 0.08, slabY);
-    ctx.quadraticCurveTo(lerp(anchorX, tipX, 0.55), slabY + deflect * 0.25, tipX, slabY + deflect);
-    ctx.stroke();
-
-    // Glowing bending moment diagram M(x) above the terrace
-    const mPeak = (compact ? 22 : 34) * lerp(0.75, 1.0, loadPhase);
-    ctx.fillStyle = 'rgba(216, 90, 71, 0.22)';
-    ctx.beginPath();
-    ctx.moveTo(anchorX, slabY - 6);
-    ctx.lineTo(anchorX, slabY - 6 - mPeak);
-    ctx.quadraticCurveTo(lerp(anchorX, tipX, 0.45), slabY - 6 - mPeak * 0.28, tipX, slabY - 6);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#fca5a5';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-
-    // Downward live tip load arrow
-    const loadTop = slabY - (compact ? 26 : 38);
-    const loadBot = slabY + deflect - 4;
-    ctx.strokeStyle = '#fde68a';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(tipX + 10, loadTop);
-    ctx.lineTo(tipX + 10, loadBot);
-    ctx.stroke();
-    ctx.fillStyle = '#fde68a';
-    ctx.beginPath();
-    ctx.moveTo(tipX + 10, loadBot + 2);
-    ctx.lineTo(tipX + 6, loadBot - 6);
-    ctx.lineTo(tipX + 14, loadBot - 6);
-    ctx.closePath();
-    ctx.fill();
-
-    // Unsupported void span dimension line beneath terrace
-    ctx.strokeStyle = 'rgba(244, 239, 230, 0.78)';
-    ctx.lineWidth = 1.1;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath();
-    ctx.moveTo(tipX, voidY);
-    ctx.lineTo(anchorX - 6, voidY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.moveTo(tipX, voidY - 5); ctx.lineTo(tipX, voidY + 5);
-    ctx.moveTo(anchorX - 6, voidY - 5); ctx.lineTo(anchorX - 6, voidY + 5);
-    ctx.stroke();
-
-    if (!compact) {
-      ctx.font = MONO_SM;
-      ctx.fillStyle = '#fca5a5';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText('TENSION M(x)', anchorX - 6, slabY - 10 - mPeak);
-
-      ctx.fillStyle = '#fde68a';
-      ctx.textAlign = 'left';
-      ctx.fillText('LOAD', tipX + 18, loadTop + 8);
-
-      ctx.fillStyle = '#f8f4ec';
-      ctx.textAlign = 'center';
-      ctx.fillText('UNSUPPORTED SPAN · NO COLUMN', (tipX + anchorX) * 0.5, voidY - 6);
-      ctx.fillText('ANCHOR', anchorX + w * 0.1, h * 0.22);
-
-      drawBadge(ctx, 'CANTILEVER · FALLINGWATER SPAN', w, h, true);
-    }
-    ctx.restore();
-    return;
-  }
 
   fillPaper(ctx, w, h);
 
@@ -400,8 +254,7 @@ function drawCantilever(ctx, w, h, t, state) {
   const anchorTop = compact ? h * 0.24 : h * 0.22;
   const anchorH = Math.max(30, groundY - anchorTop);
 
-  // Dynamic gentle cantilever breathing or subtle pointer load (fallback path)
-  const deflectFb = deflect;
+
   const slabY = anchorTop + anchorH * 0.26;
   const slabT = compact ? 11 : 15;
   const spanLen = compact ? w * 0.48 : Math.min(w * 0.54, 320);

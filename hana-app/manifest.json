@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "yihui-atlas",
   "name": "意会图鉴",
-  "version": "3.1.1",
-  "description": "160 个精选视觉、动效、镜头、光线、构图、排版、声音、建筑空间、代码、产品与 AI 协作专业术语图鉴（159 张高清参考图 + 全库 160 个 60fps 交互式实时演示），纯离线零外网、按需零常驻占用。",
+  "version": "3.1.11",
+  "description": "跨领域专业术语图鉴，提供参考图、交互式演示与大白话检索，支持离线使用、按需加载。",
   "entry": "index.js",
   "icon": "assets/icon.svg",
   "minAppVersion": "1.0.11",
@@ -12,7 +12,7 @@
     "tools": [
       {
         "name": "match_yihui_terms",
-        "description": "Search the local Yihui Atlas (160 curated terms across motion, camera, lighting, composition, typography, code, product, ai, audio, and architecture) by plain-language description or keyword, returning precise terminology and prompt templates.",
+        "description": "Search the local Yihui Atlas by plain-language description or keyword, returning precise terminology and prompt templates.",
         "sessionPermission": {
           "readOnly": true
         },
@@ -25,7 +25,7 @@
             },
             "category": {
               "type": "string",
-              "description": "Optional category: motion, camera, lighting, composition, typography, code, product, ai, audio, architecture, custom"
+              "description": "Optional category: motion, camera, lighting, composition, color, material, artcraft, animation, narrative, typography, audio, architecture, industrial, product, code, ai, custom"
             },
             "limit": {
               "type": "integer",
@@ -51,7 +51,7 @@
       {
         "id": "panel",
         "title": "意会图鉴",
-        "description": "160 个跨领域视觉/动效/镜头/光线/声音/建筑/代码与 AI 专业词，全库配备 60fps 交互式实时演示、大白话检索、多选直发改写与私有词沉淀。",
+        "description": "用大白话检索专业术语，查看交互式演示，多选词条发送改写，或保存到私有词库。",
         "route": "/panel.html",
         "realization": "page",
         "siteNavEntry": true,

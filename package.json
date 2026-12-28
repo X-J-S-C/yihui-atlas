@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "build:hana": "node build.mjs --hana-only",
     "pack": "node tools/pack_release.mjs"
   },
   "dependencies": {

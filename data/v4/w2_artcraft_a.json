@@ -1,0 +1,1883 @@
+[
+  {
+    "slug": "cavalier-scattered-perspective",
+    "zh": "散点透视游观",
+    "en": "Scattered / Shifting Perspective",
+    "category": "artcraft",
+    "aliases": [
+      "移动视点长卷",
+      "国画散点透视",
+      "步步移景画法",
+      "多视点全景构图",
+      "横卷游观视角"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "空间构图",
+      "国画山水"
+    ],
+    "plain": "不像相机那样把人钉死在原地看一个灭点，而是边走边看，把一路上最美的近景、中景、远山平铺在同一张长卷里。",
+    "when": "创作横幅长卷、游戏横版大地图、建筑群全景导览，或想让画中多个主体各自完整呈现而不被近大远小挤压变形时。",
+    "scene": "展开《千里江山图》或《清明上河图》，视线从近岸茅屋滑过中景飞瀑再推到远山主峰，每一段都像独立的取景框却又浑然一体。",
+    "definition": "中国传统山水与手卷绘画特有的空间组织法，依托郭熙“高远、深远、平远”三远法，不将视点固定于单一几何灭点，而是随观者视线水平或纵向游走连续切换观察站位，实现超越瞬时视野的叙事性全景表达。",
+    "prompt": "中国传统山水长卷，散点透视游观构图，横幅展开从近岸茅屋松林过渡到中景峡谷飞瀑与远山主峰，各景物平行铺陈不收束于单一灭点，绢本设色，云岚隔断层次分明，宋画清雅气韵",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cavalier-scattered-perspective.js",
+      "caption": "左右移动指针展开山水长卷，体会近岸茅屋、中景飞瀑与远山主峰各自成立的多视点游观感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cavalier-scattered-perspective",
+      "fit": "cover",
+      "alt": "绫边装裱的横向水墨山水手卷，视点平滑移过近岸茅屋、中景悬瀑与远山高亭三个独立景站。",
+      "look": "看画面三段景物并不向同一个中心灭点收敛，而是各自平正舒展，像边走边看的长卷游记。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "ji-bai-dang-hei",
+      "blue-green-shanshui",
+      "isometric",
+      "parallax"
+    ],
+    "sources": [
+      {
+        "title": "郭熙 · 《林泉高致》三远法（高远、深远、平远）",
+        "url": "https://zh.wikisource.org/wiki/%E6%9E%97%E6%B3%89%E9%AB%98%E8%87%B4"
+      },
+      {
+        "title": "The Met · Chinese Handscrolls & Shifting Perspective",
+        "url": "https://www.metmuseum.org/toah/hd/clpg/hd_clpg.htm"
+      }
+    ]
+  },
+  {
+    "slug": "ji-bai-dang-hei",
+    "zh": "计白当黑虚实相生",
+    "en": "Ji Bai Dang Hei (White as Form)",
+    "category": "artcraft",
+    "aliases": [
+      "留白当画看",
+      "无画处皆成妙境",
+      "以少胜多留白",
+      "黑白虚实互生",
+      "马一角式极简留白"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "留白美学",
+      "水墨意境"
+    ],
+    "plain": "画纸上没落墨的空白根本不是“没画完”，只要边角点出几笔松枝或小船，整片白纸瞬间就变成了烟波浩渺的江水或云海。",
+    "when": "画面信息过满显得喘不过气，需要用极简核心元素激活大面积负空间，营造空灵、诗意与强烈视觉聚焦时。",
+    "scene": "南宋马远《寒江独钓图》里只画一叶小舟和几道极淡的水波，剩下九成素绢全留白，却比画满波涛更觉大江苍茫。",
+    "definition": "源自清代邓石如篆刻论与传统书画美学，指将画面未着墨的空白（虚/白）与着墨的形体（实/黑）置于同等重要的造型地位，借由极克制的实笔暗示，激发观者心理完形，使空白化为烟水、云天或气韵空间。",
+    "prompt": "宋画极简水墨意境，计白当黑虚实相生构图，85% 暖白素宣留白化作浩渺江面，仅左上角斜出苍劲墨松一枝、右下角一叶孤舟垂钓配数道极淡同心水纹，禅意空灵，克制高级",
+    "demo": {
+      "type": "animation",
+      "src": "demos/ji-bai-dang-hei.js",
+      "caption": "点击画布一键翻转黑白极性，感受稀疏松枝与孤舟如何把 86% 空白点化成无边烟波。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/ji-bai-dang-hei",
+      "fit": "cover",
+      "alt": "素宣左上角探出一枝浓墨松枝，右下大片留白中浮着一叶孤舟与淡墨水波，并附朱印一枚。",
+      "look": "把视线移向占满画面的空白处，体会那几道细小涟漪是如何瞬间把纸面“变”成江水的。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "negative-space",
+      "breathing-room-margin",
+      "seal-carving-zhuangke",
+      "ink-five-tones"
+    ],
+    "sources": [
+      {
+        "title": "笪重光 · 《画筌》“虚实相生，无画处皆成妙境”",
+        "url": "https://zh.wikisource.org/wiki/%E7%95%AB%E7%AD%8C"
+      },
+      {
+        "title": "Tokyo National Museum · Ma Yuan, Angler on a Wintry Lake",
+        "url": "https://emuseum.nich.go.jp/"
+      }
+    ]
+  },
+  {
+    "slug": "flying-white-feibai",
+    "zh": "枯笔飞白牵丝",
+    "en": "Feibai / Flying-White Dry Brush",
+    "category": "artcraft",
+    "aliases": [
+      "毛笔干扫露白",
+      "书法飞白笔触",
+      "枯笔拉丝效果",
+      "疾笔擦出白丝",
+      "苍劲干墨纹理"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "书法笔势",
+      "枯笔质感"
+    ],
+    "plain": "毛笔沾墨不多又甩得飞快，笔毛散开擦过粗糙纸面，墨道里撕开一缕缕细碎的白色纸纹，看着特别有速度感和苍劲劲道。",
+    "when": "需要表现武侠标题、疾风波涛、书法动势、粗糙树皮山石，或想打破光滑矢量线条给画面注入手作爆发力时。",
+    "scene": "武侠片片名一笔狂草横扫屏幕，起笔饱满浑厚，中后段速度骤提、墨色裂成十数道飞白牵丝，力透纸背。",
+    "definition": "书画运笔技法，当笔锋含墨量偏少且行笔迅疾、笔毫微散时，墨液仅附着于宣纸凸起纤维表层，而在笔道内部留出丝缕状不连续纸白，既显行笔速度与节奏张力，又具苍茫松透的金石韵味。",
+    "prompt": "中国狂草书法枯笔飞白笔触，生宣纸面上一道疾速横扫的浓墨大笔势，中后段笔毫散开撕裂出苍劲细密的白色牵丝飞白肌理，速度感与张力极强，高对比极简东方视觉",
+    "demo": {
+      "type": "animation",
+      "src": "demos/flying-white-feibai.js",
+      "caption": "在画布上快速划动或左右移动控制运笔速度，观察蓄墨将尽时笔毫裂开的飞白牵丝。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/flying-white-feibai",
+      "fit": "cover",
+      "alt": "暖白宣纸上凌厉挥洒的狂草墨笔轨迹，笔画中段因高速运笔自然裂开丝丝缕缕的留白纹理。",
+      "look": "盯住墨道转弯加速处分裂开的细白丝纹，体会运笔越快、蓄墨越干时笔触的疾风劲道。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "ink-five-tones",
+      "baimiao-line-modulation",
+      "xuan-paper-bleed",
+      "scumbling-broken-veil"
+    ],
+    "sources": [
+      {
+        "title": "张彦远 · 《法书要录》论蔡邕飞白书",
+        "url": "https://zh.wikisource.org/wiki/%E6%B3%95%E6%9B%B8%E8%A6%81%E9%8C%84"
+      },
+      {
+        "title": "The Met · Chinese Calligraphy Brushwork & Dry-Ink Techniques",
+        "url": "https://www.metmuseum.org/toah/hd/chcl/hd_chcl.htm"
+      }
+    ]
+  },
+  {
+    "slug": "ink-five-tones",
+    "zh": "墨分五色焦浓重淡清",
+    "en": "Five Tones of Ink (Sumi Gradation)",
+    "category": "artcraft",
+    "aliases": [
+      "墨色五阶变化",
+      "焦浓重淡清水墨",
+      "单墨出层次",
+      "水墨明度阶梯",
+      "浓淡干湿墨韵"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "水墨色阶",
+      "明度层次"
+    ],
+    "plain": "哪怕盘子里只有一块黑墨，靠兑水多少也能调出焦、浓、重、淡、清五个档次，从近处黑亮山石一路虚化到天边似有若无的远岚。",
+    "when": "做黑白单色插画、东方意境概念图、极简水墨海报，想不靠彩色只凭灰度与水晕拉开前后五层纵深空间时。",
+    "scene": "江南雨后群山层叠，近岸怪石是漆黑发亮的焦墨，中景松林用重墨和浓墨压实，最远两重山影只剩淡墨与清墨融进雾气。",
+    "definition": "唐代张彦远提出“运墨而五色具”的传统水墨色调观，以含水量与墨粒浓度将单一墨色划分为焦（最黑近干）、浓、重、淡、清（极浅透水）五重阶梯，使纯黑白画面生出堪比设色的空间纵深与光气变化。",
+    "prompt": "东方写意水墨群山，严格遵循墨分五色焦浓重淡清五层递增空间，前景焦墨危岩古松沉着厚重，中景浓墨重墨山脊起伏，远景淡墨清墨峰峦消融于云岚宣纸，层次通透清润",
+    "demo": {
+      "type": "animation",
+      "src": "demos/ink-five-tones.js",
+      "caption": "左右滑动调节兑水含水量，对照右侧五阶墨色条观察焦、浓、重、淡、清五重山岚的远近呼吸。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/ink-five-tones",
+      "fit": "cover",
+      "alt": "宣纸上由远及近叠起清、淡、重、浓、焦五重水墨山峰，右侧附对应五阶墨韵色标。",
+      "look": "顺着画面由下往上扫视五层山峦，看单一墨色仅靠含水量变化如何拉开千里纵深。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "broken-ink-pomo",
+      "monochromatic-depth",
+      "value-grouping",
+      "atmospheric-color-fade"
+    ],
+    "sources": [
+      {
+        "title": "张彦远 · 《历代名画记》“运墨而五色具”",
+        "url": "https://zh.wikisource.org/wiki/%E6%AD%B7%E4%BB%A3%E5%90%8D%E7%95%AB%E8%A8%98"
+      },
+      {
+        "title": "Smithsonian National Museum of Asian Art · Ink Painting Techniques",
+        "url": "https://asia.si.edu/explore-art-culture/collections/"
+      }
+    ]
+  },
+  {
+    "slug": "broken-ink-pomo",
+    "zh": "破墨水墨交融",
+    "en": "Pomo / Broken-Ink Wash",
+    "category": "artcraft",
+    "aliases": [
+      "浓破淡淡破浓",
+      "水破墨晕染",
+      "湿墨互撞冲融",
+      "水墨洇化肌理",
+      "泼墨破墨技法"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "水墨技法",
+      "湿润渗化"
+    ],
+    "plain": "趁第一遍墨水还没干透，马上滴进更浓的墨或者滴进清水，两种墨水在生宣纤维里互相顶撞渗化，生出画笔画不出来的淋漓云气。",
+    "when": "需要表现暴雨乌云、泼墨荷叶、氤氲山雾、自然有机水墨转场动画，想让边缘自然羽化而不是死板硬切时。",
+    "scene": "生宣上刚刷好一片湿润淡墨，笔尖点进一滴重墨（浓破淡），墨团像墨鱼吐雾般向外绽开羽毛状毛边；再滴一滴清水（水破墨），瞬间冲开一圈云洞。",
+    "definition": "中国写意水墨核心用墨法，指在前一层墨迹将干未干之际叠加不同浓淡的墨液或清水（含浓破淡、淡破浓、水破墨、墨破水等），利用生宣毛细渗吸与表面张力促使墨粒对流交融，产生浑厚华滋的自然肌理。",
+    "prompt": "生宣纸破墨水墨交融特写，未干淡墨水潭中滴入浓墨与清水发生浓破淡与水破墨冲撞，边缘自然羽化出毛细须纹与淋漓云气光环，水韵丰沛，高写实水墨微距质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/broken-ink-pomo.js",
+      "caption": "点击湿润淡墨面随时落滴，在“浓破淡”羽化扩散与“水破墨”冲开云环之间感受水墨交融。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/broken-ink-pomo",
+      "fit": "cover",
+      "alt": "宣纸湿润淡墨池中浓墨与清水先后滴落冲撞，四周绽放出羽化毛细须纹与清透云环。",
+      "look": "看新落墨滴与湿底交界处炸开的细腻毛刺，那是生宣纤维与水张力共同完成的“半天成”肌理。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "ink-five-tones",
+      "xuan-paper-bleed",
+      "wet-on-wet-bloom",
+      "rimpa-tarashikomi"
+    ],
+    "sources": [
+      {
+        "title": "王维（托名）· 《山水诀》论水墨破墨法",
+        "url": "https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B0%B4%E8%A8%A3"
+      },
+      {
+        "title": "故宫博物院 · 中国传统水墨用墨技法（破墨与积墨）",
+        "url": "https://www.dpm.org.cn/"
+      }
+    ]
+  },
+  {
+    "slug": "cunfa-rock-strokes",
+    "zh": "山水皴法山石骨力",
+    "en": "Cunfa (Textural Rock Brushstrokes)",
+    "category": "artcraft",
+    "aliases": [
+      "披麻皴斧劈皴米点皴",
+      "国画山石纹理笔法",
+      "山水画皴擦技法",
+      "画山头的笔触语法",
+      "山石地质纹理线条"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "山水笔法",
+      "肌理造型"
+    ],
+    "plain": "同样一座山轮廓，顺着山坡拉柔软长线（披麻皴）就像温润江南土山，拿侧锋像斧头一样斜劈（斧劈皴）就立刻变成险峻北方峭壁。",
+    "when": "设计东方风山川场景、风格化地形材质、国风动画背景，需要用极具辨识度的笔触语言一次性交代地貌地质与地域气质时。",
+    "scene": "同一座峰峦骨架先后换装：披麻皴绵密柔润如《富春山居图》，斧劈皴棱角森然如夏圭绝壁，米点皴横点攒簇宛若江南烟雨。",
+    "definition": "中国山水画表现山石脉络、阴阳向背与地质肌理的程式化笔法体系，以不同锋向、笔势与点线组合（如披麻皴、斧劈皴、米点皴、折带皴、解索皴等）赋予山石骨力与地域气象。",
+    "prompt": "中国传统山水皴法示范图，同一座巍峨山峰骨架分别施以江南披麻皴柔长线脉、北派大斧劈皴刚劲块面与烟雨米点皴横墨攒点，水墨宣纸质感，山石骨力与笔触语法清晰可辨",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cunfa-rock-strokes.js",
+      "caption": "点击画布在披麻皴、斧劈皴与米点皴之间一键切换，观察笔法如何彻底重塑同一座山峰的南北气质。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cunfa-rock-strokes",
+      "fit": "cover",
+      "alt": "素宣上的标准山峰骨架披覆细腻传统皴法笔触，顶部标出披麻、斧劈、米点三法切换标签。",
+      "look": "保持山体外轮廓不动，只换内部笔触语法，就能立刻分辨江南柔润、北派峭拔与烟雨迷蒙。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "ink-five-tones",
+      "cavalier-scattered-perspective",
+      "baimiao-line-modulation",
+      "blue-green-shanshui"
+    ],
+    "sources": [
+      {
+        "title": "王概 · 《芥子园画传》山石皴法十六种",
+        "url": "https://zh.wikisource.org/wiki/%E8%8A%A5%E5%AD%90%E5%9C%92%E7%95%AB%E5%82%B3"
+      },
+      {
+        "title": "The Met · Landscape Painting in Chinese Art (Texture Strokes)",
+        "url": "https://www.metmuseum.org/toah/hd/clpg/hd_clpg.htm"
+      }
+    ]
+  },
+  {
+    "slug": "mogu-boneless-painting",
+    "zh": "没骨法无廓点染",
+    "en": "Mogu (Boneless Color Wash)",
+    "category": "artcraft",
+    "aliases": [
+      "无墨线直接点画",
+      "没骨花卉点染",
+      "一笔出浓淡花瓣",
+      "恽寿平没骨法",
+      "撞粉撞水没骨"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "花卉技法",
+      "色块造型"
+    ],
+    "plain": "完全不先拿黑墨描轮廓边，笔肚蘸浅色、笔尖蘸深胭脂，直接一笔按下去，一片自带渐变明暗和柔嫩边缘的花瓣就成了。",
+    "when": "绘制水润通透的花卉植物、东方唯美插画、柔美化妆品或茶饮包装，想要去掉“黑边描线”的硬朗感、强调色晕轻灵娇嫩时。",
+    "scene": "恽南田式没骨牡丹在宣纸上层层点瓣，花瓣基部殷红欲滴、瓣尖自然过渡到白粉微红，全凭色彩边缘界定形态，宛如带露初绽。",
+    "definition": "中国传统设色技法（“骨”喻墨线骨架，“没”即隐去），不以墨线双勾轮廓，直接以饱含多层色阶的彩笔或墨笔点染、撞水、撞粉造型，在一笔提按之间同时完成形体、浓淡转折与气韵表达。",
+    "prompt": "清代恽寿平风格没骨法牡丹花卉，完全舍弃墨线勾勒轮廓，直接用饱含胭脂红与蛤粉白撞色的写意色块点染层叠花瓣，花青石绿没骨叶片舒展，温润生宣底色，华贵而清雅通透",
+    "demo": {
+      "type": "animation",
+      "src": "demos/mogu-boneless-painting.js",
+      "caption": "点击纸面落笔点瓣，体验零墨线勾勒下靠胭脂与白粉自然渐变撑起立体花形的没骨华彩。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/mogu-boneless-painting",
+      "fit": "cover",
+      "alt": "无一丝墨线的宣纸牡丹，胭脂渐白粉的温润彩瓣层叠绽放，配以没骨青绿叶片与藤黄花蕊。",
+      "look": "细看花瓣边缘没有任何黑色勾线，仅靠笔尖深红与笔肚粉白的自然晕接便立出了前后层次。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "gongbi-fine-line",
+      "wet-on-wet-bloom",
+      "rimpa-tarashikomi",
+      "chinese-mineral-palette"
+    ],
+    "sources": [
+      {
+        "title": "郭若虚 · 《图画见闻志》论徐崇嗣没骨图",
+        "url": "https://zh.wikisource.org/wiki/%E5%9C%96%E7%95%AB%E8%A6%8B%E8%81%9E%E5%BF%97"
+      },
+      {
+        "title": "National Palace Museum · Yun Shouping & Boneless Flower Painting",
+        "url": "https://theme.npm.edu.tw/"
+      }
+    ]
+  },
+  {
+    "slug": "gongbi-fine-line",
+    "zh": "工笔铁线描与三矾九染",
+    "en": "Gongbi Fine-Line & Layered Wash",
+    "category": "artcraft",
+    "aliases": [
+      "工笔画重彩细描",
+      "三矾九染分染罩染",
+      "宋画工笔花鸟",
+      "铁线游丝细勾勒",
+      "工笔玉润叠色"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "工笔设色",
+      "精细线稿"
+    ],
+    "plain": "先用细得像铁丝一样均匀劲挺的线条勾出精致形体，再刷一层极淡的透明植物色、干了上胶矾锁住、再刷下一层，反复九遍养出像温玉一样的通透光泽。",
+    "when": "绘制精细国风插画、高端茶礼/丝绸纹样、古风立绘与精致博物图鉴，追求清雅典丽、细节严谨、色彩晶莹不厚腻时。",
+    "scene": "宋代熟绢荷花图先以铁线描勾出瓣脉，随后一遍遍从瓣尖倒染淡胭脂、每染三遍上一次胶矾固色，九染之后花瓣宛若半透明美玉。",
+    "definition": "中国传统工笔画核心工艺体系：线造型以均匀圆劲的“铁线描/游丝描”立骨，设色则遵循“三矾九染”原则——在熟宣或熟绢上以极稀薄的植物/矿物色多次分染、统染与罩染，间以胶矾水定色防泛，成就厚重而不浊、清透如玉的质感。",
+    "prompt": "宋代院体工笔花鸟荷花图，熟绢底色，均匀细劲的铁线描精细勾勒荷瓣与叶脉，经三矾九染极薄胭脂与花青层层分染罩色，花瓣呈温润玉质半透明渐变，典雅静谧，博物馆级高清细节",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gongbi-fine-line.js",
+      "caption": "左右拖动滑杆逐遍叠加 0–9 次分染与 3 次胶矾定色，观察细劲线稿如何蜕变为玉润通透的宋画质感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gongbi-fine-line",
+      "fit": "cover",
+      "alt": "古雅熟绢上细如发丝的铁线描荷花与圆叶，经多层极薄胭脂与青绿晕染透出玉石般的温润光泽。",
+      "look": "观察花瓣从尖端向根部的极平滑晕染，对比多层极薄透明色如何保留底层丝绢透气感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "baimiao-line-modulation",
+      "mogu-boneless-painting",
+      "glazing-optical-layer",
+      "blue-green-shanshui"
+    ],
+    "sources": [
+      {
+        "title": "故宫博物院 · 宋代院体工笔花鸟与熟绢设色工艺",
+        "url": "https://www.dpm.org.cn/"
+      },
+      {
+        "title": "The Met · Song Dynasty Academic Bird-and-Flower Painting",
+        "url": "https://www.metmuseum.org/toah/hd/nsong/hd_nsong.htm"
+      }
+    ]
+  },
+  {
+    "slug": "blue-green-shanshui",
+    "zh": "青绿山水重彩设色",
+    "en": "Blue-Green Landscape (Qinglü)",
+    "category": "artcraft",
+    "aliases": [
+      "千里江山图配色",
+      "金碧青绿山水",
+      "石青石绿重彩",
+      "盛唐宫廷金碧山水",
+      "矿物质青绿设色"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "矿物重彩",
+      "宫廷美学"
+    ],
+    "plain": "先拿暖赭石给山体打底，再把天然矿石磨成的头青、石绿厚厚铺在山顶和山腰，最后沿山脊勾上金粉亮线，一照光就像宝石雕出的江山。",
+    "when": "需要打造华贵恢宏的东方史诗海报、国风大世界场景、非遗文创视觉，追求高饱和矿物色又不落俗套的典雅气象时。",
+    "scene": "《千里江山图》与盛唐金碧山水里，冷冽石青峰顶、翠亮石绿山腰与暖赭石山脚冷暖互衬，斜光扫过泥金轮廓线瞬间流光溢彩。",
+    "definition": "兴起于隋唐、登峰于北宋的重彩山水范式，以天然矿物颜料石青（蓝铜矿）、石绿（孔雀石）为主调，辅以暖赭石托底并勾勒泥金亮线（称“金碧山水”），利用冷暖互补与晶体微粒反光呈现出辉煌典雅的宫廷气象。",
+    "prompt": "北宋《千里江山图》式金碧青绿山水重彩画，温润古绢底色，赭石打底山脚，层层叠染浓郁头青石青峰顶与孔雀石绿山腰，沿山脊细勾闪耀泥金亮线，云霞缭绕，矿物晶体微光熠熠生辉",
+    "demo": {
+      "type": "animation",
+      "src": "demos/blue-green-shanshui.js",
+      "caption": "移动指针模拟斜光扫过石青、石绿矿物晶体与山脊泥金线，感受盛唐金碧山水的流光气象。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/blue-green-shanshui",
+      "fit": "cover",
+      "alt": "暖金古绢上耸立着赭石托底、石绿铺腰、石青染顶的重彩群峰，山脊勾勒泥金线并随光源折射星点矿光。",
+      "look": "留意冷调石青石绿与暖调赭石古绢的冷暖平衡，以及斜光滑过泥金脊线时泛起的金属光泽。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "chinese-mineral-palette",
+      "cavalier-scattered-perspective",
+      "gold-leaf-gilding",
+      "cunfa-rock-strokes"
+    ],
+    "sources": [
+      {
+        "title": "故宫博物院 · 王希孟《千里江山图》卷颜料与技法研究",
+        "url": "https://www.dpm.org.cn/collection/paint/228354.html"
+      },
+      {
+        "title": "The Met · Blue-and-Green Landscape Style (Qinglü Shanshui)",
+        "url": "https://www.metmuseum.org/toah/hd/clpg/hd_clpg.htm"
+      }
+    ]
+  },
+  {
+    "slug": "ukiyo-e-bokashi",
+    "zh": "浮世绘平涂与擦晕渐变",
+    "en": "Ukiyo-e Flat Fill & Bokashi",
+    "category": "artcraft",
+    "aliases": [
+      "浮世绘渐层晕染",
+      "江户木版画平涂",
+      "北斋蓝渐变天空",
+      "一文字擦晕技法",
+      "粗墨线平涂版画"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "木版印刷",
+      "渐变色块"
+    ],
+    "plain": "粗黑墨线把海浪、山体框成干干净净的纯色平涂块，只在天顶或浪尖用湿布把普鲁士蓝在木版上擦出一道由深到浅的手工渐变，既扁平又有空气感。",
+    "when": "制作日式复古海报、扁平插画、游戏 UI 装饰背景，既想要极强图形轮廓感、又不希望大色块显得呆板像塑料贴纸时。",
+    "scene": "葛饰北斋《富岳三十六景》里，富士山与巨浪用粗墨主版定型，天空顶端那道“一文字擦晕”普鲁士蓝渐变瞬间把江户海天拉开层次。",
+    "definition": "日本江户时期锦绘木版画的核心视觉语法：由墨线主版（墨版）确立强劲装饰性轮廓，内填高纯度平涂色块，并在局部由摺师手工以湿布擦拭版面颜料边缘形成“擦晕（Bokashi）”平滑渐变，兼得平面装饰力与大气纵深。",
+    "prompt": "日本江户浮世绘木版画风格，葛饰北斋式粗实墨线轮廓框住大面积平涂色块，天空顶部与翻卷巨浪施以手工擦晕（Bokashi）普鲁士蓝平滑渐变，手工和纸纤维肌理，复古高级平面构图",
+    "demo": {
+      "type": "animation",
+      "src": "demos/ukiyo-e-bokashi.js",
+      "caption": "左右拖动指针调节普鲁士蓝擦晕（Bokashi）浸润范围，体悟粗墨平涂与手工渐变的江户神韵。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/ukiyo-e-bokashi",
+      "fit": "cover",
+      "alt": "和纸底上以粗墨线勾勒的富士山与翻卷巨浪，天顶向下施以浓郁普鲁士蓝手工擦晕渐变。",
+      "look": "看天空顶部由深普鲁士蓝向暖米和纸丝滑消退的“一文字擦晕”，如何为全平涂构图注入呼吸感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "woodblock-print",
+      "suzhou-new-year-print",
+      "japanese-wabi-palette",
+      "graded-wash-sky"
+    ],
+    "sources": [
+      {
+        "title": "The Met · Woodblock Prints in the Ukiyo-e Style & Bokashi",
+        "url": "https://www.metmuseum.org/toah/hd/ukiy/hd_ukiy.htm"
+      },
+      {
+        "title": "British Museum · Hokusai and Prussian Blue in Japanese Prints",
+        "url": "https://www.britishmuseum.org/collection"
+      }
+    ]
+  },
+  {
+    "slug": "rimpa-tarashikomi",
+    "zh": "琳派溜込滴色渗晕",
+    "en": "Tarashikomi (Pooled Pigment)",
+    "category": "artcraft",
+    "aliases": [
+      "溜込滴色晕纹",
+      "琳派金底滴彩",
+      "湿潭滴金云纹",
+      "尾形光琳滴色法",
+      "大理石渗晕装饰画"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "装饰流派",
+      "流体渗晕"
+    ],
+    "plain": "先在金箔底上铺一滩没干透的绿墨水潭，趁它湿漉漉的往里再滴进金泥和深翠颜料，任由它们互相推挤沉淀出像大理石和青苔一样的华丽云纹。",
+    "when": "设计奢华东方包装、屏风壁画、抽象艺术海报或材质纹理，想把华丽金色装饰感与自然失控的流体花纹结合在一起时。",
+    "scene": "俵屋宗达与尾形光琳的金箔屏风上，红白梅树干或云溪水面里浮着一圈圈自然推挤沉淀出的绿金斑纹，华美又带着有机生命力。",
+    "definition": "日本琳派（Rimpa）最具代表性的绘画技法（たらし込み，意为“滴入积聚”），在第一道饱含水分的颜料层尚未干燥时滴入第二道色料或金泥，借自然渗流、排斥与边缘沉淀生成不可复制的大理石状有机云纹。",
+    "prompt": "日本琳派（Rimpa）金箔屏风溜込（Tarashikomi）技法，方格贴金底面上铺展深翠绿湿润水潭，滴入金泥与群青颜料自然推挤沉淀出大理石般华丽云纹与微亮金粉，极尽东方装饰华美",
+    "demo": {
+      "type": "animation",
+      "src": "demos/rimpa-tarashikomi.js",
+      "caption": "点击金箔屏风上的湿润深翠水潭随时落滴金泥与青绿，观察颜料推挤沉淀出的琳派大理石云纹。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/rimpa-tarashikomi",
+      "fit": "cover",
+      "alt": "贴金屏风方格底面上深翠色湿潭翻涌，滴入的金泥与群青颜料推挤沉淀出带硬边云纹的大理石质感。",
+      "look": "注意每滴新颜料外缘推挤出的深色沉淀边线，正是“溜込”区别于普通柔和晕染的灵魂特征。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "broken-ink-pomo",
+      "gold-leaf-gilding",
+      "watercolor-cauliflower-backrun",
+      "mogu-boneless-painting"
+    ],
+    "sources": [
+      {
+        "title": "The Met · Rinpa Painting Style & Tarashikomi Technique",
+        "url": "https://www.metmuseum.org/toah/hd/rinp/hd_rinp.htm"
+      },
+      {
+        "title": "MOA Museum of Art · Ogata Kōrin, Red and White Plum Blossoms",
+        "url": "https://www.moaart.or.jp/en/"
+      }
+    ]
+  },
+  {
+    "slug": "suzhou-new-year-print",
+    "zh": "年画木版套色分版",
+    "en": "Polychrome Folk Woodblock Layering",
+    "category": "artcraft",
+    "aliases": [
+      "桃花坞木版年画",
+      "手工套色错版",
+      "民间分版套印",
+      "朱红藤黄石绿套印",
+      "中国传统套色版画"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "民俗版画",
+      "分色套印"
+    ],
+    "plain": "一种颜色刻一块木头板：黑线主版、朱红版、藤黄版、石绿版轮流往宣纸上压印，色块边缘那一点点没完全严丝合缝的手工微错位，反倒最有烟火气和生机。",
+    "when": "制作新春国潮海报、民俗文创、非遗 IP 视觉或手工质感插画，想用高纯度专色分版和轻微错版营造热烈喜庆的版画生命力时。",
+    "scene": "苏州桃花坞《莲年有余》年画里，饱满朱红鲤鱼、明丽藤黄光环与石绿荷叶依次套进粗犷墨线框里，边沿透出半毫米手工套印错位，鲜活质朴。",
+    "definition": "中国传统民间木版年画（以苏州桃花坞、天津杨柳青等为代表）的多版分色套印工艺：依色彩将画面拆分为墨线主版及若干独立专色木雕色版，按序定位刷印叠加，凭借高饱和原色块面、木刻刀味与微妙手工错位构成独具生机的东方视觉语言。",
+    "prompt": "苏州桃花坞传统木版年画风格，莲年有余吉祥鲤鱼荷花构图，墨线主版、朱红版、藤黄版与石绿版四色专色木刻分版套印，保留细微手工套色错位与木刻刀痕纸纹，质朴热烈喜庆",
+    "demo": {
+      "type": "animation",
+      "src": "demos/suzhou-new-year-print.js",
+      "caption": "在画布上移动指针微调墨、朱、黄、绿四块木雕色版的套印错位，体会手工分版压印的质朴生机。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/suzhou-new-year-print",
+      "fit": "cover",
+      "alt": "宣纸上以墨线、朱红、藤黄、石绿四版套印的吉祥鲤鱼年画，色块间可见微妙的手工套色微错位。",
+      "look": "细看朱红鱼身、藤黄光晕与粗墨主版线框间的微米级呼吸错位，这正是机器印刷模仿不来的手工温度。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "woodblock-print",
+      "ukiyo-e-bokashi",
+      "risograph-misregistration",
+      "overprint-trapping"
+    ],
+    "sources": [
+      {
+        "title": "中国非物质文化遗产网 · 桃花坞木版年画分版套印技艺",
+        "url": "https://www.ihchina.cn/project_details/14062/"
+      },
+      {
+        "title": "Victoria and Albert Museum · Chinese Woodblock Prints (Nianhua)",
+        "url": "https://www.vam.ac.uk/collections/chinese"
+      }
+    ]
+  },
+  {
+    "slug": "baimiao-line-modulation",
+    "zh": "白描十八描线韵",
+    "en": "Baimiao Expressive Line Modulation",
+    "category": "artcraft",
+    "aliases": [
+      "中国白描线稿",
+      "十八描衣纹线条",
+      "高古游丝钉头鼠尾",
+      "纯线条提按顿挫",
+      "吴带当风线韵"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "线造型",
+      "十八描"
+    ],
+    "plain": "半点阴影和颜色都不涂，全靠一根黑线的粗细提按、顿挫起收，就能把仙女衣带迎风飘动的重量、质感与节奏交代得清清楚楚。",
+    "when": "创作极简纯线稿插画、国风角色原画、品牌线描徽章或动态书法视觉，想让线条本身拥有独立审美生命而不依赖明暗体积时。",
+    "scene": "同样一组飘逸衣褶：换上高古游丝描像春蚕吐丝般匀细悠长，换上钉头鼠尾描起笔重顿如铁钉、收尾迅疾飘成细尖，换上兰叶描则中段丰腴如风中兰草。",
+    "definition": "中国传统人物画纯线造型体系，不借光影明暗与色彩渲染，纯以中锋或侧锋行笔的轻重、提按、顿挫、疾徐变化归纳出“十八描”（如高古游丝描、铁线描、钉头鼠尾描、兰叶描、折芦描等），赋予线条独立的节奏、质感与情感表现力。",
+    "prompt": "中国传统白描十八描纯线稿艺术，暖白宣纸上不施半点明暗阴影与色彩，纯以高古游丝描、钉头鼠尾描与兰叶描的提按顿挫表现迎风飘动的飞天衣带，吴带当风，线条遒劲灵动极具独立韵律",
+    "demo": {
+      "type": "animation",
+      "src": "demos/baimiao-line-modulation.js",
+      "caption": "点击切换高古游丝描、钉头鼠尾描与兰叶描，结合右上笔压曲线体会东方纯线条的提按生命力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/baimiao-line-modulation",
+      "fit": "cover",
+      "alt": "纯素宣纸上毫无阴影的飘逸墨线衣褶，右上角附实时笔压粗细剖面曲线。",
+      "look": "把视线聚焦在线条起笔顿挫与中段提按的粗细起伏上，感受零阴影下仅凭线韵生出的飘逸立体感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "gongbi-fine-line",
+      "flying-white-feibai",
+      "line-weight-hierarchy",
+      "ligne-claire-clean"
+    ],
+    "sources": [
+      {
+        "title": "邹德中 · 《绘事指蒙》人物衣褶十八描法",
+        "url": "https://zh.wikisource.org/wiki/%E7%B9%AA%E4%BA%8B%E6%8C%87%E8%92%99"
+      },
+      {
+        "title": "The Met · Li Gonglin and the Baimiao (Plain-Line) Tradition",
+        "url": "https://www.metmuseum.org/toah/hd/nsong/hd_nsong.htm"
+      }
+    ]
+  },
+  {
+    "slug": "seal-carving-zhuangke",
+    "zh": "篆刻朱白印文虚实",
+    "en": "Seal Carving (Zhuwen & Baiwen)",
+    "category": "artcraft",
+    "aliases": [
+      "朱文白文印章",
+      "阳刻阴刻篆刻",
+      "疏可走马密不透风",
+      "金石残边印章风",
+      "国风印章构图"
+    ],
+    "tags": [
+      "东方笔墨与传统画理",
+      "篆刻金石",
+      "方寸构图"
+    ],
+    "plain": "方寸小印里藏着最极致的空间博弈：红字白底叫朱文（阳刻），白字红底叫白文（阴刻），一边密得不透风、一边疏得能跑马，再敲出一点残破石边，金石味立马就出来了。",
+    "when": "设计东方品牌印记、文创 Logo、书画落款、海报视觉锚点，需要在极小正方形空间里做出极高辨识度与厚重文化质感时。",
+    "scene": "素雅宣纸一角盖下一枚朱红印章，右侧篆笔层叠密不透风，左侧留白舒朗疏可走马，印框四角自然崩裂出石刻残缺，一眼压住整张画面。",
+    "definition": "中国传统金石篆刻艺术的核心章法，分为朱文（阳刻，留印文去底）与白文（阴刻，刻去印文留朱底）两类，讲求“疏可走马，密不透风”的极致疏密对比、红白虚实平衡，以及冲切刀法形成的残边金石气。",
+    "prompt": "中国传统金石篆刻印章特写，宣纸朱砂印泥压印，方寸之内右侧篆文密不透风、左侧留白疏可走马，边框保留自然崩裂的残破金石刀味，朱文阳刻与白文阴刻极致对比，简洁典雅",
+    "demo": {
+      "type": "animation",
+      "src": "demos/seal-carving-zhuangke.js",
+      "caption": "点击一键互换朱文阳刻与白文阴刻，悬停凸显“疏可走马、密不透风”的方寸章法与金石残边。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/seal-carving-zhuangke",
+      "fit": "cover",
+      "alt": "宣纸中央压印一枚带自然残边崩裂的朱红方印，左右分呈疏朗与繁密的篆书虚实章法。",
+      "look": "对照左右两栏一疏一密的强烈反差，再细看边缘刻意留下的石刻残缺，感受方寸间的金石气韵。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "ji-bai-dang-hei",
+      "figure-ground-separation",
+      "visual-weight-balance",
+      "negative-space"
+    ],
+    "sources": [
+      {
+        "title": "西泠印社 · 篆刻朱白文章法与“疏可走马密不透风”",
+        "url": "https://www.xlys1904.com/"
+      },
+      {
+        "title": "UNESCO · The Art of Chinese Seal Engraving",
+        "url": "https://ich.unesco.org/en/RL/art-of-chinese-seal-engraving-00217"
+      }
+    ]
+  },
+  {
+    "slug": "sfumato-smoky-veil",
+    "zh": "晕涂法烟雾柔边",
+    "en": "Sfumato",
+    "category": "artcraft",
+    "aliases": [
+      "达芬奇烟雾柔边法",
+      "消融轮廓线画法",
+      "蒙娜丽莎式柔和明暗",
+      "薄涂烟熏过渡",
+      "无硬边肖像晕染"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "文艺复兴油画",
+      "边缘过渡"
+    ],
+    "plain": "像轻烟散进空气一样，完全找不到一条死板的轮廓硬线，靠几十层极薄半透明颜料慢慢叠化，把嘴角和眼窝溶进温柔阴影里。",
+    "when": "绘制古典人像、梦幻胶片氛围、柔美人物皮肤渲染，想消除生硬的剪贴轮廓感、营造神秘含蓄的呼吸感与神秘微笑时。",
+    "scene": "达·芬奇笔下的《蒙娜丽莎》嘴角和眼角之所以让人捉摸不透，正因为多达二三十层透明晕涂釉彻底抹平了轮廓线，明暗像薄烟般悄然融化。",
+    "definition": "意大利语“如烟消散（fumo）”之意，由列奥纳多·达·芬奇推至巅峰的文艺复兴油画技法：通过数十层极薄且近乎无笔触的半透明色层渐次叠加，彻底消除色彩与明暗交界处的生硬边线，营造宛若空气轻烟笼罩的微妙立体过渡。",
+    "prompt": "达·芬奇文艺复兴古典油画肖像，极致晕涂法（Sfumato）技法，眼窝与神秘嘴角完全消融一切硬轮廓线，经数十层极薄半透明暖褐透明釉轻烟般柔和过渡，温暖橄榄色远山薄雾背景，博物馆经典质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/sfumato-smoky-veil.js",
+      "caption": "左右拖动滑杆增减 1–24 层极薄透明罩染，亲眼见证生硬肖像边线如何化作达·芬奇式轻烟过渡。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/sfumato-smoky-veil",
+      "fit": "cover",
+      "alt": "古典暖褐基调的文艺复兴风格柔光肖像，眼窝、鼻影与嘴角笼罩在丝滑消融的烟雾状明暗过渡中。",
+      "look": "把滑杆从左推到右，盯住嘴角和下颌轮廓线如何一点点溶解进如烟似雾的透明釉层里。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "chiaroscuro",
+      "glazing-optical-layer",
+      "lost-and-found-edges",
+      "grisaille-underpainting"
+    ],
+    "sources": [
+      {
+        "title": "The National Gallery (London) · Sfumato Glossary & Leonardo Technique",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/sfumato"
+      },
+      {
+        "title": "Louvre / C2RMF · X-Ray Fluorescence Study of Leonardo's Sfumato Layers",
+        "url": "https://www.louvre.fr/en"
+      }
+    ]
+  },
+  {
+    "slug": "impasto-thick-relief",
+    "zh": "厚涂法颜料堆叠",
+    "en": "Impasto Brushstroke Relief",
+    "category": "artcraft",
+    "aliases": [
+      "梵高式厚堆油画",
+      "立体浮雕笔触",
+      "油彩高耸堆砌",
+      "厚涂凹凸肌理",
+      "奶油状油画笔触"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "笔触肌理",
+      "油画厚涂"
+    ],
+    "plain": "舍得猛挤颜料，用硬毛刷或刮刀像抹奶油一样在画布上堆出一道道凸起的油彩山脊，灯光斜着一照，每道笔触自己都会投出真实的微型影子。",
+    "when": "需要强化油画手作触感、情绪爆发力、三维浮雕光泽，或在游戏材质与数字绘画中刻意制造可触摸的厚重笔触体量时。",
+    "scene": "梵高《星月夜》的蓝色旋涡和伦勃朗袖口的高光金饰，颜料堆得足有几毫米高，展厅射灯斜打上去，每一条刷毛沟壑都闪着真实高光与投影。",
+    "definition": "源自意大利语“面团/糊状物”，指将未经大量稀释的浓稠油画或丙烯颜料厚重堆积于画面，保留清晰立体的猪鬃刷痕与刮刀脊线，使颜料层本身构成微浮雕起伏并在真实环境光下产生高光与微缩投影。",
+    "prompt": "梵高表现主义厚涂法（Impasto）油画特写，普鲁士蓝与明黄浓稠油彩堆砌出高耸立体的旋涡浮雕笔触，硬毛猪鬃沟壑清晰可见，强烈侧斜射灯照亮颜料脊线并在画布投下真实微缩阴影，触感极强",
+    "demo": {
+      "type": "animation",
+      "src": "demos/impasto-thick-relief.js",
+      "caption": "移动指针旋转虚拟斜光方向，观察立体堆叠的油彩旋涡脊线如何实时投下真实的微缩投影。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/impasto-thick-relief",
+      "fit": "cover",
+      "alt": "深蓝与明黄交织的浓稠油彩旋涡厚涂画布，每道凸起笔触均带有清晰的猪鬃沟壑与实时侧光投影。",
+      "look": "留意光源旋转时，每条油彩脊线迎光面泛白、背光面同步甩出短促微缩投影的浮雕立体感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "palette-knife-edge",
+      "alla-prima-wet-on-wet",
+      "normal-map",
+      "displacement-parallax"
+    ],
+    "sources": [
+      {
+        "title": "The National Gallery (London) · Impasto Technique",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/impasto"
+      },
+      {
+        "title": "Van Gogh Museum · Brushwork and Impasto Studies",
+        "url": "https://www.vangoghmuseum.nl/en/art-and-stories/stories"
+      }
+    ]
+  },
+  {
+    "slug": "glazing-optical-layer",
+    "zh": "透明罩染光学混色",
+    "en": "Oil Glazing / Optical Layering",
+    "category": "artcraft",
+    "aliases": [
+      "油画透明叠色",
+      "古典釉彩罩染",
+      "宝石内光叠釉",
+      "间接画法透明层",
+      "光学叠加混色"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "光学混色",
+      "古典油画"
+    ],
+    "plain": "把黄颜料和蓝颜料直接搅在一起常会发灰变闷，但先铺明亮的底黄、等干透后再刷一层半透明蓝釉，光线穿到底层反弹出来，就能发出像祖母绿宝石一样的通透内光。",
+    "when": "表现丝绸缎面、珠宝玻璃、古典人物通透肤色或厚重幽深的暗部，想要色彩浓郁深邃却丝毫不显脏闷时。",
+    "scene": "维米尔与提香笔下的祖母绿丝绒和深红长袍，正是靠十余层透明油釉层层叠压，让光线在画层间折返，呈现出直接调色永远调不出的宝石荧光。",
+    "definition": "西方古典间接油画核心工艺，将高透明度颜料与亚麻仁油/树脂调色油充分稀释成极薄透明釉层（Glaze），逐层覆涂于已干燥的明快底层之上；入射光穿透多道色膜并经底层反射形成光学减色混合，获得极高饱和度与深邃内光。",
+    "prompt": "西方古典油画透明罩染（Glazing）原理与宝石质感视觉，对比左侧浑浊闷暗的直接物理混色与右侧白底+亮黄底层+透明普鲁士蓝釉层叠加而成的通透翡翠内光，光线穿透折射熠熠生辉",
+    "demo": {
+      "type": "animation",
+      "src": "demos/glazing-optical-layer.js",
+      "caption": "左右移动指针剥离白底、底黄与透明蓝釉膜，对比右侧光学折射的宝石翡翠光与左侧直接混色的闷绿。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/glazing-optical-layer",
+      "fit": "cover",
+      "alt": "左侧展示浑浊的直接调和橄榄绿，右侧以等距悬浮方式拆解白底、明黄与透明蓝釉膜折射出的宝石翡翠光。",
+      "look": "跟踪右侧那束穿透釉膜、打在白底上再反弹变绿的光线，理解为何光学混色比调色盘搅匀更通透。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "grisaille-underpainting",
+      "sfumato-smoky-veil",
+      "multiply-blend",
+      "gongbi-fine-line"
+    ],
+    "sources": [
+      {
+        "title": "The National Gallery (London) · Glaze in Old Master Painting",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/glaze"
+      },
+      {
+        "title": "Essential Vermeer · Glazing and Optical Mixing in 17th-Century Dutch Art",
+        "url": "https://www.essentialvermeer.com/technique/technique_glazing.html"
+      }
+    ]
+  },
+  {
+    "slug": "scumbling-broken-veil",
+    "zh": "干扫枯擦透底",
+    "en": "Scumbling (Broken Dry Overpaint)",
+    "category": "artcraft",
+    "aliases": [
+      "半干浅色擦深底",
+      "透底薄纱雾气",
+      "透纳式枯笔罩雾",
+      "油画干扫透色",
+      "破碎浅色罩面"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "透底肌理",
+      "大气光效"
+    ],
+    "plain": "跟透明罩染正好反过来：拿几乎干掉的不透明浅暖色，轻轻擦过深色粗糙画布，浅色只挂在布纹高凸处，底下的深蓝从缝隙里透出来呼吸，瞬间造出迷蒙晨雾感。",
+    "when": "表现海上晨雾、薄云烟霞、斑驳风化墙面或微光皮肤空气感，想让暗底与亮面在微观布纹间产生冷暖光学颤动时。",
+    "scene": "透纳海景画里，先铺好深普鲁士蓝海天，再拿含少量奶白的硬刷轻扫粗糙亚麻布，布纹凹谷透出深蓝、凸峰挂满金白，活脱脱一片发光朝雾。",
+    "definition": "西方古典油画与透明罩染互补的技法：以近乎干枯的半不透明浅色颜料轻擦已干的深色粗糙底面，利用亚麻布纹颗粒起伏形成不连续的碎色薄膜，使深色底层从间隙隐约透现，借瑞利散射般的冷暖光学混色营造空灵雾气与辉光。",
+    "prompt": "透纳风格油画干扫枯擦（Scumbling）技法，粗糙亚麻布深普鲁士蓝底色之上，以半干不透明暖象牙白与晨光金薄薄干擦扫过，底层深蓝从细密布纹缝隙隐约呼吸透出，朦胧朝霞雾气质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/scumbling-broken-veil.js",
+      "caption": "左右拖动滑杆控制干扫笔压，观察半干浅暖色如何仅挂住粗糙布纹凸起并让底层深蓝呼吸透出。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/scumbling-broken-veil",
+      "fit": "cover",
+      "alt": "深普鲁士蓝粗糙亚麻布底上薄薄干扫着半透明暖金晨雾，细密布纹间隙隐约透出冷冽深蓝。",
+      "look": "把视线放近到浅暖雾层上，看那些密布的微小深蓝透气孔，它们让画面在柔和中保住深邃层次。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "glazing-optical-layer",
+      "flying-white-feibai",
+      "linen-slub-weave",
+      "atmospheric-color-fade"
+    ],
+    "sources": [
+      {
+        "title": "The National Gallery (London) · Scumble Glossary",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/scumble"
+      },
+      {
+        "title": "Tate · J.M.W. Turner's Scumbling and Atmospheric Technique",
+        "url": "https://www.tate.org.uk/art/art-terms/s/scumble"
+      }
+    ]
+  },
+  {
+    "slug": "alla-prima-wet-on-wet",
+    "zh": "直接画法一次成型",
+    "en": "Alla Prima (Wet-on-Wet Oil)",
+    "category": "artcraft",
+    "aliases": [
+      "湿碰湿油画直画",
+      "一气呵成写生法",
+      "萨金特式豪放笔触",
+      "不干透一次画完",
+      "湿画法即兴混色"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "直接画法",
+      "写生笔触"
+    ],
+    "plain": "不等前一层干透，趁整块画布都还湿润，一鼓作气下笔定型；笔毛拖过时顺势把旁边的红、白、蓝带在一起半混半留，留下一气呵成的鲜活劲儿。",
+    "when": "户外光影写生、充满生命力的概念草图、豪放风格角色与静物原画，想要鲜活灵动、毫不拖泥带水的即兴笔势时。",
+    "scene": "约翰·辛格·萨金特挥毫画瓷瓶与玫瑰，寥寥十几道饱满湿笔果断甩出，笔锋边缘自然拖出相邻色丝，收尾两笔纯白高光瞬间点亮全场。",
+    "definition": "意大利语“第一次尝试（at first attempt）”，又称湿碰湿（Wet-on-Wet）直接油画法：在底色尚未干燥的同一次作画中直接完成形体、明暗与色彩塑造，依靠果断自信的笔触和画布上即兴的局部湿混，呈现出无与伦比的新鲜感与动态张力。",
+    "prompt": "萨金特（John Singer Sargent）风格直接画法（Alla Prima）油画静物，暖褐亚麻布底，趁油彩未干果断落笔绘出瓷瓶与玫瑰，笔锋拖曳带起钴蓝、象牙白与玫瑰红的即兴湿碰湿混色，笔触飒爽松活",
+    "demo": {
+      "type": "animation",
+      "src": "demos/alla-prima-wet-on-wet.js",
+      "caption": "观看十余道饱含多色油彩的湿笔一气呵成落位，移动指针体验趁湿拖曳带起的即兴混色笔势。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/alla-prima-wet-on-wet",
+      "fit": "cover",
+      "alt": "暖褐底画布上以奔放果断的多色湿笔一气呵成画出的瓷瓶与玫瑰静物，可见清晰的相邻色拖曳混融。",
+      "look": "看每道宽笔刷里同时夹带的冷暖两色，正是趁湿下笔、不反复死抠才留得住的鲜活张力。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "impasto-thick-relief",
+      "palette-knife-edge",
+      "wet-on-wet-bloom",
+      "gesture-drawing-flow"
+    ],
+    "sources": [
+      {
+        "title": "Tate · Alla Prima Art Term & Technique",
+        "url": "https://www.tate.org.uk/art/art-terms/a/alla-prima"
+      },
+      {
+        "title": "The Met · John Singer Sargent's Bravura Oil Brushwork",
+        "url": "https://www.metmuseum.org/toah/hd/sarg/hd_sarg.htm"
+      }
+    ]
+  },
+  {
+    "slug": "grisaille-underpainting",
+    "zh": "单色灰调底画",
+    "en": "Grisaille Underpainting",
+    "category": "artcraft",
+    "aliases": [
+      "灰阶底稿罩色法",
+      "先素描后上色",
+      "古典单色浮雕底画",
+      "黑白底画叠彩",
+      "佛兰德斯灰调底稿"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "间接画法",
+      "素描关系"
+    ],
+    "plain": "画画最怕素描和颜色一起打架——古典大师的秘诀是先只用冷灰单色把立体光影画得像大理石雕像一样准，干透后再往上面一遍遍刷透明彩色。",
+    "when": "复杂多光源写实插画、古典人物与静物、数字绘画“黑白起稿再叠色”工作流，想把形体明暗与色彩设计彻底解耦稳步推进时。",
+    "scene": "卷帘拉过陶罐与水果静物：左边是严丝合缝的冷灰单色素描底画，右边叠上暖棕、朱红与柠檬黄透明釉，立体体积纹丝不动，质感却瞬间活了过来。",
+    "definition": "源自法语“灰色（gris）”，是文艺复兴与佛兰德斯古典间接油画的标准工序：先以黑白灰或单色暖褐精细建立全画的形体结构、明度梯度与雕塑感底画（Underpainting），彻底干燥后再覆以多层透明罩染赋予色彩。",
+    "prompt": "古典大师单色灰调底画（Grisaille）拆解对照图，古典陶罐、丝绒帷幕与果盘静物，画面左半保持石膏雕塑般的冷灰单色素描明暗底稿，右半叠加温暖琥珀与深红透明罩染，写实精妙",
+    "demo": {
+      "type": "animation",
+      "src": "demos/grisaille-underpainting.js",
+      "caption": "左右拖动卷帘对比左侧冷灰单色素描底稿与右侧温暖透明罩染，拆解古典大师“先形后色”的秘诀。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/grisaille-underpainting",
+      "fit": "cover",
+      "alt": "古典陶罐与水果静物画被中线一分为二，左侧呈现冷灰雕塑素描底画，右侧呈现温暖通透的彩釉成画。",
+      "look": "盯住中线两侧陶罐与桃子的明暗交界线完全重合，体会把明度造型与色彩彻底拆分掌控的威力。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "glazing-optical-layer",
+      "value-grouping",
+      "chiaroscuro",
+      "sfumato-smoky-veil"
+    ],
+    "sources": [
+      {
+        "title": "The National Gallery (London) · Grisaille & Underpainting",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/grisaille"
+      },
+      {
+        "title": "The Met · Northern Renaissance Grisaille Tradition",
+        "url": "https://www.metmuseum.org/toah/hd/eyck/hd_eyck.htm"
+      }
+    ]
+  },
+  {
+    "slug": "tenebrism-spotlight-dark",
+    "zh": "暗色调主义剧场黑底",
+    "en": "Tenebrism",
+    "category": "artcraft",
+    "aliases": [
+      "卡拉瓦乔式聚光黑底",
+      "极端明暗剧场光",
+      "漆黑吞没强对比",
+      "地窖强光画法",
+      "巴洛克暗黑聚光"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "巴洛克戏剧光",
+      "高反差构图"
+    ],
+    "plain": "比普通明暗对比狠十倍——干脆把大半个画面直接沉进伸手不见五指的纯黑里，只从斜上方劈下一束像舞台追光般的硬光，死死打在最关键的脸和手势上。",
+    "when": "营造悬疑电影海报、悲剧冲突瞬间、高端奢侈品静物广告或史诗级戏剧叙事，需要把观者注意力百分百钉死在唯一焦点时。",
+    "scene": "卡拉瓦乔《圣马太蒙召》般的地窖斜光划破 80% 漆黑背景，猩红披风隐入暗渊，只有凌厉侧脸与那根伸进光束的手指亮得惊心动魄。",
+    "definition": "源自意大利语“黑暗（tenebroso）”，由巴洛克大师卡拉瓦乔开创的极端明暗风格：令纯粹深邃的漆黑占据画幅绝大多数面积作为“视觉剧场”，仅以单一窄束高强度侧顶光刺亮核心人物面庞与动作，极大强化生死张力与戏剧焦点。",
+    "prompt": "卡拉瓦乔巴洛克暗色调主义（Tenebrism）古典油画，超过 80% 画面沉入深邃漆黑剧场暗渊，仅左上方一束犀利地窖高反差强光刺亮人物侧脸、猩红披风一角与伸出的指向手势，极端戏剧悲剧感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/tenebrism-spotlight-dark.js",
+      "caption": "左右拖动调节黑暗包围度，观察卡拉瓦乔式极黑暗渊如何把一束窄光与指向手势推向戏剧巅峰。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/tenebrism-spotlight-dark",
+      "fit": "cover",
+      "alt": "漆黑如夜的巴洛克暗背景中，一道左上方窄强光骤然劈亮人物凌厉侧脸与向前直指的手势。",
+      "look": "把黑暗包围度向右拉高，感受当环境彻底退场、画面只剩亮部焦点时骤然暴涨的心理压迫感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "chiaroscuro",
+      "low-key-lighting",
+      "rembrandt-lighting",
+      "crushed-blacks"
+    ],
+    "sources": [
+      {
+        "title": "The National Gallery (London) · Caravaggio & Tenebrism",
+        "url": "https://www.nationalgallery.org.uk/artists/michelangelo-merisi-da-caravaggio"
+      },
+      {
+        "title": "The Met · Caravaggio and His Followers",
+        "url": "https://www.metmuseum.org/toah/hd/crvg/hd_crvg.htm"
+      }
+    ]
+  },
+  {
+    "slug": "pointillism-optical-mix",
+    "zh": "点彩派光学并置混色",
+    "en": "Pointillism / Divisionism",
+    "category": "artcraft",
+    "aliases": [
+      "修拉点彩画法",
+      "纯色点阵空间混色",
+      "分色主义点描",
+      "近看是点远看是画",
+      "视网膜光学混色"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "新印象派",
+      "光学并置"
+    ],
+    "plain": "想画绿草坪偏不在调色盘上调绿色，而是把成千上万颗纯蓝点和纯黄点挨着点满画布；凑近看颗颗分明，退后两步，你的眼睛会自动把它们融成一片微微发亮的鲜活绿草。",
+    "when": "制作复古新印象派插画、高光感印刷纹理、像素抖动/网点艺术或色彩教学演示，希望色彩拥有闪烁振动感而不是平淡死板时。",
+    "scene": "修拉《大碗岛的星期天下午》般的湖畔日光，近观全是跳动的纯红、纯蓝、纯黄独立圆点，往后退远三米，点阵在视网膜中轰然融合成波光粼粼的夏午湖面。",
+    "definition": "19 世纪末由乔治·修拉与保罗·西涅克创立的新印象派技法（亦称分色主义 Divisionism）：摒弃调色盘上的物理减色混合，将高纯度原色与互补色以密布独立小点并置画布，依托观者视网膜在一定视距下的空间融合实现光学混色，保留极高的亮度与颤动辉光。",
+    "prompt": "乔治·修拉新印象派点彩画（Pointillism）湖畔晴午风景，画面完全由数千枚独立的纯镉黄、钴蓝、朱红与紫罗兰小圆点紧密并置铺排，绝无物理混合涂抹，暖白底布透气发光，阳光湖面微振闪耀",
+    "demo": {
+      "type": "animation",
+      "src": "demos/pointillism-optical-mix.js",
+      "caption": "左右拖动调节观画视距（0.3m–4.5m），亲眼看近处颗颗独立的纯色点阵如何在退远后光学融合成发光湖面。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/pointillism-optical-mix",
+      "fit": "cover",
+      "alt": "由数千枚独立红黄蓝紫纯色细点构成的日光湖畔风景，左上放大镜标出未混合的纯色原色点阵。",
+      "look": "拖动视距滑杆在近观与远眺间往返切换，注意下方草地是由纯黄与纯蓝点光学融出的鲜亮绿。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "additive-vs-subtractive",
+      "halftone-screen-grain",
+      "bezold-effect",
+      "complementary-tension"
+    ],
+    "sources": [
+      {
+        "title": "Art Institute of Chicago · Georges Seurat & Pointillist Optical Mixing",
+        "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884"
+      },
+      {
+        "title": "The Met · Neo-Impressionism and Divisionism",
+        "url": "https://www.metmuseum.org/toah/hd/seni/hd_seni.htm"
+      }
+    ]
+  },
+  {
+    "slug": "lost-and-found-edges",
+    "zh": "虚实藏露边缘控制",
+    "en": "Lost and Found Edges",
+    "category": "artcraft",
+    "aliases": [
+      "实边虚边边缘节奏",
+      "轮廓藏露画法",
+      "暗部融进背景",
+      "亮锐暗虚边缘控制",
+      "去贴纸感边界处理"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "边缘控制",
+      "空间融合"
+    ],
+    "plain": "千万别把人物一圈边全画得像剪纸一样清晰！只把受光焦点那半边切得像刀锋一样锐利（实边），背光暗部干脆让它融进背景阴影里消失（虚边），画面立马呼吸起来。",
+    "when": "绘制人像插画、3D 角色布光、电影感合成与原画精修，发现主体看着像生硬抠图贴在背景上、急需真实空间包裹感时。",
+    "scene": "伦勃朗与委拉斯开兹的肖像中，受光鼻梁与眉骨轮廓锋利抢眼，而脑后与阴影肩线彻底与暗褐背景同明度融为一体，不显僵硬反觉血肉饱满。",
+    "definition": "西方古典绘画与现代视觉设计的核心边缘控制法则（Edge Control）：依据光线与视觉焦点策略性分配边缘锐度——在受光焦点的亮暗强对比处保留清晰锐利的“实边（Found Edge）”，而在次要暗部令主体与背景等明度融合形成“虚边（Lost Edge）”，消除生硬贴纸感并引导视线。",
+    "prompt": "伦勃朗古典肖像虚实藏露边缘控制（Lost and Found Edges）示范，深褐画室背景，人物左侧受光面眉骨鼻梁轮廓锋利如刀（实边），右侧阴影脸颊与肩颈轮廓彻底融进暗背景消失（虚边），油画大师空气感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/lost-and-found-edges.js",
+      "caption": "点击对比“全轮廓实线”带来的僵硬贴纸感，感受亮面锐切实边与暗部融底虚边如何共塑空间真实感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/lost-and-found-edges",
+      "fit": "cover",
+      "alt": "深褐画室中受左侧强光照亮的古典侧颜，亮面轮廓锋利清透，右侧暗部则无声融进同等明度的暗背景。",
+      "look": "先看左侧如刀锋般的鼻梁亮边，再把视线移到右侧脑后，观察轮廓完全消失却丝毫不影响辨识的神奇效果。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "sfumato-smoky-veil",
+      "tenebrism-spotlight-dark",
+      "figure-ground-separation",
+      "rembrandt-lighting"
+    ],
+    "sources": [
+      {
+        "title": "James Gurney · Color and Light: Lost and Found Edges",
+        "url": "https://gurneyjourney.blogspot.com/"
+      },
+      {
+        "title": "The National Gallery (London) · Velázquez & Edge Control",
+        "url": "https://www.nationalgallery.org.uk/artists/diego-velazquez"
+      }
+    ]
+  },
+  {
+    "slug": "palette-knife-edge",
+    "zh": "油画刮刀块面切光",
+    "en": "Palette Knife Planar Blocking",
+    "category": "artcraft",
+    "aliases": [
+      "油画刀块面涂抹",
+      "刮刀厚切海浪建筑",
+      "刀口收尾亮边",
+      "几何平涂油画刀法",
+      "德·斯塔埃尔块面风"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "刮刀技法",
+      "块面造型"
+    ],
+    "plain": "收起软毛刷，直接拿宽平弹性的钢制调色刀蘸满厚颜料，像抹黄油一样一刀切出利落的建筑立面与翻卷海浪，刀口提起来的尾巴自然堆起一道闪亮的颜料棱。",
+    "when": "表现建筑光影、翻涌海面、城市雨夜倒影或现代感强烈的艺术海报，需要高度概括的大块面、清脆几何切边与爽利色彩撞击时。",
+    "scene": "尼古拉·德·斯塔埃尔式的地中海港湾，天空、暖红立面与湛蓝海浪全由一刀刀宽大干脆的扁平油彩块拼砌而成，每块收尾处都顶着一条厚亮刀脊。",
+    "definition": "以弹性不锈钢调色刀/油画刀替代画笔直接上色的现代油画技法：利用刀刃平直刚劲的物理特征将复杂物象概括为锐利明快的几何色块与光影切面，提刀处自然堆积出凸起颜料棱边，形成极具建筑感与现代节奏的画面语言。",
+    "prompt": "尼古拉·德·斯塔埃尔风格油画刮刀块面切光（Palette Knife）港湾风景，宽阔刚劲的扁平刮刀一抹切出几何感暖红建筑立面与湛蓝波浪块面，刀口收尾处自然堆积出微厚高光颜料棱边，色彩浓烈利落",
+    "demo": {
+      "type": "animation",
+      "src": "demos/palette-knife-edge.js",
+      "caption": "移动指针操控钢制刮刀转向切割，观察宽扁块面与刀口收尾处自然堆起的明亮颜料脊线。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/palette-knife-edge",
+      "fit": "cover",
+      "alt": "钢制刮刀一抹抹切出的地中海港湾暖色建筑与湛蓝海浪块面，每道切面尾端皆堆起清晰的亮色厚脊。",
+      "look": "留意每块平整色面右侧收尾那条发亮的细厚棱边，那是刮刀离布时顺势推积颜料的标志特征。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "impasto-thick-relief",
+      "alla-prima-wet-on-wet",
+      "gouache-velvet-flat",
+      "low-poly-faceted-art"
+    ],
+    "sources": [
+      {
+        "title": "Tate · Nicolas de Staël & Palette Knife Painting",
+        "url": "https://www.tate.org.uk/art/artists/nicolas-de-stael-1984"
+      },
+      {
+        "title": "The Met · Gustave Courbet's Palette Knife Technique",
+        "url": "https://www.metmuseum.org/toah/hd/gust/hd_gust.htm"
+      }
+    ]
+  },
+  {
+    "slug": "egg-tempera-hatching",
+    "zh": "蛋彩画细密排线",
+    "en": "Egg Tempera Fine Hatching",
+    "category": "artcraft",
+    "aliases": [
+      "蛋黄坦培拉排线",
+      "波提切利式瓷釉质感",
+      "快干发丝交叉排线",
+      "怀斯蛋彩微笔触",
+      "哑光温润坦培拉"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "古典媒介",
+      "细密排线"
+    ],
+    "plain": "拿生鸡蛋黄调矿石粉画画，落笔几秒就干得没法揉擦，画师只好用极细尖笔刷织布一样画出成千上万根发丝排线，层层交织出像古老瓷釉般哑光又温润的微光。",
+    "when": "打造中世纪/早期文艺复兴神圣氛围、静谧怀旧写实插画或细腻织物般肌理，需要比油画更克制、清透、不反油光的缎面哑光美感时。",
+    "scene": "波提切利与安德鲁·怀斯的蛋彩作品远看柔润如玉，拿放大镜贴近一看，全是由绿土底色与暖粉、金褐发丝排线精密编织出的微型网格。",
+    "definition": "在油画普及前主导欧洲千年的古典绘画媒介（Tempera），以新鲜蛋黄乳液混合天然矿物色粉画于石膏底木板；因干燥极快无法大面积湿混，必须以极细小笔触进行千百次半透明定向排线与交叉编织，成就历久弥新、细腻如绸的哑光瓷釉质感。",
+    "prompt": "早期文艺复兴蛋彩画（Egg Tempera）石膏木板画，绿土冷影打底与温润金色光环，以成千上万条如发丝般极细半透明交叉排线编织出瓷釉般的哑光缎面球体质感，静谧克制，安德鲁·怀斯与波提切利级精度",
+    "demo": {
+      "type": "animation",
+      "src": "demos/egg-tempera-hatching.js",
+      "caption": "移动黄铜放大镜在瓷釉球面巡检，近距离观察快干蛋彩如何用多层发丝般交叉排线编织出温润体积。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/egg-tempera-hatching",
+      "fit": "cover",
+      "alt": "深群青与金晕底板上温润哑光的蛋彩球体，移动的 2.6 倍黄铜放大镜清晰显露出多层彩色发丝交叉排线。",
+      "look": "透过放大镜看清那些细如蛛丝的多角度排线，再拉远感受它们整体融合成瓷釉缎面的克制温润。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "cross-hatching-volume",
+      "buon-fresco-plaster",
+      "gold-leaf-gilding",
+      "matte-chalky-diffuse"
+    ],
+    "sources": [
+      {
+        "title": "Cennino Cennini · Il Libro dell'Arte (Craftsman's Handbook on Egg Tempera)",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/egg-tempera"
+      },
+      {
+        "title": "The Met · Tempera Painting in Early Renaissance Italy",
+        "url": "https://www.metmuseum.org/toah/hd/iptg/hd_iptg.htm"
+      }
+    ]
+  },
+  {
+    "slug": "buon-fresco-plaster",
+    "zh": "湿壁画石灰渗色",
+    "en": "Buon Fresco Lime Absorption",
+    "category": "artcraft",
+    "aliases": [
+      "文艺复兴教堂湿壁画",
+      "湿灰泥吃色包浆",
+      "石灰碳化粉白壁画",
+      "乔托西斯廷壁画风",
+      "剥落裂痕古壁画"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "建筑壁画",
+      "石灰包浆"
+    ],
+    "plain": "趁墙面刚抹上的石灰泥还是湿软的，直接拿清水调矿石粉往里刷；等灰泥干透结成坚硬碳酸钙，颜料就永久锁进了墙皮里，还泛出一层粉白柔和的岁月包浆。",
+    "when": "设计宏大建筑穹顶、复古圣殿空间、历史感插画或暖哑光墙面材质，追求浑厚粉质色调、自然墙体肌理与沧桑岁月包浆时。",
+    "scene": "乔托与米开朗基罗教堂穹顶壁画里，青金石蓝、赤陶红与赭黄彻底沁入灰泥肌理，干燥后蒙上一层粉白石灰柔光，边角剥落的裂纹更添百年肃穆。",
+    "definition": "意大利语“真正的湿壁画（Buon Fresco）”：将纯水研磨的耐碱矿物颜料直接绘于尚未干燥的新鲜熟石灰细灰泥（Intonaco）之上；随着氢氧化钙吸收空气二氧化碳发生碳化反应生成碳酸钙晶体，颜料与墙体合为一体，呈现出淡雅粉白、哑光温厚且历百年不褪的教堂壁画质感。",
+    "prompt": "意大利文艺复兴教堂湿壁画（Buon Fresco）拱顶构图，青金石蓝天空、赤陶红长袍与金色光环矿物颜料直接沁入湿灰泥，经石灰碳化泛出粉白柔和哑光包浆，局部点缀岁月剥落灰泥与细微发丝裂痕",
+    "demo": {
+      "type": "animation",
+      "src": "demos/buon-fresco-plaster.js",
+      "caption": "左右拖动调节石灰碳化干燥度，观察浓郁矿物湿色如何随干燥泛出粉白柔和包浆并浮现岁月裂痕。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/buon-fresco-plaster",
+      "fit": "cover",
+      "alt": "拱形文艺复兴教堂湿壁画，沁入灰泥的青金蓝与赤陶红泛出粉白石灰包浆，边角可见古朴剥落与细裂纹。",
+      "look": "把滑杆从左拖到右，感受石灰碳化把鲜艳湿色柔化成粉雾哑光的历史包浆过程。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "plaster-limewash-cloud",
+      "egg-tempera-hatching",
+      "matte-chalky-diffuse",
+      "morandi-muted-palette"
+    ],
+    "sources": [
+      {
+        "title": "The National Gallery (London) · Buon Fresco Technique",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/fresco"
+      },
+      {
+        "title": "Vatican Museums · Conservation of Sistine Chapel Buon Fresco",
+        "url": "https://www.museivaticani.va/"
+      }
+    ]
+  },
+  {
+    "slug": "sgraffito-scratch-layer",
+    "zh": "刮画法刮露底色",
+    "en": "Sgraffito Scratch-Through",
+    "category": "artcraft",
+    "aliases": [
+      "黑底刮出炫彩画",
+      "油画棒刮画刻线",
+      "刮露底漆技法",
+      "刻针减法刮纹",
+      "刮擦星纹发丝"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "减法刻画",
+      "高反差肌理"
+    ],
+    "plain": "先在底层铺满绚丽金红底色，再拿一整层厚黑把画面盖死；接着不往外加颜料，而是拿尖锐刻针做“减法”，一笔笔把黑漆刮开，底下耀眼的金红细丝立刻喷涌出来。",
+    "when": "创作高反差暗黑华丽插画、陶瓷/墙面刻纹、精致发丝与星轨装饰，想用利落减法刻线获得极强锐度与惊喜色彩层次时。",
+    "scene": "漆黑油蜡面下藏着金红渐变底漆，银色刻针顺滑划过，一缕缕发丝与光芒四射的星纹瞬间从黑幕中锐利绽放，明快如夜间烟花。",
+    "definition": "源自意大利语“刮擦（sgraffiare）”，横跨壁画、陶瓷与绘画的减法创作技法：先在底面铺设明亮色彩、金箔或彩泥，干后覆以深色表层，再用尖锐刻针、竹签或刀背划破表层，精准露出底层色彩以勾勒锋利明快的线条与图案。",
+    "prompt": "刮画法（Sgraffito）高反差艺术插画，哑光漆黑覆盖层之下暗藏绚丽金红与青碧渐层底漆，尖锐金属刻针直接刮擦出锐利明快的飘逸发丝、星芒与漩涡细纹，强烈黑白金红对比，精致刻版张力",
+    "demo": {
+      "type": "animation",
+      "src": "demos/sgraffito-scratch-layer.js",
+      "caption": "移动指针化作金属刻针直接在黑色覆盖层上自由刮擦，实时刮露底下暗藏的绚丽金红渐变底漆。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/sgraffito-scratch-layer",
+      "fit": "cover",
+      "alt": "哑光漆黑表层被银色刻针利落刮出流动丝缕与辐射星芒，裂痕下闪烁着耀眼的金红与青绿底漆。",
+      "look": "把指针移入画布直接划几笔，感受“不靠添色、靠减法刮开表层”独有的锋利发光线质感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "scratchboard-white-on-black",
+      "linocut-gouge-chatter",
+      "gold-leaf-gilding",
+      "edge-wear-chipping"
+    ],
+    "sources": [
+      {
+        "title": "The National Gallery (London) · Sgraffito Glossary",
+        "url": "https://www.nationalgallery.org.uk/paintings/glossary/sgraffito"
+      },
+      {
+        "title": "Victoria and Albert Museum · Sgraffito Decoration in Renaissance Art",
+        "url": "https://www.vam.ac.uk/"
+      }
+    ]
+  },
+  {
+    "slug": "gold-leaf-gilding",
+    "zh": "金箔贴饰平面华彩",
+    "en": "Gold Leaf Gilding (Klimt Style)",
+    "category": "artcraft",
+    "aliases": [
+      "克里姆特黄金时期",
+      "拜占庭贴金装饰",
+      "方格金箔拼接",
+      "写实面容配扁平金缎",
+      "贴金箔锦缎壁画"
+    ],
+    "tags": [
+      "西方油画与古典技法",
+      "新艺术运动",
+      "金属装饰"
+    ],
+    "plain": "人物脸庞画得像真皮肉一样温柔立体，可脖子以下却突然“拍扁”成一片由方格真金箔、螺旋与马赛克铺满的华丽锦缎，一晃灯光，每块小金箔各自闪烁出璀璨流金。",
+    "when": "制作奢华典藏海报、塔罗/插画卡面、高端品牌节庆主视觉，想用“三维写实焦点 + 二维华丽贴金平面”的反差打造殿堂级记忆点时。",
+    "scene": "克里姆特《吻》与《阿黛尔肖像》的黄金时期：柔润含情的写实脸庞浮在满屏方格真金箔与拜占庭漩涡锦缎之中，斜光扫过，贴金接缝错落反光。",
+    "definition": "承袭拜占庭圣像画并在维也纳分离派大师古斯塔夫·克里姆特“黄金时期”登峰造极的综合绘画工艺：将锤打至微米薄的真金箔逐张方格贴饰于画布，与繁复扁平几何纹样共同包裹高度写实的立体面容，利用二维金属镜面反光与三维肉体柔和明暗的强烈反差造就极致华彩。",
+    "prompt": "古斯塔夫·克里姆特黄金时期金箔贴饰（Gold Leaf Gilding）油画肖像，写实柔润含情的女性面庞被扁平几何方格真金箔、拜占庭矩形马赛克与金色螺旋锦缎包围，贴金接缝随斜光折射高低错落的璀璨流金",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gold-leaf-gilding.js",
+      "caption": "移动指针变换光源角度，观察方格金箔贴饰与拜占庭螺旋锦缎如何高低错落反光并衬托写实柔润面容。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gold-leaf-gilding",
+      "fit": "cover",
+      "alt": "满铺方格真金箔与拜占庭螺旋几何锦缎的华美画布中央，浮现一张立体柔润的写实女性面庞。",
+      "look": "对比面部柔和的三维血肉过渡与四周完全扁平、随光源独立闪耀的方格贴金接缝，感受克里姆特最迷人的维度碰撞。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "rimpa-tarashikomi",
+      "blue-green-shanshui",
+      "kintsugi-gold-seam",
+      "metallic-conductor"
+    ],
+    "sources": [
+      {
+        "title": "Belvedere Museum Vienna · Gustav Klimt's Golden Phase & Gold Leaf",
+        "url": "https://www.belvedere.at/en"
+      },
+      {
+        "title": "Neue Galerie New York · Portrait of Adele Bloch-Bauer I (Gold Leaf)",
+        "url": "https://www.neuegalerie.org/"
+      }
+    ]
+  },
+  {
+    "slug": "wet-on-wet-bloom",
+    "zh": "水彩湿画法晕染",
+    "en": "Wet-on-Wet Watercolor Wash",
+    "category": "artcraft",
+    "aliases": [
+      "湿纸晕色水彩",
+      "水彩无痕漫游融合",
+      "湿接湿雾气云层",
+      "透明水彩梦幻晕开",
+      "先刷水再点色"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "透明水彩",
+      "自然晕染"
+    ],
+    "plain": "先把整张棉浆水彩纸均匀刷湿，再轻轻点进钴蓝和玫瑰红；颜料就像在微光水膜里游泳一样自己漫开相融，交界处软得像梦里的晚霞云雾，找不出半根硬笔痕。",
+    "when": "描绘梦幻晚霞、轻盈雾气、治愈系绘本背景、情感氛围插画，追求通透呼吸感与水色自发交融的偶然诗意时。",
+    "scene": "300g 全棉湿纸上先后滴入钴蓝与玫瑰红，两团水彩无需画笔搅和便在纸面悄然相拥，边缘化成柔美紫罗兰云海，清澈轻盈。",
+    "definition": "透明水彩最具灵气的经典技法（Wet-in-Wet / Wet-on-Wet）：先以清水或淡色预湿棉纸表面形成均匀水膜，再将饱满颜料点入或扫入，借水分子自由扩散与纸纤维毛细作用促成色彩自然接融，彻底消除生硬笔触边界，形成梦幻通透的雾状渐变。",
+    "prompt": "全棉冷压水彩纸湿画法（Wet-on-Wet）透明水彩晕染，预湿纸面点入钴蓝、天青与玫瑰红颜料在水中自由漫游融合成梦幻紫罗兰雾气云层，毫无生硬笔痕，清透水润纸纹清晰",
+    "demo": {
+      "type": "animation",
+      "src": "demos/wet-on-wet-bloom.js",
+      "caption": "点击预湿的冷压水彩纸面自由落色，观看钴蓝与玫瑰红在水膜中毫无硬痕地自由漫游融合。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/wet-on-wet-bloom",
+      "fit": "cover",
+      "alt": "细腻冷压水彩纸上钴蓝与玫瑰红在水膜中自由漫开，交汇处温柔融化成无硬边的梦幻紫罗兰云雾。",
+      "look": "盯住蓝与红交叠成紫雾的过渡带，全程没有任何生硬轮廓线，全靠水色叠加自然呼吸。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "watercolor-cauliflower-backrun",
+      "graded-wash-sky",
+      "broken-ink-pomo",
+      "cold-press-tooth"
+    ],
+    "sources": [
+      {
+        "title": "Handprint · Watercolor Wet-in-Wet Diffusion & Fluid Behavior",
+        "url": "https://www.handprint.com/HP/WCL/tech13.html"
+      },
+      {
+        "title": "Tate · Turner's Wet-in-Wet Watercolor Studies",
+        "url": "https://www.tate.org.uk/"
+      }
+    ]
+  },
+  {
+    "slug": "watercolor-cauliflower-backrun",
+    "zh": "水彩水痕开花效应",
+    "en": "Watercolor Backrun / Bloom",
+    "category": "artcraft",
+    "aliases": [
+      "水彩开花花椰菜纹",
+      "水彩回流蕾丝边",
+      "半干滴水冲出暗边",
+      "水痕边缘沉淀",
+      "水彩水花肌理"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "偶然肌理",
+      "流体边缘"
+    ],
+    "plain": "趁一片蓝靛水彩半干不干的时候点进去一滴清水，新水往外扩张，把快站住脚的颜料统统推到外圈堆成一圈锋利曲折的深色蕾丝花边，美得像冰霜又像花椰菜。",
+    "when": "需要刻意制造水彩独有的有机随机肌理——比如古旧斑驳石墙、海浪泡沫、林间光斑、奇幻星云或充满手作偶发感的艺术插画时。",
+    "scene": "半干的靛蓝夜空里滴落几滴清水，水圈向外推挤颜料，中心褪成清亮浅蓝，外缘却瞬间凝结出锯齿般细腻深邃的蕾丝水痕边。",
+    "definition": "水彩流体力学现象（Backrun / Cauliflower / Bloom）：当高含水量的清水或稀色滴入已接近哑光半干状态的水彩底色时，水分因湿度梯度向外毛细扩散并推动未完全固着的微粒颜料聚集于前沿，干燥后留下中心泛淡、边缘锋利深重且呈花椰菜状锯齿的蕾丝水痕。",
+    "prompt": "冷压水彩纸水痕开花效应（Watercolor Backrun / Cauliflower）微距艺术图，半干普鲁士蓝靛水彩层中滴入清水推挤颜料，绽放出中心清淡、外缘凝结锋利深色蕾丝锯齿花边的迷人有机水花肌理",
+    "demo": {
+      "type": "animation",
+      "src": "demos/watercolor-cauliflower-backrun.js",
+      "caption": "点击半干蓝靛水彩面随时种出清水花朵，观察水分把颜料向外推挤凝成的锋利深色蕾丝花边。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/watercolor-cauliflower-backrun",
+      "fit": "cover",
+      "alt": "半干蓝靛水彩纸面上盛开数朵水痕水花，内部清淡通透，外缘凝聚着锯齿般锋利的深靛蓝蕾丝花边。",
+      "look": "细看每个水花最外圈那条曲折锐利的深色浓线，对比内部泛白区域，这就是经典水彩回流开花。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "wet-on-wet-bloom",
+      "pigment-granulation",
+      "rimpa-tarashikomi",
+      "broken-ink-pomo"
+    ],
+    "sources": [
+      {
+        "title": "Handprint · Watercolor Backruns, Blossoms & Capillary Edges",
+        "url": "https://www.handprint.com/HP/WCL/tech14.html"
+      },
+      {
+        "title": "Royal Watercolour Society · Embracing Watercolour Blooms & Textures",
+        "url": "https://www.royalwatercoloursociety.co.uk/"
+      }
+    ]
+  },
+  {
+    "slug": "pigment-granulation",
+    "zh": "矿物颜料沉淀颗粒",
+    "en": "Watercolor Pigment Granulation",
+    "category": "artcraft",
+    "aliases": [
+      "水彩颗粒沉淀",
+      "群青赭石冷暖分离",
+      "水彩纸凹谷沉降",
+      "沙砾感矿物水彩",
+      "分色沉淀肌理"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "矿物颜料",
+      "纸纹沉淀"
+    ],
+    "plain": "法国群青和熟赭石这类天然重矿物颜料颗粒偏大、比重不同，一泼进粗糙冷压纸的水里，重颗粒就会自动滚进纸面微小的凹坑沉下来，干后自然分成沙砾般的冷暖双色星斑。",
+    "when": "描绘风化山岩、阴郁云海、老旧石墙、雪地阴影或自带复古高级感的自然插画，想让单次平涂自动生出丰富微观颗粒质感时。",
+    "scene": "把法国群青与熟赭石调成一滩灰紫水色泼在粗纹冷压纸上并微微倾斜画板，重群青率先坠进纸谷，暖赭石顺水滑行，干后自动分离出迷人的蓝褐矿砂肌理。",
+    "definition": "重质矿物颜料（如法国群青 PB29、钴蓝 PB28、月光黑 PBk11、熟赭 PBr7）在水彩湿涂过程中因粒径较大、比重及絮凝性差异，随重力与水流沉降聚集于冷压或粗纹棉纸凹谷（Tooth Valleys）的物理现象；冷暖双色混涂时更会产生迷人的自动分色沉淀肌理。",
+    "prompt": "粗纹全棉水彩纸矿物颜料沉淀颗粒（Pigment Granulation）微距特写，法国群青（PB29）与熟赭石（PBr7）重矿物微粒在水流倾斜中自然絮凝沉降于纸面凹谷，分离出沙砾般冷暖双色斑驳沉淀肌理",
+    "demo": {
+      "type": "animation",
+      "src": "demos/pigment-granulation.js",
+      "caption": "左右拖动调节画板水流倾角，观察较重的群青与流动更远的赭石微粒如何在水彩纸凹谷自然分离沉淀。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/pigment-granulation",
+      "fit": "cover",
+      "alt": "粗纹冷压棉纸上法国群青与熟赭石重矿物微粒在湿色中自然沉降分离，凹谷处积聚着迷人的冷暖矿砂质感。",
+      "look": "左右微调倾角，留意深蓝色群青颗粒更容易卡在纸面凹谷里，而暖赭石顺着水势偏移更远。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "cold-press-tooth",
+      "wet-on-wet-bloom",
+      "watercolor-cauliflower-backrun",
+      "blue-green-shanshui"
+    ],
+    "sources": [
+      {
+        "title": "Handprint · Flocculation & Granulation in Watercolor Pigments",
+        "url": "https://www.handprint.com/HP/WCL/pigmt1.html#granulation"
+      },
+      {
+        "title": "Daniel Smith · PrimaTek & Granulating Mineral Watercolor Science",
+        "url": "https://danielsmith.com/"
+      }
+    ]
+  },
+  {
+    "slug": "graded-wash-sky",
+    "zh": "水彩单色平滑渐染",
+    "en": "Graded Watercolor Wash",
+    "category": "artcraft",
+    "aliases": [
+      "水彩平涂渐变天空",
+      "斜板积水珠匀涂",
+      "由深到白丝滑渐染",
+      "透明水彩天空底色",
+      "无水痕渐变刷法"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "水彩基本功",
+      "平滑渐变"
+    ],
+    "plain": "把画板微微垫斜 15 度，先在天顶刷出一道饱含浓颜料的“积水珠”，接着一笔接一笔蘸清水顺着水珠往下带，让重力帮你把浓群青丝滑拉成纯白地平线，不留一道接痕。",
+    "when": "铺设清朗晴空、晨昏大气背景、建筑手绘配景天空或极简水彩海报，需要极致干净、毫无干斑硬线的透明亮度渐变时。",
+    "scene": "宽幅羊毛排笔在倾斜棉纸上左右匀速扫过，笔底那条晶亮湿润的积水珠被逐行稀释往下推进，从深邃群青天顶无缝溶成透亮纸白地平线。",
+    "definition": "透明水彩最核心的基础平涂技法（Graded Wash）：将画板倾斜约 15°–20°，利用重力在每道水平笔触底缘维持一条湿润连贯的“积水珠（Bead）”，逐笔递增加水稀释并衔接前一道水珠下行，实现从高浓度色顶到裸露白纸的无接痕丝滑明度过渡。",
+    "prompt": "透明水彩单色平滑渐染（Graded Wash）晴空示范，15 度微斜冷压全棉水彩纸上，宽扁排笔沿着底缘晶亮积水珠逐笔加水下行，由浓郁法国群青天顶丝滑无痕地渐变为纯白纸面地平线，清澈通透",
+    "demo": {
+      "type": "animation",
+      "src": "demos/graded-wash-sky.js",
+      "caption": "上下移动指针控制排笔下行进度，观察笔底晶亮积水珠如何把浓郁群青丝滑稀释至纯白地平线。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/graded-wash-sky",
+      "fit": "cover",
+      "alt": "冷压水彩纸上宽平排笔沿着湿润反光的积水珠匀速下推，由浓郁群青天顶丝滑渐变为纸面纯白地平线。",
+      "look": "盯住排笔下方那条微微发光的横波“积水珠”——只要它不断流不早干，就能刷出零接痕天空。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "wet-on-wet-bloom",
+      "ukiyo-e-bokashi",
+      "atmospheric-color-fade",
+      "cold-press-tooth"
+    ],
+    "sources": [
+      {
+        "title": "Handprint · Mastering the Graded Watercolor Wash & Bead Control",
+        "url": "https://www.handprint.com/HP/WCL/tech12.html"
+      },
+      {
+        "title": "Winsor & Newton · Graded Wash Technique Guide",
+        "url": "https://www.winsornewton.com/"
+      }
+    ]
+  },
+  {
+    "slug": "gouache-velvet-flat",
+    "zh": "不透明水粉哑光厚涂",
+    "en": "Opaque Gouache Matte Blocking",
+    "category": "artcraft",
+    "aliases": [
+      "吉卜力水粉背景风",
+      "不透明水彩哑光覆盖",
+      "深底直接覆画浅亮色",
+      "丝绒哑光粉雾质感",
+      "海报色块水粉画"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "不透明水粉",
+      "哑光厚涂"
+    ],
+    "plain": "跟必须“先浅后深、靠白纸提亮”的透明水彩正好相反：水粉里掺了高遮盖力白粉，涂干后像丝绒一样温润哑光，能直接往深蓝夜空上盖出明晃晃的黄月亮和暖灯火。",
+    "when": "绘制宫崎骏/吉卜力式动画背景、复古旅行海报、儿童绘本、高饱和暖意扁平插画，既要水溶性快干便携，又要极强遮盖力与粉雾丝绒哑光感时。",
+    "scene": "深靛蓝夜空与翠绿山丘铺成丝绒哑光底面，画师直接蘸饱不透明明黄水粉覆画小屋窗火、圆月与飘浮天灯，色块遮盖力十足却温柔不刺眼。",
+    "definition": "由高浓度色粉、阿拉伯树胶与不透明白颜料（或白垩填充剂）配制的水溶性不透明绘画媒介（Gouache / 广告水粉）：既可薄涂如水彩，更能凭借极高遮盖力实现“暗底覆亮色”的反向叠画，干燥后呈极度均匀的丝绒哑光（Velvet Matte）粉雾质感，深受动画背景大师与海报插画师推崇。",
+    "prompt": "吉卜力/宫崎骏动画背景画风格不透明水粉（Gouache）哑光厚涂夜景，丝绒粉雾质感的深蓝夜空与墨绿山丘上，以高遮盖力不透明明黄水粉直接覆画明亮圆月、山坡小屋暖灯与漂浮孔明灯，温润童话氛围",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gouache-velvet-flat.js",
+      "caption": "左右拖动滑杆逐层叠加高遮盖力浅色水粉，感受深蓝夜空上直接亮丽覆画明黄灯火的丝绒粉雾感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gouache-velvet-flat",
+      "fit": "cover",
+      "alt": "丝绒哑光深蓝夜空与墨绿山坡上，直接以高遮盖力明黄与暖米水粉覆画出童话小屋窗火、圆月与星点。",
+      "look": "留意明亮的明黄月轮与窗火如何干脆利落地压住深蓝底色不透底，同时保持柔和的哑光粉雾质感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "matte-chalky-diffuse",
+      "palette-knife-edge",
+      "wet-on-wet-bloom",
+      "buon-fresco-plaster"
+    ],
+    "sources": [
+      {
+        "title": "James Gurney · Gouache in the Wild & Opaque Matte Layering",
+        "url": "https://gurneyjourney.blogspot.com/"
+      },
+      {
+        "title": "Tate · Gouache Art Term & Studio Technique",
+        "url": "https://www.tate.org.uk/art/art-terms/g/gouache"
+      }
+    ]
+  }
+]

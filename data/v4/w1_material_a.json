@@ -1,0 +1,2198 @@
+[
+  {
+    "slug": "fresnel-reflection",
+    "zh": "菲涅耳掠射反射",
+    "en": "Fresnel Reflection",
+    "category": "material",
+    "aliases": [
+      "边缘发亮的反光",
+      "斜着看像镜子一样",
+      "正看透明斜看反光",
+      "材质轮廓光晕",
+      "掠射角反光变强"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "PBR光学",
+      "掠射反射"
+    ],
+    "plain": "所有光滑表面正着看时反光都比较弱，一旦视线贴着表面斜斜掠过去，反光就会骤然变强，甚至像镜子一样映出天空。你在水边低头能看清水底石头，抬头望向远处水面却白花花一片反光，就是这个道理。",
+    "when": "想让黑曜石、车漆、水面或深色塑料告别廉价的平涂塑料感，在边缘自然透出清冷环境天光、拉开立体轮廓时。",
+    "scene": "拍一只黑曜石杯，让窗光只在杯壁快要转到背面的地方亮起来，正面仍然很黑。",
+    "definition": "由菲涅耳方程（及实时渲染常用的 Schlick 近似）描述的物理现象：光线以越大入射角（掠射角）击中介质界面时，镜面反射率 F 越高，在 90° 掠射角处所有非金属光滑表面反射率均趋近 100%。",
+    "prompt": "强化菲涅耳掠射反射（Fresnel Reflection, F0=0.04）：主体深色光滑球体正面保持高吸光深黑，沿法线与视线夹角增大处按 Schlick 五次幂曲线在轮廓边缘激起清冷柔和的天空环境反光环，拒绝生硬描边。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/fresnel-reflection.js",
+      "caption": "向右滑动，模拟视线越来越贴近杯壁。看两侧反光怎样变亮，杯身正面仍然很暗。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/fresnel-reflection",
+      "fit": "cover",
+      "alt": "镶金口和金足的黑曜石杯，杯身从上往下逐渐收窄。",
+      "look": "先避开金边，看黑色杯身左侧。越靠近轮廓，灰白的反光越容易看出来。",
+      "author": "Egypt, Middle Kingdom (2040–1648 BCE), Dynasty 12, reign of Amenemhat III (1860–1814 BCE)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1985.107",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Cosmetic Vessel (Beaker)"
+    },
+    "related": [
+      "rim-light",
+      "specular-highlight",
+      "clearcoat-dual-lobe",
+      "refraction-ior"
+    ],
+    "sources": [
+      {
+        "title": "Google Filament · Physically Based Rendering (Fresnel)",
+        "url": "https://google.github.io/filament/Filament.html#materialsystem/specularbrdf/fresnel(specularf)"
+      },
+      {
+        "title": "Pharr, Jakob, Humphreys · Physically Based Rendering (Fresnel Equations)",
+        "url": "https://www.pbr-book.org/4ed/Reflection_Models/Dielectric_BSDF"
+      }
+    ]
+  },
+  {
+    "slug": "anisotropic-brushed",
+    "zh": "各向异性拉丝高光",
+    "en": "Anisotropic Brushed Metal",
+    "category": "material",
+    "aliases": [
+      "金属拉丝反光",
+      "不锈钢转盘蝴蝶光",
+      "锅底一圈圈拉丝亮带",
+      "拉长变形的金属高光",
+      "CD光盘扇形高光"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "金属工艺",
+      "各向异性"
+    ],
+    "plain": "普通光滑金属的高光是一个圆点，但当金属表面朝同一个方向拉出密密麻麻的微细划痕时，高光会被垂直于划痕方向拉成长条或蝴蝶结状扇面。转一下不锈钢旋钮或锅底，那两道对称旋转的亮扇子就是它。",
+    "when": "表现高端音响铝旋钮、腕表表圈、不锈钢厨具或精密机加工金属件，需要一眼看出机械车削与拉丝工艺感时。",
+    "scene": "给一枚音响金属音量旋钮打光，同心圆拉丝表面在顶光下绽放出标志性的 X 形双扇蝴蝶结高光，转动光源时亮扇随之流畅摆动。",
+    "definition": "微表面法线分布在不同切线方向上粗糙度不等（α_x ≠ α_y）产生的定向反射现象。平行排列或同心车削的微米级沟槽使反射光沿垂直于沟槽的方向剧烈拉伸，形成扇形或长条高光带。",
+    "prompt": "采用各向异性拉丝金属材质（Anisotropic Brushed Metal，径向/同心车削微纹）：切向粗糙度 0.08、径向粗糙度 0.48，不锈钢表面在点光源下形成锐利对称的蝴蝶结状双翼扇形高光带，金属质感冷峻精密。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/anisotropic-brushed.js",
+      "caption": "移动指针改变光源方位，观察同心拉丝唱盘上蝴蝶结状双扇高光如何随光旋转。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/anisotropic-brushed",
+      "fit": "cover",
+      "alt": "一枚布满同心车削微细拉丝纹的不锈钢唱盘，在定向光下呈现出对称展开的银白蝴蝶结状扇形高光。",
+      "look": "注意高光扇面始终与微细拉丝沟槽垂直，光源绕圈时亮带像钟表指针般联动偏转。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "metallic-conductor",
+      "cat-eye-chatoyancy",
+      "bead-blasted-satin",
+      "specular-highlight"
+    ],
+    "sources": [
+      {
+        "title": "Disney Animation · Physically-Based Shading at Disney (Anisotropy)",
+        "url": "https://disneyanimation.com/publications/physically-based-shading-at-disney/"
+      },
+      {
+        "title": "Google Filament · Anisotropy Model",
+        "url": "https://google.github.io/filament/Filament.html#materialsystem/anisotropymodel"
+      }
+    ]
+  },
+  {
+    "slug": "clearcoat-dual-lobe",
+    "zh": "清漆双层高光",
+    "en": "Clearcoat Dual-Lobe Specular",
+    "category": "material",
+    "aliases": [
+      "汽车金属漆质感",
+      "外面罩了一层透明亮漆",
+      "双层反光高光",
+      "漆面水润通透感",
+      "指甲油亮油高光"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "多层材质",
+      "涂装工艺"
+    ],
+    "plain": "就像高级跑车的金属红车漆，最表面刷了一层透明光滑的清漆，下面才是带颗粒的彩色底漆。光照上去时，你会同时看到两层高光：表层清漆反射出极窄极亮的纯白光斑，底下彩漆则晕开一团宽柔的红色柔光。",
+    "when": "渲染汽车车身、碳纤维外壳、钢琴漆面或涂了光油的木器与瓷器，想要那种「厚实、水润、有深度」的高级涂装感时。",
+    "scene": "跑车流线型车门在展厅灯管下转过角度，锐利的纯白灯带紧贴透明清漆表层滑行，下方金属红底漆则托起一层丝绸般宽缓的绯红光晕。",
+    "definition": "双层微表面 BRDF 模型：在基础漫射/金属层之上叠加一层各向同性低粗糙度透明介质层（IOR 约 1.5），分别贡献窄瓣（锐利无色清漆反射）与宽瓣（带底漆色彩的次层反射）两套镜面高光。",
+    "prompt": "使用清漆双层高光材质（Clearcoat Dual-Lobe Specular）：底层为粗糙度 0.36 的猩红金属底漆，表面覆盖 clearcoat=1.0、roughness=0.05 的高透光清漆，呈现锐利纯白表层倒影与宽柔深红次层光晕分层滑动的立体漆面深度。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/clearcoat-dual-lobe.js",
+      "caption": "拖动指针移动展厅灯带，观察锐利白光（表层清漆）与宽柔红晕（金属底漆）如何分层错位滑行。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/clearcoat-dual-lobe",
+      "fit": "cover",
+      "alt": "猩红金属漆曲面切片在灯带下同时映出极窄锐利的表层白光与宽阔柔和的底层红色光晕，底部附双层微结构截面。",
+      "look": "把视线分成两层看：窄而刺眼的白线浮在清漆最外层，宽而温柔的红晕沉在漆面之下。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "fresnel-reflection",
+      "urushi-lacquer-depth",
+      "mica-mineral-flake",
+      "specular-highlight"
+    ],
+    "sources": [
+      {
+        "title": "Google Filament · Clear Coat Model",
+        "url": "https://google.github.io/filament/Filament.html#materialsystem/clearcoatmodel"
+      },
+      {
+        "title": "Academy Software Foundation · OpenPBR Surface Specification (Coat)",
+        "url": "https://academysoftwarefoundation.github.io/OpenPBR/"
+      }
+    ]
+  },
+  {
+    "slug": "thin-film-iridescence",
+    "zh": "薄膜干涉珠光",
+    "en": "Thin-Film Interference",
+    "category": "material",
+    "aliases": [
+      "肥皂泡彩虹反光",
+      "水面油膜五颜六色",
+      "镭射幻彩偏光",
+      "贝壳珍珠母光泽",
+      "变色龙车漆反光"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "波动光学",
+      "幻彩珠光"
+    ],
+    "plain": "肥皂泡本身没有颜色，路面汽油滴也是透明的，但当这层膜薄到和光波差不多（几百纳米）时，膜顶面和底面反射回来的光会互相打架叠加，有的颜色加强、有的抵消，于是眨眼间流淌出紫金、碧青、品红的彩虹光泽。",
+    "when": "表现肥皂泡、甲虫鞘翅、珍珠母贝、钛合金烧蓝、镜头镀膜或未来感镭射包装材质时。",
+    "scene": "一枚悬浮在暗室中的透明肥皂泡随气流轻轻颤动，膜厚在 260–680 纳米间起伏，表面像液态霓虹一样流转着靛蓝、鎏金与品红干涉条纹。",
+    "definition": "光波在纳米级透明薄膜（厚度与可见光波长同量级）上下界面反射后产生光程差 Δ = 2nd·cosθ_t，随视角与膜厚不同对特定波长相长或相消干涉，形成随角度剧烈偏移的结构色。",
+    "prompt": "加入物理薄膜干涉珠光（Thin-Film Interference / Iridescence，膜厚 320–620nm，IOR 1.33）：光滑透明球体与油膜水面随法线视角自然过渡出翡翠青、鎏金琥珀与品红紫罗兰的高阶彩虹干涉条纹，高光清透空灵。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/thin-film-iridescence.js",
+      "caption": "左右拖动指针调节薄膜厚度（nm），观察悬浮肥皂泡与水面油膜的彩虹干涉阶次实时变色。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/thin-film-iridescence",
+      "fit": "cover",
+      "alt": "一枚悬浮在深色背景中的透明肥皂泡与下方油膜水面，流淌着青碧、鎏金与洋红交织的波动干涉彩虹条纹。",
+      "look": "同一张膜边缘与中心因为入射角不同，呈现完全不同的干涉色阶，膜越厚色阶越绚丽密集。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "dichroic-glass",
+      "fresnel-reflection",
+      "refraction-ior",
+      "kiln-transmutation-glaze"
+    ],
+    "sources": [
+      {
+        "title": "Belcour & Barla (SIGGRAPH 2017) · A Practical Extension to Microfacet Theory for the Modeling of Varying Iridescence",
+        "url": "https://belcour.github.io/blog/research/publication/2017/05/01/brdf-thin-film.html"
+      },
+      {
+        "title": "OpenPBR Surface · Thin-Film Iridescence",
+        "url": "https://academysoftwarefoundation.github.io/OpenPBR/"
+      }
+    ]
+  },
+  {
+    "slug": "velvet-sheen-fuzz",
+    "zh": "丝绒逆毛微光",
+    "en": "Microfiber Sheen / Velvet Fuzz",
+    "category": "material",
+    "aliases": [
+      "天鹅绒边缘泛白",
+      "绒布摸起来软软的光泽",
+      "桃皮绒雾面微光",
+      "深色丝绒高级泛灰",
+      "织物轮廓绒毛光"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "织物光学",
+      "逆毛微光"
+    ],
+    "plain": "天鹅绒、桃皮绒或水蜜桃表皮正着看时颜色又深又沉，可顺着布料褶皱转弯的边缘看过去，却会浮起一层毛茸茸的浅色柔光。这是因为无数直立的微小绒毛在正看时把光藏进缝里，斜看时却把绒毛侧面全都亮给了你。",
+    "when": "渲染丝绒窗帘、复古剧场座椅、麂皮手袋、毛衣或带绒毛的果实，避免布料看起来像硬邦邦的塑料片时。",
+    "scene": "深酒红丝绒幕布垂下重重柔和波褶，正对镜头的谷底浓黑如夜，每个褶皱转折的脊背边缘却浮出一层银白带粉的柔软绒毛光泽。",
+    "definition": "由直立微纤维层（绒毛）主导的织物散射模型（如 Charlie Sheen / LTC Sheen）：正入射光线深入纤维间隙被多次吸收，掠射角下密集纤维侧面产生强烈的柔和背散射，形成高饱和暗心与柔雾亮边的独特反差。",
+    "prompt": "使用丝绒逆毛微光着色（Microfiber Sheen / Charlie Velvet BRDF）：深酒红色天鹅绒垂坠褶皱正对视线处沉郁吸光，沿褶皱转折与轮廓掠射边缘泛起轻盈柔软的银粉雾状微纤维漫射光，触感丰厚华贵。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/velvet-sheen-fuzz.js",
+      "caption": "移动指针轻抚酒红天鹅绒褶皱，注意正对视线的深暗凹谷与转折边缘亮起的银白绒毛微光。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/velvet-sheen-fuzz",
+      "fit": "cover",
+      "alt": "深酒红色天鹅绒布料自然垂出多层柔褶，褶皱正面深沉吸光，转折边缘泛起一层细腻的银白微纤维绒光。",
+      "look": "看反光亮在哪里：不像塑料亮在球面最高点，丝绒偏偏亮在光线擦过绒毛侧面的转折轮廓处。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "fresnel-reflection",
+      "matte-chalky-diffuse",
+      "cat-eye-chatoyancy",
+      "rim-light"
+    ],
+    "sources": [
+      {
+        "title": "Estevez & Kulla (SIGGRAPH 2017) · Production Friendly Microfacet Sheen BRDF",
+        "url": "https://aconty.com/pdf/s2017_pbs_imageworks_sheen.pdf"
+      },
+      {
+        "title": "Google Filament · Cloth Model (Sheen)",
+        "url": "https://google.github.io/filament/Filament.html#materialsystem/clothmodel"
+      }
+    ]
+  },
+  {
+    "slug": "frosted-transmission",
+    "zh": "磨砂透射散光",
+    "en": "Frosted Translucent Transmission",
+    "category": "material",
+    "aliases": [
+      "毛玻璃透光模糊",
+      "酸蚀磨砂玻璃效果",
+      "贴近看清离远模糊",
+      "半透明柔光透射",
+      "雾面亚克力质感"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "透射光学",
+      "距离模糊"
+    ],
+    "plain": "毛玻璃不是给背景加了一层死板的统一模糊，它的神奇之处在于「贴近就清晰，离远就糊成一团彩雾」。因为磨砂表面的微小凹凸把透过的光线往四面八方打散，物体离玻璃越远，光锥散得越开，影子就越朦胧。",
+    "when": "设计高端毛玻璃隔断、半透明磨砂包装瓶、或想把 UI 玻璃拟态做得比普通背景模糊更接近真实物理光学时。",
+    "scene": "浴室的磨砂门上，贴着玻璃的手指看得清，往后退一点就只剩一团轮廓。",
+    "definition": "粗糙介质表面的微表面透射（Rough Transmission / BTDF）：入射光经粗糙界面随机法线折射后形成有限张角的散射光锥，背景在玻璃上的模糊半径随物体到界面的物理距离近似线性增大。",
+    "prompt": "表现真实物理磨砂透射散光（Frosted Translucent Transmission，IOR 1.52，透射粗糙度 0.38）：酸蚀雾面玻璃带细腻微粒与冰青磨边高光，紧贴玻璃背面的物体轮廓清晰可读，远离玻璃深处的彩色几何体自然弥散为柔光色雾。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/frosted-transmission.js",
+      "caption": "左右移动分界线，对比左边的原图和右边模拟隔着磨砂玻璃看到的花瓶。留意叶片边缘。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/frosted-transmission",
+      "fit": "cover",
+      "alt": "拉利克的青蛙与睡莲玻璃花瓶，深绿色浮饰下方是雾白的瓶腹。",
+      "look": "从瓶肩的绿叶往下看，叶边很清楚，透过瓶腹看到的明暗却连成一片。",
+      "author": "René Lalique",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2007.180",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Frogs and Lily Pads (Grenouilles et Nénuphars) Vase"
+    },
+    "related": [
+      "glassmorphism",
+      "refraction-ior",
+      "fluted-reeded-glass",
+      "amber-resin-inclusion"
+    ],
+    "sources": [
+      {
+        "title": "Walter et al. (EGSR 2007) · Microfacet Models for Refraction through Rough Surfaces",
+        "url": "https://www.cs.cornell.edu/~srm/publications/EGSR07-btdf.html"
+      },
+      {
+        "title": "Google Filament · Refraction & Transmission",
+        "url": "https://google.github.io/filament/Filament.html#materialsystem/standardmodelsummary"
+      }
+    ]
+  },
+  {
+    "slug": "refraction-ior",
+    "zh": "折射率光学弯折",
+    "en": "Index of Refraction (IOR)",
+    "category": "material",
+    "aliases": [
+      "筷子插水里变弯",
+      "玻璃和钻石折射区别",
+      "光线折射偏移量",
+      "透明材质厚重感",
+      "斯涅尔折射与火彩"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "透射光学",
+      "斯涅尔定律"
+    ],
+    "plain": "把筷子斜插进水杯，水面下那一截像是突然折断错位了。决定光线「拐弯拐得有多狠」的数字就是折射率（IOR）：水是 1.33，玻璃约 1.5，钻石高达 2.42，所以钻石不仅折光极狠，还能把白光撕开成闪耀的彩虹火彩。",
+    "when": "需要把清水、水晶杯、厚亚克力、蓝宝石表镜和钻石在视觉上准确区分开，避免所有透明材质都像同一块廉价塑料时。",
+    "scene": "一根细长玻璃棒斜插入透明容器，将介质折射率从水 1.33 推到铅晶玻璃 1.7 再到钻石 2.42，水下棒身错位越来越剧烈，折光边界绽出璀璨的色散彩虹。",
+    "definition": "光在真空中的传播速度与在介质中相速度之比（n = c/v），按斯涅尔定律 n1·sinθ1 = n2·sinθ2 决定折射偏折角，同时决定正入射反射率 F0 = ((n-1)/(n+1))² 及不同波长的色散强弱。",
+    "prompt": "精确呈现折射率光学弯折（Index of Refraction, Snell's Law）：透明切面容器内斜插玻璃棒，按设定 IOR（1.33 水 / 1.52 玻璃 / 2.42 钻石）产生真实错位折断、边缘全反射与棱镜色散火彩，无塑料空心感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/refraction-ior.js",
+      "caption": "左右拖动指针切换 IOR（1.33 水 → 1.52 玻璃 → 2.42 钻石），观察玻璃棒错位弯折与光谱色散增强。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/refraction-ior",
+      "fit": "cover",
+      "alt": "一只透明烧杯中斜插玻璃棒，穿过液面后按斯涅尔定律明显折断错位，高折射率下折射光束散出彩虹色散扇面。",
+      "look": "对照液面上下玻璃棒的错位幅度与右侧折射角标注，理解 IOR 越高光线弯折与火彩越剧烈。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "fresnel-reflection",
+      "frosted-transmission",
+      "caustics",
+      "dichroic-glass"
+    ],
+    "sources": [
+      {
+        "title": "RefractiveIndex.INFO · Optical Constants Database",
+        "url": "https://refractiveindex.info/"
+      },
+      {
+        "title": "Pharr, Jakob, Humphreys · Physically Based Rendering (Snell's Law & Dispersion)",
+        "url": "https://www.pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission"
+      }
+    ]
+  },
+  {
+    "slug": "metallic-conductor",
+    "zh": "金属导电着色反射",
+    "en": "Metallic Workflow / Colored Specular",
+    "category": "material",
+    "aliases": [
+      "金属和塑料反光区别",
+      "黄金高光为什么是黄的",
+      "为什么金属渲染像塑料",
+      "PBR金属度原理",
+      "有色镜面反射"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "PBR光学",
+      "金属导体"
+    ],
+    "plain": "同样是黄色的球，塑料球上的高光永远是白色的（白灯照出白亮点），而纯金球上的高光却是浓浓的金黄色，而且背光面深沉几乎没有粉白漫反射。不懂这个差别，画出来的黄金永远像刷了黄油漆的塑料球。",
+    "when": "制作黄金、紫铜、黄铜等有色金属质感，或者排查 3D/插画作品里「金属看着像油漆塑料」的根因时。",
+    "scene": "画镀金碗时，先画出窗户在碗腹的倒影，再给亮带留一点暖黄，别全涂成白色。",
+    "definition": "金属导体拥有自由电子，入射电磁波几乎全部在表面被选择性反射（无内部漫反射），因而高光颜色直接受金属自身的复折射率染色；绝缘体（电介质）表面反射无色（呈光源色），色彩主要来自次表面漫反射。",
+    "prompt": "严格区分金属导体与电介质光学（Metallic=1.0 Conductor vs Dielectric）：纯金球几乎无漫反射，镜面高光与环境反射自带浓郁暖金着色（F0=#FFD266），对比旁侧黄色塑料球的中性纯白高光与均匀黄色漫射。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/metallic-conductor.js",
+      "caption": "左右滑动，对比左边去色后的白光和右边带金色的反光。盯住同一段碗沿看。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/metallic-conductor",
+      "fit": "cover",
+      "alt": "带双耳的镀金银碗，浅金色碗腹中央有一枚纹章。",
+      "look": "看碗口下方的宽亮带，最亮的地方接近白色，两边还透着淡金色。",
+      "author": "Benjamin Pyne",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1965.467.a",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Bowl"
+    },
+    "related": [
+      "anisotropic-brushed",
+      "fresnel-reflection",
+      "matte-chalky-diffuse",
+      "brushed-brass-tarnish"
+    ],
+    "sources": [
+      {
+        "title": "Google Filament · Metallic & Dielectric Workflow",
+        "url": "https://google.github.io/filament/Filament.html#materialsystem/standardmodel"
+      },
+      {
+        "title": "Adobe Substance 3D · The PBR Guide Part 1 (Metals vs Non-Metals)",
+        "url": "https://helpx.adobe.com/substance-3d-general/pbr-guide.html"
+      }
+    ]
+  },
+  {
+    "slug": "wet-surface-darkening",
+    "zh": "湿润变暗增亮效应",
+    "en": "Wet Surface Darkening",
+    "category": "material",
+    "aliases": [
+      "地面下雨变黑反光",
+      "石头淋湿颜色加深",
+      "雨夜湿漉漉柏油路",
+      "水膜镜面倒影",
+      "布料弄湿变深色"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "环境交互",
+      "雨湿质感"
+    ],
+    "plain": "浅灰色的干石板、沙子或深色牛仔裤，只要沾上水立刻颜色深两度，同时表面突然能倒映出霓虹灯影。原因有两重：水填平了粗糙微孔让表面变光滑镜面，同时光线在水膜里发生全内反射被多吸收了好几轮，所以底色更暗更饱和。",
+    "when": "营造雨夜赛博街头、刚淋过雨的石板庭院、海边潮湿礁石或出水皮肤，让画面瞬间充满空气湿度与写实张力时。",
+    "scene": "雨后的浅灰花岗岩石板地上，被雨滴浸湿的片区瞬间压暗成深炭灰，原本雾蒙蒙的石面像黑镜般拉出清晰的洋红与青色霓虹倒影。",
+    "definition": "多孔粗糙表面浸润液态水后的双重光学效应：一方面水（IOR≈1.33）降低界面折射率差并引发全内反射，使光线在微孔内经多次吸收而令漫反射率显著下降、饱和度上升；另一方面表面水膜填平微观凹凸，使粗糙度骤降、镜面反射锐化。",
+    "prompt": "应用湿润变暗增亮效应（Wet Surface Darkening）：浅灰多孔石板在湿润区域固有色明度压暗 45%、饱和度微升、粗糙度由 0.82 骤降至 0.08，形成清晰锐利的霓虹灯水膜倒影，干湿交界处呈有机毛细渗水边缘。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/wet-surface-darkening.js",
+      "caption": "移动指针如雨刷扫过浅灰干石板，观察浸湿轨迹立刻变暗并映出锐利霓虹灯影、随后缓缓蒸发。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/wet-surface-darkening",
+      "fit": "cover",
+      "alt": "一块浅灰粗颗粒石板表面有一道曲折深暗的湿润水迹，水迹内清晰倒映着青蓝与洋红霓虹灯光影。",
+      "look": "对比干区与湿区：湿区不是变白反光，而是底色先明显沉暗两档，再浮起锐利的彩色镜面倒影。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "roughness-map",
+      "neon-noir",
+      "fresnel-reflection",
+      "basalt-porous-volcanic"
+    ],
+    "sources": [
+      {
+        "title": "Jensen, Legakis, Dorsey (EGWR 1999) · Rendering of Wet Materials",
+        "url": "https://graphics.ucsd.edu/~henrik/papers/wet_materials/"
+      },
+      {
+        "title": "Lekner & Dorf (1988) · Why Some Things Are Darker When Wet",
+        "url": "https://opg.optica.org/ao/abstract.cfm?uri=ao-27-7-1278"
+      }
+    ]
+  },
+  {
+    "slug": "retroreflective-microbead",
+    "zh": "逆向回归反光",
+    "en": "Retroreflective Microbead",
+    "category": "material",
+    "aliases": [
+      "夜间反光路牌爆亮",
+      "交警反光条材质",
+      "机能服3M反光效果",
+      "光线原路弹回",
+      "手电照上去发亮"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "微光学结构",
+      "机能反光"
+    ],
+    "plain": "普通镜子是「斜着照进来、斜着弹出去」，只有站对角度才能晃到眼；但公路指示牌和机能服反光条里埋了无数微米级玻璃珠或角锥棱镜，不管车灯从哪个斜角照过去，光线都会精准原路折返射回光源方向，所以开闪光灯或车灯一照就瞬间爆亮。",
+    "when": "表现夜跑机能服 3M 反光条、夜间高速路牌、自行车尾灯或拍闪光灯直闪的复古胶片感时。",
+    "scene": "漆黑夜路上的警告路牌与交警荧光条在侧光下平淡无奇，一旦模拟车灯与视线轴重合扫过，微珠涂层瞬间如自发光般炽白爆亮，偏离视线几度又立刻黯淡。",
+    "definition": "依靠表面密布的高折射率玻璃微珠或微角锥棱镜阵列，通过两次或三次内反射将任意入射方向的光线集中反射回原入射轴附近窄锥角内的非对称光学现象（BRDF 峰值位于 V ≈ L 处）。",
+    "prompt": "刻画逆向回归反光材质（Retroreflective 3M Microbead / Prismatic Tape）：夜间场景中当主光源接近相机视线轴时，安全警示牌与机能服反光条骤然迸发高亮度冷白回归反光并略带蜂窝微晶纹理，偏轴角度则迅速恢复低调哑灰。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/retroreflective-microbead.js",
+      "caption": "移动指针模拟手电筒/视线夹角，当光束逼近视线轴心时，夜间路标与反光条骤然爆亮。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/retroreflective-microbead",
+      "fit": "cover",
+      "alt": "夜色中一块带蜂窝纹路的交通警示标牌与斜向反光条，在同轴光束照射下爆发出极亮的银白回归光辉。",
+      "look": "注意右侧微珠光路示意图：光线无论斜射角度多大，经玻璃微珠折射反射后都精准原路返回。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "refraction-ior",
+      "mica-mineral-flake",
+      "specular-highlight",
+      "fresnel-reflection"
+    ],
+    "sources": [
+      {
+        "title": "3M Science · How Retroreflective Sheeting Works",
+        "url": "https://www.3m.com/3M/en_US/road-safety-us/resources/road-transportation-safety-center-blog/full-story/~/how-does-reflective-sheeting-work/"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Retroreflector",
+        "url": "https://www.britannica.com/technology/retroreflector"
+      }
+    ]
+  },
+  {
+    "slug": "cat-eye-chatoyancy",
+    "zh": "猫眼丝绢光泽",
+    "en": "Chatoyancy / Silk Luster",
+    "category": "material",
+    "aliases": [
+      "虎睛石亮线反光",
+      "猫眼宝石一道光",
+      "丝绸卷轴丝绢光带",
+      "金丝楠木移步换影",
+      "随着角度晃动的亮带"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "宝石光学",
+      "纤维定向反射"
+    ],
+    "plain": "把一颗抛光的虎睛石、猫眼石或者一卷绷紧的真丝缎在灯下轻轻晃动，表面会浮起一条像猫咪瞳孔一样的细长亮光带，跟着你的手势左右摇曳。秘密在于内部有无数根严密平行的丝状纤维，把光全都拢成了一条垂直于纤维方向的亮线。",
+    "when": "表现猫眼宝石、虎睛石、真丝缎面、金丝楠木水波纹，或需要神秘温润、随视角游走的光带质感时。",
+    "scene": "一颗弧面抛光的金褐虎睛石戒面在指间微微倾斜，暗棕琥珀底色内部密布的细密丝绢纤维，在弧顶骤然收束出一条耀眼流动的金黄猫眼亮带。",
+    "definition": "宝石学与光学中的「猫眼效应」（源自法语 œil de chat）：透明或半透明弧面体内部存在大量平行排列的针状包裹体或管状微纤维，光线在其柱面垂直方向集中散射，形成随入射角灵动游移的单一狭窄光带。",
+    "prompt": "呈现猫眼丝绢光泽（Chatoyancy / Tiger's Eye Silk Luster）：弧面抛光虎睛石与丝绢织物内部具有致密平行微纤维，在定向光下沿弧面中央凝聚出一条锐利而柔润的流动金黄光带，随光源角度优雅摇曳。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cat-eye-chatoyancy.js",
+      "caption": "左右拖动光源，观察抛光虎睛石弧面内部平行纤维如何拢出一条灵动摇曳的竖直金光带。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cat-eye-chatoyancy",
+      "fit": "cover",
+      "alt": "一枚弧面抛光的金褐色虎睛石嵌于暗色托底上，横向丝绢纤维在光下凝聚出一条明亮游移的竖直金色猫眼光带。",
+      "look": "观察内部横向排布的细密丝纹与竖直亮带始终呈 90° 垂直关系，这是猫眼效应的标志性密码。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "anisotropic-brushed",
+      "wood-cathedral-grain",
+      "jade-waxy-luster",
+      "velvet-sheen-fuzz"
+    ],
+    "sources": [
+      {
+        "title": "GIA (Gemological Institute of America) · What Is Chatoyancy?",
+        "url": "https://www.gia.edu/gems-gemology/chatoyancy"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Chatoyancy",
+        "url": "https://www.britannica.com/science/chatoyancy"
+      }
+    ]
+  },
+  {
+    "slug": "matte-chalky-diffuse",
+    "zh": "极致哑光漫射",
+    "en": "Oren-Nayar Matte Diffuse",
+    "category": "material",
+    "aliases": [
+      "石膏粉笔吸光质感",
+      "完全没有反光的哑光",
+      "粉雾感柔和明暗",
+      "陶土月球表面漫反射",
+      "高级无光粉感"
+    ],
+    "tags": [
+      "物理光学与表面反射",
+      "PBR光学",
+      "漫反射模型"
+    ],
+    "plain": "粉笔、石膏像、干泥土甚至满月，看起来都像一层干爽吸光的柔粉，不仅完全没有刺眼亮点，连亮面到暗面的过渡都比光滑塑料平缓扁平得多。因为无数微孔相互遮挡又把光反弹回光源方向，让球体边缘也不那么死黑。",
+    "when": "渲染石膏雕塑、素烧陶土、粉笔、粗麻纸或高质感哑光包装，彻底去掉默认 Lambert 模型残留的塑料味与假圆润感时。",
+    "scene": "给素瓷人偶打侧光，让裙褶靠明暗起伏立起来，不用再点一排发亮的小白点。",
+    "definition": "由 Oren 与 Nayar（1994）提出的粗糙漫反射微表面模型：假设表面由服从高斯坡度分布的 V 形微槽组成，考虑微面自阴影、遮蔽与二次互反射，使极粗糙漫射体表现出更扁平的亮度分布与零镜面高光的粉雾质感。",
+    "prompt": "采用极致哑光漫射材质（Oren-Nayar Matte Diffuse，roughness=0.96，specular=0）：石膏与白垩粉笔表面布满干爽微孔，完全消除尖锐镜面高光，明暗交界线平缓柔和、受光面呈粉雾状均匀散光气质。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/matte-chalky-diffuse.js",
+      "caption": "左右移动分界线，比较左边的柔光和右边加强的亮斑，看哪边更像干爽的素瓷。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/matte-chalky-diffuse",
+      "fit": "cover",
+      "alt": "两件无釉白瓷人物像，一位提着裙摆，另一位抱着风笛。",
+      "look": "看裙摆的折角。亮面慢慢转进阴影，很少有针尖一样的亮点。",
+      "author": "Vincennes Porcelain Factory, Pierre Blondeau, François Boucher",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1961.10",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Figure Pair of the Dancer (La Danseuse) and the Bagpiper (Le Joueur de Musette)"
+    },
+    "related": [
+      "metallic-conductor",
+      "unglazed-stoneware",
+      "velvet-sheen-fuzz",
+      "roughness-map"
+    ],
+    "sources": [
+      {
+        "title": "Oren & Nayar (SIGGRAPH 1994) · Generalization of Lambert's Reflectance Model",
+        "url": "https://dl.acm.org/doi/10.1145/192161.192213"
+      },
+      {
+        "title": "Pharr, Jakob, Humphreys · Physically Based Rendering (Microfacet Diffuse)",
+        "url": "https://www.pbr-book.org/4ed/Reflection_Models"
+      }
+    ]
+  },
+  {
+    "slug": "verdigris-patina",
+    "zh": "氧化铜绿包浆",
+    "en": "Verdigris & Metal Patina",
+    "category": "material",
+    "aliases": [
+      "青铜器长绿锈",
+      "自由女神铜绿质感",
+      "古铜缝隙生锈",
+      "金属氧化做旧包浆",
+      "紫铜发绿古董质感"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "做旧工艺",
+      "氧化腐蚀"
+    ],
+    "plain": "铜器在潮湿空气里放久了，不会整块均匀刷上一层绿漆，而是先在积水、摸不到的凹槽和雕花缝隙里长出粉状的蓝绿色铜锈（碱式碳酸铜），而常被手掌摩擦的高凸棱边，依然会露出温润发亮的紫铜本色。",
+    "when": "给雕塑、古建筑铜顶、蒸汽朋克仪表或复古徽章做岁月包浆，既要显出历史沉淀又不能脏成一片均匀绿泥时。",
+    "scene": "画一件旧青铜器，沿着纹饰铺几片灰绿，中间留出深褐色的底，别把整件器物刷成一种绿。",
+    "definition": "铜及铜合金在潮湿空气、二氧化碳与氯化物作用下于表面生成碱式碳酸铜/硫酸铜结晶层的电化学老化现象；视觉上表现为「凹陷处哑光粉质青绿氧化层（高粗糙度、低金属度）」与「凸起处磨亮暗铜基底（高金属度）」的曲率分层。",
+    "prompt": "精细刻画氧化铜绿包浆（Verdigris & Copper Patina）：利用曲率与环境光遮蔽（AO）蒙版驱动材质分化——浮雕凹槽积聚哑光粉质青绿与松石蓝铜锈，高凸边缘因长期摩挲保留温润微亮的深紫铜金属本色。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/verdigris-patina.js",
+      "caption": "左右滑动，对照左边模拟的暖铜色和右边的青绿包浆。看方座上哪些地方绿得最深。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/verdigris-patina",
+      "fit": "cover",
+      "alt": "东周青铜簋，两侧有镂空兽形耳，下接方座，表面斑驳发绿。",
+      "look": "看方座正面，绿色有深有浅，细密的纹样还能从下面透出来。",
+      "author": "China, Eastern Zhou dynasty (770–256 BCE), Spring and Autumn period (770–476 BCE)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1974.73",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Food Container (Gui)"
+    },
+    "related": [
+      "ambient-occlusion",
+      "brushed-brass-tarnish",
+      "rust-corrosion-bloom",
+      "corten-weathering-steel"
+    ],
+    "sources": [
+      {
+        "title": "Copper Development Association · Natural Patination of Copper",
+        "url": "https://www.copper.org/applications/architecture/arch_dhb/finishes/finishes.html"
+      },
+      {
+        "title": "Metropolitan Museum of Art · Bronze Conservation & Patina",
+        "url": "https://www.metmuseum.org/toah/"
+      }
+    ]
+  },
+  {
+    "slug": "edge-wear-chipping",
+    "zh": "棱角磨露底漆",
+    "en": "Edge Wear & Paint Chipping",
+    "category": "material",
+    "aliases": [
+      "老相机棱角露铜",
+      "漆面磕碰掉漆",
+      "边缘磨损做旧",
+      "军绿铁皮磨出银边",
+      "模型旧化掉漆感"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "做旧工艺",
+      "棱角磨损"
+    ],
+    "plain": "一把跟着摄影师跑了十年的黑漆/军绿旁轴相机，平面漆还完好，但所有 90° 的外棱角、拨盘齿边和背带扣，早就被磕碰磨掉面漆，先露出一圈灰底漆，再往里闪出亮晶晶的银白金属或黄铜底色——这叫「露铜」，是最能瞬间把冰冷 CG 变真实的老化细节。",
+    "when": "制作复古相机、工业工具箱、机甲装甲或游戏写实道具，想让物件自带「被人长期使用过」的叙事体温时。",
+    "scene": "一台军绿烤漆金属相机机身在十年磨损后，顶盖折角、镜头筒滚花与快门环外沿率先泛出细碎的掉漆缺口与暖亮黄铜/银白金属棱线。",
+    "definition": "涂层工业制品因机械摩擦与撞击优先在正曲率凸棱处发生的分层剥落现象。材质制作中通常以曲率贴图（Curvature Mask）叠加高频碎屑噪点，逐层暴露「面漆 → 浅灰底漆 → 高反射裸露金属」三层结构。",
+    "prompt": "添加克制写实的棱角磨露底漆（Edge Wear & Paint Chipping）：军绿哑光烤漆机身平面保持完整，仅在 90° 外棱、旋钮边缘与受力转角处通过高频曲率碎屑蒙版露出细微浅灰底漆与高亮银白/黄铜金属露铜，忌均匀机械描白边。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/edge-wear-chipping.js",
+      "caption": "左右拖动使用年数（0→15年），观察军绿烤漆相机外棱与拨盘率先磨出银白与黄铜露铜。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/edge-wear-chipping",
+      "fit": "cover",
+      "alt": "一台军绿色哑光烤漆金属旁轴相机机身，所有外棱角、取景器边沿与镜头筒滚花处细腻磨出银白与黄铜露铜缺口。",
+      "look": "注意磨损绝不均匀铺满平面，而是集中在最容易磕碰刮擦的凸出外棱和旋钮边缘。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "brushed-brass-tarnish",
+      "verdigris-patina",
+      "rust-corrosion-bloom",
+      "roughness-map"
+    ],
+    "sources": [
+      {
+        "title": "Adobe Substance 3D Painter · Curvature & Metal Edge Wear",
+        "url": "https://helpx.adobe.com/substance-3d-painter/features/smart-masks.html"
+      },
+      {
+        "title": "Dorsey, Rushmeier, Sillion · Digital Modeling of Material Appearance",
+        "url": "https://www.sciencedirect.com/book/9780122211812/digital-modeling-of-material-appearance"
+      }
+    ]
+  },
+  {
+    "slug": "hammered-metal",
+    "zh": "锻打锤目肌理",
+    "en": "Hammered Metal / Tsuchime",
+    "category": "material",
+    "aliases": [
+      "手工敲出来的锤纹",
+      "铜壶坑坑洼洼反光",
+      "锤目纹碎钻高光",
+      "日系锻打雪平锅",
+      "手工金属敲击肌理"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "传统金工",
+      "法线肌理"
+    ],
+    "plain": "匠人拿着圆头铁锤，一锤挨一锤在铜板或银壶上敲出密密麻麻的浅凹小坑。原本一整片直愣愣的金属反光，立刻被打散成上百个朝向各异的微型凹面镜，灯光扫过去时满壶跳动着碎钻般温润的点状高光，满是手工温度。",
+    "when": "表现手打铜壶、银器茶则、日式锻打雪平锅、古风甲胄或想给大面积光滑金属注入生动节律与手作感时。",
+    "scene": "拍手工打出的金杯，让一束侧光扫过杯壁。原本连成一条的反光会碎成许多小亮片。",
+    "definition": "冷锻或热锻金工工艺（日语称「鎚目 Tsuchime」）在延展金属表面留下的密排浅球冠凹坑。每个微凹面法线独立偏折，在渲染中表现为由多面 Voronoi 凹坑法线贴图驱动的离散闪烁高光群。",
+    "prompt": "使用手工锻打锤目肌理（Hammered Copper / Tsuchime）：紫铜器物表面密布略带手工不规则性的浅凹圆坑，每个凹坑呈独立凹面镜法线弯曲，在侧光下折射出温润细碎的暖金点状反光群，兼顾金属厚重感与手作温度。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/hammered-metal.js",
+      "caption": "移动放大镜扫过金杯的脸颊和额头，找一找大块反光里那些细小的凹凸。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/hammered-metal",
+      "fit": "cover",
+      "alt": "秘鲁兰巴耶克文化的锤揲金杯，杯壁凸起一张人脸。",
+      "look": "避开眼睛和嘴的大起伏，看额头和脸颊上细碎的亮暗变化。",
+      "author": "Central Andes (Peru), Lambayeque (Sicán) people, 10th century-12th century",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2015.6",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Head Beaker"
+    },
+    "related": [
+      "normal-map",
+      "metallic-conductor",
+      "damascus-folded-steel",
+      "verdigris-patina"
+    ],
+    "sources": [
+      {
+        "title": "Victoria and Albert Museum · Metalwork Techniques (Planishing & Hammering)",
+        "url": "https://www.vam.ac.uk/collections/metalwork"
+      },
+      {
+        "title": "Japan House / Tsubame-Sanjo · Tsuiki Hammered Copperware",
+        "url": "https://www.gyokusendo.com/en/craftsmanship/"
+      }
+    ]
+  },
+  {
+    "slug": "damascus-folded-steel",
+    "zh": "大马士革叠锻纹",
+    "en": "Damascus Folded Grain",
+    "category": "material",
+    "aliases": [
+      "大马士革刀水波纹",
+      "折叠锻打钢纹",
+      "金属流水年轮花纹",
+      "百炼钢花纹钢",
+      "酸洗黑银层状钢"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "传统金工",
+      "层状纹理"
+    ],
+    "plain": "把含碳量不同的深浅两种钢片叠成几十上百层，烧红反复对折锻打再放进酸液里一泡：含碳高的层被酸洗成暗灰哑光，含镍亮的层依然银白发亮，刀身上就浮出了像流云、水波或树干年轮一样行云流水的天然金属花纹。",
+    "when": "设计高端主厨刀、工艺折刀、奢华腕表表壳或冷兵器视觉，想表达千锤百炼的层叠精密感时。",
+    "scene": "一柄大马士革钢刀刃在冷白展厅光下缓缓偏转，暗炭灰与亮银白交错的流云水波纹路不仅有明暗色差，还随角度浮现细微酸蚀高低浮雕反差。",
+    "definition": "由高碳钢与低碳/高镍钢交替叠锻、扭转研磨并经三氯化铁等酸液蚀刻显纹形成的复合钢材（Pattern-Welded Damascus）。酸蚀后不同金属相呈现差异化的表面粗糙度、微高度阶差与反射率，构成流线型拓扑等高线纹理。",
+    "prompt": "刻画大马士革叠锻钢纹（Damascus Folded Steel）：酸洗后的高碳暗灰钢层与含镍亮银钢层交织出如流水年轮般的连续波纹，亮层光滑高反光、暗层微蚀哑光，斜光掠过刀身激起细腻各向异性的深浅金属反差。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/damascus-folded-steel.js",
+      "caption": "移动指针扫过刀身，观察酸洗高碳暗层与亮银钢层在流动光带下的深浅粗糙度反差。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/damascus-folded-steel",
+      "fit": "cover",
+      "alt": "一截大马士革折叠锻打钢刀身表面流淌着暗灰与亮银交替的等高线水波纹，冷白斜光扫过亮银层边缘。",
+      "look": "仔细看明暗条纹不只是画上去的颜色：亮银条纹更光滑锐利，暗灰蚀刻槽则偏柔和哑光。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "anisotropic-brushed",
+      "hammered-metal",
+      "wood-cathedral-grain",
+      "metallic-conductor"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Damascus Steel",
+        "url": "https://www.britannica.com/technology/Damascus-steel"
+      },
+      {
+        "title": "Verhoeven et al. (JOM 1998) · The Key Role of Impurities in Ancient Damascus Steel Blades",
+        "url": "https://link.springer.com/article/10.1007/s11837-998-0419-y"
+      }
+    ]
+  },
+  {
+    "slug": "rust-corrosion-bloom",
+    "zh": "铁锈侵蚀蔓延",
+    "en": "Oxide Rust Corrosion",
+    "category": "material",
+    "aliases": [
+      "生锈铁皮质感",
+      "铆钉缝隙流锈水",
+      "橘红颗粒铁锈斑",
+      "废土工业锈蚀",
+      "锈迹沿重力流挂"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "氧化腐蚀",
+      "废土做旧"
+    ],
+    "plain": "真铁锈从来不会凭空长在光滑铁板正中央，它总是先从积水的铆钉头、焊缝和划痕里钻出来，中心是粗糙发暗的褐黑鼓泡，外圈晕着鲜亮的橘红粉锈，雨水冲刷后还会顺着重力往下拖出一条条锈黄色的泪痕。",
+    "when": "搭建废土工业场景、旧船壳、集装箱、老铁门或需要强烈沧桑侵蚀感的道具材质时。",
+    "scene": "一块蓝灰冷轧钢板上的几颗老铆钉下缘渗出粗糙颗粒状铁锈，点击滴落雨珠后，暗褐与鲜橘锈斑顺着重力缓缓晕开细长流挂泪痕。",
+    "definition": "铁在氧气与液态水电化学作用下生成水合氧化铁（Fe2O3·nH2O）疏松多孔层的腐蚀过程。视觉特征为从缝隙/受力点呈分形扩散，核心深褐粗糙酥松（金属度归零、粗糙度极高），边缘呈橘红水溶性流挂色晕。",
+    "prompt": "表现真实铁锈侵蚀蔓延（Oxide Rust Corrosion）：冷轧钢板铆钉与拼缝处先滋生高粗糙度暗褐颗粒锈核，外缘过渡至鲜橘红粉锈并沿重力向下形成细长锈水泪痕，锈区金属度归零、未锈钢面保留冷峻微光。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/rust-corrosion-bloom.js",
+      "caption": "点击或移动指针在钢板铆钉处落水，观察暗褐颗粒锈核与橘红锈水如何顺重力流挂蔓延。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/rust-corrosion-bloom",
+      "fit": "cover",
+      "alt": "一块冷灰铆接钢板从铆钉缝隙向下蔓延出深褐颗粒铁锈与鲜橘红色重力流挂锈迹，四周钢面保留冷灰微光。",
+      "look": "注意锈迹的三层渐变：铆钉接缝最深黑粗糙，往外是橘红粉锈，最下方是顺雨水垂落的淡黄锈泪。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "corten-weathering-steel",
+      "verdigris-patina",
+      "edge-wear-chipping",
+      "ambient-occlusion"
+    ],
+    "sources": [
+      {
+        "title": "NACE / AMPP · Basics of Iron & Steel Corrosion",
+        "url": "https://www.ampp.org/resources/what-is-corrosion"
+      },
+      {
+        "title": "Merillou, Dischler, Ghazanfarpour (2001) · Corrosion: Simulating and Rendering",
+        "url": "https://dl.acm.org/doi/10.1007/978-3-7091-6240-8_16"
+      }
+    ]
+  },
+  {
+    "slug": "bead-blasted-satin",
+    "zh": "微珠喷砂缎面",
+    "en": "Bead-Blasted Satin Aluminum",
+    "category": "material",
+    "aliases": [
+      "苹果笔记本阳极铝质感",
+      "细腻磨砂金属外壳",
+      "阳极氧化喷砂银灰",
+      "不沾指纹的雾面金属",
+      "细闪缎面铝合金"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "工业CMF",
+      "精密表面"
+    ],
+    "plain": "像高端笔记本或手机金属中框那种摸上去丝滑干爽、看着银灰柔和的质感：工厂用高压把极细的锆珠或玻璃微珠喷打在铝板上，打出数百万个肉眼看不清的微米小圆坑，把刺眼反光匀称打散成温柔的丝绒雾状微闪。",
+    "when": "设计消费电子硬件、高端音频设备、精密仪器外壳或苹果风工业产品渲染图，追求克制、细腻、无廉价镜面感的金属表面时。",
+    "scene": "一块 CNC 倒角喷砂铝合金面板在柔光下泛着丝缎般的细腻银辉，将放大镜移到表层细看，无数微米级球形喷砂小坑正像细雪般均匀散射光点。",
+    "definition": "使用细粒度玻璃微珠或氧化锆砂高速喷射金属表面后再经阳极氧化处理形成的各向同性微粗糙表面（典型 Ra 0.4–1.6 μm）。光学上呈现宽柔丝缎高光与近距可见的高频微闪烁（Glint）质感。",
+    "prompt": "采用微珠喷砂阳极氧化铝材质（Bead-Blasted Satin Anodized Aluminum，metallic=0.92，roughness=0.28）：表面均匀覆盖极细各向同性微粒闪点，倒角高光干净利落，主面呈现克制温润的丝绒雾状银灰柔光。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/bead-blasted-satin.js",
+      "caption": "拖动放大镜悬停在喷砂铝合金面板上，窥探柔滑缎面光泽背后的微米级玻璃珠喷坑散射。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/bead-blasted-satin",
+      "fit": "cover",
+      "alt": "一块精密倒角的银灰喷砂铝合金面板散发均匀丝缎柔光，局部圆形放大镜清晰展示微米级球坑微闪颗粒。",
+      "look": "把整体柔滑光晕与放大镜里的微粒对照看：丝缎般柔和的高光其实来自成千上万微坑的统计散射。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "anisotropic-brushed",
+      "mica-mineral-flake",
+      "roughness-map",
+      "metallic-conductor"
+    ],
+    "sources": [
+      {
+        "title": "Aluminum Anodizers Council · Anodizing & Mechanical Pretreatment",
+        "url": "https://www.anodizing.org/page/what-is-anodizing"
+      },
+      {
+        "title": "Yan et al. (SIGGRAPH 2014) · Rendering Glints on High-Resolution Normal-Mapped Specular Surfaces",
+        "url": "https://sites.cs.ucsb.edu/~lingqi/publications/paper_glints.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "veined-marble-stone",
+    "zh": "天然大理石脉络",
+    "en": "Veined Marble & Mineral Fracture",
+    "category": "material",
+    "aliases": [
+      "卡拉拉白大理石纹",
+      "石头里面半透明纹路",
+      "爵士白灰金矿脉",
+      "天然石材纵深肌理",
+      "抛光石面内部层次"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "天然石材",
+      "层深矿脉"
+    ],
+    "plain": "真大理石看着比印着大理石贴纸的瓷砖高级，关键在于「矿脉不是印在表面的一层画，而是嵌在半透明方解石结晶里的立体裂隙」。有的灰脉浮在表皮清晰锐利，有的金灰脉沉在几毫米深处隐隐发虚，走动时还会产生细微的层深视差。",
+    "when": "渲染高端室内台面、古典雕塑底座、酒店大堂石材墙面或奢华包装视觉，告别呆板的贴图印纹感时。",
+    "scene": "一块抛光卡拉拉白大理石切片里叠错穿行着三层矿脉——表层清晰灰线、中层羽化暖金脉与深层朦胧影脉，随指针挪动透出温润次表面深度与镜面清光。",
+    "definition": "石灰岩经变质重结晶形成的方解石大理石及其矿物杂质裂隙纹（Veining）。由于方解石晶体具弱半透明性（浅层 SSS），不同深度的矿脉呈现由锐到柔的光学衰减与微小视差，叠加表层抛光镜面反射构成多层纵深感。",
+    "prompt": "打造天然卡拉拉白大理石脉络（Carrara Veined Marble）：半透明乳白方解石基底内分层嵌套深浅不一的灰蓝与淡金矿脉，表层脉络细锐、深层脉络柔和羽化并伴随轻微次表面散射与高抛光清冷镜面倒影。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/veined-marble-stone.js",
+      "caption": "平移指针改变视角，感受卡拉拉白大理石多层灰金矿脉的内部深度视差与表层抛光掠光。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/veined-marble-stone",
+      "fit": "cover",
+      "alt": "一块温润乳白的卡拉拉大理石板内部交织着清晰的浅层灰脉与朦胧的深层暖金矿脉，表层滑过一道清亮抛光反射带。",
+      "look": "别只看表面线条，留意隐在乳白石底下的淡灰暗脉——多层次的清晰度落差才是天然石材的灵魂。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "subsurface-scattering",
+      "terrazzo-microcement",
+      "jade-waxy-luster",
+      "clearcoat-dual-lobe"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Marble (Metamorphic Rock)",
+        "url": "https://www.britannica.com/science/marble-rock"
+      },
+      {
+        "title": "Jensen et al. (SIGGRAPH 2001) · A Practical Model for Subsurface Light Transport",
+        "url": "https://graphics.stanford.edu/papers/bssrdf/"
+      }
+    ]
+  },
+  {
+    "slug": "basalt-porous-volcanic",
+    "zh": "玄武岩气孔粗砾",
+    "en": "Porous Basalt & Volcanic Stone",
+    "category": "material",
+    "aliases": [
+      "火山石蜂窝气孔",
+      "黑色多孔粗岩石",
+      "玄武岩建筑石材",
+      "侘寂风黑灰粗糙石",
+      "气孔小阴影石面"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "天然石材",
+      "粗犷肌理"
+    ],
+    "plain": "滚烫的岩浆快速冷却时，里头的气体来不及逃出去，就在黑灰色的玄武岩里冻出大小不一、圆滚滚的蜂窝状气孔。侧光斜着一扫，每个黑漆漆的小孔洞壁都会切出一半锐利死黑阴影、一半冷白硬亮边，触感粗粝硬朗得仿佛能刮手。",
+    "when": "营造现代侘寂建筑立面、日式温泉石庭、粗犷极简产品陈列台，用原始天然石材的粗粝对比衬托精致器物时。",
+    "scene": "一块切面平直却遍布冷却气孔的深炭黑玄武岩砖在低角度掠光下，大小气孔内壁同时亮起一侧冷灰硬脊、另一侧深陷幽黑孔影，质感冷峻沉稳。",
+    "definition": "基性火山熔岩喷发急速冷凝形成的多孔火成岩（Vesicular Basalt）。其光学特征为低反照率冷炭灰基体、极高微表面粗糙度，以及大尺度球形/椭球形孔洞在斜向掠光下产生的强自阴影（Self-Shadowing）与高对比孔缘受光边。",
+    "prompt": "刻画多孔玄武岩火山石肌理（Porous Vesicular Basalt）：冷炭黑哑光切面分布多尺度自然冷却气孔与细微矿物砂砾，低角度侧向掠光在每个气孔内壁投出锐利微型深影并勾亮迎光孔沿，凸显原始粗粝触感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/basalt-porous-volcanic.js",
+      "caption": "移动指针改变侧向掠光方向，观察大小火山气孔内壁的微型阴影与迎光锐边同步翻转。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/basalt-porous-volcanic",
+      "fit": "cover",
+      "alt": "一块深黑灰色玄武岩切面布满大大小小的火山冷却气孔，侧向掠光下每处孔洞都带出锐利的暗腔与微亮孔沿。",
+      "look": "盯住几个较大气孔的明暗两壁：与凸起物相反，凹陷气孔靠近光源那一侧反而背光发黑。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "exposed-concrete",
+      "unglazed-stoneware",
+      "ambient-occlusion",
+      "wet-surface-darkening"
+    ],
+    "sources": [
+      {
+        "title": "USGS · Basalt & Vesicular Volcanic Rocks",
+        "url": "https://www.usgs.gov/faqs/what-basalt"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Basalt",
+        "url": "https://www.britannica.com/science/basalt"
+      }
+    ]
+  },
+  {
+    "slug": "jade-waxy-luster",
+    "zh": "温润油脂玉质",
+    "en": "Waxy Jade Luster",
+    "category": "material",
+    "aliases": [
+      "和田玉羊脂起胶感",
+      "翡翠温润透光质感",
+      "像猪油凝脂一样润",
+      "半透明柔光玉石",
+      "不刺眼的油脂光泽"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "宝石光学",
+      "次表面散射"
+    ],
+    "plain": "玻璃虽然透亮，但高光生硬冰冷；好玉（比如和田羊脂玉或老坑冰糯翡翠）却像凝住的羊脂一样「润」——表面高光宽而柔，光线钻进致密交织的纤维晶体里温柔漫开，边缘薄的地方泛出清透水光，厚的地方沉着内敛，行话叫「起胶感」。",
+    "when": "表现东方玉雕器物、古风配饰、高级护肤品瓷玉瓶或需要「温润、内敛、有生命呼吸感」的半透明质感时。",
+    "scene": "拍玉雕时让一扇窗映在桃子上，保留最亮的一点，也让周围的青白色慢慢透出来。",
+    "definition": "由软玉（透闪石毛毡状微纤维交织结构）或硬玉细晶结构决定的「油脂光泽」（Greasy/Waxy Luster）：表层微粗糙度柔和扩散镜面反射，同时较强的次表面体积散射（SSS）按厚度产生由清透亮边到深沉玉心的柔润衰减。",
+    "prompt": "表现东方温润油脂玉质（Waxy Nephrite Jade Luster）：青白玉佩具有毛毡状微晶致密感，表层呈柔润中宽油脂光泽而非尖锐玻璃贼光，配合明显厚度相关次表面散射（SSS），边缘薄处通透泛绿光、厚处凝重含蓄起胶。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/jade-waxy-luster.js",
+      "caption": "移动柔光扫过桃面，比较小而亮的反光和周围缓缓散开的浅青色光晕。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/jade-waxy-luster",
+      "fit": "cover",
+      "alt": "青白玉雕成的桃子与蝙蝠，圆润的桃面有几处明亮反光。",
+      "look": "从最亮的白点往外看，附近还有一圈淡淡的亮色，再往外才是偏灰的青白玉。",
+      "author": "China, Qing dynasty (1644–1911)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2006.141",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Peaches and Bats"
+    },
+    "related": [
+      "subsurface-scattering",
+      "celadon-jade-glaze",
+      "amber-resin-inclusion",
+      "veined-marble-stone"
+    ],
+    "sources": [
+      {
+        "title": "GIA · Jade Quality Factors & Luster",
+        "url": "https://www.gia.edu/jade-quality-factor"
+      },
+      {
+        "title": "The Palace Museum · Chinese Jade Craftsmanship",
+        "url": "https://en.dpm.org.cn/"
+      }
+    ]
+  },
+  {
+    "slug": "mica-mineral-flake",
+    "zh": "云母矿物微闪片",
+    "en": "Mica Flake Sparkle",
+    "category": "material",
+    "aliases": [
+      "珠光车漆细闪颗粒",
+      "花岗岩里的闪光小片",
+      "眼影云母碎钻微闪",
+      "暗漆里的星空闪点",
+      "随角度眨眼的晶粒"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "微光学结构",
+      "珠光闪点"
+    ],
+    "plain": "凑近看深色金属车漆、天然花岗岩或珠光彩妆，里头藏着成百上千片朝向各不相同的极小云母晶面。不动时它们隐身在暗底色里，头稍微一歪，刚好对准光线的那一小批晶粒就会瞬间像星尘一样眨眼闪亮，再一歪又换另一批亮起来。",
+    "when": "制作高端珠光汽车漆、美妆产品细闪、天然花岗岩/矿石切片或黑夜星尘质感，避免闪粉变成死板的白色噪点贴图时。",
+    "scene": "一块深邃午夜蓝珠光漆与暗色花岗岩切片在灯光下微倾，上百枚随机法线朝向的云母微晶随指针微动此起彼伏地爆出冷金与冰蓝星点闪烁。",
+    "definition": "由随机三维法线分布的微米级片状晶体（云母/铝粉薄片）形成的离散高光闪烁模型（Stochastic Flake / Glint BRDF）：仅当单颗微晶法线与半角向量 H 夹角极小时触发高亮度窄角镜面脉冲，视角微动即呈现动态闪烁换批。",
+    "prompt": "加入物理云母矿物微闪片效果（Stochastic Mica Flake Glint BRDF）：深午夜蓝清漆/暗花岗岩内悬浮随机三维朝向的微米级云母晶面，随视角微动分批触发冷白、淡金与冰青高动态细碎星点闪烁，底色依然深邃干净。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/mica-mineral-flake.js",
+      "caption": "轻微晃动指针改变视线半角，唤醒暗漆与矿岩中不同朝向云母晶面的星点闪烁。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/mica-mineral-flake",
+      "fit": "cover",
+      "alt": "深邃午夜蓝漆面与暗色矿岩中悬浮着细密云母晶面，仅符合反射角的微粒爆发出冷金与青白星芒细闪。",
+      "look": "不是所有亮点同时发光——移动视角时你会看到一批微晶熄灭、另一批刚好对准光线的晶粒瞬间亮起。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "clearcoat-dual-lobe",
+      "bead-blasted-satin",
+      "thin-film-iridescence",
+      "retroreflective-microbead"
+    ],
+    "sources": [
+      {
+        "title": "Jakob et al. (SIGGRAPH 2014) · Discrete Stochastic Microfacet Models",
+        "url": "https://rgl.epfl.ch/publications/Jakob2014Discrete"
+      },
+      {
+        "title": "Zeltner et al. (SIGGRAPH 2020) · Specular Manifold Sampling for Rendering High-Frequency Caustics and Glints",
+        "url": "https://rgl.epfl.ch/publications/Zeltner2020Specular"
+      }
+    ]
+  },
+  {
+    "slug": "brushed-brass-tarnish",
+    "zh": "黄铜指纹氧化痕",
+    "en": "Aged Brass & Handling Patina",
+    "category": "material",
+    "aliases": [
+      "黄铜越盘越亮越暗",
+      "老铜门把手包浆",
+      "黄铜养色氧化痕迹",
+      "手掌摩挲变亮凹槽变棕",
+      "复古黄铜钢笔做旧"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "做旧工艺",
+      "人机痕迹"
+    ],
+    "plain": "未封釉的纯黄铜像活物一样会记录人的触摸：门把手、打火机或黄铜钢笔上常被手指摩挲的位置一直保持温润金亮，而手碰不到的凹槽与边角则慢慢氧化成深琥珀棕，指汗拂过之处还会留下独一无二的暗色指纹包浆印。",
+    "when": "表现复古建筑五金、黄铜文具、老乐器（萨克斯/小号）或想让工业产品流露出「被人长久爱惜使用」的温度时。",
+    "scene": "画一扇常有人推的黄铜门，在手指常按的位置留几处深浅不一的暗印，边缘别画得太齐。",
+    "definition": "铜锌合金（黄铜）在皮肤汗液有机酸与大气硫化物作用下的局部差异化氧化（Tarnish）与机械抛光平衡：接触频繁区持续自抛光呈低粗糙度亮金，静置凹槽区形成深褐氧化膜（粗糙度升高、反照率压暗）。",
+    "prompt": "表现黄铜指纹氧化痕与人手养色包浆（Aged Brass & Handling Patina）：手掌频繁摩挲的高点保持光滑温润的香槟金亮泽，未触及的凹槽与底座边缘沉淀出醇厚哑光的深琥珀棕氧化层，局部可见细腻手印雾痕与微细拉丝。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/brushed-brass-tarnish.js",
+      "caption": "左右滑动，对比左边提亮后的黄铜和右边较暗的旧色。分清底色和镶嵌的金线。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/brushed-brass-tarnish",
+      "fit": "cover",
+      "alt": "镶金银的黄铜圆盒，盒盖与盒身布满细密花纹。",
+      "look": "看金银镶嵌之间偏褐的黄铜底色。这里可以参考旧黄铜的色差，不能据此认定有指纹。",
+      "author": "Northern Iraq, Ayyubid period",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1944.482",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Luxury Inlaid Container"
+    },
+    "related": [
+      "verdigris-patina",
+      "edge-wear-chipping",
+      "metallic-conductor",
+      "anisotropic-brushed"
+    ],
+    "sources": [
+      {
+        "title": "Copper Development Association · Brass Alloys & Tarnish Patina",
+        "url": "https://www.copper.org/resources/properties/microstructure/brasses.html"
+      },
+      {
+        "title": "Dorsey & Hanrahan (SIGGRAPH 1996) · Modeling and Rendering of Metallic Patinas",
+        "url": "https://dl.acm.org/doi/10.1145/237170.237278"
+      }
+    ]
+  },
+  {
+    "slug": "corten-weathering-steel",
+    "zh": "耐候锈板自护层",
+    "en": "Corten Weathering Steel",
+    "category": "material",
+    "aliases": [
+      "建筑锈红色钢板",
+      "考登钢景观墙",
+      "美术馆生锈铁幕墙",
+      "越淋雨越稳重的锈板",
+      "紫褐色丝绒锈膜"
+    ],
+    "tags": [
+      "金属与时光包浆",
+      "建筑材料",
+      "耐候钢"
+    ],
+    "plain": "普通铁生锈会越锈越烂，但建筑师最爱的耐候钢（考登钢）刚好相反：淋了几场雨后，起初是张扬鲜亮的亮橘红，经历几个干湿雨季循环，表面会自动长出一层像天鹅绒一样致密紧实的紫褐色锈膜，把里面的好钢牢牢护住不再腐蚀。",
+    "when": "设计当代美术馆立面、景观雕塑、大地艺术导视牌或想用温暖厚重的工业锈色搭配绿植与清水混凝土时。",
+    "scene": "美术馆外立面大块拼接耐候钢幕墙随雨季推进褪去最初的刺眼橘红，逐渐熟成如焦糖可可般的深紫褐丝绒锈膜，在斜阳下温润沉稳。",
+    "definition": "含铜、铬、镍、磷等微量合金元素的低合金耐候结构钢（COR-TEN / Weathering Steel）。在大气干湿交替循环下，表面形成致密无定形羟基氧化铁钝化保护层，视觉色相随年份由高饱和亮橘红演化为低明度哑光紫褐丝绒面。",
+    "prompt": "呈现成熟期耐候锈板立面质感（Mature Corten Weathering Steel）：大尺度拼接钢板表面覆盖致密均匀的哑光深紫褐与焦糖红丝绒钝化锈膜，接缝处带轻微自然雨水垂流色差，摒弃剥落碎渣感，厚重沉稳。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/corten-weathering-steel.js",
+      "caption": "左右拖动雨季周期（0→36个月），观察耐候钢立面从张扬亮橘红安定为致密紫褐丝绒自护锈膜。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/corten-weathering-steel",
+      "fit": "cover",
+      "alt": "拼接排布的建筑耐候钢幕墙呈现均匀致密的深紫褐与赭红丝绒锈膜，隐约可见垂直雨水冲洗形成的柔和色阶。",
+      "look": "区别于酥松脱落的普通铁锈，成熟耐候钢更像一块紧实、温暖、带着大地色调的哑光丝绒壁板。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "rust-corrosion-bloom",
+      "exposed-concrete",
+      "verdigris-patina",
+      "matte-chalky-diffuse"
+    ],
+    "sources": [
+      {
+        "title": "ArchDaily · What Is Corten Steel and How Does It Weather?",
+        "url": "https://www.archdaily.com/957491/how-corten-steel-works-and-how-to-use-it-in-architecture"
+      },
+      {
+        "title": "ASTM International · Weathering Steel Standards (A588 / A242)",
+        "url": "https://www.astm.org/"
+      }
+    ]
+  },
+  {
+    "slug": "ceramic-craquelure",
+    "zh": "宋瓷冰裂开片",
+    "en": "Ceramic Craquelure / Ice Crackle",
+    "category": "material",
+    "aliases": [
+      "瓷器釉面裂纹",
+      "汝窑蝉翼冰裂纹",
+      "哥窑金丝铁线",
+      "茶汤养出来的开片",
+      "裂而不漏的古瓷釉"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "东方陶瓷",
+      "釉面开片"
+    ],
+    "plain": "刚出窑的汝窑或哥窑瓷器会发出一声声清脆的「叮咚」轻响——因为釉面和胎土冷却时缩得不一样快，厚厚的玻璃釉被拉出像冬天湖面冰裂一样的细腻网纹，摸上去却依然光滑不漏水。日复一日泡茶后，茶汤钻进细缝里，把大裂纹染黑、小裂纹染金，养出著名的「金丝铁线」。",
+    "when": "表现宋代极简美学器物、茶席文化视觉、高质感陶瓷渲染或想赋予静物「随时间共同生长」的诗意肌理时。",
+    "scene": "画一只旧笔洗，让几条细纹在釉面上相遇，围出大小不一的区域，别画成整齐的网格。",
+    "definition": "陶瓷胎体与釉层热膨胀系数不匹配（α_glaze > α_body）在降温阶段由拉应力引发的釉层张裂网纹（Crazing / Craquelure）。深层斜裂面折射光线形成多层云母冰片质感，经茶渍/墨汁沁色可显出主次分明的金丝铁线。",
+    "prompt": "刻画宋瓷天青釉冰裂开片（Song Dynasty Celadon Craquelure）：温润如玉的雨过天青厚釉内部悬浮多层半透明斜向冰裂网纹，主裂隙沁染微深铁线、次级细纹晕出淡琥珀金丝，釉表依然圆润清亮、裂而不破。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/ceramic-craquelure.js",
+      "caption": "把放大镜移到笔洗正面，沿一条细纹找到它和别的裂纹相遇的地方。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/ceramic-craquelure",
+      "fit": "cover",
+      "alt": "南宋官窑方形笔洗，浅灰釉的外壁上散布着细褐纹。",
+      "look": "沿正面那条斜纹往下看，分叉处接出另一条细线，釉面的亮带却没有跟着折断。",
+      "author": "China, Hangchou, Suburban Altar Kiln, Southern Song dynasty (1127-1279)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1957.41",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Square Brush Washer: Guan ware"
+    },
+    "related": [
+      "celadon-jade-glaze",
+      "kintsugi-gold-seam",
+      "jade-waxy-luster",
+      "clearcoat-dual-lobe"
+    ],
+    "sources": [
+      {
+        "title": "National Palace Museum · Ru Ware & Guan Ware Craquelure",
+        "url": "https://theme.npm.edu.tw/exh105/RuWare/"
+      },
+      {
+        "title": "British Museum · Chinese Ceramics Collection (Song Dynasty)",
+        "url": "https://www.britishmuseum.org/collection"
+      }
+    ]
+  },
+  {
+    "slug": "kintsugi-gold-seam",
+    "zh": "金缮残缺修补",
+    "en": "Kintsugi Gold Joinery",
+    "category": "material",
+    "aliases": [
+      "用黄金补碎瓷碗",
+      "碎裂金线修复美学",
+      "侘寂金缮工艺",
+      "残缺美金漆裂痕",
+      "黑陶描金修补"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "侘寂美学",
+      "大漆金工"
+    ],
+    "plain": "心爱的陶碗摔碎了，金缮匠人不试图把裂痕藏得天衣无缝，而是用天然生漆把碎片重新黏合，再在微微隆起的漆缝上铺撒真金粉打磨发亮。伤疤不但没有被掩盖，反而变成了这只碗独一无二的金色生命脉络。",
+    "when": "表达侘寂美学、修复与新生主题、手工器物质感，或需要在暗哑深沉的基底上用一条极具张力的液态金线点亮全局时。",
+    "scene": "一只哑光素黑粗陶碗裂纹纵横，炽热的液态大漆金粉顺着裂口缓缓流淌凝结，侧光扫过时略微凸起的金脉与深沉黑陶形成惊艳的质感对照。",
+    "definition": "源自东方大漆修复技艺的陶瓷修补美学（金継ぎ Kintsugi）：以天然生漆调和瓦灰粘接陶瓷断片，接缝经多层髹涂微隆起后施蒔绘金粉（纯金/银粉）推光，形成哑光素胎与高金属度凸起金脉的强烈材质张力。",
+    "prompt": "展现金缮残缺修补器物美学（Kintsugi Gold Joinery）：深黑哑光素烧陶碗沿自然放射裂纹重新拼接，接缝处微微隆起、覆盖温润拉丝感的 24K 蒔绘纯金漆线，高光沿弯曲金脉游走，与粗砺黑陶形成极简侘寂张力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/kintsugi-gold-seam.js",
+      "caption": "点击触发素黑陶碗碎裂与流动金漆逐段粘合，移动指针让暖光掠过微微凸起的 24K 金脉。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/kintsugi-gold-seam",
+      "fit": "cover",
+      "alt": "一只深黑哑光陶碗的碎裂接缝被微凸的亮金漆脉优雅贯通，侧光在曲折金线上划出流动的暖金高光。",
+      "look": "注意金线不是平贴上去的黄色画笔，而是沿着真实断裂面微微隆起、拥有独立受光高光的立体金属脊。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "urushi-lacquer-depth",
+      "ceramic-craquelure",
+      "unglazed-stoneware",
+      "metallic-conductor"
+    ],
+    "sources": [
+      {
+        "title": "Victoria and Albert Museum · Kintsugi: The Art of Precious Scars",
+        "url": "https://www.vam.ac.uk/articles/kintsugi-the-art-of-precious-scars"
+      },
+      {
+        "title": "Smithsonian National Museum of Asian Art · Golden Seams (Kintsugi)",
+        "url": "https://asia.si.edu/"
+      }
+    ]
+  },
+  {
+    "slug": "kiln-transmutation-glaze",
+    "zh": "窑变流釉斑斓",
+    "en": "Kiln Transmutation / Tenmoku Glaze",
+    "category": "material",
+    "aliases": [
+      "建盏曜变星辰纹",
+      "天目釉油滴兔毫",
+      "高温窑变彩虹釉",
+      "黑瓷里的宇宙星空",
+      "流动结晶釉质感"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "东方陶瓷",
+      "结晶窑变"
+    ],
+    "plain": "「入窑一色，出窑万彩」。把含铁量极高的黑釉茶盏放进 1300°C 的龙窑大火里，釉水融化沿着碗壁缓缓下流，降温时铁晶体从漆黑釉海里自然析出：拉成细丝叫「兔毫」，凝成圆点叫「油滴」，极罕见时表面薄膜还能泛出银河般的靛蓝彩晕——那就是传说中的曜变天目。",
+    "when": "表现东方茶器、玄幻星空陶瓷质感、高级暗色流体材质，或需要「漆黑底色上自然生长出瑰丽幻彩结晶」的视觉奇观时。",
+    "scene": "画建盏时，从口沿往下拖出长短不一的褐色细丝，越靠近碗足，底釉越深。",
+    "definition": "高含铁量铁钙釉在 1300°C 左右高温还原焰与精准控温冷却中发生的液-液分相与氧化铁（ε-Fe2O3 等）微晶析出工艺；流淌拉长成丝状为兔毫，气泡破裂析晶为油滴，表层纳米晶膜干涉出蓝紫光晕即为曜变。",
+    "prompt": "描绘建盏窑变天目流釉（Kiln Transmutation / Yohen Tenmoku Glaze）：漆黑玻璃质深釉沿器壁自然垂流，表面析出放射状纤细褐金兔毫丝与成簇银蓝油滴结晶斑，斑点边缘萦绕薄膜干涉般的幽蓝靛紫星环光晕。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/kiln-transmutation-glaze.js",
+      "caption": "移动放大镜，从口沿下方看到碗足，追踪黑褐釉里一缕缕兔毫纹的走向。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/kiln-transmutation-glaze",
+      "fit": "cover",
+      "alt": "宋代建窑兔毫釉茶碗，深褐色外壁上有细密的纵纹。",
+      "look": "看碗口下方的褐色亮带，里面有一根根细丝，顺着碗壁往下收。",
+      "author": "China, near Shui ch'i, Song dynasty (960-1279)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1942.132",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Tea Bowl: Jian Ware"
+    },
+    "related": [
+      "thin-film-iridescence",
+      "celadon-jade-glaze",
+      "ceramic-craquelure",
+      "urushi-lacquer-depth"
+    ],
+    "sources": [
+      {
+        "title": "Dejoie et al. (Scientific Reports 2014) · Learning from the Past: Rare ε-Fe2O3 in the Ancient Black-Glazed Jian (Tenmoku) Wares",
+        "url": "https://www.nature.com/articles/srep04941"
+      },
+      {
+        "title": "Seikado Bunko Art Museum · Yohen Tenmoku Tea Bowl",
+        "url": "https://www.seikado.or.jp/english/"
+      }
+    ]
+  },
+  {
+    "slug": "unglazed-stoneware",
+    "zh": "粗陶素烧砂粒",
+    "en": "Unglazed Stoneware & Grog",
+    "category": "material",
+    "aliases": [
+      "没上釉的粗陶器",
+      "手工拉坯陶土颗粒",
+      "侘寂素烧陶罐",
+      "带黑铁点的赤陶",
+      "粗砺土器肌理"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "手作器物",
+      "原始陶土"
+    ],
+    "plain": "完全不挂光亮玻璃釉、直接把掺了粗熟料砂粒（Grog）的陶泥拉坯烧成的素陶器：杯壁留着陶艺师手指旋转拖出来的细微螺旋痕，赤褐或暖灰泥色里点缀着高温爆出的黑铁砂点，拿在手里干爽、粗粝、踏实得像握着大地。",
+    "when": "打造日式茶道器物、咖啡手冲器、有机手作护肤品牌或侘寂风室内静物，需要质朴去装饰的原生手感时。",
+    "scene": "画粗陶罐时，别只铺一层均匀的噪点。让几颗浅色砂粒从暗红的陶土里冒出来。",
+    "definition": "不施釉或仅局部挂釉、经高温烧结的粗颗粒炻器/粗陶（Unglazed Stoneware）。泥料中刻意掺入熟料砂粒（Grog）与天然氧化铁矿斑，表面保留手工拉坯同心螺旋槽与高粗糙度哑光微孔漫反射。",
+    "prompt": "呈现粗陶素烧砂粒原生肌理（Unglazed Stoneware & Grog）：暖赤褐哑光素烧陶杯表面保留清晰的手工拉坯横向指旋凹槽，泥胎间随机镶嵌细小黑铁矿斑与微凸石英砂粒，低角度侧光勾勒出可触摸的干爽颗粒感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/unglazed-stoneware.js",
+      "caption": "移动放大镜，比较罐肩的灰釉和下方粗糙的陶胎，看浅色颗粒怎样嵌在深色底里。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/unglazed-stoneware",
+      "fit": "cover",
+      "alt": "日本信乐烧储物罐，肩部覆着浅色自然灰釉，褐色罐腹上散着白点。",
+      "look": "把目光从浅色肩部移到褐色罐腹，找出大小不一的浅色颗粒和小坑。",
+      "author": "Japan, Muromachi period (1392–1573)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1973.18",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Storage Jar"
+    },
+    "related": [
+      "matte-chalky-diffuse",
+      "basalt-porous-volcanic",
+      "kintsugi-gold-seam",
+      "exposed-concrete"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Stoneware Pottery",
+        "url": "https://www.britannica.com/art/stoneware"
+      },
+      {
+        "title": "Victoria and Albert Museum · Ceramics Craft & Firing",
+        "url": "https://www.vam.ac.uk/collections/ceramics"
+      }
+    ]
+  },
+  {
+    "slug": "fluted-reeded-glass",
+    "zh": "长虹压花折射玻璃",
+    "en": "Fluted / Reeded Glass",
+    "category": "material",
+    "aliases": [
+      "竖条纹网红长虹玻璃",
+      "竖向波浪折光玻璃",
+      "拉成竖条的朦胧隔断",
+      "复古压花玻璃门",
+      "印象派条纹玻璃"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "建筑玻璃",
+      "柱面折射"
+    ],
+    "plain": "室内设计里爆火的长虹玻璃，本质上是把一整面玻璃压成几十条紧密并排的竖向半圆柱透镜。背后的绿植、人影和暖黄落地灯穿过这些竖槽后，在水平方向被狠狠揉碎拉宽成一条条柔美光柱，竖向却还隐约保留着高低轮廓——既透光又遮隐私，自带莫奈油画般的朦胧滤镜。",
+    "when": "表现极简/复古室内玄关隔断、移门、咖啡馆橱窗或时尚平面视觉里的光学条纹折射特效时。",
+    "scene": "让走廊尽头的一盏暖灯透过长虹玻璃，灯的轮廓被竖棱拆成一道道亮带。",
+    "definition": "单面压制周期性平行半圆柱凹槽/棱柱阵列的压花建筑玻璃（Fluted / Reeded Glass）。每条竖向柱面透镜沿水平轴对背景图像执行周期性斯涅尔折射采样与边缘压缩，同时保留垂直方向的大体明暗与色块分布。",
+    "prompt": "表现长虹压花折射玻璃隔断（Fluted / Reeded Glass）：等距竖向半圆柱波浪玻璃棱柱将后方摇曳绿植与暖黄吊灯沿水平方向折射撕裂为周期性印象派光带，每条玻璃棱边缘带清冷微绿内反射高光，朦胧雅致。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/fluted-reeded-glass.js",
+      "caption": "左右移动背光，观察碗底相邻的几道凸棱怎样轮流亮起来。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/fluted-reeded-glass",
+      "fit": "cover",
+      "alt": "逆光下的古罗马肋纹玻璃碗，琥珀色碗底透出一排明暗条纹。",
+      "look": "这只碗和长虹玻璃都有一排凸棱。看碗底的亮带，顺着每道棱弯向两侧。",
+      "author": "Roman",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2009.474",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Ribbed Glass Bowl"
+    },
+    "related": [
+      "frosted-transmission",
+      "refraction-ior",
+      "glassmorphism",
+      "dichroic-glass"
+    ],
+    "sources": [
+      {
+        "title": "Corning Museum of Glass · Patterned & Rolled Architectural Glass",
+        "url": "https://www.cmog.org/"
+      },
+      {
+        "title": "ArchDaily · Fluted Glass in Contemporary Interior Architecture",
+        "url": "https://www.archdaily.com/search/all?q=fluted%20glass"
+      }
+    ]
+  },
+  {
+    "slug": "dichroic-glass",
+    "zh": "炫彩二向色玻璃",
+    "en": "Dichroic Glass",
+    "category": "material",
+    "aliases": [
+      "透光和反光颜色相反的玻璃",
+      "网红炫彩彩虹玻璃装置",
+      "一面洋红一面冰青的玻璃",
+      "光学镀膜变色玻璃",
+      "建筑幻彩玻璃幕墙"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "波动光学",
+      "建筑玻璃"
+    ],
+    "plain": "普通彩色玻璃只是把多余颜色吃掉（吸收），所以透过去和反射出来都是同一种颜色；二向色玻璃镀了数十层超薄金属氧化物，它不吃光而是「分家」——把冰青蓝光反射回去，同时把互补的洋红琥珀光透过去投在墙上，转动一下角度，整组透反互补色还会跟着整体漂移。",
+    "when": "设计当代艺术装置、先锋建筑玻璃幕墙、时尚赛博视觉或想制造极具魔法感的「表面冷光、投影暖彩」强烈反差时。",
+    "scene": "一块斜立在暗灰展厅中的金属镀膜二向色玻璃片随指针缓缓旋转：玻璃镜面泛出凛冽的冰青与电光蓝反射，穿透过它落在白墙与地面上的光影却是浓烈灼热的洋红与鎏金。",
+    "definition": "经真空电子束气相沉积多层纳米级高/低折射率金属氧化物薄膜的干涉滤光玻璃（Dichroic Glass）。因能量守恒且吸收极低，反射光谱 R(λ,θ) 与透射光谱 T(λ,θ) = 1 - R(λ,θ) 互为精准补色，且主波长随入射角增大向短波蓝移。",
+    "prompt": "呈现炫彩二向色玻璃光学奇观（Dichroic Glass）：真空镀膜玻璃板镜面反射出高饱和冰青与翠蓝冷光，透射光束却在地面与背景墙投下严密互补的炽热洋红与琥珀金彩色光影，随旋转角度实现光谱连续蓝移。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/dichroic-glass.js",
+      "caption": "左右拖动指针转动二向色玻璃片，体验反射面（冰青/翠绿）与透射影（洋红/鎏金）严格互补变色。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/dichroic-glass",
+      "fit": "cover",
+      "alt": "一块倾斜悬浮的二向色光学镀膜玻璃镜面闪烁着冰青蓝冷光，穿透玻璃落在地面上的却是艳丽互补的洋红暖金光影。",
+      "look": "把玻璃面本身的颜色与它投在桌面的影子对比看：两者永远是色相环上遥遥相对的一对互补色。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "thin-film-iridescence",
+      "refraction-ior",
+      "fluted-reeded-glass",
+      "caustics"
+    ],
+    "sources": [
+      {
+        "title": "Corning Museum of Glass · Dichroic Glass & Vacuum Coating",
+        "url": "https://www.cmog.org/"
+      },
+      {
+        "title": "RP Photonics Encyclopedia · Dichroic Mirrors & Optical Filters",
+        "url": "https://www.rp-photonics.com/dichroic_mirrors.html"
+      }
+    ]
+  },
+  {
+    "slug": "urushi-lacquer-depth",
+    "zh": "大漆深邃镜面",
+    "en": "Urushi Lacquer Depth",
+    "category": "material",
+    "aliases": [
+      "东方黑漆温润镜面",
+      "漆器推光深邃黑",
+      "黑里透红的大漆质感",
+      "生漆几十道涂刷光感",
+      "不像塑料的深沉漆面"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "传统漆艺",
+      "多层涂装"
+    ],
+    "plain": "廉价亮黑塑料的反光浮在表面、刺眼发贼；而刷了几十遍天然生漆、反复水磨推光而成的东方大漆，黑得像一口幽深的古井——光线会先钻进最外几层微微发琥珀红的半透面漆里绕一圈再出来，所以既能映出柔和朦胧的倒影，边缘转折处又隐隐透出温暖沉郁的朱红底韵。",
+    "when": "表现东方高级漆器茶盒、高端钢笔杆、现代极简中式家具或需要「极黑却极其温润厚重」的奢侈品级漆面质感时。",
+    "scene": "拍黑漆砚箱时，让窗户的倒影从盒盖斜着掠过，照亮金色枝叶，也留下一大片深黑。",
+    "definition": "以漆树天然汁液（漆酚经漆酶氧化聚合）经披麻挂灰、数十道薄涂荫干与炭粉/鹿角粉推光形成的复合漆膜工艺（Urushi）。极薄半透明琥珀色面漆层赋予漆面深邃的光学厚度、柔和低散射镜面反射与转角隐现的暖朱底色（溜涂效应）。",
+    "prompt": "刻画东方大漆深邃推光镜面（Urushi Lacquer / Tamenuri Depth）：经数十道生漆推光而成的深黑漆器，高光如黑玉般润泽柔和而不刺眼，器身曲面边缘隐隐透出半透明面漆下沉郁温暖的深朱红底韵，极具光学厚重感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/urushi-lacquer-depth.js",
+      "caption": "左右滑动，让一条模拟的窗光掠过漆面。留意反光移开后，金色枝叶怎样从黑底上显出来。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/urushi-lacquer-depth",
+      "fit": "cover",
+      "alt": "黑漆砚箱，盖上用金银莳绘装饰松、山茶和竹。",
+      "look": "看枝叶之间的黑漆空处，再看金色图案。黑底越深，细枝越显得清楚。",
+      "author": "Japan, Muromachi period (1392–1573)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1969.124",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Writing Box (Suzuribako) with Pine, Camellia, and Bamboo"
+    },
+    "related": [
+      "clearcoat-dual-lobe",
+      "kintsugi-gold-seam",
+      "jade-waxy-luster",
+      "fresnel-reflection"
+    ],
+    "sources": [
+      {
+        "title": "Victoria and Albert Museum · East Asian Lacquerware (Urushi)",
+        "url": "https://www.vam.ac.uk/collections/lacquer"
+      },
+      {
+        "title": "Metropolitan Museum of Art · East Asian Lacquer Techniques",
+        "url": "https://www.metmuseum.org/toah/hd/elac/hd_elac.htm"
+      }
+    ]
+  },
+  {
+    "slug": "celadon-jade-glaze",
+    "zh": "青瓷透釉积翠",
+    "en": "Celadon Pooling Glaze",
+    "category": "material",
+    "aliases": [
+      "龙泉青瓷凹槽发绿",
+      "刻花青瓷积釉深浅",
+      "釉厚变绿釉薄发白",
+      "青瓷梅子青水色",
+      "半透明瓷釉积聚感"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "东方陶瓷",
+      "厚度吸收"
+    ],
+    "plain": "看一只宋代龙泉或耀州刻花青瓷碗，明明整只碗蘸的是同一桶清透釉水，烧出来却浓淡分明像一幅水墨绿画：雕花凹槽和碗底因为高温釉水往低处汇聚、积得厚厚的，呈现出深邃浓郁的湖绿积翠；凸起的荷花棱线釉挂得薄，便隐隐透出底下灰白色的素净胎骨。",
+    "when": "表现龙泉青瓷、影青刻花碗、浮雕陶瓷器皿或任何依赖「凹处积釉色深、凸棱釉薄泛白」来读出立体雕纹的透明釉质感时。",
+    "scene": "给青瓷碗上色时，先铺一层浅青，再沿莲瓣之间的凹处加深一点，凸起的地方留浅。",
+    "definition": "高温还原焰下含少量二价铁（Fe²⁺）的透明/半透明钙碱青釉（Celadon）在浮雕表面受重力与表面张力流动形成的厚度着色效应（遵循比尔-朗伯定律 I = I0·e^(-σd)）：凹槽积釉厚度 d 大而显浓郁碧翠，凸棱 d 小而显浅淡露胎。",
+    "prompt": "表现青瓷透釉积翠效果（Celadon Pooling Glaze）：浅浮雕莲纹青瓷碗在半透明青绿玻璃釉下遵循厚度吸收规律——雕花凹槽与碗心因釉水蓄厚呈浓郁梅子青/湖绿色，凸起花棱釉薄清透微露灰白瓷胎，釉面如冰似玉。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/celadon-jade-glaze.js",
+      "caption": "移动侧光扫过莲瓣，比较凸棱上的浅青和凹处较深的绿色。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/celadon-jade-glaze",
+      "fit": "cover",
+      "alt": "南宋龙泉窑青瓷碗，碗壁一圈莲瓣从碗足向口沿展开。",
+      "look": "挑相邻的两片莲瓣看。沿着瓣边往下，浅青和深绿交替出现，能看出釉色的深浅。",
+      "author": "China, Zhejiang province, Longquan region, Southern Song dynasty (1127-1279)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1957.54",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Lotus Bowl"
+    },
+    "related": [
+      "ceramic-craquelure",
+      "jade-waxy-luster",
+      "amber-resin-inclusion",
+      "kiln-transmutation-glaze"
+    ],
+    "sources": [
+      {
+        "title": "Metropolitan Museum of Art · Longquan Celadon Ware",
+        "url": "https://www.metmuseum.org/toah/hd/song/hd_song.htm"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Celadon Pottery",
+        "url": "https://www.britannica.com/art/celadon"
+      }
+    ]
+  },
+  {
+    "slug": "vitreous-enamel-speckle",
+    "zh": "搪瓷釉面星点",
+    "en": "Speckled Enamelware",
+    "category": "material",
+    "aliases": [
+      "露营搪瓷杯星空点点",
+      "深蓝白点珐琅杯",
+      "复古搪瓷碗橘皮反光",
+      "搪瓷卷边露黑铁边",
+      "厚玻璃釉涂铁皮"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "日常器物",
+      "搪瓷珐琅"
+    ],
+    "plain": "户外露营最经典的深蓝白点搪瓷杯，是在铁皮胎上高温烧熔一层厚厚的玻璃质珐琅釉，再甩上不规则的白色釉点。仔细看它的迷人细节：表层亮得像糖浆却带着微微起伏的「橘皮感」，卷边杯口处因为釉流挂薄，常常露出一圈乌黑温润的底釉或微微磕碰的黑铁胎。",
+    "when": "表现复古露营装备、怀旧厨房器皿、户外生活方式品牌视觉或想在光亮材质里注入质朴亲切的手工工业味时。",
+    "scene": "一只钴蓝星空点点搪瓷露营杯在篝火与天光间转动，厚实玻璃釉面泛出带微妙橘皮波动的清脆高光，密布随机白点，卷边杯口一圈泛着经典的黑边与微磕铁痕。",
+    "definition": "将无机硅酸盐玻璃釉粉在约 800°C 高温下熔融烧结于低碳钢板表面的复合材料（Vitreous Enamel）。视觉标志包括高光泽低频表面波纹（微橘皮）、随机飞溅色点（Speckle）以及卷边高曲率处薄釉透黑底或局部崩瓷露铁。",
+    "prompt": "刻画复古搪瓷釉面星点（Speckled Vitreous Enamelware）：深钴蓝厚玻璃釉露营杯表面洒满大小不规则的白色飞溅星点，高光带轻微手工烧制橘皮起伏，卷边杯口自然过渡为黑釉包边与一两处克制微磕黑铁底。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/vitreous-enamel-speckle.js",
+      "caption": "移动指针拖动高光扫过钴蓝白点搪瓷杯，留意厚玻璃釉的微橘皮波纹与杯口黑铁卷边。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/vitreous-enamel-speckle",
+      "fit": "cover",
+      "alt": "一只深钴蓝色洒满不规则白点的搪瓷露营杯，卷边杯口带黑边细节，光亮釉面随高光滑过泛出微妙橘皮手感。",
+      "look": "注意高光条的边缘并不是机械笔直的，而是随着厚玻璃釉的微橘皮轻轻波动，这才像真搪瓷。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "clearcoat-dual-lobe",
+      "edge-wear-chipping",
+      "celadon-jade-glaze",
+      "urushi-lacquer-depth"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Vitreous Enamel",
+        "url": "https://www.britannica.com/art/enamelwork"
+      },
+      {
+        "title": "Porcelain Enamel Institute · Properties of Porcelain Enamel",
+        "url": "https://www.porcelainenamel.com/"
+      }
+    ]
+  },
+  {
+    "slug": "amber-resin-inclusion",
+    "zh": "琥珀树脂内包透光",
+    "en": "Amber & Translucent Resin Depth",
+    "category": "material",
+    "aliases": [
+      "琥珀里面的气泡叶子",
+      "蜂蜜透明滴胶纵深",
+      "透光越来越红的琥珀",
+      "树脂标本包裹层次",
+      "体积吸收蜂蜜光"
+    ],
+    "tags": [
+      "陶瓷与釉面工艺",
+      "透射光学",
+      "体积吸收"
+    ],
+    "plain": "一块天然琥珀或手工滴胶标本，最迷人的不是外皮亮，而是光线穿过内部厚厚介质时发生的「变色旅行」：薄边处透出明快的浅蜂蜜黄，往厚中心走光线被层层吃掉短波蓝绿光，越深越醇厚变成深焦糖红棕；里面悬浮的微小气泡和干叶也在晃动时产生前后错位的深度视差。",
+    "when": "渲染琥珀珠宝、植物滴胶标本、威士忌/蜂蜜液体厚容器，或想把透明物体从「空心塑料壳」升级成「有体量的实心块」时。",
+    "scene": "一块打磨圆润的蜜糖琥珀块在背光中微微偏转，浅层亮晶气泡、中层金脉干叶与深层暗红气泡随视线错位滑移，外薄透金黄、内厚沉红棕。",
+    "definition": "具显著色散吸收系数的实心透明介质（Volumetric Absorption，遵循比尔-朗伯定律 T(d)=e^(-σ_a·d)）与内部多深度悬浮包裹体（Inclusions）的复合光学表现：光程越长短波吸收越强而向红棕偏移，悬浮物呈现真实 3D 视差与柔和焦散投影。",
+    "prompt": "表现琥珀树脂内包透光与体积吸收（Amber & Translucent Resin Volumetric Depth）：蜜糖透明树脂块随厚度由浅金黄渐变为深焦糖红棕，内部不同景深悬浮微小晶亮气泡与琥珀干叶，背光穿透激发暖金焦散与层层视差包裹感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/amber-resin-inclusion.js",
+      "caption": "拖拽指针倾斜琥珀树脂块，感受气泡与干叶的层层深度视差及随厚度由蜜金转红棕的体积光衰减。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/amber-resin-inclusion",
+      "fit": "cover",
+      "alt": "一块温润蜜糖色透明琥珀树脂块外沿明黄透亮、中心深沉红棕，内部多层次悬浮着晶莹气泡与细脉干叶。",
+      "look": "把薄边颜色和中心厚处对比看，再感受气泡的前后层次——实心透明体一定要有厚度决定的颜色深浅。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "refraction-ior",
+      "jade-waxy-luster",
+      "celadon-jade-glaze",
+      "caustics"
+    ],
+    "sources": [
+      {
+        "title": "Pharr, Jakob, Humphreys · Physically Based Rendering (Volumetric Absorption & Beer's Law)",
+        "url": "https://www.pbr-book.org/4ed/Volume_Scattering/Media"
+      },
+      {
+        "title": "GIA · Amber Quality Factors & Inclusions",
+        "url": "https://www.gia.edu/amber"
+      }
+    ]
+  },
+  {
+    "slug": "xuan-paper-bleed",
+    "zh": "生宣纸纤维渗化",
+    "en": "Xuan Paper Ink Capillary Bleed",
+    "category": "material",
+    "aliases": [
+      "宣纸晕墨效果",
+      "水墨在纸上散开",
+      "墨分五色水晕边缘",
+      "国画生宣吸水羽化",
+      "毛细纤维渗墨"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "东方纸艺",
+      "流体渗化"
+    ],
+    "plain": "一滴浓墨落在未经施胶的生宣纸上，不会死死停在原地：因为青檀树皮与沙田稻草交织出疏松多孔的毛细管网络，水分跑得比碳墨颗粒更快，墨滴立刻顺着隐约的纤维纹理呈放射状温柔羽化，中心凝着深沉墨心，外圈漫开一圈淡雅青灰水晕。",
+    "when": "创作水墨动画、东方品牌视觉、国风电子笔刷或想让数字墨迹告别僵硬高斯模糊、拥有真实纸墨呼吸感时。",
+    "scene": "在生宣上落一笔湿墨，再用偏干的笔勾一道山脊。两笔挨在一起，更能看清湿墨边缘的晕开。",
+    "definition": "无胶多孔手工生宣纸中墨汁水相与炭黑胶体颗粒的差异化毛细渗透（Capillary Diffusion & Chromatography）：水分子沿纤维束高速前移，炭黑微粒受纤维孔径筛滤滞留内圈，自然形成深墨心、过渡灰带与微羽化水缘的「墨分五色」层阶。",
+    "prompt": "模拟真实生宣纸纤维渗化（Xuan Paper Capillary Ink Bleed）：暖米白多孔植物纤维宣纸隐现细腻檀皮纤丝，墨滴落纸后顺非均匀毛细管纹理呈放射状有机羽化，清晰分出浓黑墨核、柔和灰渡与轻盈外水晕，拒绝均匀高斯模糊。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/xuan-paper-bleed.js",
+      "caption": "移动放大镜，从山脊看到山脚，对照线条清楚的地方和墨色慢慢晕开的地方。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/xuan-paper-bleed",
+      "fit": "cover",
+      "alt": "方从义《山水墨戏图》，纸本设色，山峰下方的淡墨渐渐融入云雾。",
+      "look": "看上方主峰的左下缘，浓墨到淡墨之间有一片模糊的过渡。馆藏只注明纸本，不能据此确定是生宣。",
+      "author": "Fang Congyi",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1982.34",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "title": "Landscape Ink-Play"
+    },
+    "related": [
+      "washi-long-fiber",
+      "cold-press-tooth",
+      "woodblock-print",
+      "negative-space"
+    ],
+    "sources": [
+      {
+        "title": "Chu & Tai (SIGGRAPH 2005) · MoXi: Real-Time Ink Dispersion in Absorbent Paper",
+        "url": "https://dl.acm.org/doi/10.1145/1073204.1073221"
+      },
+      {
+        "title": "UNESCO Intangible Cultural Heritage · Traditional Handicraft of Making Xuan Paper",
+        "url": "https://ich.unesco.org/en/RL/traditional-handicraft-of-making-xuan-paper-00201"
+      }
+    ]
+  },
+  {
+    "slug": "cold-press-tooth",
+    "zh": "冷压水彩纸粗纹",
+    "en": "Cold-Press Paper Tooth",
+    "category": "material",
+    "aliases": [
+      "水彩纸凹凸粗纹",
+      "画画留白飞白颗粒感",
+      "中粗纹棉浆水彩纸",
+      "颜料沉淀在纸纹谷底",
+      "纸张咬色肌理"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "绘画纸材",
+      "纸纹肌理"
+    ],
+    "plain": "手绘水彩和色粉画之所以有扑面而来的纸面呼吸感，全靠冷压水彩纸那层像微型丘陵一样的凹凸纸纹（Tooth）：轻扫干笔时，颜料只挂在凸起山脊上、凹谷自然留下星点「飞白」；湿画重压时，矿物颜料颗粒又会滚进低洼谷底蓄积沉淀，让一片纯色自己长出丰富颗粒层次。",
+    "when": "为数字插画、绘本背景、水彩风 UI 或平面海报叠纸纹，告别廉价平涂色块、还原真实物理咬色手感时。",
+    "scene": "一支饱含群青与赭石颜料的扁笔横扫过 300g 棉浆冷压纸，轻扫处高凸纸脊挂色、谷底星点飞白透气，重压处湿润颜料在纸纹微谷里沉出浓郁矿物沉淀。",
+    "definition": "经冷辊轻压定型的中粗纹棉浆画纸微地形起伏结构（Cold-Press / NOT Paper Tooth）。物理上由起伏的峰脊与微谷构成：干笔低压力时仅在高度阈值以上的纸脊沉积产生飞白，湿画高含水时重质矿物颜料在纸谷发生重力沉淀（Granulation）。",
+    "prompt": "还原 300g 棉浆冷压水彩纸粗纹与咬色肌理（Cold-Press Paper Tooth & Granulation）：自然起伏的冷压纸纹在斜光下呈微丘质感，轻扫笔触于凸起山脊留出清脆透气飞白，湿润重压处颜料颗粒在低洼纸谷蓄积沉淀。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cold-press-tooth.js",
+      "caption": "上下拖动调节画笔压力与干湿度，看颜料在冷压纸起伏山脊间从干笔飞白过渡到谷底饱和沉淀。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cold-press-tooth",
+      "fit": "cover",
+      "alt": "米白冷压水彩纸起伏颗粒表面横扫着群青与暖赭水彩笔触，轻扫区保留细碎透气飞白，重湿区纸谷沉淀深色矿物颗粒。",
+      "look": "把笔触起点（重压谷底蓄色）和笔触收尾（轻扫纸脊挂色飞白）对照着看，就能读懂纸纹如何主导笔触。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "xuan-paper-bleed",
+      "washi-long-fiber",
+      "woodblock-print",
+      "matte-chalky-diffuse"
+    ],
+    "sources": [
+      {
+        "title": "Curtis et al. (SIGGRAPH 1997) · Computer-Generated Watercolor",
+        "url": "https://grail.cs.washington.edu/projects/watercolor/"
+      },
+      {
+        "title": "Arches Paper · Cold Pressed Watercolor Paper Manufacturing",
+        "url": "https://arches-papers.com/paper-expertise/how-arches-paper-is-made/"
+      }
+    ]
+  },
+  {
+    "slug": "washi-long-fiber",
+    "zh": "和纸长纤维透光",
+    "en": "Washi Long-Fiber Translucency",
+    "category": "material",
+    "aliases": [
+      "障子纸透光质感",
+      "和纸灯笼暖光丝络",
+      "手抄纸里面的蚕丝纤维",
+      "逆光发光的楮皮纸",
+      "云龙纸长纤维纹理"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "东方纸艺",
+      "逆光透射"
+    ],
+    "plain": "普通木浆纸纤维又短又碎，对着灯看只是一片均质的白；但用楮树皮手工捞制的日本和纸（比如云龙纸或野口勇的 Akari 纸灯），长长的植物韧皮纤维像蚕丝一样交错缠绕。一旦背后点起暖灯，薄浆底立刻透出柔和蜂蜜金光，错落的长纤维则化作深浅交织的半透明丝络剪影。",
+    "when": "表现日式障子拉门、纸灯笼光影、高端茶酒包装或需要「既柔化刺眼灯光、又自带诗意有机丝络」的半透明纸材时。",
+    "scene": "一盏手工楮皮和纸灯罩后方有暖黄灯丝缓缓游移，薄如蝉翼的纸浆透出融融琥珀辉光，每一根交错盘绕的长韧皮纤维都浮现出深浅分明的半透明丝缕剪影。",
+    "definition": "以楮（Kozo）、三桠（Mitsumata）等长韧皮植物纤维经传统「流漉」手工抄造而成的半透明纸张（Washi）。因非均匀厚度纸基与高长径比交错纤维束的光透射率差异，在背光透射下呈现柔和漫射暖晕叠加纤细半透明丝络阴影。",
+    "prompt": "表现逆光手工和纸长纤维透光质感（Washi Long-Fiber Translucency）：半透明手工楮皮云龙纸在暖色背光穿透下呈现柔润蜂蜜琥珀漫射辉光，纸胎内交错缠绕的纤长韧皮纤维浮现如蚕丝般深浅疏密的半透明剪影。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/washi-long-fiber.js",
+      "caption": "移动指针拖动纸后的暖金灯泡，照亮手工楮皮和纸中交错如蚕丝的半透明长纤维剪影。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/washi-long-fiber",
+      "fit": "cover",
+      "alt": "一张暖米色手工楮皮和纸背后透出柔和琥珀灯光，光晕所及之处清晰浮现错落交织的蚕丝状长纤维剪影。",
+      "look": "把视线聚焦在背光灯泡周围：纸浆薄处明亮通透，粗细不一的长纤维则按叠加层数形成深浅丝络。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "xuan-paper-bleed",
+      "cold-press-tooth",
+      "subsurface-scattering",
+      "engawa"
+    ],
+    "sources": [
+      {
+        "title": "UNESCO Intangible Cultural Heritage · Washi, Craftsmanship of Traditional Japanese Hand-Made Paper",
+        "url": "https://ich.unesco.org/en/RL/washi-craftsmanship-of-traditional-japanese-hand-made-paper-01001"
+      },
+      {
+        "title": "The Noguchi Museum · Akari Light Sculptures & Mino Washi",
+        "url": "https://www.noguchi.org/artworks/collections/view/akari/"
+      }
+    ]
+  },
+  {
+    "slug": "wood-cathedral-grain",
+    "zh": "木材年轮山形纹",
+    "en": "Wood Cathedral Grain & Pores",
+    "category": "material",
+    "aliases": [
+      "黑胡桃木大山纹",
+      "实木年轮波浪纹理",
+      "木头表面细小毛孔",
+      "实木丝绸虎斑反光",
+      "弦切木板自然纹理"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "天然木材",
+      "实木工艺"
+    ],
+    "plain": "沿树干一侧平锯（弦切）切开圆锥状的年轮，木板上就会绽出层层嵌套、像哥特教堂尖顶或连绵群山一样的「山形纹」（Cathedral Grain）。真黑胡桃木不光有深浅交替的早晚材条纹和细长导管微孔，侧着迎光轻轻倾斜时，顺着木纤维还会像丝绸一样闪出流动的「虎斑柔光」（Chatoyance）。",
+    "when": "渲染高端实木家具、胡桃木桌面、吉他背板或精致建筑木作，让木头彻底摆脱廉价贴纸味、拥有温润呼吸感时。",
+    "scene": "一块抹过天然木蜡油的弦切黑胡桃木板在斜阳下微微倾斜，层层嵌套的深巧克力和暖琥珀山形年轮间密布细小导管微孔，顺木纤维掠过一道丝绸般柔和摇曳的虎斑金光。",
+    "definition": "圆木经弦切（Flat-Sawn / Tangential Cut）剖切同心年轮圆锥体形成的抛物线嵌套「山形纹」，叠加阔叶材开放导管微孔（Pores）与纵横木射线细胞形成的各向异性丝绸折射光带（木材猫眼/虎斑反光）。",
+    "prompt": "刻画弦切黑胡桃木材年轮山形纹（Flat-Sawn Black Walnut Cathedral Grain）：深邃巧克力褐与暖焦糖早晚材交织成层层嵌套的山形年轮，表面可见细腻开放导管微孔与天然木蜡油哑润微光，斜光掠过时顺纤维浮现丝绸状虎斑反光。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/wood-cathedral-grain.js",
+      "caption": "倾斜移动指针改变光照角度，感受黑胡桃木山形年轮、导管微孔与丝绸般的“虎斑反光”流动。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/wood-cathedral-grain",
+      "fit": "cover",
+      "alt": "一块温润抹油的弦切黑胡桃木板呈现层层嵌套的深褐与暖琥珀山形年轮、细微导管微孔及一道丝绸状虎斑反光带。",
+      "look": "看清三条真实实木线索：中央嵌套的山形早晚材、顺纹分布的细长微孔，以及随光移动的丝绸柔光带。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "cat-eye-chatoyancy",
+      "damascus-folded-steel",
+      "anisotropic-brushed",
+      "urushi-lacquer-depth"
+    ],
+    "sources": [
+      {
+        "title": "The Wood Database · Black Walnut & Grain Figure",
+        "url": "https://www.wood-database.com/black-walnut/"
+      },
+      {
+        "title": "Marschner et al. (SIGGRAPH 2005) · Measuring and Modeling the Appearance of Finished Wood",
+        "url": "https://www.cs.cornell.edu/~srm/publications/SG05-wood.html"
+      }
+    ]
+  }
+]

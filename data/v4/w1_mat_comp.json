@@ -1,0 +1,2108 @@
+[
+  {
+    "slug": "shou-sugi-ban",
+    "zh": "烧杉板炭化裂纹",
+    "en": "Shou Sugi Ban Charred Timber",
+    "category": "material",
+    "aliases": [
+      "日本炭化木",
+      "火烧木黑裂纹",
+      "鳄鱼皮炭化木板",
+      "焦黑木质外墙",
+      "碳化杉木质感"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "建筑木材",
+      "炭化工艺"
+    ],
+    "plain": "把杉木表层直接用明火烤焦再刷去浮灰，木头表面会裂出像鳄鱼皮一样的深黑炭纹，侧光一扫还会泛起冷峻的银灰微光。",
+    "when": "你想做极简侘寂建筑、高端茶室或深色木质器物，觉得普通黑漆木太死板、缺少自然纹理层次与沧桑感时。",
+    "scene": "深色木结构山林民宿的外立面，斜阳低角度掠过黑色烧杉板，焦炭龟裂的脊线泛出冷冽的银灰色微光，缝隙则沉入墨黑。",
+    "definition": "源自日本传统的烧杉板（Yakisugi / Shou Sugi Ban）表层炭化工艺：通过受控灼烧使木材表层形成高孔隙率炭化龟裂层，既提升耐候防虫性能，又在微观尺度呈现低反照率漫反射与炭脊各向异性微银高光的复合光学效果。",
+    "prompt": "使用烧杉板炭化木材质（Shou Sugi Ban / Yakisugi charred cedar）：表面呈现不规则多边形鳄鱼皮状深度龟裂炭层，基底为极低亮度哑光炭黑（albedo #121110），裂纹脊线在低角度暖侧光下带出微弱银灰石墨高光（roughness 0.55–0.82 差异化贴图），保留纵向木纹纤维走向与轻微刷痕。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/shou-sugi-ban.js",
+      "caption": "移动光线角度，观察炭化龟裂脊线上的微银光泽与裂隙暗部。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/shou-sugi-ban",
+      "fit": "cover",
+      "alt": "火炙烧杉板表面布满鳄鱼皮状乌黑炭化多边形裂纹，低角度暖侧光掠过脊线泛起深邃银灰微光。",
+      "look": "盯住裂纹脊线随光源角度亮起的银灰边，与缝隙深处的纯黑形成强触觉反差。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "wood-cathedral-grain",
+      "matte-chalky-diffuse",
+      "voronoi-cellular-pattern"
+    ],
+    "sources": [
+      {
+        "title": "ArchDaily · What Is Shou Sugi Ban (Yakisugi) Wood?",
+        "url": "https://www.archdaily.com/976542/what-is-yakisugi-or-shou-sugi-ban-and-how-to-use-it-in-architecture"
+      },
+      {
+        "title": "Wikipedia · Yakisugi",
+        "url": "https://en.wikipedia.org/wiki/Yakisugi"
+      }
+    ]
+  },
+  {
+    "slug": "linen-slub-weave",
+    "zh": "亚麻粗节平纹织造",
+    "en": "Linen Slub Weave",
+    "category": "material",
+    "aliases": [
+      "麻布粗细不均纹理",
+      "原色亚麻编织感",
+      "手工麻布透气缝隙",
+      "竹节麻纱质感",
+      "棉麻织物肌理"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "纺织织造",
+      "自然手感"
+    ],
+    "plain": "原色亚麻布用一上一下的平纹织成，纱线里天生夹杂着一节一节的粗疙瘩（竹节），线和线之间还透出细小气孔，看着就透气松弛。",
+    "when": "画面里的布料、书封或家居沙发像化纤塑料一样死板光滑，想让它立刻带上自然质朴的手工呼吸感时。",
+    "scene": "午后窗边的本白色亚麻桌布，微距镜头下清晰可见经纬线交错起伏，偶现粗壮的竹节纱线与透出桌影的细密孔隙。",
+    "definition": "亚麻韧皮纤维经平纹（1/1 Plain Weave）织造后呈现的典型织物肌理：因天然纤维长度与粗细不均而在纱线中随机形成加粗节段（Slub），造成经纬交织点高度起伏与微孔透光率不均。",
+    "prompt": "采用未漂白原色亚麻粗节平纹织物（Natural Unbleached Linen Slub Weave）：1/1 经纬清晰交错，纱线中随机分布粗细不一的自然竹节（irregular slub yarns），经纬缝隙微露底层暗影，高粗糙度哑光漫反射并带细微植物绒毛边缘光。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/linen-slub-weave.js",
+      "caption": "移动光学放大镜，近距离观察经纬交错与粗细不一的自然竹节纱线。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/linen-slub-weave",
+      "fit": "cover",
+      "alt": "本白亚麻平纹织物上经纬纱线交错并偶现加粗竹节，放大镜下清晰露出透气微孔与手工织造韵律。",
+      "look": "观察放大镜中加粗的竹节纱段和经纬交点投下的微小阴影缝隙。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "denim-twill-fade",
+      "washi-long-fiber",
+      "knit-cable-stitch"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Linen Textile",
+        "url": "https://www.britannica.com/topic/linen"
+      },
+      {
+        "title": "Victoria and Albert Museum · Textiles & Weaving",
+        "url": "https://www.vam.ac.uk/collections/textiles"
+      }
+    ]
+  },
+  {
+    "slug": "denim-twill-fade",
+    "zh": "丹宁斜纹落色猫须",
+    "en": "Denim Twill & Whisker Fade",
+    "category": "material",
+    "aliases": [
+      "牛仔布斜纹磨损",
+      "牛仔裤猫须落色",
+      "靛蓝露白芯",
+      "养牛蜂窝色落",
+      "水洗复古丹宁"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "纺织织造",
+      "做旧工艺"
+    ],
+    "plain": "牛仔布表面是 45 度斜着织的靛蓝线，而且只有外皮染了色、线芯是白的；常弯折摩擦的地方外皮磨掉露出白芯，就长出一道道怀旧的“猫须”和蜂窝纹。",
+    "when": "画服装、箱包或做潮牌产品渲染时，单色纯蓝牛仔显得像廉价新布，需要真实穿着岁月感与立体褶皱对比时。",
+    "scene": "穿了两年的赤耳丹宁牛仔裤，微距下可见 3×1 右斜纹肌理，胯部折痕处被反复摩擦磨出雪花般的白芯猫须与立体色落层次。",
+    "definition": "以环染靛蓝经纱（白芯未透染）与本白纬纱按 3×1 斜纹织造的丹宁面料；在长期弯折与摩擦应力集中区，表层靛蓝染料逐层剥落并暴露内层棉芯，形成沿折痕放射的猫须（Whiskers）与膝后蜂窝（Honeycombs）色落。",
+    "prompt": "使用 14oz 靛蓝 3×1 右斜纹丹宁面料（Raw Indigo 3x1 Right-Hand Twill Denim）：清晰 45 度斜纹织路，深靛蓝外层随折痕脊线自然磨损露出本白棉芯（rope-dyed white core），生成高对比水洗猫须与细微毛羽，配金棕色双车线缝边。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/denim-twill-fade.js",
+      "caption": "在布面反复划过摩擦折痕，看靛蓝斜纹表层逐渐褪色露出白色棉芯。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/denim-twill-fade",
+      "fit": "cover",
+      "alt": "45 度靛蓝斜纹丹宁布在折痕摩擦处褪去表层蓝色露出白芯，形成立体猫须与蜂窝色落纹理。",
+      "look": "看斜纹颗粒如何顺着折痕发白渐变，而不是生硬地刷上一层白色油漆。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "linen-slub-weave",
+      "edge-wear-chipping",
+      "vegetable-tanned-leather"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Denim & Twill Weave",
+        "url": "https://www.britannica.com/topic/denim"
+      },
+      {
+        "title": "Wikipedia · Denim",
+        "url": "https://en.wikipedia.org/wiki/Denim"
+      }
+    ]
+  },
+  {
+    "slug": "vegetable-tanned-leather",
+    "zh": "植鞣革养色包浆",
+    "en": "Vegetable-Tanned Leather Patina",
+    "category": "material",
+    "aliases": [
+      "原色牛皮变焦糖",
+      "真皮包浆养色",
+      "植鞣皮温润光泽",
+      "手工皮具氧化变深",
+      "皮革岁月质感"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "皮革工艺",
+      "岁月包浆"
+    ],
+    "plain": "刚做好的原色植鞣牛皮像浅肉粉色一样素净，但只要天天被阳光晒、被手掌油脂摩挲，它会越养越润，慢慢变成透亮的焦糖琥珀色。",
+    "when": "设计高端相机背带、手作皮包或复古书皮，想表现“越用越有味道”的生命力与细腻皮肤级触感，而不是冷冰冰的涂层人造革时。",
+    "scene": "一只用了三年的植鞣革笔记本封皮，边角和手指常握处已氧化包浆成深邃油润的焦糖琥珀色，内侧仍保留着初生时的淡蜜桃米色。",
+    "definition": "采用天然植物单宁（树皮、果壳提取物）鞣制的头层未涂饰皮革；因保留开放毛孔结构，在紫外线氧化、空气湿度与人体皮脂渗入共同作用下，其表面明度降低、色相向红棕偏移且镜面反射率逐步升高，形成温润包浆（Patina）。",
+    "prompt": "使用意大利原色头层植鞣革材质（Natural Vegetable-Tanned Full-Grain Leather with Patina）：清晰可见细腻天然毛孔与轻微弯曲皱纹，色泽从浅肉粉逐步氧化过渡到温润焦糖琥珀色，常触边缘带油润低粗糙度包浆高光，配手工蜡线马鞍针法缝线。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/vegetable-tanned-leather.js",
+      "caption": "左右拖动推进日照与手油养色进程，看原色牛皮一步步长出焦糖琥珀包浆。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/vegetable-tanned-leather",
+      "fit": "cover",
+      "alt": "原色植鞣牛皮从左侧淡肉粉色平滑过渡为右侧润泽焦糖琥珀包浆，细微毛孔与手工马鞍缝线清晰可见。",
+      "look": "留意越往包浆深处，不仅颜色变暖变深，高光也从哑光逐渐变得油润通透。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "suede-nap-direction",
+      "verdigris-patina",
+      "brushed-brass-tarnish"
+    ],
+    "sources": [
+      {
+        "title": "Consorzio Vera Pelle Italiana Conciata al Vegetale · Vegetable Tanning",
+        "url": "https://www.pellealvegetale.it/en/vegetable-tanning/"
+      },
+      {
+        "title": "Wikipedia · Tanning (Leather)",
+        "url": "https://en.wikipedia.org/wiki/Tanning_(leather)"
+      }
+    ]
+  },
+  {
+    "slug": "suede-nap-direction",
+    "zh": "麂皮绒顺逆毛变色",
+    "en": "Suede Directional Nap",
+    "category": "material",
+    "aliases": [
+      "翻毛皮手摸变色",
+      "麂皮顺毛亮逆毛深",
+      "绒面皮划痕阴阳色",
+      "反绒皮触感",
+      "绒毛倒伏明暗"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "皮革工艺",
+      "各向异性"
+    ],
+    "plain": "手指顺着翻毛皮的绒毛抹过去，毛躺平反光就变浅变亮；逆着毛划回来，绒毛竖起来藏住阴影就变深变暗，一摸一道阴阳色。",
+    "when": "渲染麂皮沙发、翻毛皮球鞋、豪车 Alcantara 方向盘时，画面看起来像一团死板的纯色哑光泥，缺少“摸得着绒毛”的真实触觉反馈时。",
+    "scene": "焦糖色麂皮扶手椅，手指轻轻划出一道弧线，顺毛一侧泛出柔和的浅奶油暖光，逆毛一侧立刻沉成深烘焙咖啡棕。",
+    "definition": "磨面革（Suede）或超细纤维绒面表层密集短绒毛的定向倒伏光学效应：绒毛倾角改变微表面法线朝向与纤维间隙自遮挡比例，顺毛倾倒时镜面散射增强呈亮浅色，逆毛立起时光线陷入纤维微腔呈深暗色。",
+    "prompt": "焦糖色细腻麂皮绒面材质（Caramel Suede / Alcantara with Directional Nap）：密集超短绒毛表面带有自然手抚顺逆毛阴阳色痕，顺毛区域呈浅暖焦糖漫反射亮斑，逆毛倒伏区因自阴影沉为深棕褐色，边缘带柔和绒毛掠射光晕（sheen/velvet lobe）。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/suede-nap-direction.js",
+      "caption": "像手指一样在麂皮表面来回划动，观察顺毛变浅亮、逆毛变深棕的绒毛阴阳色。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/suede-nap-direction",
+      "fit": "cover",
+      "alt": "焦糖色麂皮绒面留有手指划过的双向轨迹，顺毛划痕泛出浅暖亮色，逆毛划痕倒伏呈现深棕阴影。",
+      "look": "对比两条相邻反向划痕的明暗跳变，这正是绒毛倒伏角主导漫反射亮度的直接体现。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "velvet-sheen-fuzz",
+      "vegetable-tanned-leather",
+      "anisotropic-brushed"
+    ],
+    "sources": [
+      {
+        "title": "Disney Animation · Physically Based Shading (Sheen & Cloth)",
+        "url": "https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf"
+      },
+      {
+        "title": "Wikipedia · Suede",
+        "url": "https://en.wikipedia.org/wiki/Suede"
+      }
+    ]
+  },
+  {
+    "slug": "knit-cable-stitch",
+    "zh": "针织绞花立体线圈",
+    "en": "Cable Knit Stitch Relief",
+    "category": "material",
+    "aliases": [
+      "粗毛衣麻花纹理",
+      "针织毛线立体起伏",
+      "毛线线圈套叠",
+      "秋冬羊毛针织感",
+      "毛衣编织浮雕"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "纺织织造",
+      "立体浮雕"
+    ],
+    "plain": "粗毛线一圈套一圈织成拧麻花似的立体凸纹，毛线边缘还飘着一层暖绒绒的细毛；一拉扯，线圈之间就会张开露出深色小缝。",
+    "when": "要做温暖治愈的秋冬服饰、毛绒角色或家居抱枕，平铺贴图显得像印了花纹的纸片、毫无厚实蓬松感时。",
+    "scene": "暖燕麦色粗棒针绞花羊毛衫特写，麻花辫状的粗纱线层层交叉凸起，逆光处每一股毛线边缘都泛起毛茸茸的暖白细绒光晕。",
+    "definition": "通过纬编移针交叉工艺将多股纱线扭结成浮雕状绳索纹路（Cable Stitch）的针织结构；其三维线圈互锁形成深浅分明的环境光遮蔽缝隙，且随张力拉伸产生可逆的孔隙张开形变与毛羽逆光散射。",
+    "prompt": "采用暖燕麦色粗棒针绞花针织羊毛材质（Chunky Oatmeal Merino Cable Knit）：清晰呈现多股加捻毛线与立体交叉麻花线圈浮雕，线圈交叠深槽带强环境光遮蔽阴影，纱线轮廓散落细密逆光绒毛光晕（fuzz/rim sheen）。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/knit-cable-stitch.js",
+      "caption": "左右拖动拉伸针织布面，感受立体麻花线圈张开并露出的深层暗影缝隙。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/knit-cable-stitch",
+      "fit": "cover",
+      "alt": "暖燕麦色粗毛线麻花针织线圈层层套叠，边缘泛出细微羊毛绒光，拉伸时线圈间露出深色阴影缝隙。",
+      "look": "看麻花交叉处的加捻纱股走向，以及拉伸时相邻线圈之间微微张开的深缝。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "linen-slub-weave",
+      "velvet-sheen-fuzz",
+      "ambient-occlusion"
+    ],
+    "sources": [
+      {
+        "title": "Cornell Graphics · Yarn-Level Cloth Modeling & Appearance",
+        "url": "https://www.cs.cornell.edu/projects/ctcloth/"
+      },
+      {
+        "title": "Wikipedia · Cable Knitting",
+        "url": "https://en.wikipedia.org/wiki/Cable_knitting"
+      }
+    ]
+  },
+  {
+    "slug": "silk-chiffon-sheer",
+    "zh": "真丝雪纺薄纱叠透",
+    "en": "Sheer Silk Organza Layering",
+    "category": "material",
+    "aliases": [
+      "多层薄纱半透明",
+      "轻纱叠加莫尔纹",
+      "欧根纱飘逸叠透",
+      "真丝雪纺通透感",
+      "半透纱帘层叠"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "纺织织造",
+      "半透光学"
+    ],
+    "plain": "一层薄纱几乎像烟雾一样轻透，但当两三层轻纱随风叠在一起时，重叠处不仅颜色变浓，两层细网眼错位还会闪出奇妙的水波状莫尔暗纹。",
+    "when": "画仙气礼服、窗帘微风或梦境装置时，单纯把图层透明度调低只像塑料薄膜，怎么也做不出真丝薄纱的轻盈叠影与边缘反光时。",
+    "scene": "晨风拂过窗边三层香槟色与烟粉色真丝欧根纱，单层处透出窗外微光，褶皱交叠区域涌现细腻的莫尔干涉波纹与柔和叠色。",
+    "definition": "由高捻度细旦桑蚕丝稀疏织就的半透明织物（Chiffon / Organza）多层叠加光学现象：单层呈高透射低散射，多层重叠时除遵循比尔-朗伯光吸收叠加外，稀疏经纬网格的微小角度错位会引发低频莫尔干涉条纹（Moiré Pattern），并在褶皱掠射角处出现亮边。",
+    "prompt": "多层次半透明真丝雪纺与欧根纱叠透材质（Sheer Layered Silk Organza & Chiffon）：轻盈随风起伏的 S 形褶皱，单层通透如烟，双层与三层重叠区呈现柔和叠色加深与细微织网莫尔干涉纹（subtle moiré interference），掠射折叠脊线带细腻珍珠丝光。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/silk-chiffon-sheer.js",
+      "caption": "移动指针拨动微风，观察多层轻纱交叠处浮现的叠色加深与莫尔干涉暗纹。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/silk-chiffon-sheer",
+      "fit": "cover",
+      "alt": "香槟色、烟粉与雾蓝多层半透明真丝轻纱随风交叠，重叠区域透出柔和叠色与细微莫尔干涉波纹。",
+      "look": "对比单层轻纱的清透感与双层交叉处骤然浮现的水波状莫尔纹和亮脊折痕。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "fresnel-reflection",
+      "frosted-transmission",
+      "linen-slub-weave"
+    ],
+    "sources": [
+      {
+        "title": "SIGGRAPH · Modeling and Rendering of Woven Fabrics",
+        "url": "https://www.cs.cornell.edu/projects/weaving/"
+      },
+      {
+        "title": "Wikipedia · Organza",
+        "url": "https://en.wikipedia.org/wiki/Organza"
+      }
+    ]
+  },
+  {
+    "slug": "cork-cellular-granule",
+    "zh": "软木蜂窝颗粒肌理",
+    "en": "Cork Cellular Granule",
+    "category": "material",
+    "aliases": [
+      "红酒塞软木纹理",
+      "软木留言板颗粒",
+      "树皮压合吸音质感",
+      "暖棕弹性软木",
+      "软木杯垫肌理"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "天然材料",
+      "颗粒肌理"
+    ],
+    "plain": "就像把无数颗深浅不一的暖棕色小树皮碎块紧紧压成一整块海绵木板，表面布满天然小孔，手指按下去还会温柔地回弹。",
+    "when": "做环保包装、北欧风文创器物、声学墙板或温暖亲和的工业产品，想用低反光的天然材质替代冰冷金属或塑料时。",
+    "scene": "一块手工压制的葡萄牙软木杯垫，深浅不一的蜂蜜棕与深焙棕树皮颗粒严丝合缝地拼合在一起，拇指轻按后表面轻微凹陷又柔和回弹。",
+    "definition": "栓皮栎树皮经破碎热压而成的聚合细胞材料肌理：宏观呈多边形不规则颗粒镶嵌，颗粒间因切割切面不同呈现色差与深色皮孔（Lenticels），微观闭孔蜂窝气室赋予其高压缩弹性、低导热与极低镜面反射率。",
+    "prompt": "采用天然压合软木颗粒材质（Agglomerated Natural Cork Texture）：紧密嵌合的不规则暖棕、蜂蜜色与深焙色栓皮颗粒，夹杂细小深褐天然皮孔与微凹接缝，极低光泽度完全哑光漫反射，呈现温暖干燥且富有微弹性的天然触感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cork-cellular-granule.js",
+      "caption": "点击或按压软木表面，观察多边形树皮颗粒随弹性凹陷后的柔和回弹。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cork-cellular-granule",
+      "fit": "cover",
+      "alt": "深浅暖棕的不规则软木树皮颗粒紧密压合成弹性平面，局部按压呈现柔和凹陷阴影与温暖天然孔隙。",
+      "look": "注意颗粒之间的色温跳变、黑色皮孔碎点，以及按压波纹下的微弹性阴影变化。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "voronoi-cellular-pattern",
+      "matte-chalky-diffuse",
+      "terrazzo-microcement"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Cork Material",
+        "url": "https://www.britannica.com/science/cork-bark"
+      },
+      {
+        "title": "APCOR · Portuguese Cork Technical Characteristics",
+        "url": "https://www.apcor.pt/en/cork/properties/"
+      }
+    ]
+  },
+  {
+    "slug": "bamboo-node-fiber",
+    "zh": "竹节纤维纵丝光泽",
+    "en": "Bamboo Node & Longitudinal Fiber",
+    "category": "material",
+    "aliases": [
+      "青竹竖丝光泽",
+      "竹节环凸起肌理",
+      "竹子横截面斑点",
+      "竹木清冽反光",
+      "天然竹材纹理"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "天然材料",
+      "东方器物"
+    ],
+    "plain": "青竹表面顺着竹身长满极细的纵向亮丝，到了竹节处骤然收紧隆起一圈硬脊；切开横截面还能看到越靠外皮越密的深色维管束小圆点。",
+    "when": "制作东方茶具、竹编家具或建筑立面，不想把竹子画成一根平涂绿塑料管，想体现它挺拔清冽的天然纤维光泽与节骨结构时。",
+    "scene": "一段刚采下的翠绿竹筒置于案头，斜射窗光沿着圆柱表面划出一条清亮笔直的竖向丝光，光带越过隆起的双环竹节时微微断折。",
+    "definition": "禾本科竹茎的复合生物结构肌理：表皮覆盖富含硅质的蜡质角质层与平行纵向维管束纤维，呈现沿轴向拉长的清冽各向异性高光；节点（Node）处纤维收束形成双环隆起，横截面呈外密内疏的维管束斑点分布。",
+    "prompt": "采用天然青竹与竹节纤维材质（Fresh Green Bamboo Culm & Node）：表皮具细密平行纵向纤维丝纹与淡蜡质硅光，光照下形成修长清冽的竖向各向异性高光带，在双环隆起竹节处微暗收束；斜切端面清晰展现外密内疏的深色维管束斑点。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/bamboo-node-fiber.js",
+      "caption": "左右移动光源，看清冽竖条高光滑过青竹纵丝与双环竹节，并留意截面维管束斑点。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/bamboo-node-fiber",
+      "fit": "cover",
+      "alt": "青竹筒表皮呈现丝滑纵向纤维高光并在双环竹节处收束，右侧切面露出外密内疏的维管束斑点。",
+      "look": "盯住竖条高光跨过竹节环时的折射断开，以及端面由内向外骤然加密的纤维斑点。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "anisotropic-brushed",
+      "wood-cathedral-grain",
+      "jade-waxy-luster"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Bamboo Structure",
+        "url": "https://www.britannica.com/plant/bamboo"
+      },
+      {
+        "title": "Materials Science & Engineering · Hierarchical Structure of Bamboo",
+        "url": "https://en.wikipedia.org/wiki/Bamboo#Mechanical_properties"
+      }
+    ]
+  },
+  {
+    "slug": "moss-velvet-biophilia",
+    "zh": "苔藓绒毯有机附着",
+    "en": "Moss Micro-Canopy Texture",
+    "category": "material",
+    "aliases": [
+      "青石缝长绿苔",
+      "鹅绒青苔质感",
+      "湿润苔藓地毯",
+      "日式庭院青苔",
+      "微景观苔藓附着"
+    ],
+    "tags": [
+      "纸张织物与有机肌理",
+      "自然生态",
+      "亲生物肌理"
+    ],
+    "plain": "在潮湿冰冷的青石缝隙里，密密麻麻长出一团团像绿鹅绒似的嫩苔藓；喷点水雾，细小的嫩芽尖立刻舒展开来泛出鲜亮的绿光。",
+    "when": "场景里的古建台阶、枯山水庭院或遗迹石像太干净像刚出厂的 3D 模型，需要引入潮湿生命力与冷硬石材的触觉反差时。",
+    "scene": "雨后京都禅院的湿青石板路，深灰冷石缝隙间鼓起一层厚实的翠绿鹅绒青苔，微雾拂过，嫩黄绿的新芽尖挂着细微水光。",
+    "definition": "苔藓植物群落在高湿基质（石缝、树皮）缝隙边缘优先定植形成的微冠层绒面肌理：由数以万计直立微叶茎组成深浅叠压的次表面散射绿绒，与下方冷硬低孔隙石材构成强烈的材质、色温与柔软度对比。",
+    "prompt": "潮湿深灰青石缝隙间自然蔓延的鹅绒苔藓群落（Biophilic Velvet Moss on Wet Bluestone）：苔藓沿着石缝凹槽与阴面边缘有机生长，厚实如微缩绒毯，底层呈深墨绿阴影、表层嫩芽尖带黄绿次表面透光与细微露珠水光，与冰冷湿滑石面形成鲜明反差。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/moss-velvet-biophilia.js",
+      "caption": "移动指针播撒细密水雾，看潮湿青石缝间的鹅绒青苔嫩芽舒展泛亮。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/moss-velvet-biophilia",
+      "fit": "cover",
+      "alt": "潮湿青石板缝隙间蔓延翠绿鹅绒状苔藓群落，细密水雾点亮嫩绿芽尖，凸显冷石与柔植的触觉对比。",
+      "look": "看苔藓如何顺着石缝聚团蔓延，以及水雾经过时嫩芽尖由暗绿转为清透嫩黄绿的过程。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "wet-surface-darkening",
+      "velvet-sheen-fuzz",
+      "karesansui"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Moss (Bryophyta)",
+        "url": "https://www.britannica.com/plant/moss-plant"
+      },
+      {
+        "title": "Kyoto Saiho-ji Moss Temple · Ecology of Moss Gardens",
+        "url": "https://en.wikipedia.org/wiki/Saih%C5%8D-ji_(Kyoto)"
+      }
+    ]
+  },
+  {
+    "slug": "film-grain-organic",
+    "zh": "有机银盐胶片颗粒",
+    "en": "Organic Film Grain",
+    "category": "material",
+    "aliases": [
+      "电影胶片颗粒感",
+      "不是彩色数码噪点",
+      "中灰段温润银盐",
+      "去掉塑料矢量味",
+      "胶片呼吸肌理"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "摄影光学",
+      "电影质感"
+    ],
+    "plain": "真胶片颗粒不是手机夜拍那种红红绿绿的彩色雪花，而是温润的明暗小团块，在中灰调最明显，暗部和极亮处反倒很克制，一加就能让太“滑溜”的数字画面活过来。",
+    "when": "数字插画、3D 渲染或 UI 渐变背景干净得发假、出现色带断层，想赋予电影银幕般的呼吸感与印刷温度时。",
+    "scene": "同一张暖调人物光影画面左右分屏：左侧叠加生硬的 RGB 彩色数码噪点，暗部脏乱刺眼；右侧铺上 35mm 银盐胶片颗粒，中灰过渡立刻变得温润有厚度。",
+    "definition": "银盐感光乳剂中卤化银晶体显影聚集形成的不规则明度颗粒结构：具有随机团簇尺寸、低色度污染与典型的钟形明度响应曲线（中灰密度响应最强，极黑与高光肩部衰减），且逐帧自然重构。",
+    "prompt": "叠加真实 35mm 有机银盐胶片颗粒（Organic 35mm Silver-Halide Film Grain）：以亮度微团簇为主而非生硬 RGB 彩色像素噪点，颗粒活跃度集中在中灰调并向极暗与极亮部自然衰减，柔和打破数码平滑渐变与塑料 CG 感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/film-grain-organic.js",
+      "caption": "左右拖动分界线对比生硬 RGB 数码噪点与中灰段活跃的温润银盐胶片颗粒。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/film-grain-organic",
+      "fit": "cover",
+      "alt": "分屏对比左侧刺眼 RGB 彩色数码噪点与右侧中灰段温润起伏的有机银盐胶片颗粒。",
+      "look": "把视线移到暗部阴影与中灰过渡带，看右侧银盐颗粒如何在暗处克制、在中灰最鲜活。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "film-halation",
+      "color-banding-dither",
+      "halftone-screen-grain"
+    ],
+    "sources": [
+      {
+        "title": "Kodak · Understanding Film Grain & RMS Granularity",
+        "url": "https://www.kodak.com/en/motion/page/technical-data/"
+      },
+      {
+        "title": "Cambridge in Colour · Image Noise vs Film Grain",
+        "url": "https://www.cambridgeincolour.com/tutorials/image-noise.htm"
+      }
+    ]
+  },
+  {
+    "slug": "halftone-screen-grain",
+    "zh": "印刷网点肌理",
+    "en": "Halftone Dot Texture",
+    "category": "material",
+    "aliases": [
+      "复古漫画半调网点",
+      "报纸放大圆点阵",
+      "波普印刷网点",
+      "CMYK 错角网点",
+      "半色调明暗点阵"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "印刷版画",
+      "平面肌理"
+    ],
+    "plain": "印刷机印不出半深不浅的灰色，于是把明暗拆成一片 45 度斜着排的小圆点：亮处点小、暗处点大；凑近看是复古网点，退远看人眼自动糊成顺滑立体感。",
+    "when": "设计复古海报、美式漫画、独立杂志或赛博波普视觉，想用纯黑/少色油墨制造出高张力立体灰阶与印刷工艺感时。",
+    "scene": "一张复古丝网印海报里的球体光影，凑近放大全是 45 度整齐排列、大小渐变的墨圆点，把画面拉远后瞬间融合成丝滑的明暗立体球。",
+    "definition": "连续调图像通过调幅加网（AM Halftoning）转化为规则网格上大小随局部灰阶变化的离散墨点阵；单色常取 45° 网角以降低人眼察觉度，四色胶印（CMYK）则以错角套印形成细密玫瑰花网纹（Rosette）。",
+    "prompt": "采用复古 45 度印刷半调网点肌理（45-Degree Vintage Halftone Dot Screen）：将连续明暗灰阶转译为疏密与半径渐变的倾斜墨点阵，亮部留白点细、暗部点粗相连，搭配微黄新闻纸底纹与轻微油墨晕边，兼具波普图形力与光学立体感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/halftone-screen-grain.js",
+      "caption": "左右移动调节视距缩放，体验近看 45° 复古墨点阵、远看丝滑立体的视觉魔术。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/halftone-screen-grain",
+      "fit": "cover",
+      "alt": "球体明暗与背景灰阶被拆解为 45 度倾斜的疏密半调印刷墨点阵，呈现经典版画与漫画网点立体感。",
+      "look": "观察球体从受光面到背光面圆点直径如何连续递增，以及斜 45° 排列带来的韵律感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "film-grain-organic",
+      "woodblock-print",
+      "overprint-trapping"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Halftone Process",
+        "url": "https://www.britannica.com/technology/halftone-process"
+      },
+      {
+        "title": "Wikipedia · Halftone",
+        "url": "https://en.wikipedia.org/wiki/Halftone"
+      }
+    ]
+  },
+  {
+    "slug": "procedural-perlin-noise",
+    "zh": "柏林连续自然噪声",
+    "en": "Perlin / Simplex Organic Noise",
+    "category": "material",
+    "aliases": [
+      "自然随机起伏算法",
+      "分形云雾地形噪声",
+      "FBM 多层叠加纹理",
+      "程序化山水肌理",
+      "柏林噪声波纹"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "程序化生成",
+      "图形算法"
+    ],
+    "plain": "普通随机数像电视雪花一样杂乱刺眼，柏林噪声则像大自然里的云彩和山脉一样连贯顺滑；把不同粗细的几层噪声叠起来，调两个参数就能从柔云雕成峭壁。",
+    "when": "需要无缝生成云雾、地形、大理石纹、水面波动或自然做旧遮罩，不想受限于静态贴图重复拼缝时。",
+    "scene": "着色器实验室的实时等高线地形面板，把分形八度从 1 层推到 6 层，屏幕里圆润飘逸的柔雾山丘立刻长出细腻嶙峋的岩石山脊。",
+    "definition": "由 Ken Perlin 提出的连续梯度噪声函数及其多八度分形布朗运动（fBm）叠加模型：通过在晶格顶点插值伪随机梯度向量保证 C² 连续平滑性，再按倍频（Lacunarity）与振幅衰减（Gain/Persistence）叠加不同尺度细节，高效合成自然有机肌理。",
+    "prompt": "使用多八度分形柏林/Simplex 连续噪声（Multi-Octave Perlin / fBm Procedural Noise）：底层以低频大波塑造柔和云势与山脉轮廓，叠加 4–6 层高频细节雕刻岩脊与自然肌理，呈现无接缝、有机连续的等高线起伏与细腻色调渐变。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/procedural-perlin-noise.js",
+      "caption": "移动指针调节频率与八度粗糙度，实时把柔和云雾雕塑成嶙峋分形山脊。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/procedural-perlin-noise",
+      "fit": "cover",
+      "alt": "多八度分形柏林噪声生成的等高线地形云图与剖面山脊，展现从柔和低频波浪到精细分形细节的连续演化。",
+      "look": "看下方山脊剖面与上方等高线如何随八度数增加同步长出细腻锯齿细节。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "voronoi-cellular-pattern",
+      "displacement-parallax",
+      "plaster-limewash-cloud"
+    ],
+    "sources": [
+      {
+        "title": "Ken Perlin · Improving Noise (SIGGRAPH 2002)",
+        "url": "https://mrl.cs.nyu.edu/~perlin/paper445.pdf"
+      },
+      {
+        "title": "The Book of Shaders · Noise & Fractal Brownian Motion",
+        "url": "https://thebookofshaders.com/13/"
+      }
+    ]
+  },
+  {
+    "slug": "voronoi-cellular-pattern",
+    "zh": "沃罗诺伊细胞裂纹",
+    "en": "Voronoi Cellular Texture",
+    "category": "material",
+    "aliases": [
+      "干涸泥地龟裂纹",
+      "细胞蜂窝多边形",
+      "长颈鹿斑纹算法",
+      "水底焦散网格",
+      "泰森多边形肌理"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "程序化生成",
+      "图形算法"
+    ],
+    "plain": "在平面上随便撒一把种子，每个种子向四周均匀生长，谁先碰头就在中间划一条界线——干裂泥地、长颈鹿斑纹、蜻蜓翅膀和水底波光全是这么长出来的。",
+    "when": "要程序化生成龟裂大地、陶瓷冰裂、水底焦散、细胞组织或生物斑纹，想要天然不规则却严密无缝的镶嵌结构时。",
+    "scene": "一块实时演化的蜂窝细胞画布，拖着其中一个发光种子点四处游走，周围所有多边形边界立刻像有生命般丝滑重构。",
+    "definition": "沃罗诺伊图（Voronoi / Worley Cellular Noise）空间划分纹理：根据空间任意点到最近特征种子点集合的距离差（F1 / F2-F1）生成无缝凸多边形镶嵌，广泛用于程序化合成龟裂、细胞壁、焦散与结晶纹理。",
+    "prompt": "采用沃罗诺伊细胞裂纹程序化纹理（Voronoi / Worley Cellular Texture）：由不规则分布的中心核自然生长出紧密嵌合的多边形细胞与干裂脊线，利用 F2-F1 边缘距离场勾勒锐利裂纹沟壑与细胞内部温润明暗渐变，兼顾数学秩序与自然有机感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/voronoi-cellular-pattern.js",
+      "caption": "移动指针牵引活动种子点，观察整片蜂窝多边形裂纹实时无缝重构。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/voronoi-cellular-pattern",
+      "fit": "cover",
+      "alt": "发光种子点生长出紧密无缝的沃罗诺伊蜂窝多边形网格，边界脊线如干涸裂纹与水底焦散交织。",
+      "look": "看相邻两个发光种子点连线的中垂线如何恰好构成细胞边界脊线。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "procedural-perlin-noise",
+      "ceramic-craquelure",
+      "caustics"
+    ],
+    "sources": [
+      {
+        "title": "Steven Worley · A Cellular Texture Basis Function (SIGGRAPH 1996)",
+        "url": "https://dl.acm.org/doi/10.1145/237170.237267"
+      },
+      {
+        "title": "The Book of Shaders · Cellular Noise",
+        "url": "https://thebookofshaders.com/12/"
+      }
+    ]
+  },
+  {
+    "slug": "displacement-parallax",
+    "zh": "置换起伏深度立体",
+    "en": "Height Displacement Relief",
+    "category": "material",
+    "aliases": [
+      "真实凸起砖缝立体",
+      "灰度高度图立体浮雕",
+      "视差遮挡凹凸",
+      "边缘真的鼓出来",
+      "不止假高光的真起伏"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "三维渲染",
+      "高度贴图"
+    ],
+    "plain": "普通法线贴图只是靠假阴影骗眼睛，侧着看边缘还是平的；置换立体则是照着黑白高度图把砖块真的顶出来，换个角度能看到实打实的砖缝遮挡和起伏轮廓。",
+    "when": "渲染石板路、古城砖墙、树皮或浮雕徽章时，特写斜视角露馅显得像一张平贴纸，需要真实几何厚度与自阴影遮挡时。",
+    "scene": "一块由左侧黑白高度图实时驱动的三维青砖浮雕板，镜头斜着摇过去时，凸起的砖块稳稳挡住后方的砖缝，轮廓边也凹凸分明。",
+    "definition": "基于灰度高度图（Height Map）沿表面法线方向执行真实几何顶点位移（Displacement Mapping）或光线步进视差遮挡（Parallax Occlusion Mapping）；相比纯法线贴图，能产生真实的轮廓剪影起伏、视线自遮挡与准确投影。",
+    "prompt": "应用高精度高度图置换起伏立体（True Height Displacement & Parallax Relief）：以灰度高度图驱动石砖与灰缝产生真实物理高差，斜视角呈现清晰凸起轮廓剪影、砖块自阴影与深缝视线遮挡，彻底告别平面贴纸感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/displacement-parallax.js",
+      "caption": "移动指针转动三维视角，对比左侧高度图与右侧砖块真实的凹凸轮廓和自遮挡。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/displacement-parallax",
+      "fit": "cover",
+      "alt": "灰度高度图驱动三维立体砖石浮雕面板，斜视角下清晰呈现凸起轮廓起伏、深缝自阴影与视线遮挡。",
+      "look": "盯住砖块侧壁厚度和外边缘轮廓的真实阶梯起伏，体会它与平面假凹凸的区别。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "normal-map",
+      "procedural-perlin-noise",
+      "ambient-occlusion"
+    ],
+    "sources": [
+      {
+        "title": "LearnOpenGL · Parallax Mapping & Displacement",
+        "url": "https://learnopengl.com/Advanced-Lighting/Parallax-Mapping"
+      },
+      {
+        "title": "PBR Book · Displacement & Bump Mapping",
+        "url": "https://www.pbr-book.org/"
+      }
+    ]
+  },
+  {
+    "slug": "micro-surface-orange-peel",
+    "zh": "漆面微橘皮波动",
+    "en": "Micro-Surface Orange Peel",
+    "category": "material",
+    "aliases": [
+      "车漆轻微波浪倒影",
+      "烤漆微橘皮质感",
+      "消除镜面CG塑料味",
+      "工业喷漆细微起伏",
+      "不完美的真实漆面"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "工业CMF",
+      "清漆微表面"
+    ],
+    "plain": "现实中哪怕最贵的汽车烤漆，近看灯管倒影也不会像数学镜子那样死直，而是带着一丝像橘子皮般的柔和微浪——正是这 1% 的微起伏，瞬间消掉假假的 CG 塑料味。",
+    "when": "汽车、家电、手机中框或钢琴漆面的 3D 渲染反射完美得像玻璃假图，需要注入高级工业喷涂的真实物理肌理时。",
+    "scene": "深绯红色车门烤漆板正映着一条雪白摄影棚直线灯管，轻轻调入一点点微橘皮法线波动，死板的直线倒影立刻泛起温润真实的丝丝微浪。",
+    "definition": "喷涂清漆在雾化流平与固化干燥过程中因表面张力梯度形成的毫米级低振幅波纹（Orange Peel）；它不显著降低整体光泽度，却会在清晰镜面反射像（DOI）中引入轻微低频法线摆动，是工业漆面真实感的关键微观指纹。",
+    "prompt": "高端汽车双层烤漆附带细微清漆橘皮波动（Automotive Clearcoat with Subtle Micro Orange Peel）：深绯红金属底漆叠加通透清漆层，反射摄影棚直线灯管时呈现极克制的毫米级低频微浪法线扰动，既保持高光泽鲜映性又彻底去除无菌 CG 塑料感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/micro-surface-orange-peel.js",
+      "caption": "左右拖动调节橘皮振幅，看直线灯管倒影从死板假镜面变为真实微浪烤漆。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/micro-surface-orange-peel",
+      "fit": "cover",
+      "alt": "深绯红烤漆漆面倒映棚拍直线灯管，镜面反射边缘呈现细腻自然的微橘皮低频波浪扭曲。",
+      "look": "盯住白色灯管倒影的上下边缘：恰到好处的微幅波浪正是区分真实烤漆与廉价 CG 的关键。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "clearcoat-dual-lobe",
+      "fingerprint-smudge-map",
+      "roughness-map"
+    ],
+    "sources": [
+      {
+        "title": "BYK-Gardner · Orange Peel & Distinctness of Image (DOI)",
+        "url": "https://www.byk-instruments.com/en/appearance/orange-peel"
+      },
+      {
+        "title": "Wikipedia · Orange Peel (Effect)",
+        "url": "https://en.wikipedia.org/wiki/Orange_peel_(effect)"
+      }
+    ]
+  },
+  {
+    "slug": "fingerprint-smudge-map",
+    "zh": "微污迹粗糙度扰动",
+    "en": "Surface Imperfection / Smudge Map",
+    "category": "material",
+    "aliases": [
+      "斜光才看见的指纹",
+      "屏幕擦拭微痕",
+      "粗糙度油印贴图",
+      "破除无菌CG假面",
+      "玻璃微污迹反光"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "微表面瑕疵",
+      "真实感增强"
+    ],
+    "plain": "擦得很干净的手机黑屏正面看一尘不染，可台灯光一斜着扫过去，淡淡的指纹印和布擦痕迹就隐约浮出来——加一点点粗糙度扰动，画面立刻真假难辨。",
+    "when": "渲染手机屏幕、金属杯身、黑曜石桌面或玻璃展柜，觉得表面太无菌洁净、缺少“被人摸过”的生活烟火气时。",
+    "scene": "一块漆黑的平板电脑玻璃屏，正视几乎纯黑如镜；当一束暖色台灯掠射光划过，屏幕表层瞬间显影出几枚极淡的同心指纹与斜向擦拭微痕。",
+    "definition": "通过高分辨率微污迹灰度图局部微调材质粗糙度（Roughness）与镜面反射率（Specular）的渲染技法：不改变漫反射颜色，仅在掠射高光掠过时以细微高光展宽显影出指纹油脂、擦拭丝痕与微尘。",
+    "prompt": "暗色光学玻璃表面叠加克制的微污迹粗糙度扰动贴图（Subtle Surface Imperfection & Fingerprint Roughness Map）：常规视角近乎洁净深邃，仅当低角度暖色掠射高光扫过时，局部粗糙度微升处隐约显影淡淡指纹纹理与细微超纤布擦拭划痕。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/fingerprint-smudge-map.js",
+      "caption": "移动指针带动台灯掠射光扫过暗屏，显影隐藏在粗糙度里的指纹与擦拭微痕。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/fingerprint-smudge-map",
+      "fit": "cover",
+      "alt": "深黑玻璃面板在台灯掠射光扫过处隐约显影淡淡指纹同心纹与斜向擦拭微痕，其余区域仍洁净如镜。",
+      "look": "注意指纹和擦痕只在光带扫过的高光区显影，背光区依旧干净漆黑，绝非画在颜色层上。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "roughness-map",
+      "micro-surface-orange-peel",
+      "specular-highlight"
+    ],
+    "sources": [
+      {
+        "title": "Adobe Substance 3D · The PBR Guide (Roughness & Microsurface)",
+        "url": "https://helpx.adobe.com/substance-3d-general/pbr-guide.html"
+      },
+      {
+        "title": "Blender Documentation · Principled BSDF Roughness",
+        "url": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html"
+      }
+    ]
+  },
+  {
+    "slug": "metallic-chrome-liquid",
+    "zh": "液态铬金属镜面",
+    "en": "Liquid Chrome Specular",
+    "category": "material",
+    "aliases": [
+      "水银流动金属",
+      "液态银铬镜面",
+      "Y2K 融化金属",
+      "高反差黑白倒影金属",
+      "终结者液态金属"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "金属光学",
+      "先锋视觉"
+    ],
+    "plain": "像一团悬在半空的活水银，自身几乎没有固定颜色，全靠表皮把周围明暗反差极大的黑白灯带扭曲映射出来，流动时每一道弧面都在疯狂拉丝反光。",
+    "when": "制作先锋音乐封面、Y2K 字体海报、时尚首饰或科幻液态金属效果，想让造型自带冷冽凌厉的流动高级感时。",
+    "scene": "深邃暗棚里悬着一团银色液态铬，受引力拉扯伸出丝滑液桥，扭曲的表面锐利地倒映出黑白分明的天光地平线与冰蓝冷边。",
+    "definition": "零漫反射、极低粗糙度（roughness < 0.05）且高基础反射率（F0 ≈ 0.90–0.98）的导电液态镜面材质；视觉辨识度完全依赖高动态范围环境贴图（黑白高反差条纹与地平线突变）随自由液面曲率产生的强烈畸变映射。",
+    "prompt": "液态水银铬金属镜面材质（Liquid Chrome / Mercury Mirror Metal）：metallic 1.0、roughness 0.02，流畅有机变形的液滴与拉丝桥接曲面，表面锐利扭曲映射高对比黑白棚拍柔光箱条纹、锐利地平线暗带与微弱冷蓝菲涅尔边缘光。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/metallic-chrome-liquid.js",
+      "caption": "移动指针用引力牵引液态铬水银，观察高反差黑白天光倒影随曲率实时拉丝畸变。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/metallic-chrome-liquid",
+      "fit": "cover",
+      "alt": "一团流动变形的液态铬银色金属悬于暗空间中，曲面锐利倒映扭曲的黑白棚拍条纹与冰蓝高光。",
+      "look": "看曲率变化最急的腰部颈缩处，黑白条纹如何被瞬间压缩拉扯出金属的锋利镜面感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "metallic-conductor",
+      "fresnel-reflection",
+      "specular-highlight"
+    ],
+    "sources": [
+      {
+        "title": "PBR Book · Conductor Fresnel Reflectance",
+        "url": "https://www.pbr-book.org/4ed/Reflection_Models/Roughness_Using_Microfacet_Theory"
+      },
+      {
+        "title": "Wikipedia · Chrome Plating & Specular Reflection",
+        "url": "https://en.wikipedia.org/wiki/Specular_reflection"
+      }
+    ]
+  },
+  {
+    "slug": "acrylic-caustic-prism",
+    "zh": "亚克力切边聚光",
+    "en": "Edge-Lit Acrylic Glow",
+    "category": "material",
+    "aliases": [
+      "荧光亚克力发亮切边",
+      "透明板边缘导光",
+      "有机玻璃亮边效果",
+      "全反射聚光边缘",
+      "霓虹亚克力板"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "透射光学",
+      "工业CMF"
+    ],
+    "plain": "一块荧光亚克力板正面看透亮得像清水，可四周切开的抛光边和刻痕却像通了电一样亮得耀眼——其实是光线在板子里来回全反射，最后全从切边涌了出来。",
+    "when": "设计先锋潮玩展架、赛博展陈标识、透明工业硬件外壳或时尚配饰，想制造不用接电却“边缘自发光”的清透通电感时。",
+    "scene": "暗色展示台上斜立着一块翠青色荧光亚克力几何板，宽阔板面清澈见底，所有 45 度抛光切边与内部镭射刻槽却迸发出耀眼的霓虹荧光并在台面洒下淡淡色斑。",
+    "definition": "聚甲基丙烯酸甲酯（PMMA）及掺杂荧光染料亚克力的光波导全内反射效应（IOR ≈ 1.49）：进入板面的环境光在上下平行界面间反复全内反射传导，直至抵达垂直抛光切边或内部刻槽界面破坏临界角集中出射，产生远超板面亮度的边缘聚光辉度。",
+    "prompt": "高透荧光亚克力切边聚光材质（Edge-Lit Fluorescent PMMA Acrylic, IOR 1.49）：大面积平面清澈微tint、几乎全透明，所有抛光直切边、倒角与内部激光刻槽因全内反射导光而迸发高饱和翠青霓虹辉光，并在暗色桌面投射柔和彩色焦散光晕。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/acrylic-caustic-prism.js",
+      "caption": "移动指针改变亚克力板倾角，观察清澈板面内部光线如何全反射汇聚并在切边与刻槽耀眼发亮。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/acrylic-caustic-prism",
+      "fit": "cover",
+      "alt": "斜置透明荧光亚克力板主体清澈如水，抛光切边与内部刻槽因全内反射发出耀眼青绿荧光并在暗台投下微光。",
+      "look": "对比几乎透明的宽板面与炽亮发散的抛光切边，感受光波导边缘聚光的物理特性。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "refraction-ior",
+      "caustics",
+      "dichroic-glass"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Total Internal Reflection",
+        "url": "https://www.britannica.com/science/total-internal-reflection"
+      },
+      {
+        "title": "Wikipedia · Poly(methyl methacrylate)",
+        "url": "https://en.wikipedia.org/wiki/Poly(methyl_methacrylate)"
+      }
+    ]
+  },
+  {
+    "slug": "soft-touch-elastomer",
+    "zh": "类肤亲肤哑光涂层",
+    "en": "Soft-Touch Elastomer Coating",
+    "category": "material",
+    "aliases": [
+      "亲肤磨砂橡胶漆",
+      "相机手柄手感涂层",
+      "婴儿肌哑光防滑面",
+      "类肤TPU软胶",
+      "高级黑哑光质感"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "工业CMF",
+      "表面涂层"
+    ],
+    "plain": "像高端相机手柄或旗舰降噪耳机的深炭黑外壳：光打上去不会刺眼发白，而是散成一大片极软、极宽的丝绒雾光，看一眼就觉得温润防滑、想上手捏一捏。",
+    "when": "渲染电子产品手柄、耳机充电仓、汽车内饰按键或桌面工具，嫌普通硬塑料亮斑廉价刺眼，想传递“温润高级可握持”的 CMF 触觉时。",
+    "scene": "两根并排放置的深炭黑圆柱手柄同受一束顶光：左侧硬塑料反射出锐利刺眼的白条高光，右侧类肤弹性体涂层则化开一片如桃皮绒般温柔宽广的雾面柔光。",
+    "definition": "聚氨酯弹性体（Soft-Touch PU）或热塑性弹性体（TPE）形成的微米级弹性哑光涂层：表面分布密集均匀的微球消光粒子，将镜面反射压低并展宽为极宽的柔和微散射瓣（high roughness ≈ 0.62–0.78 + 微弱掠射丝绒绒光），兼具高摩擦防滑系数与温润低导热触感。",
+    "prompt": "深炭黑高端工业类肤哑光弹性体涂层（Deep Charcoal Soft-Touch Elastomer / PU Coating）：极低刺眼高光、高粗糙度（0.68）形成宽广柔和的雾面漫射过渡，叠加细微均匀微米橡胶颗粒与轻柔掠射桃皮绒光，呈现温润防滑的高级数码工业质感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/soft-touch-elastomer.js",
+      "caption": "左右移动光源，直接对比左侧刺眼硬塑料高光与右侧温润宽柔的类肤哑光涂层。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/soft-touch-elastomer",
+      "fit": "cover",
+      "alt": "左侧硬质亮面塑料与右侧深炭类肤哑光涂层的同光对比，右侧呈现极宽极柔的丝绒雾光与细腻微粒质感。",
+      "look": "把视线放在两根圆柱的高光宽度和边界锐利度上，右侧柔散的雾光就是类肤触感的视觉暗号。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "matte-chalky-diffuse",
+      "bead-blasted-satin",
+      "roughness-map"
+    ],
+    "sources": [
+      {
+        "title": "Covestro · Soft-Touch Polyurethane Coatings for Electronics",
+        "url": "https://solutions.covestro.com/en/highlights/articles/theme/product-technology/soft-touch-coatings"
+      },
+      {
+        "title": "Wikipedia · Thermoplastic Elastomer",
+        "url": "https://en.wikipedia.org/wiki/Thermoplastic_elastomer"
+      }
+    ]
+  },
+  {
+    "slug": "carbon-fiber-weave",
+    "zh": "碳纤维斜纹编织",
+    "en": "Carbon Fiber Twill Weave",
+    "category": "material",
+    "aliases": [
+      "跑车碳纤斜纹",
+      "黑白翻转棋盘碳布",
+      "竞速轻量化纹理",
+      "2x2 碳纤维编织",
+      "树脂亮面碳纤"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "工业CMF",
+      "各向异性"
+    ],
+    "plain": "一横一竖两股极细的黑色碳丝像织席子一样按斜纹穿插，再灌进亮晶晶的透明树脂里；灯光一转，横丝和竖丝轮流闪白、轮流变黑，看着就像超跑一样又轻又狠。",
+    "when": "设计超跑部件、无人机机身、运动头盔、电竞外设或机械腕表，想一秒传达“轻量化、高强度、竞速工程感”时。",
+    "scene": "一块 2×2 斜纹亮光碳纤维翼片，光源掠过表层树脂清漆的同时，底下的经纬碳丝束像翻转棋盘般明暗交替闪烁出凌厉的斜向金属光泽。",
+    "definition": "由正交碳纤维丝束按 2×2 斜纹（Twill Weave）编织并经环氧树脂浸渍固化的复合材料肌理：每束纤维沿自身轴向呈强各向异性微圆柱反射，令经纬两向丝束在同一入射光下呈现相反明暗，叠加外层透明树脂清漆双层高光。",
+    "prompt": "采用 2×2 斜纹编织亮光碳纤维复合材料（2x2 Twill Weave Carbon Fiber with Glossy Clearcoat）：正交碳纤维丝束各自呈现细密平行纤维拉丝与强各向异性明暗交替，随光照角度翻转形成立体黑白棋盘光泽，表层覆盖通透高光环氧树脂清漆。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/carbon-fiber-weave.js",
+      "caption": "移动指针旋转光源，观察正交碳丝束在树脂清漆下交替闪烁的翻转棋盘光感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/carbon-fiber-weave",
+      "fit": "cover",
+      "alt": "2×2 斜纹编织碳纤维在清漆树脂下呈现黑白交替的各向异性棋盘光感，流动斜光带凸显轻量化张力。",
+      "look": "盯住相邻横竖两格丝束的明暗翻转，以及浮在编织纹最上方那道独立的透明树脂清漆高光。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "anisotropic-brushed",
+      "clearcoat-dual-lobe",
+      "denim-twill-fade"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Carbon Fibre Composite",
+        "url": "https://www.britannica.com/science/carbon-fiber"
+      },
+      {
+        "title": "Wikipedia · Carbon Fiber Reinforced Polymer",
+        "url": "https://en.wikipedia.org/wiki/Carbon_fiber_reinforced_polymer"
+      }
+    ]
+  },
+  {
+    "slug": "plaster-limewash-cloud",
+    "zh": "莱姆石石灰刷痕云影",
+    "en": "Limewash Plaster Clouding",
+    "category": "material",
+    "aliases": [
+      "侘寂风艺术漆墙面",
+      "微水泥云雾刷痕",
+      "石灰漆粉雾质感",
+      "地中海手工抹灰墙",
+      "莱姆石呼吸墙面"
+    ],
+    "tags": [
+      "数字程序化与微表面",
+      "建筑墙面",
+      "粉雾漫射"
+    ],
+    "plain": "用宽毛刷把熟石灰和天然矿粉交叉刷在墙上，干透后会留下像淡淡云雾一样明暗交错的粉状笔触；斜阳一照，整面墙温柔得像在呼吸。",
+    "when": "觉得乳胶漆大白墙太死板冰冷，想给室内空间、产品摄影背景或极简网页营造静谧侘寂、地中海暖调与手工呼吸感时。",
+    "scene": "午后斜阳爬上米灰暖调的莱姆石石灰墙，宽刷留下的交错云影随光线角度微微起伏，干燥细腻的矿粉墙面散发静谧松弛的建筑氛围。",
+    "definition": "以熟石灰、细砂与天然矿物颜料手刷多层碳化形成的矿物质墙面肌理（Limewash / Roman Clay）：刷涂厚度与含水率差异令矿物晶体形成云雾状明度斑驳，微粗糙结晶表面产生极柔和的粉状漫反射与低角度斜光浮雕感。",
+    "prompt": "采用暖洞石色手刷莱姆石石灰艺术墙面（Warm Travertine Limewash Plaster Clouding）：大号排笔交叉涂刷形成的柔和云雾状深浅矿物笔触，干燥细腻的粉雾哑光漫反射，低角度斜阳掠过时唤起微妙的手工抹灰微起伏与宁静侘寂呼吸感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/plaster-limewash-cloud.js",
+      "caption": "移动指针改变斜阳入射角，唤醒天然矿粉手刷墙面的云雾笔触与微浮雕呼吸感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/plaster-limewash-cloud",
+      "fit": "cover",
+      "alt": "暖灰洞石色手刷莱姆石石灰墙面浮现交错云雾状矿物深浅笔触，低角度斜阳拂过显出细腻粉雾质感。",
+      "look": "看宽刷交叉叠色形成的柔和云雾团块，以及斜光掠过时笔触边缘极轻微的立体粉感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "matte-chalky-diffuse",
+      "terrazzo-microcement",
+      "procedural-perlin-noise"
+    ],
+    "sources": [
+      {
+        "title": "Architectural Digest · What Is Limewash Paint?",
+        "url": "https://www.architecturaldigest.com/story/limewash-paint-everything-you-need-to-know"
+      },
+      {
+        "title": "Wikipedia · Whitewash & Lime Plaster",
+        "url": "https://en.wikipedia.org/wiki/Lime_plaster"
+      }
+    ]
+  },
+  {
+    "slug": "visual-weight-balance",
+    "zh": "视觉重量平衡",
+    "en": "Visual Weight & Asymmetric Balance",
+    "category": "composition",
+    "aliases": [
+      "画面一边重一边轻",
+      "非对称构图怎么稳",
+      "大浅色配小亮色",
+      "画布跷跷板平衡",
+      "构图重心稳不稳"
+    ],
+    "tags": [
+      "视觉重量与平衡",
+      "构图力学",
+      "非对称美学"
+    ],
+    "plain": "画面两边的东西可以很不一样。一大片浅色的帆，和几笔很深的人影，都能把你的眼睛留住。两边都值得看，画面就稳了。",
+    "when": "不想把主体呆板地摆正中间，却一挪偏就觉得画面要翻车倾倒，需要用大小、明暗、纯度和留白重新配平视觉重心时。",
+    "scene": "岸边的两个人很小，却压得住左边那片风帆。",
+    "definition": "视觉重量指画面元素吸引注意的相对程度，受面积、位置、明暗反差、色彩和题材等影响。通过调节这些因素，不对称的布局也可以形成平衡感。",
+    "prompt": "采用非对称视觉重量平衡构图（Asymmetric Visual Weight Balance）：画面左侧配置大面积低饱和浅灰主体块，右侧以较长力臂放置小巧高饱和朱红/暖金强对比视觉锚点，通过面积与色度反差实现力学支点配平，避免呆板居中对称。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/visual-weight-balance.js",
+      "caption": "向右移动，逐渐滤去色彩和细节，比较帆与岸边人物的分量。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/visual-weight-balance",
+      "fit": "cover",
+      "title": "Sea and a Sail Boat",
+      "alt": "岸边的两个人很小，却压得住左边那片风帆。",
+      "look": "眯起眼看，帆和人会先变成深浅不同的色块。再看它们离画面中心各有多远。",
+      "author": "Władysław Wankie",
+      "license": "Public domain (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:W%C5%82adys%C5%82aw_Wankie_-_Sea_and_a_sail_boat_-_MP_953_-_National_Museum_in_Warsaw.jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "symmetrical-composition",
+      "negative-space",
+      "color-weight-advancing"
+    ],
+    "sources": [
+      {
+        "title": "Rudolf Arnheim · Art and Visual Perception (Balance)",
+        "url": "https://www.ucpress.edu/book/9780520243835/art-and-visual-perception"
+      },
+      {
+        "title": "Getty Museum · Principles of Design: Balance",
+        "url": "https://www.getty.edu/education/teachers/building_lessons/principles_design.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "figure-ground-separation",
+    "zh": "图底关系分离",
+    "en": "Figure-Ground Separation",
+    "category": "composition",
+    "aliases": [
+      "主体和背景分得清",
+      "鲁宾酒杯双面侧脸",
+      "正负形反转构图",
+      "别让主体糊进背景里",
+      "图底清晰度"
+    ],
+    "tags": [
+      "视觉重量与平衡",
+      "格式塔原理",
+      "正负形"
+    ],
+    "plain": "画里有一只鸟。即使把颜色抽走，你也能沿着它的外轮廓，把它从荷叶和纸面里认出来。",
+    "when": "照片或界面里主体和背景颜色太近糊成一团分不清谁是主角，或者设计高智感标志海报想刻意制造正负形双关惊喜时。",
+    "scene": "荷叶间的鸟身颜色很深，周围的浅色纸面衬出它的轮廓。",
+    "definition": "格式塔心理学中的图底组织律（Figure-Ground Organization）：视觉系统依据轮廓闭合性、明度/色度反差、面积比例与景深差异将画面分割为前景主体（Figure）与退后背景（Ground）；可控模糊边界则形成多义反转图形。",
+    "prompt": "强化清晰图底分离（Strong Figure-Ground Separation）：拉大主体轮廓与背景之间的明度或冷暖反差，保持主体剪影干净完整不与杂乱背景粘连；若做海报创意可借鲁宾花瓶式正负形共享边界制造巧妙双义切换。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/figure-ground-separation.js",
+      "caption": "向右移动，镜头逐渐靠近小鸟，压低色彩、加强明暗对比。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/figure-ground-separation",
+      "fit": "contain",
+      "title": "Bird on Lotus",
+      "alt": "荷叶间的鸟身颜色很深，周围的浅色纸面衬出它的轮廓。",
+      "look": "先看鸟背贴着空白的地方，再看它与荷叶相接的地方。哪一段轮廓更容易看清？",
+      "author": "佚名",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/2025.118",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "date": "1700–1750"
+    },
+    "related": [
+      "negative-space",
+      "focal-point-isolation",
+      "simultaneous-contrast"
+    ],
+    "sources": [
+      {
+        "title": "Interaction Design Foundation · Figure-Ground Perception",
+        "url": "https://www.interaction-design.org/literature/topics/figure-ground"
+      },
+      {
+        "title": "Wikipedia · Rubin Vase",
+        "url": "https://en.wikipedia.org/wiki/Rubin_vase"
+      }
+    ]
+  },
+  {
+    "slug": "lead-room-looking-space",
+    "zh": "视线前置留白",
+    "en": "Lead Room / Nose Room",
+    "category": "composition",
+    "aliases": [
+      "人物朝哪看哪边留空",
+      "奔跑前方留通道",
+      "别让脸顶着画框边",
+      "眼神前方空间",
+      "运动提前量留白"
+    ],
+    "tags": [
+      "视线引导与动态余量",
+      "影视取景",
+      "人物构图"
+    ],
+    "plain": "人物朝右望去，画面右边留出的空间会让人想象他在看什么。也可以有意把边框推近，制造局促感。",
+    "when": "拍侧脸采访、跑步运动镜头或画角色海报时，总觉得画面局促撞墙（或反过来想故意用反留白制造“走投无路”的悬疑压迫感）时。",
+    "scene": "青年望向画面右方。试着把右边框推近他的脸，再慢慢退开。",
+    "definition": "影视与摄影取景中的前置余量法则（Lead Room / Looking Room / Nose Room）：在主体视线朝向或运动矢量前方预留多于后方的画框空间，为观众提供视觉延伸通道与运动预期缓冲；刻意压缩前置留白（Short-Siding）则可制造心理孤立与压迫感。",
+    "prompt": "采用标准视线前置留白构图（Generous Lead Room / Looking Space）：将侧身人物或运动主体置于后侧三分线，在其视线朝向与行进前方预留 60% 以上的开阔环境空间，避免脸部紧贴画框边缘产生撞墙局促感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/lead-room-looking-space.js",
+      "caption": "左右移动取景框，改变目光前方的空隙，保持人物大小不变。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/lead-room-looking-space",
+      "fit": "contain",
+      "title": "Portrait of a Young Man",
+      "alt": "青年望向画面右方。试着把右边框推近他的脸，再慢慢退开。",
+      "look": "看眼睛到画框右侧的距离。脸没有转动，画外的空间感却变了。",
+      "author": "Dosso Dossi (Italian, c. 1490–after 1541)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1916.803",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "date": "c. 1530"
+    },
+    "related": [
+      "headroom-framing",
+      "eye-line-gaze-vector",
+      "rule-of-thirds"
+    ],
+    "sources": [
+      {
+        "title": "StudioBinder · What Is Lead Room & Nose Room in Film?",
+        "url": "https://www.studiobinder.com/blog/what-is-lead-room-in-film/"
+      },
+      {
+        "title": "Wikipedia · Lead Room",
+        "url": "https://en.wikipedia.org/wiki/Lead_room"
+      }
+    ]
+  },
+  {
+    "slug": "headroom-framing",
+    "zh": "头顶留空比例",
+    "en": "Headroom Framing",
+    "category": "composition",
+    "aliases": [
+      "人像头顶留多少空",
+      "不要切掉天灵盖",
+      "头顶太空显得人小",
+      "镜头眼平线高度",
+      "上沿安全余量"
+    ],
+    "tags": [
+      "视线引导与动态余量",
+      "影视取景",
+      "人像构图"
+    ],
+    "plain": "头顶离画框上沿有多远，会影响你对人物位置的感觉。拍摄时可以先定眼睛的高度，再看头顶的空间是太紧还是太松。",
+    "when": "录制口播视频、拍证件/访谈人像或设计角色头像卡片，总觉得人像看着怪怪的不是矮了就是顶格压抑时。",
+    "scene": "修士微微低着头。沿着眼平线看，画面上方还留了多宽的一段背景？",
+    "definition": "头顶留白是画框上沿与人物头顶之间的距离。中近景常给头顶留一点空间，特写可以有意裁去部分头发。合适的比例取决于景别、目光方向与叙事意图。",
+    "prompt": "人物访谈中近景，先对齐双眼的位置，微调画面上沿，让头顶保留一小段干净背景，避免画边刚好贴住头发。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/headroom-framing.js",
+      "caption": "上下移动取景框。短线标示眼睛的高度，折线标示头顶到画框的距离。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/headroom-framing",
+      "fit": "contain",
+      "title": "Portrait of a Monk",
+      "alt": "修士微微低着头。沿着眼平线看，画面上方还留了多宽的一段背景？",
+      "look": "比较头顶上方的余白和眼睛的位置。把画面收紧一点，人物的神态看起来有变化吗？",
+      "author": "Gerard David (Netherlandish, 1450/60–1523)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1942.632",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "date": "early 1500s"
+    },
+    "related": [
+      "lead-room-looking-space",
+      "rule-of-thirds",
+      "safe-area"
+    ],
+    "sources": [
+      {
+        "title": "StudioBinder · Headroom in Film & Photography",
+        "url": "https://www.studiobinder.com/blog/what-is-headroom-in-film/"
+      },
+      {
+        "title": "Wikipedia · Headroom (Photographic Framing)",
+        "url": "https://en.wikipedia.org/wiki/Headroom_(photographic_framing)"
+      }
+    ]
+  },
+  {
+    "slug": "eye-line-gaze-vector",
+    "zh": "人物视线矢量引导",
+    "en": "Gaze Direction / Eye-Line Vector",
+    "category": "composition",
+    "aliases": [
+      "跟着画中人的眼神看",
+      "视线隐形引导线",
+      "眼神指向核心产品",
+      "人物目光牵引焦点",
+      "广告眼神动线"
+    ],
+    "tags": [
+      "视线引导与动态余量",
+      "视觉引导",
+      "心理学构图"
+    ],
+    "plain": "人类天生会偷看别人正在盯什么——只要画里的人物把眼神稳稳投向角落里的茶杯或标题，观众的目光就会像被磁铁吸过去一样，不由自主跟着看过去。",
+    "when": "做产品广告、群像插画或故事分镜，想不靠生硬箭头就把观众视线自然牵引到关键道具或文案标题上时。",
+    "scene": "两个人都低下了头。顺着她们的目光，能找到摊开的书页。",
+    "definition": "利用人类进化形成的联合注意机制（Joint Attention / Gaze Cueing）构建的无形构图矢量：画中人物的眼球与面部朝向在画面中形成强心理指向射线，能以极低认知负荷将观者注意力瞬间转移至被注视目标。",
+    "prompt": "运用人物视线矢量引导构图（Gaze Direction / Eye-Line Vector）：让画面左侧人物侧首并将清晰聚焦的目光投向右侧核心道具或主题焦点，借无形视线射线把观众注意力精准牵引至目标物体，避免人物眼神涣散漂出画外。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/eye-line-gaze-vector.js",
+      "caption": "向右缓慢移动，依次展开两人的视线，看看它们在哪里相遇。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/eye-line-gaze-vector",
+      "fit": "contain",
+      "title": "Nurse Reading to a Little Girl",
+      "alt": "一位女子和身旁的女孩低着头，一起读书。",
+      "look": "从两张脸分别往下看，两道视线都落向书页。",
+      "author": "Mary Cassatt",
+      "license": "Public domain (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Cassatt_Mary_Nurse_Reading_to_a_Little_Girl_1895.jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "lead-room-looking-space",
+      "leading-lines",
+      "focal-point-isolation"
+    ],
+    "sources": [
+      {
+        "title": "Nielsen Norman Group · You Look Where They Look (Eye-Tracking Gaze Cueing)",
+        "url": "https://www.nngroup.com/articles/photos-as-web-content/"
+      },
+      {
+        "title": "StudioBinder · Eyeline Match & Gaze Direction",
+        "url": "https://www.studiobinder.com/blog/what-is-an-eyeline-match-definition/"
+      }
+    ]
+  },
+  {
+    "slug": "tangent-avoidance",
+    "zh": "切线粘连回避",
+    "en": "Tangent Avoidance",
+    "category": "composition",
+    "aliases": [
+      "头顶长出电线杆",
+      "边缘刚好贴齐粘连",
+      "画面扁掉没前后感",
+      "构图穿帮切线",
+      "错开轮廓拉开纵深"
+    ],
+    "tags": [
+      "视觉重量与平衡",
+      "空间纵深",
+      "构图避坑"
+    ],
+    "plain": "最常见的翻车构图就是背景的电线杆刚好从人头顶“长”出来，或者山尖恰好蹭在画框边上——两条线刚巧相切粘连会把前后空间压成一张死平面，只要微移一步让它们干脆交叠或拉开，立体感立刻回来。",
+    "when": "检查插画草稿、摄影取景或 3D 镜头机位时，总觉得画面某个角落看着别扭发扁、空间层次打架时。",
+    "scene": "柱廊尽头有一角屋檐伸向天空。让它刚好碰到边框，建筑会像粘在画外。",
+    "definition": "绘画与摄影中的视觉切线（Visual Tangent）规避原则：当分属不同深度的两个物体轮廓（或物体轮廓与画框边界）在二维投影上恰好相切或共线时，会破坏遮挡深度线索并造成视觉扁平与错位粘连；解法为果断制造明确前后交叠或留出清晰分离间距。",
+    "prompt": "严格执行切线粘连回避原则（Clean Tangent Avoidance）：确保前景主体头肩轮廓与背景柱体、树干、地平线或画框边缘绝不发生尴尬相切粘连，而是形成果断明确的前后遮挡交叠或清晰净空分离，保持通透的三维空间层次。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/tangent-avoidance.js",
+      "caption": "向右移动，给檐角让出空间。再向左收紧，对比两条边刚好相碰时的感觉。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/tangent-avoidance",
+      "fit": "cover",
+      "title": "An Architectural Capriccio",
+      "alt": "柱廊尽头有一角屋檐伸向天空。让它刚好碰到边框，建筑会像粘在画外。",
+      "look": "观察屋檐最右端与画框之间的那一线天空。",
+      "author": "Viviano Codazzi",
+      "license": "Public domain (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:An_architectural_capriccio_with_figures_by_a_colonnaded_portico,_a_castle_on_a_sea_arch_and_coastal_village_beyond.png",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "figure-ground-separation",
+      "breathing-room-margin",
+      "parallax"
+    ],
+    "sources": [
+      {
+        "title": "Schweizer / Visual Storytelling · Avoiding Tangents in Art & Comics",
+        "url": "https://schweizercomics.tumblr.com/post/11966164633/the-schweizer-guide-to-spotting-tangents"
+      },
+      {
+        "title": "Draw Paint Academy · Tangents in Art and How to Avoid Them",
+        "url": "https://drawpaintacademy.com/tangents/"
+      }
+    ]
+  },
+  {
+    "slug": "rule-of-odds",
+    "zh": "奇数成组律",
+    "en": "Rule of Odds",
+    "category": "composition",
+    "aliases": [
+      "三个比两个好看",
+      "单数静物更自然",
+      "奇数构图法则",
+      "避免偶数呆板对分",
+      "三五成群韵律感"
+    ],
+    "tags": [
+      "视觉重量与平衡",
+      "静物构图",
+      "节奏韵律"
+    ],
+    "plain": "摆静物或画群像时，2 个或 4 个东西总让人忍不住在中间划条线一分为二，视线来回打乒乓球；换成 3 个或 5 个单数，中间自然多出一个主角锚点，整组画面立刻灵动舒服。",
+    "when": "摆放电商产品静物、设计页面特性卡片、画花瓶群组或给角色编队，觉得偶数排列死板呆滞、分不清主次时。",
+    "scene": "塞尚把三只梨错开放在桌上，前面那一只打破了左右平分的局面。",
+    "definition": "构图中的奇数成组律（Rule of Odds）：人类视觉本能倾向对偶数元素进行对称配对并落入空洞中缝，而奇数（尤以 3、5 为佳）元素组天然形成居中主焦点与非对称辅从三角，显著提升视觉停留感与自然韵律。",
+    "prompt": "运用奇数成组律构图（Rule of Odds Grouping）：将静物器皿或产品按 3 件或 5 件奇数编组，配合高低错落与前后疏密差异，令中央视觉锚点自然确立、周边形成轻盈不呆板的三角韵律。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/rule-of-odds.js",
+      "caption": "左右移动遮幅，对照只见两只梨与三只都出现时的节奏。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/rule-of-odds",
+      "fit": "cover",
+      "title": "Three Pears",
+      "alt": "塞尚把三只梨错开放在桌上，前面那一只打破了左右平分的局面。",
+      "look": "看三只梨之间的空隙，尤其是前面那只梨怎样把视线引回来。",
+      "author": "Paul Cézanne",
+      "license": "CC0 1.0 (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Paul_C%C3%A9zanne,_Three_Pears,_1878-1879,_NGA_136014.jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "triangular-stability",
+      "visual-weight-balance",
+      "rule-of-thirds"
+    ],
+    "sources": [
+      {
+        "title": "Adobe · Rule of Odds in Photography Composition",
+        "url": "https://www.adobe.com/creativecloud/photography/discover/rule-of-odds.html"
+      },
+      {
+        "title": "Wikipedia · Rule of Odds",
+        "url": "https://en.wikipedia.org/wiki/Rule_of_odds"
+      }
+    ]
+  },
+  {
+    "slug": "dynamic-diagonal",
+    "zh": "对角线动势构图",
+    "en": "Dynamic Diagonal Composition",
+    "category": "composition",
+    "aliases": [
+      "斜切构图有冲劲",
+      "对角线速度感",
+      "斜着拍更有张力",
+      "打破横平竖直呆板",
+      "斜线动势构图"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "视觉张力",
+      "动势线条"
+    ],
+    "plain": "横平竖直的线条天生安静稳重，一旦把建筑立柱、楼梯或人物动作斜切进对角线，画面立刻像上了发条一样充满冲劲、速度与张力。",
+    "when": "拍静立的建筑、跑车、运动海报或动作分镜，画面横平竖直显得太温吞平淡，需要瞬间拉满能量感与视觉冲刺力时。",
+    "scene": "钢梁从画面右侧斜穿过来，视线沿着桥栏走向远处的人群。",
+    "definition": "利用倾斜于画框正交边（常取 25°–45°）的对角主导线打破重力静止平衡的构图骨架：斜线在视知觉中诱发未完成的重力滑落与矢量加速联想，显著增强动感、戏剧张力与纵深导向。",
+    "prompt": "采用强动势对角线构图（Dynamic Diagonal Composition）：以约 32°–38° 斜切对角线组织建筑立柱、光束与主体轮廓，打破静态水平垂直秩序，赋予画面强烈的视觉冲刺速度与戏剧能量感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/dynamic-diagonal.js",
+      "caption": "从左向右移动，依次描出桥架与路面的斜线。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/dynamic-diagonal",
+      "fit": "cover",
+      "title": "Le Pont de l’Europe",
+      "alt": "钢梁从画面右侧斜穿过来，视线沿着桥栏走向远处的人群。",
+      "look": "从最靠近你的斜撑开始看，再沿着栏杆的长边往回走。",
+      "author": "Gustave Caillebotte",
+      "license": "Public domain (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Caillebotte-PontdeL%27Europe-Geneva.jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "dutch-angle",
+      "leading-lines",
+      "triangular-stability"
+    ],
+    "sources": [
+      {
+        "title": "Tate · Composition & Dynamic Diagonals",
+        "url": "https://www.tate.org.uk/art/art-terms/c/composition"
+      },
+      {
+        "title": "Nikon Learn & Explore · Diagonal Lines in Composition",
+        "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/using-lines-for-better-composition"
+      }
+    ]
+  },
+  {
+    "slug": "triangular-stability",
+    "zh": "三角形稳固构图",
+    "en": "Triangular / Pyramid Composition",
+    "category": "composition",
+    "aliases": [
+      "金字塔构图稳如泰山",
+      "正三角稳重倒三角危险",
+      "经典人物群像三角",
+      "重心下沉构图",
+      "三角形骨架"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "经典构图",
+      "力学重心"
+    ],
+    "plain": "底座宽、顶端收尖的正三角形，看着就像金字塔一样稳如泰山，从文艺复兴名画到全家福都在用；可只要把它尖朝下倒过来，整幅画立刻摇摇欲坠、充满危机感。",
+    "when": "画权威角色、经典群像、纪念碑式建筑想要庄严稳重感，或反过来在悬疑海报里想制造一触即发的失衡紧张感时。",
+    "scene": "圆形画幅里，人物的头部形成高点，衣褶向两侧铺开，托住整组人物。",
+    "definition": "以三角形为隐性几何骨架组织主次元素的构图范式：宽底正三角（金字塔式）将视觉重心牢牢锚定于画幅下沿并把视线沿斜边聚向顶点，传递庄重永恒感；倒三角因支点极窄、上部势能过载而触发强烈的失衡与悬念张力。",
+    "prompt": "采用经典金字塔三角形稳固构图（Classical Pyramid / Triangular Composition）：宽厚底边承托视觉重心，左右斜边引导视线顺畅汇聚至顶端核心主角，营造庄严、和谐且牢不可破的古典雕塑性稳定感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/triangular-stability.js",
+      "caption": "向右移动，从头部沿两侧轮廓向下展开，最后合上底边。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/triangular-stability",
+      "fit": "contain",
+      "title": "The Alba Madonna",
+      "alt": "圆形画幅里，人物的头部形成高点，衣褶向两侧铺开，托住整组人物。",
+      "look": "把头顶、左下方的脚与右下方的衣摆连起来。三角形的底边很宽。",
+      "author": "Raphael",
+      "license": "CC0 1.0 (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Raphael,_The_Alba_Madonna,_c._1510,_NGA_26.jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "rule-of-odds",
+      "dynamic-diagonal",
+      "visual-weight-balance"
+    ],
+    "sources": [
+      {
+        "title": "Khan Academy · Pyramidal Composition in the High Renaissance",
+        "url": "https://www.khanacademy.org/humanities/renaissance-reformation/high-ren-florence-rome/leonardo-da-vinci/a/leonardo-virgin-of-the-rocks"
+      },
+      {
+        "title": "Draw Paint Academy · Triangular Composition in Art",
+        "url": "https://drawpaintacademy.com/triangular-composition/"
+      }
+    ]
+  },
+  {
+    "slug": "s-curve-flow",
+    "zh": "S 形蜿蜒引导线",
+    "en": "S-Curve Visual Flow",
+    "category": "composition",
+    "aliases": [
+      "弯弯曲曲的河道引导",
+      "曲径通幽构图",
+      "柔美 S 曲线动线",
+      "延长视线停留路径",
+      "优雅蜿蜒构图"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "视觉引导",
+      "曲线美学"
+    ],
+    "plain": "直线像高速公路一样一眼扫到底就结束了，而一条蜿蜒的 S 形河道或小路会把你的目光像小船一样轻轻拖进画里，左绕右转慢慢看完每一层风景。",
+    "when": "拍山水风光、园林小径、时尚人像姿态或长卷插画，想拉长观众视线停留时间、营造优雅从容的韵律与深远纵深时。",
+    "scene": "河面从近处绕过草地，又折回远方，目光跟着水流走进山谷。",
+    "definition": "由英国画家 William Hogarth 誉为“美之线（Line of Beauty）”的 S 形双向反曲引导构图：借由连续交替的凹凸弧线减缓眼球扫描速度，延长观者注视路径，同时利用近宽远窄的透视收束感自然串联前、中、远景。",
+    "prompt": "采用优雅 S 形蜿蜒引导线构图（Graceful S-Curve Visual Flow）：让发光河道或山间小径自前景左下角起笔，以近宽远窄的柔美 S 形曲线穿行于层叠中景山峦并隐入远方雾霭，柔和牵引视线由近及远缓缓巡游全图。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/s-curve-flow.js",
+      "caption": "左右移动，沿河湾追踪视线从近景进入远景的路线。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/s-curve-flow",
+      "fit": "cover",
+      "title": "Yellowstone River Winding Through Hayden Valley",
+      "alt": "河面从近处绕过草地，又折回远方，目光跟着水流走进山谷。",
+      "look": "先看右下方的河道。跟着河岸转过弯，远处的水面细得只剩一线。",
+      "author": "YellowstoneNPS",
+      "license": "Public domain (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellowstone_River_winding_through_Hayden_Valley_(51225626849).jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "leading-lines",
+      "golden-spiral",
+      "dynamic-diagonal"
+    ],
+    "sources": [
+      {
+        "title": "Tate · Line of Beauty (William Hogarth)",
+        "url": "https://www.tate.org.uk/art/art-terms/l/line-of-beauty"
+      },
+      {
+        "title": "Adobe · Leading Lines & S-Curve Composition",
+        "url": "https://www.adobe.com/creativecloud/photography/discover/leading-lines-photography.html"
+      }
+    ]
+  },
+  {
+    "slug": "focal-point-isolation",
+    "zh": "焦点孤立锚定",
+    "en": "Focal Point Isolation",
+    "category": "composition",
+    "aliases": [
+      "万绿丛中一点红",
+      "唯一不一样的那个",
+      "打破整齐阵列抓眼",
+      "视觉孤岛焦点",
+      "一眼锁定主角"
+    ],
+    "tags": [
+      "视觉重量与平衡",
+      "格式塔原理",
+      "焦点锚定"
+    ],
+    "plain": "一整束花挤在一起时，目光可能先落在离花束有段距离的那一朵上。位置、颜色和周围的空隙都能让它突出。",
+    "when": "信息密集的列表、群体海报或电影人群镜头里到处都很平均、观众不知道该先看哪儿，需要一秒建立无可争议的视觉第一落点时。",
+    "scene": "玻璃杯里的花朵簇拥在一起，桌面右侧单独落着一朵花。",
+    "definition": "利用间隔、色彩、明度或方向的差异，使一个对象从周围群组中独立出来，形成画面的注意中心。",
+    "prompt": "采用焦点孤立锚定构图（Focal Point Isolation / Pattern Break）：构建大片高度统一、同向排列的低饱和冷灰重复元素阵列，仅在黄金分割焦点处放置唯一一只高饱和金红且方向逆反的主角元素，实现毫秒级一眼抓眼。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/focal-point-isolation.js",
+      "caption": "向右移动，让周围的颜色和亮度慢慢退去，观察落花何时成为视觉焦点。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/focal-point-isolation",
+      "fit": "contain",
+      "title": "Flowers in a Glass",
+      "alt": "玻璃杯里的花朵簇拥在一起，桌面右侧单独落着一朵花。",
+      "look": "先看花束，再找右下方的落花。它与花束之间的空隙，怎样把它从整组花里分了出来？",
+      "author": "Ambrosius Bosschaert (Dutch, 1573–1621)",
+      "license": "CC0 1.0 (Cleveland Museum of Art)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://clevelandart.org/art/1960.108",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo",
+      "date": "1606"
+    },
+    "related": [
+      "achromatic-accent",
+      "figure-ground-separation",
+      "visual-hierarchy"
+    ],
+    "sources": [
+      {
+        "title": "Laws of UX · Von Restorff Effect (Isolation Effect)",
+        "url": "https://lawsofux.com/von-restorff-effect/"
+      },
+      {
+        "title": "Nielsen Norman Group · Visual Hierarchy & Focal Points",
+        "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+      }
+    ]
+  },
+  {
+    "slug": "horizon-placement",
+    "zh": "地平线高低取舍",
+    "en": "Horizon Line Placement",
+    "category": "composition",
+    "aliases": [
+      "海平面放上还是放下",
+      "天多还是地多怎么选",
+      "压低地平线显天壮阔",
+      "抬高地平线拍大地",
+      "居中地平线拍倒影"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "风光构图",
+      "比例取舍"
+    ],
+    "plain": "拍海景或草原，地平线就是画面里最锋利的分蛋糕刀：往下压到三分之一处，壮阔云天霸屏；往上抬到高处，苍茫大地成主角；只有拍对称镜面倒影时，才把它稳稳切在正中间。",
+    "when": "拍风光、城市天际线或画场景概念图时，随手把地平线切在正中间结果显得平淡纠结，不知道该把版面让给天空还是地面时。",
+    "scene": "康斯特布尔把海面压在画幅下方，大部分空间都让给了雨云。",
+    "definition": "风光与空间构图中依据叙事主次决定的水平基准线垂直落位策略：低地平线（下 1/3）强化天空体量、纵深开阔感与崇高情绪；高地平线（上 1/3）压缩天空以突出前景肌理与大地厚重感；中置地平线（1/2）则服务于静谧对称与倒影禅意。",
+    "prompt": "明确地平线高低取舍（Intentional Horizon Placement）：根据画面主角决定地平线位置——欲表现史诗云海与辽阔氛围则压低地平线至底三分之一；欲强调前景礁石浪纹则抬高至顶三分之一；仅在镜面水波对称禅意构图时置于正中。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/horizon-placement.js",
+      "caption": "上下移动，在同一幅画里重新取景。两侧短线标出海天交界的位置。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/horizon-placement",
+      "fit": "contain",
+      "title": "Seascape Study with Rain Cloud",
+      "alt": "康斯特布尔把海面压在画幅下方，大部分空间都让给了雨云。",
+      "look": "海天交界处很低。看看云层占了多少空间，海面又占了多少。",
+      "author": "John Constable",
+      "license": "Public domain (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Constable_-_Seascape_Study_with_Rain_Cloud.jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "rule-of-thirds",
+      "symmetrical-composition",
+      "negative-space"
+    ],
+    "sources": [
+      {
+        "title": "Adobe · Horizon Line Placement in Landscape Photography",
+        "url": "https://www.adobe.com/creativecloud/photography/discover/landscape-photography.html"
+      },
+      {
+        "title": "Cambridge in Colour · Composition & Horizon Placement",
+        "url": "https://www.cambridgeincolour.com/tutorials/rule-of-thirds.htm"
+      }
+    ]
+  },
+  {
+    "slug": "cropped-tension",
+    "zh": "出画裁切张力",
+    "en": "Edge Cropping Tension",
+    "category": "composition",
+    "aliases": [
+      "故意切掉一半显巨大",
+      "大胆出画构图",
+      "画框装不下的压迫感",
+      "完整显小裁切显巨",
+      "出血裁切张力"
+    ],
+    "tags": [
+      "视线引导与动态余量",
+      "尺度张力",
+      "海报构图"
+    ],
+    "plain": "把一整艘巨轮缩得小小的全塞进画框里，看着反倒像个玩具模型；大胆把船头和舰身切掉一半让它冲出画框，观众脑子里反而会脑补出一座画框根本装不下的庞然大物。",
+    "when": "画巨型建筑、科幻机甲、巨轮、特写肖像或冲击力海报，按常规完整拍全却显得小气像微缩手办时。",
+    "scene": "人物还在向前走，画边已经把他们截断了。广场仿佛一直延伸到画框外。",
+    "definition": "主动打破主体完整性、令主干形态果断穿透并被画框边界截断的开放式构图手法（Open Framing / Edge Cropping）：借由格式塔完形补全机制诱发观者向画外延展想象，以“完整显小、裁切显巨”放大视觉体量感与临场冲击力。",
+    "prompt": "运用大胆出画裁切张力构图（Bold Edge Cropping Tension）：拒绝把庞大主体完整缩进画框，刻意让巨型建筑、舰艏或特写主体被画框一侧果断截断出画，保留足够辨识特征并借微小参照物激发画外巨物尺度想象。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cropped-tension.js",
+      "caption": "向右移动，两侧遮幅逐渐合拢，观察哪些人物先被截断。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cropped-tension",
+      "fit": "contain",
+      "title": "Place de la Concorde",
+      "alt": "人物还在向前走，画边已经把他们截断了。广场仿佛一直延伸到画框外。",
+      "look": "先看画面边缘的人物，再看中间空出的广场。想想画外还有谁。",
+      "author": "Edgar Degas",
+      "license": "Public domain (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_Place_de_la_Concorde.jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "breathing-room-margin",
+      "foreground-framing",
+      "establishing-shot"
+    ],
+    "sources": [
+      {
+        "title": "MoMA · Framing & Cropping in Modern Photography",
+        "url": "https://www.moma.org/learn/moma_learning/themes/photography/"
+      },
+      {
+        "title": "StudioBinder · Open vs Closed Framing",
+        "url": "https://www.studiobinder.com/blog/what-is-framing-in-film/"
+      }
+    ]
+  },
+  {
+    "slug": "breathing-room-margin",
+    "zh": "边际呼吸余白",
+    "en": "Breathing Room / Edge Margin",
+    "category": "composition",
+    "aliases": [
+      "四周留白边距",
+      "别把画面塞得喘不过气",
+      "美术馆卡纸留白感",
+      "画框安全边距",
+      "高级感松弛留白"
+    ],
+    "tags": [
+      "视线引导与动态余量",
+      "版式留白",
+      "高级感"
+    ],
+    "plain": "把主体和文字死死顶到屏幕或画纸四个边，看着像挤早高峰地铁一样窒息；给四周大方留出一圈干净的“呼吸边距”，像美术馆画作加了卡纸衬框一样，整张图立刻沉静高级起来。",
+    "when": "海报、PPT、UI 卡片或摄影集排版显得拥挤廉价、像塞满促销传单，需要不改内容本身就瞬间拉升质感与松弛度时。",
+    "scene": "鸟儿低头梳羽，枝条伸入纸面的空白。视线有了落脚处，也有了停顿。",
+    "definition": "主体外轮廓与画幅物理边界之间有意识保留的缓冲负空间（Margin / Passe-Partout Breathing Room）：它阻断外界环境干扰，消除边缘挤压张力，赋予主体视觉隔离保护圈与从容的策展级秩序感。",
+    "prompt": "保留充裕的边际呼吸余白（Generous Gallery Breathing Room / Edge Margin）：在主体与画幅四边之间留出 16%–24% 干净克制的缓冲边距，杜绝文字或主体紧贴边沿造成拥挤廉价感，营造美术馆卡纸装裱般的静谧高级秩序。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/breathing-room-margin.js",
+      "caption": "向右移，从鸟的近景退到整页。对照枝梢离纸边的距离。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/breathing-room-margin",
+      "fit": "contain",
+      "title": "Desk Album: Flower and Bird Paintings (Preening Bird)",
+      "alt": "鸟儿低头梳羽，枝条伸入纸面的空白。视线有了落脚处，也有了停顿。",
+      "look": "从鸟身看到枝梢。四周的空白让细小的动作和枝条的走向更清楚。",
+      "author": "Zhang Ruoai",
+      "license": "CC0 1.0 (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Zhang_Ruoai_-_Desk_Album-_Flower_and_Bird_Paintings_(Preening_Bird)_-_1967.193.h_-_Cleveland_Museum_of_Art.jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "negative-space",
+      "safe-area",
+      "editorial-grid"
+    ],
+    "sources": [
+      {
+        "title": "Josef Müller-Brockmann · Grid Systems in Graphic Design",
+        "url": "https://en.wikipedia.org/wiki/Grid_(graphic_design)"
+      },
+      {
+        "title": "Interaction Design Foundation · The Power of White Space",
+        "url": "https://www.interaction-design.org/literature/article/the-power-of-white-space"
+      }
+    ]
+  },
+  {
+    "slug": "radial-convergence",
+    "zh": "放射状向心聚拢",
+    "en": "Radial Convergence",
+    "category": "composition",
+    "aliases": [
+      "四周线条聚向中心",
+      "放射状爆发构图",
+      "穹顶向心汇聚",
+      "视觉准星锁焦",
+      "万箭齐发焦点构图"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "视觉引导",
+      "向心爆发"
+    ],
+    "plain": "所有林荫树冠、穹顶肋骨和光束都从画面四面八方向同一个中心点猛冲过去，就像瞄准镜准星一样，把观众的眼睛毫无逃脱余地地锁死在那个核心点上。",
+    "when": "需要极强仪式感、仰拍高大穹顶或森林冠层、做漫画爆发冲击帧或把产品置于全场唯一焦点的强视觉压迫构图时。",
+    "scene": "罗马万神殿的藻井一圈圈收小，目光顺着穹顶聚向天窗。",
+    "definition": "多组透视收敛线、架构肋骨或光束围绕单一焦点呈 360° 放射状排布的向心构图（Radial Convergence）：兼具“向内聚拢锁焦”与“向外爆发扩张”双重动势，是所有构图骨架中注意力捕获效率最高的形式之一。",
+    "prompt": "采用强向心放射状聚拢构图（Radial Convergence Composition）：让林荫穹顶枝干、建筑肋拱与体积光束从画幅四周 360° 放射汇聚于核心视觉奇点，营造极具仪式感、深度纵深与无可逃避准星锁焦的震撼冲击力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/radial-convergence.js",
+      "caption": "向右移动，让光带从外圈收至天窗，观察格子的排列。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/radial-convergence",
+      "fit": "cover",
+      "title": "Pantheon Ceiling",
+      "alt": "罗马万神殿的藻井一圈圈收小，目光顺着穹顶聚向天窗。",
+      "look": "从最外圈挑一列格子，一直跟到圆形天窗。",
+      "author": "Bradley Weber",
+      "license": "CC BY 2.0 (Wikimedia Commons)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pantheon_Ceiling_(36116741000).jpg",
+      "fetched": "2026-12-26",
+      "layout": "intrinsic",
+      "strategy": "curated_photo"
+    },
+    "related": [
+      "leading-lines",
+      "volumetric-light",
+      "focal-point-isolation"
+    ],
+    "sources": [
+      {
+        "title": "Adobe · Radial Balance & Converging Lines",
+        "url": "https://www.adobe.com/creativecloud/photography/discover/leading-lines-photography.html"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Linear Perspective & Vanishing Point",
+        "url": "https://www.britannica.com/art/perspective-art"
+      }
+    ]
+  }
+]

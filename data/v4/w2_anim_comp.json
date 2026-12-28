@@ -1,0 +1,2111 @@
+[
+  {
+    "slug": "sakuga-impact-cubes",
+    "zh": "作画方块碎裂特效",
+    "en": "Yutapon Cubes / Sakuga Debris",
+    "category": "animation",
+    "aliases": [
+      "中村方块",
+      "日式动漫炸碎方块",
+      "高燃战斗飞石块",
+      "几何碎块爆炸特效",
+      "作画豚方块碎屑"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "日式作画",
+      "打击特效"
+    ],
+    "plain": "角色一拳砸塌地面或劈开大楼时，飞出来的不是细碎砂砾，而是一块块棱角分明、像积木一样带粗黑阴影面的大几何方石块，瞬间把破坏力和体量感拉满。",
+    "when": "制作高燃动作戏、魔法轰击或机甲撞地，觉得粒子碎屑太碎太飘、缺乏硬朗的冲击分量与二维手绘辨识度时。",
+    "scene": "拳锋砸入柏油路面的瞬间，数十块大小错落、受光面惨白而背光面刷满粗黑实影的几何立方岩块冲破尘浪，沿夸张广角透视直扑镜头。",
+    "definition": "日式动作作画（Sakuga）中标志性的几何化破坏特效手法，因原画师中村丰（Yutaka Nakamura，昵称 Yutapon）在《星际牛仔》《钢之炼金术师》《灵能百分百》等作品中发扬光大而被称为“Yutapon Cubes”：将原本无序的土石碎裂抽象为大块切面立方体，借高反差二分阴影与急剧透视缩放强化撞击动能与空间纵深。",
+    "prompt": "日式高燃作画方块碎裂特效（Yutapon Cubes / Sakuga Debris）：重击地面瞬间轰然炸起大量棱角锋利的几何立方岩块向广角镜头高速飞散，粗黑手绘轮廓线配硬边赛璐璐二分暗影（cel-shaded stark black shadows），夹杂黑白冲击闪光与高速速度线，极具力量感与空间张力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/sakuga-impact-cubes.js",
+      "caption": "点击画布任意处引爆地面重击，观察大块带粗黑阴影面的几何方石块向镜头高速飞散。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/sakuga-impact-cubes",
+      "fit": "cover",
+      "alt": "冲击波中心炸起大小错落的几何立方石块，粗黑影面与刺眼亮面形成高对比日式作画破坏瞬间。",
+      "look": "注意碎块并非杂乱粉尘，而是带有清晰透视切面和硬黑阴影的几何方块，越靠近镜头体积越夸张。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "impact-frame-flash",
+      "hitstop-impact-freeze",
+      "camera-shake-impact",
+      "cel-fx-smoke-poof"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Yutaka Nakamura",
+        "url": "https://en.wikipedia.org/wiki/Yutaka_Nakamura"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Anime",
+        "url": "https://www.britannica.com/art/anime-Japanese-animation"
+      }
+    ]
+  },
+  {
+    "slug": "speedlines-focus-burst",
+    "zh": "放射集中线速度感",
+    "en": "Manga Speedlines / Action Burst",
+    "category": "animation",
+    "aliases": [
+      "漫画集中线",
+      "放射状速度线",
+      "震惊冲击背景线",
+      "百米冲刺速度背景",
+      "聚焦爆发线条"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "漫画语言",
+      "节奏冲击"
+    ],
+    "plain": "从画面四周密密麻麻射向中心主角的尖锐黑白线条，哪怕人物本身一动不动，只要背景疯狂抽帧闪动这些线条，观众也会觉得他正在极速突进或情绪炸裂。",
+    "when": "想要在极少动作帧数下制造强烈速度感、震惊特写或搞笑吐槽冲击，强行把观众视线死死锁在画面唯一焦点时。",
+    "scene": "主角瞪大双眼的惊愕特写居中定格，周围布满粗细交替、末端锋利收尖的墨黑放射集中线，以一拍二高频闪烁逼出窒息般的压迫感。",
+    "definition": "源自日本漫画“集中线（Shūchūsen）”与“效果线（Kōkasen）”的平面动势视觉语法，被漫画理论家 Scott McCloud 归入动态线条编码体系：通过高密度向心放射的锥形墨线在边缘形成高频视觉噪声，既强力压缩周边景物信息，又以透视汇聚错觉赋予静止画面极速逼近或爆发张力。",
+    "prompt": "经典日式漫画放射集中线冲击构图（Manga Speedlines / Action Burst）：高对比黑白墨线由四周边缘向中心焦心密集聚拢，线条粗细错落且尖端锐利（tapered ink speedlines），中心留出干净亮白焦点区突出人物表情或突进拳锋，充满动感张力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/speedlines-focus-burst.js",
+      "caption": "移动指针改变集中线焦心位置，点击触发爆发脉冲，感受静止主体瞬间被注入的冲刺压迫力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/speedlines-focus-burst",
+      "fit": "cover",
+      "alt": "粗细交错的锋利黑白放射速度线从四周密密麻麻指向画面焦点，在中心框出极具压迫感的爆发视域。",
+      "look": "看线条靠近中心处的留白缺口与粗细疏密变化，正是这种不均匀节奏让集中线活起来而非死板射线。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "radial-convergence",
+      "impact-frame-flash",
+      "smear-frame-motion",
+      "limited-animation-bank"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Understanding Comics",
+        "url": "https://en.wikipedia.org/wiki/Understanding_Comics"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Manga",
+        "url": "https://www.britannica.com/art/manga"
+      }
+    ]
+  },
+  {
+    "slug": "limited-animation-bank",
+    "zh": "有限动画省帧表演",
+    "en": "Limited Animation & Held Cel",
+    "category": "animation",
+    "aliases": [
+      "省钱省帧动画",
+      "静止画配吹头发",
+      "手冢式有限动画",
+      "口型局部动其他定格",
+      "兼用卡复用动画"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "制片美学",
+      "帧率节奏"
+    ],
+    "plain": "不必每秒重画 24 张全图，而是把构图、光影和剪影画到极致，主体大幅定格，只让发梢、嘴唇或眼波用 3 张循环画微微晃动，再配合镜头慢推，照样撑出电影级张力。",
+    "when": "预算和工期吃紧，或剧情进入凝重对峙、内心独白时刻，需要用“克制不动”的静谧感放大情绪而非靠多余小动作抢戏时。",
+    "scene": "暮色天台上的大远景几乎静止，唯独角色肩头披风与额前几缕发丝以 3 帧循环轻拂，配合摄影机缓慢推进与渐亮眼神，沉默中暗流涌动。",
+    "definition": "相对于迪士尼全动画（Full Animation）的制片与美学体系（Limited Animation）：自 1950 年代 UPA 工作室率先探索、并由手冢治虫虫制作（Mushi Production）在 TV 动画中系统化，核心在于通过分图层静帧（Held Cel）、局部循环（如口型三帧、发丝飘动）、镜头推拉摇移（Camera Pan/Truck）及复用素材库（Bank System）大幅削减张数，将表现重心转向平面构图、剪辑节奏与表演留白。",
+    "prompt": "日式剧场版风格有限动画静谧凝视画面（Limited Animation & Held Cel aesthetic）：极具绘画感的高精度手绘夕阳背景静画，前景角色侧颜几乎定格，仅发梢与围巾在微风中轻盈扬起，配合戏剧性长阴影与电影宽银幕构图，静谧而充满悬念张力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/limited-animation-bank.js",
+      "caption": "点击切换全帧与省帧定格模式，移动指针微调慢推镜头，体会仅 3 帧发丝与眼神循环撑出的戏剧张力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/limited-animation-bank",
+      "fit": "cover",
+      "alt": "精致的黄昏静画背景前，角色主体保持定格姿态，仅以少量关键帧勾勒飘动发丝与眼神高光闪烁。",
+      "look": "对比画面中 90% 纹丝不动的静画层与 10% 循环微动层，感受“省去多余动作”反而带来的凝视力量。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "animating-on-twos",
+      "moving-hold-breath",
+      "holds-and-hits-rhythm",
+      "beat-and-pause-rhythm"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Limited Animation",
+        "url": "https://en.wikipedia.org/wiki/Limited_animation"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Animation",
+        "url": "https://www.britannica.com/art/animation"
+      }
+    ]
+  },
+  {
+    "slug": "multiplane-camera-layers",
+    "zh": "多平面赛璐璐纵深台",
+    "en": "Multiplane Camera Parallax",
+    "category": "animation",
+    "aliases": [
+      "迪士尼多平面摄影机",
+      "分层玻璃画纵深感",
+      "2.5D 赛璐璐视差",
+      "多层手绘穿林运镜",
+      "纸片层叠推进镜头"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "摄影台工艺",
+      "视差纵深"
+    ],
+    "plain": "把近处树枝、中景木屋、远山和月亮分别画在几层错开的透明玻璃板上，镜头往下推进时近层飞快掠过、远月纹丝不动，二维手绘画瞬间拥有真三维的穿行魔力。",
+    "when": "制作二维动画开场、绘本互动页面或横版游戏场景，不想画成僵硬的平面纸片、想让手绘笔触保有真实空间穿梭感时。",
+    "scene": "镜头穿过最前层失焦的剪影松枝，越过中景亮起暖黄灯火的森林磨坊，再掠过薄雾群山，最终定格在远处银辉清冷的硕大满月。",
+    "definition": "传统动画史上的里程碑式纵深拍摄装置——多平面摄影机（Multiplane Camera），早期由 Lotte Reiniger 与 Ub Iwerks 探索原型，1937 年由迪士尼工程师 William Garity 定型并首用于《老磨坊》与《白雪公主》：将多层手绘玻璃赛璐璐沿光轴纵向排布并独立控速移动，使前景高速退让、远景恒定不变，同时利用真实物理景深营造自然前后虚化。",
+    "prompt": "经典迪士尼多平面摄影机纵深分层场景（Multiplane Camera Parallax）：五层独立手绘水粉赛璐璐画片沿纵深依次拉开——最前景柔焦暗影松枝、次前景林间小径、中景亮暖灯木屋、远景青灰薄雾群山与深蓝夜空满月，层次分明且具空气透视与柔和物理景深。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/multiplane-camera-layers.js",
+      "caption": "上下移动或拖动指针推进镜头穿林越屋，直观观察五层玻璃画片按纵深距离错速退让的视差魔力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/multiplane-camera-layers",
+      "fit": "cover",
+      "alt": "五层手绘森林与月夜赛璐璐画片沿纵轴拉开，前景枝叶、中景暖灯小屋与远景满月层层叠出立体纵深。",
+      "look": "观察近景松枝与远景月亮的缩放比例差，以及前后玻璃层之间自然递减的对比度与明度。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "parallax",
+      "three-depth-planes",
+      "atmospheric-color-fade",
+      "parallax-tilt"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Multiplane Camera",
+        "url": "https://en.wikipedia.org/wiki/Multiplane_camera"
+      },
+      {
+        "title": "Wikipedia · Ub Iwerks",
+        "url": "https://en.wikipedia.org/wiki/Ub_Iwerks"
+      }
+    ]
+  },
+  {
+    "slug": "rotoscoping-live-trace",
+    "zh": "真人实拍转描动画",
+    "en": "Rotoscoping",
+    "category": "animation",
+    "aliases": [
+      "实拍描红动画",
+      "真人视频转手绘",
+      "转描逐帧临摹",
+      "迷幻油画描边动画",
+      "舞者轮廓转描"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "转描工艺",
+      "写实动态"
+    ],
+    "plain": "先把真人表演拍成视频，再把每一帧垫在画纸下面逐帧描摹上色；人物动作丝滑得像真人在动，可抖动的炭笔或油画笔触又让它飘着一股奇异的梦境抽离感。",
+    "when": "需要极高写实度的复杂舞蹈、衣褶飘动或微妙肢体节奏，或者刻意追求像《半梦半醒的人生》《恶之华》那种亦真亦幻的迷离氛围时。",
+    "scene": "旋转起舞的芭蕾舞者实拍剪影逐帧化作微微颤动的炭笔与油画色块，流畅写实的重心起伏与粗粝跳动的手绘线条形成强烈张力。",
+    "definition": "由动画先驱 Max Fleischer 于 1915 年发明并取得专利的转描工艺（Rotoscoping）：利用光学投影装置将实拍胶片逐帧投射至磨砂玻璃画板，供原画师直接描摹真实人体运动轨迹与衣纹动态；现代流程延伸至数字矢量插值与风格化笔触映射（如 Richard Linklater 使用的 Interpolated Rotoscoping）。",
+    "prompt": "真人实拍转描风格手绘动画画面（Rotoscoping Hand-Traced Animation）：起舞人物保持高度写实的人体解剖与衣裙自然垂坠动态，表面覆盖粗粝微颤的炭笔轮廓线与松散油画笔触色块（jittering charcoal & painterly strokes），呈现现实运动与梦境绘画交织的抽离质感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/rotoscoping-live-trace.js",
+      "caption": "左右拖动或移动指针调节转描贴合度与线条抖动，看流畅舞姿在写实剪影与梦境炭笔手绘间游走。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/rotoscoping-live-trace",
+      "fit": "cover",
+      "alt": "流畅旋舞的人物轮廓被逐帧转描成抖动的炭笔线条与暖色油画块面，兼具写实律动与梦境质感。",
+      "look": "留意线条轮廓每帧微小的手绘偏移——它既保住了真人重心节律，又剥离了冷冰冰的实拍质感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "boiling-line-jitter",
+      "onion-skinning-ghost",
+      "walk-cycle-four-poses",
+      "silhouette-readability"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Rotoscoping",
+        "url": "https://en.wikipedia.org/wiki/Rotoscoping"
+      },
+      {
+        "title": "Wikipedia · Max Fleischer",
+        "url": "https://en.wikipedia.org/wiki/Max_Fleischer"
+      }
+    ]
+  },
+  {
+    "slug": "cutout-paper-rig",
+    "zh": "剪纸关节铰链动画",
+    "en": "Cutout / Paper-Hinge Animation",
+    "category": "animation",
+    "aliases": [
+      "剪纸皮影动画",
+      "纸片铆钉关节摆拍",
+      "拼贴剪纸定格",
+      "绘本剪纸人偶",
+      "南方公园式剪纸动画"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "定格剪纸",
+      "平面绑定"
+    ],
+    "plain": "把角色的头、躯干、四肢剪成独立纸片，在关节处用隐形钉子铆起来，一格一格掰着摆姿势拍；动作带着手工拼贴的轻微错位和纸边投下的浅浅阴影，童趣又迷人。",
+    "when": "制作童话寓言、民族皮影风格片头、独立拼贴 MV 或需要强烈纸本手工感与反工业粗糙趣味的叙事短片时。",
+    "scene": "一盏玻璃灯光台上的水墨与宣纸剪纸人物，手肘与膝盖以微小铜钉铰接，抬臂时纸片略微翘起并在底层棉纸上投出一圈柔和细窄的翻页阴影。",
+    "definition": "将平面剪纸、织物或照片部件拆分为可绕枢轴旋转的独立层级（Cutout Animation），在灯光台逐格摆拍或于数字空间构建二维层级骨骼；代表传统涵盖德国先驱 Lotte Reiniger 的剪影长片《阿基米德历险记》（1926）、中国上海美影厂剪纸片与俄罗斯大师 Yuri Norstein《雾中的小刺猬》的多层玻璃剪纸工艺。",
+    "prompt": "手工剪纸关节铰链定格动画画面（Cutout Paper-Hinge Animation）：毛边撕纸与水墨纹样拼贴而成的寓言角色平铺在微粗糙棉纸背景上，四肢关节以细小黄铜铆钉相连，侧光在纸片重叠边缘投下真实浅薄接触阴影（subtle paper drop shadow），充满复古绘本与皮影剧场手工韵味。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cutout-paper-rig.js",
+      "caption": "拖动剪纸人偶的四肢关节摆出不同姿势，观察纸片层级叠压与翻页般的柔和接触阴影。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cutout-paper-rig",
+      "fit": "cover",
+      "alt": "手工撕纸质感的水墨皮影人偶以关节铆钉拼装，侧光下每片纸翼边缘都在底纸投出细腻浅影。",
+      "look": "盯住关节铆接处的纸片厚度阴影和略带涩感的角度步进，这正是剪纸动画区别于矢量补间的灵魂。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "forward-kinematics-fk",
+      "claymation-thumbprint",
+      "multiplane-camera-layers",
+      "animating-on-twos"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Cutout Animation",
+        "url": "https://en.wikipedia.org/wiki/Cutout_animation"
+      },
+      {
+        "title": "Wikipedia · Lotte Reiniger",
+        "url": "https://en.wikipedia.org/wiki/Lotte_Reiniger"
+      }
+    ]
+  },
+  {
+    "slug": "claymation-thumbprint",
+    "zh": "黏土定格指痕肌理",
+    "en": "Stop-Motion Claymation Craft",
+    "category": "animation",
+    "aliases": [
+      "黏土定格动画",
+      "橡皮泥指纹动画",
+      "小羊肖恩黏土风",
+      "手作泥塑逐格拍",
+      "塑形泥微距定格"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "定格黏土",
+      "手作肌理"
+    ],
+    "plain": "黏土小人每动一帧都被动画师亲手捏过一遍，所以它脸上和衣服上的拇指压痕、细微毛屑和凹陷每 1/12 秒都会悄悄换个样子，这种“不完美的手温”恰恰是电脑光滑渲染永远替代不了的魅力。",
+    "when": "希望三维角色告别塑料 CG 味，带上温润、笨拙、亲近且自带微缩摄影棚实拍触感的奇幻或治愈风格时。",
+    "scene": "微缩暖光影棚里一只圆润的哑光油性黏土小人抬手眨眼，微距浅景深清晰映出脸颊逐帧变幻的细浅指纹漩涡、接缝压痕与柔和次表面蜡光。",
+    "definition": "以油性塑形黏土（Plasticine）包覆金属球铰骨架逐格塑形拍摄的定格动画工艺（Clay Animation / Claymation），由 Art Clokey 与英国 Aardman 工作室（Nick Park《超级无敌掌门狗》）推向巅峰；其标志性审美在于 12fps 步进律动与逐帧重构的表层指纹微置换（Fingerprints / Boil），配合微缩灯光与实拍浅景深建立强触觉真实感。",
+    "prompt": "微缩实拍黏土定格动画风格（Stop-Motion Claymation Craft）：手工捏塑的油性塑形黏土角色，表面清晰保留细腻拇指按压指纹、轻微工具刮痕与温润哑光次表面散射（plasticine clay texture with visible thumbprints），微缩影棚暖色实景灯光与极浅微距景深，12fps 定格手作质感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/claymation-thumbprint.js",
+      "caption": "点击触发黏土小人动作并移动指针调整棚灯光向，细看 12fps 步进中每帧微变的指纹凹凸肌理。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/claymation-thumbprint",
+      "fit": "cover",
+      "alt": "微缩暖光影棚内的手工黏土小人，表层可见细密指纹压痕、圆润捏缝与温润柔和的塑形泥漫反射。",
+      "look": "把视线凑近泥偶高光边缘，观察每帧细微挪位的指压凹痕——它让静态雕塑拥有呼吸般的手作温度。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "cutout-paper-rig",
+      "pixilation-human-stopmotion",
+      "boiling-line-jitter",
+      "subsurface-scattering"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Clay Animation",
+        "url": "https://en.wikipedia.org/wiki/Clay_animation"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Stop-Motion Animation",
+        "url": "https://www.britannica.com/art/stop-motion-animation"
+      }
+    ]
+  },
+  {
+    "slug": "pixilation-human-stopmotion",
+    "zh": "真人定格滑行错觉",
+    "en": "Pixilation Stop-Motion",
+    "category": "animation",
+    "aliases": [
+      "真人定格动画",
+      "活人当人偶逐帧拍",
+      "贴地魔幻滑行",
+      "跳格瞬移实拍",
+      "荒诞定格真人秀"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "定格实拍",
+      "超现实喜剧"
+    ],
+    "plain": "把活生生的真人当成定格玩偶来拍：让演员原地摆好坐姿或起跳，每拍一张往前挪半步，连播起来人就像关掉了重力开关，一顿一顿贴地魔幻滑行或浮空飘移。",
+    "when": "拍摄奇幻创意短片、独立乐队 MV、脑洞广告或荒诞寓言，想在低成本实景里制造不合常理的超现实喜剧魔力时。",
+    "scene": "空旷街道上，穿复古西装的男子双手叠放膝头保持端坐姿势，却违背物理规律一顿一顿贴着柏油路面滑行穿城，衣角与光影随跳格奇异闪烁。",
+    "definition": "将真实演员当作逐格操控对象的实拍定格技法（Pixilation），由加拿大国家电影局（NFB）动画大师 Norman McLaren 在 1952 年奥斯卡获奖短片《邻居》（Neighbours）中确立典范：通过大幅抽离中间帧与固定摄影机逐格摆拍，剥离人类肌肉运动的惯性连续性，从而产生悬浮、无脚滑行、瞬移变形等高度荒诞的超现实视觉错觉。",
+    "prompt": "超现实真人定格动画画面（Pixilation Stop-Motion Photography）：一名演员在真实阳光街景中保持僵直端坐或半空起跳的凝固姿态，仿佛无形轨道托举着贴地滑行穿过城市，带轻微定格抽帧重影、胶片颗粒与荒诞幽默的剧场视觉张力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/pixilation-human-stopmotion.js",
+      "caption": "点击画布切换跳帧跨度，看端坐不动的角色如何在实景街区一顿一顿贴地魔幻滑行。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/pixilation-human-stopmotion",
+      "fit": "cover",
+      "alt": "保持端坐定格姿势的男子沿城市街道逐格贴地滑行，身后拖出等距跳格残影与荒诞超现实趣味。",
+      "look": "看姿态本身毫无迈步动作，仅靠等距位置跳变与低帧率抽格，就彻底骗过大脑的重力直觉。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "claymation-thumbprint",
+      "jump-cut",
+      "flipbook-persistence",
+      "animating-on-twos"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Pixilation",
+        "url": "https://en.wikipedia.org/wiki/Pixilation"
+      },
+      {
+        "title": "Wikipedia · Neighbours (1952 film)",
+        "url": "https://en.wikipedia.org/wiki/Neighbours_(1952_film)"
+      }
+    ]
+  },
+  {
+    "slug": "inverse-kinematics-ik",
+    "zh": "反向运动学脚掌锚定",
+    "en": "Inverse Kinematics (IK)",
+    "category": "animation",
+    "aliases": [
+      "IK 反向骨骼",
+      "脚钉在地上不滑步",
+      "拉末端自动算关节",
+      "手抓扶手骨骼解算",
+      "防穿模脚掌锁定"
+    ],
+    "tags": [
+      "骨骼绑定与程序动画",
+      "骨骼解算",
+      "角色绑定"
+    ],
+    "plain": "传统调骨骼得从大腿一路往下拧，脚很容易乱飘；反向运动学则是先把脚掌像磁铁一样钉死在地上，你只管上下拖动腰臀，膝盖和大腿会自动算出恰到好处的弯折角度，绝不滑步穿模。",
+    "when": "制作角色站立、深蹲、攀岩抓握或双脚紧踩斜坡的动画，需要末端（脚掌、手掌）牢牢贴合环境接触点时。",
+    "scene": "双足绑定骨骼站在水平地面上，脚踝锚点泛着锁定青光稳如磐石；随着骨盆下压或左右偏移，大腿与小腿按极向量实时折弯，脚底纹丝不动。",
+    "definition": "骨骼动画与机器人学中的反向运动学（Inverse Kinematics, IK）：给定骨骼链末端效应器（End Effector，如脚掌或手掌）的目标空间位姿与极向量（Pole Vector）约束，通过解析两骨余弦定理或迭代数值算法（如 CCD、FABRIK）逆向求解各上游父关节的旋转角，是实现脚底防滑步（Foot Locking）与环境精准接触的核心基石。",
+    "prompt": "三维角色绑定反向运动学技术图解（Inverse Kinematics Rig Diagram）：简洁几何双腿骨骼立于网格地面，脚掌带发光锚定锁定标记（locked foot effector），骨盆下压时股骨与胫骨联动折叠，膝盖前方标示青色极向量导向线，极简科技工程可视化风格。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/inverse-kinematics-ik.js",
+      "caption": "拖动骨盆或膝盖控制点，观察脚掌像磁石般钉死地面、大小腿实时自动解算弯折的 IK 约束。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/inverse-kinematics-ik",
+      "fit": "cover",
+      "alt": "发光的脚掌锚点牢牢吸附在网格地面上，随着骨盆下沉，大小腿骨骼链自动精准弯折绝无滑步。",
+      "look": "把目光锁在脚底锚点与膝关节夹角上：驱动源在骨盆与末端目标，中间关节完全由数学约束自动求解。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "forward-kinematics-fk",
+      "procedural-walk-rig",
+      "weight-shift-contrapposto",
+      "walk-cycle-four-poses"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Inverse Kinematics",
+        "url": "https://en.wikipedia.org/wiki/Inverse_kinematics"
+      },
+      {
+        "title": "Unity Manual · Inverse Kinematics",
+        "url": "https://docs.unity3d.com/Manual/InverseKinematics.html"
+      }
+    ]
+  },
+  {
+    "slug": "forward-kinematics-fk",
+    "zh": "正向运动学逐级旋转",
+    "en": "Forward Kinematics (FK)",
+    "category": "animation",
+    "aliases": [
+      "FK 正向骨骼",
+      "大臂带小臂甩弧线",
+      "父子骨骼级联旋转",
+      "手臂自然摆动绑定",
+      "逐级传力旋转链"
+    ],
+    "tags": [
+      "骨骼绑定与程序动画",
+      "骨骼解算",
+      "弧线运动"
+    ],
+    "plain": "像真正的人类甩胳膊一样，先转肩膀带动大臂，再转肘部带动小臂，最后转手腕；父关节一动，所有子关节跟着画出一道天然丝滑的圆弧轨迹。",
+    "when": "制作走路摆臂、挥剑劈砍、长发甩尾或一切在空中自由摆动、不需要手脚钉在某个外物上的柔和弧线动作时。",
+    "scene": "三条首尾相连的铰接骨骼从肩轴逐级展开，旋转大臂环时小臂与手掌同步扫出一道带残影弧线的优美扇形轨迹，各关节角标清晰可见。",
+    "definition": "层级骨骼系统中的正向运动学（Forward Kinematics, FK）：依据树状父子变换矩阵逐级前向相乘，由根关节至子关节依次设定局部旋转角度来推导末端世界坐标；因其天然沿圆周弧线插值，在无外部接触约束的挥臂、鞭甩与跟随重叠动作（Follow-Through）中比直线插值的 IK 更易获得自然流畅的动画弧线。",
+    "prompt": "三维骨骼绑定正向运动学可视化（Forward Kinematics Chain Diagram）：肩、肘、腕三级铰接机械臂依次带圆形旋转操控环（gimbal rotation rings），末端划出柔和发光圆弧残影轨迹（smooth arc motion trail），干净深色工程网格背景，清晰传达层级级联带动关系。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/forward-kinematics-fk.js",
+      "caption": "依次拖动肩、肘、腕任意父级骨骼关节，感受逐级旋转级联带动末端划出流畅圆弧的 FK 规律。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/forward-kinematics-fk",
+      "fit": "cover",
+      "alt": "三级铰接骨骼臂环绕各自旋转轴级联转动，末端手掌自然拖出多层同心圆弧运动轨迹。",
+      "look": "观察转动大臂时小臂与手腕的相对夹角保持不变，末端天生走出完美圆弧而非生硬直线。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "inverse-kinematics-ik",
+      "arc-motion-trajectory",
+      "drag-and-wave-principle",
+      "pendulum-chain-physics"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Forward Kinematics",
+        "url": "https://en.wikipedia.org/wiki/Forward_kinematics"
+      },
+      {
+        "title": "Blender Manual · Armatures",
+        "url": "https://docs.blender.org/manual/en/latest/animation/armatures/index.html"
+      }
+    ]
+  },
+  {
+    "slug": "procedural-walk-rig",
+    "zh": "程序化地形自适应步态",
+    "en": "Procedural Foot-Placement Rig",
+    "category": "animation",
+    "aliases": [
+      "程序化走路骨骼",
+      "多足机械蜘蛛爬坡",
+      "实时自适应地形步态",
+      "零关键帧自动迈步",
+      "射线检测落脚点"
+    ],
+    "tags": [
+      "骨骼绑定与程序动画",
+      "程序动画",
+      "地形适配"
+    ],
+    "plain": "根本不用动画师提前 K 一帧走路动作，只要给机械蜘蛛设定“脚离理想落点太远就抬腿跨过去”的规则，它就能自己探测高低不平的山坡，稳稳踩着岩石往前爬。",
+    "when": "开发开放世界游戏里的多足生物、机甲载具或复杂废墟地形，传统预制走路循环必定浮空穿模、必须靠实时算法贴合地表起伏时。",
+    "scene": "一只六足机械蜘蛛爬过实时起伏的崎岖山脊，每条节肢向下投射细微激光射线锁定新落脚点，对角足交替划出高抬步弧并同步倾斜躯干重心。",
+    "definition": "无需预烘焙关键帧的程序化步态生成系统（Procedural Foot-Placement / Gait Rig）：每帧从躯干预测位置向地面发射射线（Raycast）求取理想立足点，当当前脚掌与目标点距离超出阈值且相邻支撑足稳定着地时，触发带抛物线抬高（Step Arc）的迈步插值，再交由 IK 求解关节姿态并根据支撑面法线动态平顺车身俯仰。",
+    "prompt": "科幻程序化多足步行机甲概念可视化（Procedural Spider Walker Rig）：细长节肢机械蜘蛛稳健攀爬高低起伏的地形山脊，足端带微弱青色落脚点射线指示（raycast foot target）与白色步态抛物线轨迹，极简工业设计渲染风格，展现精准地形自适应动态。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/procedural-walk-rig.js",
+      "caption": "移动或拖动指针实时隆起崎岖山坡，看多足机械蜘蛛零关键帧自主探测落脚点并交替抬步爬行。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/procedural-walk-rig",
+      "fit": "cover",
+      "alt": "多足机械蜘蛛攀爬在起伏坡面上，每条腿依据射线标出的目标落点自主抬步并精准贴合陡坡。",
+      "look": "留意支撑足与迈步足的交替相位，以及躯干高度如何跟随多条落脚点的平均坡度实时倾斜。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "inverse-kinematics-ik",
+      "walk-cycle-four-poses",
+      "ragdoll-physical-blend",
+      "weight-shift-contrapposto"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Procedural Animation",
+        "url": "https://en.wikipedia.org/wiki/Procedural_animation"
+      },
+      {
+        "title": "Wikipedia · Gait Analysis",
+        "url": "https://en.wikipedia.org/wiki/Gait_analysis"
+      }
+    ]
+  },
+  {
+    "slug": "ragdoll-physical-blend",
+    "zh": "布娃娃物理过渡接管",
+    "en": "Active Ragdoll Physics Blend",
+    "category": "animation",
+    "aliases": [
+      "布娃娃物理系统",
+      "受击软倒物理接管",
+      "主动布娃娃起身",
+      "动画与物理混合",
+      "挨撞翻滚物理模拟"
+    ],
+    "tags": [
+      "骨骼绑定与程序动画",
+      "物理引擎",
+      "受击反馈"
+    ],
+    "plain": "角色挨了一记重撞，不再僵硬地播放千篇一律的倒地录像，而是瞬间交由物理引擎变成松软的布娃娃顺着台阶真实翻滚，等滚动停稳再靠肌肉弹簧力一点点撑着爬起来。",
+    "when": "制作动作游戏、物理派对游戏或车祸/爆炸互动模拟，希望角色受击反应随碰撞角度、力度和地形千变万化，同时避免死板瘫软如面条时。",
+    "scene": "稳步前行的铰接木偶胸口突遭高速飞球撞击，瞬间卸去动画刚性顺势仰翻滚地，待动能耗尽后四肢弹簧关节逐渐恢复张力，撑地挣扎起身重回行走。",
+    "definition": "结合关键帧动画与刚体关节动力学的混合控制技术（Active Ragdoll / Physics-Animation Blending），以 NaturalMotion 的 Euphoria 引擎等为代表：通过 PD 控制器或弹簧阻尼扭矩在骨骼刚体上施加目标姿态追踪力，受击时动态降低驱动刚度让位于物理碰撞与关节限位，随后依据躯干朝向平滑混合回恢复动画状态。",
+    "prompt": "主动布娃娃物理碰撞动力学示意画面（Active Ragdoll Physics Blend）：简约木质铰接人偶在行走中被高速金属球击中上半身，沿抛物线失衡后仰翻滚并带轨迹残影，关节处隐约显示受控限位弧线，兼具真实碰撞惯性与可恢复平衡张力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/ragdoll-physical-blend.js",
+      "caption": "点击画布发射撞击球轰向行走木偶，观察它顺滑切入物理布娃娃翻滚并挣扎起身回归控制。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/ragdoll-physical-blend",
+      "fit": "cover",
+      "alt": "行走中的铰接人偶突遭冲击球撞击，骨骼由行走态切入松弛的物理布娃娃翻滚并在落地后尝试撑起。",
+      "look": "留意撞击瞬间并非生硬切图，而是保留了原本速度矢量的自然失衡翻滚与后续阻尼回正。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "procedural-walk-rig",
+      "inverse-kinematics-ik",
+      "overshoot-spring",
+      "cushioning-settle"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Ragdoll Physics",
+        "url": "https://en.wikipedia.org/wiki/Ragdoll_physics"
+      },
+      {
+        "title": "Unity Manual · Ragdoll Wizard",
+        "url": "https://docs.unity3d.com/Manual/wizard-RagdollWizard.html"
+      }
+    ]
+  },
+  {
+    "slug": "cel-fx-smoke-poof",
+    "zh": "手绘赛璐璐烟云消散",
+    "en": "2D Hand-Drawn FX Smoke & Puff",
+    "category": "animation",
+    "aliases": [
+      "二维手绘烟雾特效",
+      "赛璐璐圆团烟尘",
+      "二次元起爆烟云",
+      "负形穿孔消散烟雾",
+      "卡通砰的一声白烟"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "2D 特效作画",
+      "形体设计"
+    ],
+    "plain": "手绘动画里的烟雾绝不是一团模糊半透明雾气，而是边缘清晰饱满、分成亮暗两层色块的圆润云团，膨胀到顶后再从内部像奶酪一样裂出一个个负形圆洞，轻盈撕散消失。",
+    "when": "制作二维动画、三渲二游戏或风格化动效，需要角色瞬移、落地扬尘、魔法爆破等烟雾特效，又怕写实半透明粒子和硬朗画风格格不入时。",
+    "scene": "忍者结印隐身的刹那绽开一团饱满的奶白与灰蓝双色圆团烟云，外轮廓如卷心菜叶般高速翻滚扩张，随后烟芯裂开数个负形圆孔，边缘化作游离小圆球逐帧消散。",
+    "definition": "传统二维特效作画（2D FX Animation）中高度图形化的烟雾表现法：摒弃柔边羽化与写实烟尘噪声，以强轮廓剪影、大小节奏对比（Big-Medium-Small）和硬边赛璐璐二分影调塑造团块体积，并在衰减期运用“负形镂空侵蚀（Negative-Shape Erosion）”让大团烟云自内向外撕裂为弧形残带与独立烟珠。",
+    "prompt": "二次元手绘赛璐璐风格爆发烟云特效（2D Hand-Drawn Cel FX Smoke Puff）：饱满圆润的卷云造型，硬朗暗灰与亮白双层平涂色块（flat two-tone cel shading），边缘翻滚出大小错落的圆弧团块，内部正裂开流畅的负形孔洞并飘散孤立小烟球，干净利落无模糊羽化。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cel-fx-smoke-poof.js",
+      "caption": "点击画布任意处绽放手绘双层色块烟云，观察外廓急剧翻滚与内部负形孔洞逐帧消散的 2D 特效韵律。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cel-fx-smoke-poof",
+      "fit": "cover",
+      "alt": "亮白与灰蓝双层硬边赛璐璐烟云正剧烈扩张，烟体内部裂出圆润负形孔洞并剥离出零星小烟珠。",
+      "look": "注意它没有任何高斯模糊——全靠外廓大小圆弧的疏密对比和内部负形穿孔演活了烟的轻盈感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "sakuga-impact-cubes",
+      "liquid-morph-splash",
+      "cel-shading",
+      "silhouette-readability"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Traditional Animation",
+        "url": "https://en.wikipedia.org/wiki/Traditional_animation"
+      },
+      {
+        "title": "Wikipedia · Cel",
+        "url": "https://en.wikipedia.org/wiki/Cel"
+      }
+    ]
+  },
+  {
+    "slug": "liquid-morph-splash",
+    "zh": "液态流体弹性飞溅",
+    "en": "2D Fluid & Splash Animation",
+    "category": "animation",
+    "aliases": [
+      "手绘水花飞溅",
+      "黏液拉丝断裂动画",
+      "皇冠水滴溅射",
+      "流体弹性融合",
+      "二次元液态特效"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "2D 特效作画",
+      "流体动态"
+    ],
+    "plain": "画液体不能只画散开的水点，关键要画出表面张力的“拉扯与崩断”：水柱先像弹性橡皮筋一样被拉成细丝，绷到极限“啪”地崩断，瞬间缩回饱满圆润的悬空水珠。",
+    "when": "表现水花溅落、魔法史莱姆蠕动、颜料泼洒或蜂蜜倾倒，需要通过黏稠度、拉丝长度和回弹速率让观众一眼分清水、油还是岩浆时。",
+    "scene": "一颗饱满液滴坠入水面，刹那间激起皇冠状飞溅液膜，尖端拉出晶莹纤细的液桥并逐一绷断，化作一圈沿抛物线四散回弹的透亮水珠。",
+    "definition": "二维特效动画中的流体形态动力学（2D Fluid & Splash Animation）：通过夸张化表面张力与黏度特征控制液体的“融合—拉颈（Necking）—崩断（Pinch-off）—球化回弹”周期；低黏度水流强调高速薄片皇冠飞溅与细碎水珠，高黏度糖浆或熔岩则表现为厚重慢速拉丝、粗大液桥与粘连拖尾，全程严格遵循体积守恒。",
+    "prompt": "高表现力二维手绘液态流体飞溅特效（2D Fluid & Splash Animation）：晶莹透亮的液体坠落激起皇冠状飞溅水膜，边缘拉出富有表面张力的纤细液丝并崩断为大小错落的悬空液珠（stretched liquid tendrils and droplets），硬朗高光与半透明折射色块，极富弹性动感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/liquid-morph-splash.js",
+      "caption": "点击溅起水花并左右拖动调节液体黏稠度，在清脆皇冠水花与绵长蜂蜜拉丝间无缝切换。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/liquid-morph-splash",
+      "fit": "cover",
+      "alt": "坠落液滴激起优美皇冠状飞溅液柱，外缘正拉出细长液丝并断裂成圆润的悬空水珠。",
+      "look": "紧盯液丝最细处即将断裂的“拉颈”瞬间——正是这份黏连后的突然释放赋予了流体真实的重量与弹性。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "cel-fx-smoke-poof",
+      "squash-and-stretch",
+      "solid-drawing-volume",
+      "morph-cut-match-anim"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Twelve Basic Principles of Animation",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      },
+      {
+        "title": "Wikipedia · Surface Tension",
+        "url": "https://en.wikipedia.org/wiki/Surface_tension"
+      }
+    ]
+  },
+  {
+    "slug": "camera-shake-impact",
+    "zh": "撞击镜头衰减震颤",
+    "en": "Impact Camera Shake Decay",
+    "category": "animation",
+    "aliases": [
+      "打击感震屏",
+      "爆炸画面抖动衰减",
+      "定向冲击镜头晃动",
+      "阻尼震屏特效",
+      "重击屏幕震动"
+    ],
+    "tags": [
+      "骨骼绑定与程序动画",
+      "打击感",
+      "镜头动力学"
+    ],
+    "plain": "重物砸地时高级的震屏绝不是乱七八糟左右瞎晃，而是顺着撞击方向猛地一顿，叠加细微旋转错动，再像拨动琴弦一样按指数迅速衰减归于平静，震得既沉重又不头晕。",
+    "when": "制作动作游戏受击反馈、重型机甲脚步、巨石砸落或转场重音卡点，想用视觉震动直接把低频重量感传进观众骨头里时。",
+    "scene": "千钧巨石垂直砸进地面，画面瞬间沿竖直冲击轴猛然下沉回弹，伴随极短高频微震与微倾旋转，半秒内按阻尼包络干脆刹停。",
+    "definition": "交互动效与游戏手感觉（Game Feel / Juice，由 Steve Swink 与 Jan Willem Nijman 系统阐述）中的冲击镜头阻尼震颤技术：以创伤值（Trauma）的平方或三次方映射平移与微幅滚转振幅，采用连续柏林噪声或沿撞击法向定向的阻尼谐振曲线实现指数衰减，并常与短顿帧（Hitstop）配合放大重量错觉、同时避免纯随机白噪引发的眩晕感。",
+    "prompt": "重击瞬间相机定向震颤动态视觉（Impact Camera Shake Decay）：巨岩砸向地面激起径向尘浪，画框边缘因竖直高频阻尼震动产生轻微运动重影与瞬时偏移（directional vertical motion shake），中心落点锐利冲击，传达沉重澎湃的物理份量感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/camera-shake-impact.js",
+      "caption": "点击触发巨石砸地冲击，并可切换对比纯随机乱晃与带方向性指数衰减阻尼震颤的质感差异。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/camera-shake-impact",
+      "fit": "cover",
+      "alt": "巨石砸击地面刹那画框沿竖直冲击方向迸发短暂定向震颤重影，并伴随清晰的指数衰减阻尼波形。",
+      "look": "注意震幅在头两帧达到峰值后立刻沿陡峭曲线收尾——有方向、有刹车的震动才显沉重。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "hitstop-impact-freeze",
+      "sakuga-impact-cubes",
+      "stagger-frame-tremble",
+      "overshoot-spring"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Game Feel",
+        "url": "https://en.wikipedia.org/wiki/Game_feel"
+      },
+      {
+        "title": "Wikipedia · Damping",
+        "url": "https://en.wikipedia.org/wiki/Damping"
+      }
+    ]
+  },
+  {
+    "slug": "morph-cut-match-anim",
+    "zh": "跨物形变无缝转场",
+    "en": "Animated Shape-Shift Transition",
+    "category": "animation",
+    "aliases": [
+      "一镜到底变形转场",
+      "丝滑跨物变身衔接",
+      "动画匹配形变转场",
+      "飞鸟变海浪转场",
+      "魔术无缝切镜"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "转场语言",
+      "形态演进"
+    ],
+    "plain": "前一个镜头的飞鸟俯冲而下，借着最快的弧线速度瞬间抻开变成翻涌海浪，浪尖一卷又吐出飞驰的列车头——用连续的动势和相似轮廓骗过人眼，让毫无关系的两个时空丝滑咬合。",
+    "when": "制作概念宣传片、梦境时空穿梭、品牌片头或长篇叙事转场，不想用生硬黑屏淡入淡出、想一口气把几个场景编织成天马行空的视觉诗时。",
+    "scene": "深蓝夜空下振翅俯冲的白鸟，在速度最快的弧线拐点拉长羽翼无缝融为白浪浪冠，浪花顺势卷曲收拢成呼啸破雾而出的银色列车车头。",
+    "definition": "融合匹配剪辑（Match Cut）与手绘形变（Metamorphosis / Morphing）的动画叙事转场语法，常见于今敏、汤浅政明及动态图形（Motion Graphics）大师作品：在两类异质物体之间共享核心动态线、色块重心或速度峰值，于高速运动模糊与涂抹帧掩护下完成拓扑重构，实现时空与意象的无缝滑移。",
+    "prompt": "天马行空的动画跨物形变无缝转场概念序列（Animated Shape-Shift Morph Transition）：一只展翅俯冲的飞鸟沿优雅大 S 弧线在速度峰值处流畅拉长融化为翻涌白浪，浪峰卷起瞬间塑形为破风疾驰的列车车头，共享连续动势曲线与统一青金配色，极具诗意想象力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/morph-cut-match-anim.js",
+      "caption": "点击切换或拖动时间进度，观察飞鸟借高速弧线俯冲化作海浪再卷成列车头的无缝形变转场。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/morph-cut-match-anim",
+      "fit": "cover",
+      "alt": "振翅飞鸟、翻涌海浪与飞驰列车头沿同一条高速弯曲动态线首尾相连，完成如梦境般的跨物形变衔接。",
+      "look": "留意三次变形都发生在速度最快的弧线拐点，相似的轮廓弧度让大脑自然接受了物种与场景的瞬间替换。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "match-cut",
+      "morphing",
+      "smear-frame-motion",
+      "arc-motion-trajectory"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Match Cut",
+        "url": "https://en.wikipedia.org/wiki/Match_cut"
+      },
+      {
+        "title": "Wikipedia · Morphing",
+        "url": "https://en.wikipedia.org/wiki/Morphing"
+      }
+    ]
+  },
+  {
+    "slug": "flipbook-persistence",
+    "zh": "手翻书视觉暂留律",
+    "en": "Flipbook Persistence of Vision",
+    "category": "animation",
+    "aliases": [
+      "课本角手翻小人",
+      "快速翻页动起来",
+      "帧率门槛与似动错觉",
+      "视觉暂留动画原理",
+      "便签本手绘动画"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "动画原理",
+      "知觉门槛"
+    ],
+    "plain": "小时候在课本角落画一连串小人，慢翻时只是一张张死图，拇指一加速跨过每秒约 12 页的临界点，大脑就会把孤立纸页自动缝合，小人瞬间活蹦乱跳起来。",
+    "when": "向新手拆解动画为何会动、解释 12fps/24fps 帧率门槛，或在创意片头中刻意还原纸页翻飞的怀旧原初动画感时。",
+    "scene": "斜侧微距下的一叠厚实米黄素描便签本，大拇指顺着书口高速拨动，每一页角落的炭笔火柴人在翻飞纸浪间从断续静画加速融为流畅跳跃。",
+    "definition": "人类感知离散静帧为连续运动的双重知觉机制——早期常统称为视觉暂留（Persistence of Vision），现代视觉心理物理学则区分为闪烁融合（Flicker Fusion）与由 Max Wertheimer 于 1912 年阐明的似动现象（Beta Movement / Phi Phenomenon）：手翻书（Flipbook / Kineograph，1868 年由 John Barnes Linnett 注册专利）通过拇指控速直击约 10–12fps 的连续运动知觉阈值，是电影与动画最朴素的物理原型。",
+    "prompt": "温暖怀旧的侧视手翻书动画场景（Flipbook Persistence of Vision）：桌面暖台灯照亮一叠厚实米色草稿便签本，拇指快速拨动书页边缘掀起弧形纸浪，每页铅笔手绘奔跑小人微距清晰并带轻微动态翻页残影，复古胶片浅景深。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/flipbook-persistence.js",
+      "caption": "左右拖动调节拇指翻页速度，亲历从 2fps 孤立静画加速跨越 12fps 魔法阈值唤醒生命的瞬间。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/flipbook-persistence",
+      "fit": "cover",
+      "alt": "侧视一叠快速翻飞的米黄素描便签页，页角炭笔小人在高速翻页间连成栩栩如生的跳跃轨迹。",
+      "look": "把翻页频率推过 10–12fps 的门槛，感受大脑突然“接管补全”把纸片变成连续生命体的奇妙跳变。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "animating-on-twos",
+      "onion-skinning-ghost",
+      "pixilation-human-stopmotion",
+      "timing-spacing-chart"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Flip Book",
+        "url": "https://en.wikipedia.org/wiki/Flip_book"
+      },
+      {
+        "title": "Wikipedia · Persistence of Vision",
+        "url": "https://en.wikipedia.org/wiki/Persistence_of_vision"
+      }
+    ]
+  },
+  {
+    "slug": "gestalt-proximity",
+    "zh": "格式塔接近分组",
+    "en": "Gestalt Law of Proximity",
+    "category": "composition",
+    "aliases": [
+      "靠得近是一组",
+      "不用画框也能分组",
+      "间距决定归属感",
+      "UI 亲密性排版法则",
+      "疏密分组构图"
+    ],
+    "tags": [
+      "格式塔知觉组织",
+      "排版布局",
+      "信息层级"
+    ],
+    "plain": "根本不需要画分割线或套边框，只要把彼此相关的元素放得近一点、把不相关的拉得远一点，人眼一扫就会自动把它们归成清晰的小团体。",
+    "when": "设计海报、网页表单、数据卡片或安排画中人物站位，觉得画面满是边框分割线太拥挤杂乱，想靠留白间距自然理出秩序时。",
+    "scene": "原本横竖完全均匀的极简圆点矩阵，只需稍微收窄横向间距、拉宽纵向间距，瞬间在人眼中解体重组为几条秩序井然的横向阵列。",
+    "definition": "由德国心理学家 Max Wertheimer 于 1923 年正式确立的格式塔知觉组织核心法则之一——接近律（Law of Proximity）：视觉皮层在初级分组阶段倾向将空间距离更近的离散刺激归属为同一整体单元；在信息设计与构图中，其分组效力通常强于形状甚至颜色差异，是实现“无框化层级”的首要手段。",
+    "prompt": "极简瑞士网格风格格式塔接近律视觉构成（Gestalt Law of Proximity Graphic）：干净浅灰纸底上排列着精准几何黑点，仅通过微妙的横纵间距差（tight inner spacing vs wide outer gaps）无需任何分割线便自然划分为数个清晰可读的节奏组块，包豪斯现代平面设计美学。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gestalt-proximity.js",
+      "caption": "左右上下拖动调节横纵间距，亲眼见证均匀点阵无需任何边框瞬间重组为横条或竖列。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gestalt-proximity",
+      "fit": "cover",
+      "alt": "纯白画布上的黑色圆点矩阵仅靠横纵间距微调，便无需任何边框自动被大脑清晰拆分成独立行列组。",
+      "look": "体会内部间距小于外部间距这个简单比例：只要组内够紧、组间够松，分割线完全可以拿掉。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "gestalt-similarity",
+      "gestalt-closure",
+      "breathing-room-margin",
+      "editorial-grid"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Principles of Grouping",
+        "url": "https://en.wikipedia.org/wiki/Principles_of_grouping"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Gestalt Psychology",
+        "url": "https://www.britannica.com/science/Gestalt-psychology"
+      }
+    ]
+  },
+  {
+    "slug": "gestalt-closure",
+    "zh": "格式塔完形补全",
+    "en": "Gestalt Law of Closure",
+    "category": "composition",
+    "aliases": [
+      "大脑自动脑补轮廓",
+      "残缺线条自动闭合",
+      "卡尼萨三角错觉",
+      "负空间完形标志",
+      "画一半留一半构图"
+    ],
+    "tags": [
+      "格式塔知觉组织",
+      "负空间",
+      "标志设计"
+    ],
+    "plain": "人类大脑极度讨厌“残缺”，只要给它几个方向对齐的缺口或断续墨块，它就会忍不住自动把缺失的边线补齐，甚至凭空“看见”一块根本没画出来的发光白形。",
+    "when": "设计极简品牌 Logo、国画留白、剪影插画或悬疑海报，想用最省的笔墨撬动观众参与感，让观者在脑海里亲手补完画面时。",
+    "scene": "四枚黑色缺口圆盘呈直角朝内对齐，中间明明什么边线都没画，一块边缘锋利、仿佛比纸面更亮的白色正方形却赫然浮现在空白中央。",
+    "definition": "格式塔知觉组织中的闭合律（Law of Closure，亦与意大利心理学家 Gaetano Kanizsa 1955 年提出的卡尼萨主观轮廓 Kanizsa Illusory Contours 紧密相关）：视觉系统倾向将开放、断裂或被部分遮挡的轮廓元素自动填补为简单连贯的封闭完形；善用闭合律可大幅删减冗余描边，激活观者的主动解码快感。",
+    "prompt": "极简黑白高对比格式塔完形闭合海报（Gestalt Law of Closure / Kanizsa Square）：四枚墨黑缺口圆盘精准朝内对齐，在纯白负空间中央诱发出清晰锐利的虚幻白色正方形轮廓（illusory subjective contour），极度克制的瑞士平面主义构图。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gestalt-closure.js",
+      "caption": "拖动指针旋转四枚缺口圆盘角度，观察缺口对齐瞬间中央空白处凭空浮现的虚幻白方。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gestalt-closure",
+      "fit": "cover",
+      "alt": "四枚黑色缺口圆盘朝中心对齐，在未绘一笔的纯白留白间凭空浮现出一个边缘锐利的虚幻白色正方形。",
+      "look": "把四枚圆盘转偏几度白方块便立刻坍塌，一旦对齐大脑又瞬间把它“点亮”——这就是主观完形轮廓。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "figure-ground-separation",
+      "negative-space",
+      "gestalt-continuation",
+      "gestalt-proximity"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Illusory Contours",
+        "url": "https://en.wikipedia.org/wiki/Illusory_contours"
+      },
+      {
+        "title": "Wikipedia · Gestalt Psychology",
+        "url": "https://en.wikipedia.org/wiki/Gestalt_psychology"
+      }
+    ]
+  },
+  {
+    "slug": "gestalt-continuation",
+    "zh": "格式塔连续贯通",
+    "en": "Gestalt Law of Continuation",
+    "category": "composition",
+    "aliases": [
+      "视线顺滑连过去",
+      "被柱子挡住也看成一条线",
+      "流畅轨迹优先法则",
+      "连续贯通引导",
+      "别让线条硬拐弯"
+    ],
+    "tags": [
+      "格式塔知觉组织",
+      "视觉动线",
+      "流畅构图"
+    ],
+    "plain": "人眼特别偏爱顺滑流畅的弧线和直线，就算一条河流或绸带被几根粗柱子拦腰截成好几段，只要方向顺着走，大脑也会自动穿墙而过把它连成完整的一条。",
+    "when": "画面里元素众多、需要用一条暗藏的动线串起主次人物，或前景有树木栏杆遮挡主体却仍想保持视线流畅贯通不卡顿时。",
+    "scene": "一条暖金色丝带从画面左下优雅扬起，先后穿过三根挺立的深灰建筑石柱后在右上舒展飘落，纵然中间几度遮断，视线仍毫不犹豫顺着光滑曲率一气呵成。",
+    "definition": "格式塔心理学中的良好连续律（Law of Good Continuation / Continuity，Wertheimer, 1923）：当多条线段或轮廓交汇或被前景遮挡时，视觉系统倾向沿最小曲率变化的方向将其解析为连续平滑的整体路径，而非突然折角拼接；构图中常借此构造隐形贯穿动线并规避切线碰撞带来的视觉误连。",
+    "prompt": "极简建筑与光影连续贯通构图（Gestalt Law of Continuation）：一道柔和流畅的金色弯弧光带被数根垂直深灰廊柱间隔遮挡，然而两侧截断处的斜率与曲率精准衔接，引领观者视线毫不迟疑地平滑贯通整个画面，克制而高级的几何构成。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gestalt-continuation.js",
+      "caption": "拖动遮挡柱位置或调节弧线曲率，验证即使路径被多次截断人眼仍自动按平滑方向连成一体。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gestalt-continuation",
+      "fit": "cover",
+      "alt": "一条优雅的暖金色弧线虽被多根深灰纵柱拦腰打断，仍因切线方向顺滑衔接而被一眼读作完整通途。",
+      "look": "看每根遮挡柱左右两侧的出射斜率：只要曲率顺滑不断崖，遮挡反而增强了空间纵深而非割裂线条。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "leading-lines",
+      "s-curve-flow",
+      "gestalt-closure",
+      "tangent-avoidance"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Principles of Grouping",
+        "url": "https://en.wikipedia.org/wiki/Principles_of_grouping"
+      },
+      {
+        "title": "Interaction Design Foundation · Gestalt Principles",
+        "url": "https://www.interaction-design.org/literature/topics/gestalt-principles"
+      }
+    ]
+  },
+  {
+    "slug": "gestalt-similarity",
+    "zh": "格式塔相似归类",
+    "en": "Gestalt Law of Similarity",
+    "category": "composition",
+    "aliases": [
+      "长得像就是一伙的",
+      "同色同形自动归组",
+      "色彩呼应构图",
+      "相似特征编织图案",
+      "视觉特征聚类"
+    ],
+    "tags": [
+      "格式塔知觉组织",
+      "视觉呼应",
+      "信息编码"
+    ],
+    "plain": "就算元素散落在画面天南地北，只要给它们涂上相同的颜色、换成一样的形状或大小，人眼立刻能隔空把它们抓出来配成一伙，在杂乱中一眼认出隐藏结构。",
+    "when": "大场面群像戏需要交代敌我阵营、数据图表需要区分系列分类，或复杂画面想让远近两处物体隔空呼应形成视觉回声时。",
+    "scene": "满屏看似随机分布的几何符号与色点中，唯独数枚朱红色圆点遥相呼应，瞬间在灰色人群般的底噪里编织出一道清晰浮现的星辰连线。",
+    "definition": "格式塔知觉组织法则中的相似律（Law of Similarity）：当视觉场中各元素距离相近时，大脑会依据颜色、明度、形状、尺寸或朝向等共有特征将其自动归为同一知觉群组；在视觉编码优先级上，色彩与明度相似通常最快触发前注意加工（Pre-attentive Processing），其次为尺寸与几何形态。",
+    "prompt": "现代主义视觉构成展示格式塔相似律（Gestalt Law of Similarity）：整洁网格中散落圆形与三角几何单元，仅通过统一朱红点缀色或统一圆形特征，便使分散各处的元素在低饱和灰底上瞬间跨空间编织出清晰醒目的隐藏图案，高度克制的设计语言。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gestalt-similarity.js",
+      "caption": "点击画布在颜色、形状与大小三个相似维度间切换高亮，看散落图形如何瞬间编织出隐藏阵列。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gestalt-similarity",
+      "fit": "cover",
+      "alt": "看似散乱的几何矩阵中，拥有相同朱红色相或圆形轮廓的节点自动跨空间聚合成一条清晰斜向图样。",
+      "look": "对比切换颜色与切换形状时的辨识速度：色彩相似几乎零延迟跳出，形状相似则需要多看半拍。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "gestalt-proximity",
+      "gestalt-common-fate",
+      "achromatic-accent",
+      "rhythm-and-pattern-break"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Principles of Grouping",
+        "url": "https://en.wikipedia.org/wiki/Principles_of_grouping"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Gestalt Psychology",
+        "url": "https://www.britannica.com/science/Gestalt-psychology"
+      }
+    ]
+  },
+  {
+    "slug": "gestalt-common-fate",
+    "zh": "格式塔共同命运",
+    "en": "Gestalt Law of Common Fate",
+    "category": "composition",
+    "aliases": [
+      "一起动就是一组",
+      "同向运动分组",
+      "鸟群鱼群协同飞动",
+      "动态聚群效应",
+      "同步位移归属感"
+    ],
+    "tags": [
+      "格式塔知觉组织",
+      "动态分组",
+      "交互动效"
+    ],
+    "plain": "静止时混在一堆根本分不清谁跟谁，可只要其中一部分同时朝同一个方向、用同一个速度动起来，眼睛立刻像开了滤镜一样把它们从乱军中拎成一个整体。",
+    "when": "制作数据可视化交互、微动效群组反馈、千军万马冲锋或飞鸟掠空镜头，需要在毫无边框色差的情况下靠“同步运动”建立强归属感时。",
+    "scene": "深空般的暗幕里散落着上百颗大小色彩毫无二致的微光星点，一动不动时宛如随机星尘；一旦其中二十余颗同步向右上方齐步漂移，瞬间凝结成一支极具生命力的独立星群。",
+    "definition": "格式塔心理学的动态组织律——共同命运律（Law of Common Fate，源自 Wertheimer 1923 年原始分组原则，亦是自然界集群伪装失效的生物学根源）：具有相同运动矢量（方向与速率）的离散元素会被中枢视觉皮层（MT/V5 运动区）优先绑定为单一动态客体，其分组权重在动态场景中往往凌驾于距离与形态之上。",
+    "prompt": "深邃暗夜微光粒子动态群组画面（Gestalt Law of Common Fate）：数百枚外观完全相同的细碎白光星点铺满暗幕，其中一部分同步朝同一方向拖出微弱一致的运动微轨，如夜空迁徙的鸟群或鱼群般瞬间凝聚为独立流动阵型，极简科幻美学。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gestalt-common-fate.js",
+      "caption": "移动指针搅动静止星海，观察一旦某群星点以相同速度方向漂移便瞬间凝成独立星群的魔力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gestalt-common-fate",
+      "fit": "cover",
+      "alt": "外观完全一致的百余颗星点中，同步向右上滑行并拖出微弱平行光尾的一组瞬间脱颖而出成为整体。",
+      "look": "静止时它们与背景星点毫无区别，唯独一致的速度矢量让大脑在毫秒间完成了前背景剥离。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "gestalt-similarity",
+      "gestalt-proximity",
+      "stagger",
+      "figure-ground-separation"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Principles of Grouping",
+        "url": "https://en.wikipedia.org/wiki/Principles_of_grouping"
+      },
+      {
+        "title": "Wikipedia · Gestalt Psychology",
+        "url": "https://en.wikipedia.org/wiki/Gestalt_psychology"
+      }
+    ]
+  },
+  {
+    "slug": "three-depth-planes",
+    "zh": "前中后三景纵深",
+    "en": "Foreground-Midground-Background Planes",
+    "category": "composition",
+    "aliases": [
+      "前景中景远景三层",
+      "画面分层不扁平",
+      "电影三景纵深调度",
+      "前实中主后虚",
+      "三层空间透视"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "空间层次",
+      "电影构图"
+    ],
+    "plain": "想让二维画面立刻“鼓”出三维大空间，最稳的绝招就是摆齐前、中、后三层舞台：前景放点暗影枝叶或门框当引子，中景放故事主角，远景铺开群山天空交代大环境，少一层画面就容易发平。",
+    "when": "画风景插画、拍旅行定场镜头或搭三维场景，总觉得画面像贴在一张平纸板上缺少空气感与代入纵深时。",
+    "scene": "前景是深色木格窗棂与半虚化的梅枝剪影，中景是热茶氤氲的暖光茶室，窗外远景则是淡青色云雾缭绕的皑皑雪山，三层影调由深到浅自然退远。",
+    "definition": "古典风景画（如 Claude Lorrain 的三段式透视构图与宋画“三远法”）及现代电影摄影中确立纵深感的基础空间框架（Foreground–Midground–Background Planes）：通过近、中、远三个清晰分层的视觉平面，叠加暗—中—亮影调递进、锐度景深差与大气空气透视，将二维平面拓展为可步入的三维剧场空间。",
+    "prompt": "经典电影级前中后三景纵深构图（Foreground-Midground-Background Planes）：最前景深色剪影木格窗棂与微虚枝叶框住画面边缘，中景清晰呈现沐浴暖光的静谧日式茶室主体，远景透过薄雾空气透视展现淡青色连绵雪山，三层明度对比与景深层次极其立体。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/three-depth-planes.js",
+      "caption": "左右移动指针感受前中后三景独立视差错动，点击逐层开关体验少掉任意一层立刻变扁平的落差。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/three-depth-planes",
+      "fit": "cover",
+      "alt": "深色前景窗棂、暖光中景茶室与淡青远景雪山层层退远，通过影调与视差撑出深邃三维空间。",
+      "look": "对比前景的深重压暗、中景的清晰主色与远景的低反差青灰——三层影调错开才不互相打架。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "foreground-framing",
+      "multiplane-camera-layers",
+      "atmospheric-color-fade",
+      "overlap-occlusion-depth"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Composition (Visual Arts)",
+        "url": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+      },
+      {
+        "title": "Wikipedia · Depth Perception",
+        "url": "https://en.wikipedia.org/wiki/Depth_perception"
+      }
+    ]
+  },
+  {
+    "slug": "overlap-occlusion-depth",
+    "zh": "遮挡叠压造纵深",
+    "en": "Overlapping Occlusion Depth",
+    "category": "composition",
+    "aliases": [
+      "前后叠压有立体感",
+      "局部遮挡显层次",
+      "别把物体排排站",
+      "交叠透视线索",
+      "错落遮挡构图"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "单眼深度线索",
+      "平面层次"
+    ],
+    "plain": "三个物体隔开排排站，怎么看都像平铺在墙上的贴纸；只要让前面那个轻轻挡住后面那个的一小块边角，哪怕完全不画阴影和透视线，人眼一秒就能分出谁在前谁在后。",
+    "when": "做扁平插画、静物摆拍、UI 叠层卡片或多人合影构图，画面没有透视线又怕各元素互相孤立显得死板扁平时。",
+    "scene": "三张纯色手工色卡起初互不接触、宛如贴在同一张白纸上；只需将朱红与群青色卡轻轻挪近交叠盖住后卡一角，刹那间跃出泾渭分明的前后三维层级。",
+    "definition": "单眼深度知觉中最原始、优先级最高的定性线索——遮挡/叠压（Occlusion / Interposition）：当物体 A 的连续轮廓截断物体 B 的轮廓时，视觉皮层在 T 形交点（T-Junction）处瞬间判定 A 位于 B 之前；即使脱离光影、大小透视与空气衰减，纯粹的二维扁平图形也能凭局部叠压建立稳固的深度秩序。",
+    "prompt": "极简扁平主义遮挡叠压空间构图（Overlapping Occlusion Depth）：多块质感温润的几何剪纸色块与器物剪影刻意彼此小幅交错遮挡，形成清晰的 T 形轮廓交点与紧凑接触微影，在完全不使用透视灭点的扁平画风中营造出毫不费力的前后空间层次。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/overlap-occlusion-depth.js",
+      "caption": "拖动三片色卡从互不接触到彼此小幅交叠，直观感受轮廓截断瞬间凭空生出的前后三维层级。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/overlap-occlusion-depth",
+      "fit": "cover",
+      "alt": "三枚纯色几何色卡通过边缘适度交错遮挡，无须透视线便在扁平画布上确立出鲜明的前中后叠层。",
+      "look": "盯住轮廓交汇形成的“T 形接头”——连续不断的那条边永远被大脑判定为在前方的遮挡者。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "three-depth-planes",
+      "tangent-avoidance",
+      "foreground-framing",
+      "figure-ground-separation"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Depth Perception",
+        "url": "https://en.wikipedia.org/wiki/Depth_perception"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Space Perception",
+        "url": "https://www.britannica.com/topic/space-perception"
+      }
+    ]
+  },
+  {
+    "slug": "linear-one-point-perspective",
+    "zh": "一点透视长廊纵深",
+    "en": "One-Point Perspective",
+    "category": "composition",
+    "aliases": [
+      "一点透视走廊",
+      "库布里克式对称走廊",
+      "单灭点深邃长廊",
+      "铁轨汇向远方构图",
+      "焦点聚心透视"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "线性透视",
+      "庄严张力"
+    ],
+    "plain": "所有平行墙面、地砖线和吊灯全像磁铁吸铁屑一样笔直刺向正前方唯一一个消失点，把观众视线死死钉在走廊尽头，既庄严肃穆，又带着一股步步逼近的压迫感。",
+    "when": "拍摄宫殿长廊、科幻舱道、孤寂铁轨或恐怖悬疑通道，想把观众牢牢吸进画面纵深中心，制造命运感或心理压迫时。",
+    "scene": "一条幽深对称的复古酒店长廊，两侧门框、壁灯与几何地毯纹路沿严格直线笔直刺向画面正中视平线上的唯一灭点，尽头剪影令人屏息。",
+    "definition": "由文艺复兴建筑师 Filippo Brunelleschi 于约 1415 年通过圣若望洗礼堂光学实验确立、并经 Leon Battista Alberti 在《论绘画》（1435）系统化的单灭点线性透视（One-Point Linear Perspective）：当物体正面平行于画面平面时，所有垂直于画面的深度平行线均汇聚于视平线上唯一的中心灭点（Vanishing Point）；在现代电影中成为 Stanley Kubrick 与 Wes Anderson 标志性的仪式化凝视语法。",
+    "prompt": "库布里克式电影感一点透视深邃长廊（One-Point Linear Perspective Corridor）：建筑墙线、天花板冷暖灯带与几何地砖透视线严格对称并笔直汇聚于画面正中央唯一灭点（single central vanishing point），强化纵深吞噬感与庄严悬疑氛围，35mm 电影广角摄影。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/linear-one-point-perspective.js",
+      "caption": "拖拽走廊深处的灭点坐标，实时体验从庄严凝视的完美对称到失重偏斜的戏剧空间转换。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/linear-one-point-perspective",
+      "fit": "cover",
+      "alt": "对称长廊的墙面线条、立柱与地砖纹路笔直刺向中心唯一灭点，将观者视线牢牢拽入深处。",
+      "look": "留意走廊横向线条保持绝对水平垂直，唯独纵深线全数汇向一点，这就是一点透视克制而凌厉的秩序感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "symmetrical-composition",
+      "leading-lines",
+      "two-point-corner-perspective",
+      "three-point-vertigo"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Perspective (Graphical)",
+        "url": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Linear Perspective",
+        "url": "https://www.britannica.com/art/linear-perspective"
+      }
+    ]
+  },
+  {
+    "slug": "two-point-corner-perspective",
+    "zh": "两点透视转角体量",
+    "en": "Two-Point Perspective",
+    "category": "composition",
+    "aliases": [
+      "两点透视街角",
+      "建筑成角透视",
+      "斜角看大楼立体感",
+      "左右双灭点构图",
+      "街角船头体量感"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "线性透视",
+      "建筑表现"
+    ],
+    "plain": "不再直愣愣正对一面墙，而是斜着站在街角同时看到建筑的左右两个立面，墙线分别往地平线左右两边收拢，大楼立刻像劈波斩浪的船头一样鼓出扎实的立体体量。",
+    "when": "画建筑外观、室内转角、城市街景或产品三视图，觉得正视图太扁平呆板，想同时交代两个立面并突出硬朗体块感时。",
+    "scene": "雨后黄昏的十字街角，一座石材复古转角大楼的垂直中脊稳稳耸立，左右两翼窗棂与檐口分别向地平线两侧的遥远灭点锐利收拢，撑出宽阔舒展的街道气势。",
+    "definition": "建筑绘图与电影空间构建中最常用的成角透视（Two-Point Perspective）：当观察视角斜对正交体块且视轴保持水平时，物体竖直棱线维持严格垂直，而两组水平正交边分别汇聚至视平线上的左、右两个灭点；双灭点间距越近越接近广角锐利扩张，间距越远则越趋近中长焦的沉稳厚重体量。",
+    "prompt": "经典建筑摄影与概念设计两点成角透视街角（Two-Point Corner Perspective）：城市转角建筑以垂直中脊迎向镜头，左右两侧立面与街道灯柱分别向视平线左右双灭点（left and right vanishing points）自然收拢，垂直线条保持笔直不倾倒，凸显坚实厚重的建筑体块与街区纵深。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/two-point-corner-perspective.js",
+      "caption": "左右拖动视平线上的双灭点间距，直观对比广角锐利张力与长焦平稳体量的转角建筑感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/two-point-corner-perspective",
+      "fit": "cover",
+      "alt": "街角大楼垂直棱线挺拔耸立，左右两侧立面与街景分别向地平线两端的灭点收拢，展现饱满体块感。",
+      "look": "观察建筑竖直线始终保持垂直，仅靠调整左右两个灭点的远近，大楼就能在锐利夸张与端庄稳重间切换。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "linear-one-point-perspective",
+      "three-point-vertigo",
+      "massing",
+      "wide-angle-expansion"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Perspective (Graphical)",
+        "url": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+      },
+      {
+        "title": "Encyclopaedia Britannica · Perspective",
+        "url": "https://www.britannica.com/art/perspective-art"
+      }
+    ]
+  },
+  {
+    "slug": "three-point-vertigo",
+    "zh": "三点透视仰俯眩晕",
+    "en": "Three-Point Perspective",
+    "category": "composition",
+    "aliases": [
+      "三点透视仰拍俯拍",
+      "摩天大楼冲向天空",
+      "恐高俯瞰眩晕感",
+      "蚂蚁仰视巨物透视",
+      "天顶地心第三灭点"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "线性透视",
+      "极端视角"
+    ],
+    "plain": "当你拼命仰头看摩天大楼或站在天台往下望，连原本笔直的大楼垂直线都会剧烈歪斜，一起奔向头顶天空或脚底深渊的第三个消失点，瞬间炸出巨物压顶或恐高眩晕的戏剧冲击。",
+    "when": "表现超级英雄楼顶俯瞰、赛博巨构压迫感、高空坠落危机或让反派与巨兽显得高不可攀时。",
+    "scene": "站在霓虹深谷般的摩天楼群底端极度仰望，四周玻璃幕墙的竖向骨架不再平行，而是如利剑般斜斜刺向高空天顶的第三灭点，令人屏息目眩。",
+    "definition": "视轴大幅仰俯倾斜时的三维空间投影——三点透视（Three-Point Perspective）：因画面平面不再垂直于地面，除地平线上的左右双灭点外，原本平行的竖直结构线亦汇聚至位于天顶（Zenith，虫视仰拍）或天底（Nadir，鸟瞰俯拍）的第三灭点，借强烈的倾斜汇聚角激发巨物崇高感或失重眩晕心理反应。",
+    "prompt": "极具戏剧冲击力的三点透视超高空仰俯画面（Three-Point Perspective Vertigo）：置身摩天大楼群深谷仰望天顶（或站在楼顶悬崖边极度俯瞰脚底车流），所有建筑垂直线条强烈倾斜汇聚向天顶或地心第三灭点（third vertical vanishing point），营造震撼巨物压迫与高空眩晕感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/three-point-vertigo.js",
+      "caption": "上下拖动调节镜头仰俯倾角，在蚂蚁仰视巨物冲天与高空俯瞰深渊眩晕之间瞬间切换。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/three-point-vertigo",
+      "fit": "cover",
+      "alt": "高耸摩天楼群的垂直立面强烈向天顶第三灭点斜聚收拢，在狭小天窗下制造窒息的巨物压迫感。",
+      "look": "把视线放在建筑垂直边线上：一旦它放弃垂直而向天顶或地心倾斜，平静的观察立刻变成惊险的置身其中。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "two-point-corner-perspective",
+      "linear-one-point-perspective",
+      "dutch-angle",
+      "scale-reference-anchor"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Perspective (Graphical)",
+        "url": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+      },
+      {
+        "title": "Wikipedia · Vanishing Point",
+        "url": "https://en.wikipedia.org/wiki/Vanishing_point"
+      }
+    ]
+  },
+  {
+    "slug": "foreshortening-depth",
+    "zh": "透视缩短冲击力",
+    "en": "Foreshortening",
+    "category": "composition",
+    "aliases": [
+      "大透视冲出画面",
+      "拳头长剑直戳镜头",
+      "人体近大远小缩短",
+      "透视压缩折叠感",
+      "扑面而来的肢体透视"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "人体与造型透视",
+      "张力爆发"
+    ],
+    "plain": "一根长棍横着看很长，可一旦笔直戳向你的鼻尖，你会发现棍身瞬间缩成短短一截，近处的尖端大得吓人、远处的握柄小得像米粒——用这种强烈的压缩叠套，就能让拳头或刀锋像要戳破屏幕一样冲向观众。",
+    "when": "画挥拳特写、剑尖指镜、凌空飞跃姿势或产品斜冲展示，想彻底打破二维平面安全感、让主体直扑观众面门时。",
+    "scene": "武者探身出剑直指镜头，近端剑尖在前景急剧放大且寒光逼人，中段剑身与小臂层层重叠压缩变短，远处的肩背与头颅则大幅退小，充满破屏而出的侵略张力。",
+    "definition": "文艺复兴大师 Andrea Mantegna（《哀悼死去的基督》）精研并广泛运用于漫画与影视动作分镜的透视缩短法（Foreshortening）：当细长形体（如肢体、兵器、躯干）轴线与视线夹角趋近平行时，其沿光轴的投影长度按正弦比例急剧缩短，同时各横截面急剧叠加套叠并呈现强烈的近大远小尺度反差，借此在二维画布上制造强烈的破面纵深冲击。",
+    "prompt": "极端透视缩短破屏冲击构图（Dramatic Foreshortening Action Shot）：角色挥拳或持长剑直指超近广角镜头，前景拳锋或剑尖硕大锐利占据显著面积，中段手臂与躯干因深度压缩层层叠套变短，后方肩部与双腿急剧缩小退远，充满扑面而来的视觉侵略力与三维体量感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/foreshortening-depth.js",
+      "caption": "拖动指针旋转长剑与手臂指向镜头的偏角，直观体验轴线逼近视线时急剧压缩叠套的破屏力量。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/foreshortening-depth",
+      "fit": "cover",
+      "alt": "直指镜头的长剑与手臂近端硕大无比，中段截面密集叠套缩短，仿佛随时要刺穿画面扑面而来。",
+      "look": "看横截面圆环由近及远的急剧缩小与叠压——画好透视缩短的秘诀不是画短，而是敢让近端把后段大面积挡住。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "wide-angle-expansion",
+      "overlap-occlusion-depth",
+      "solid-drawing-volume",
+      "exaggeration-push"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Foreshortening",
+        "url": "https://www.britannica.com/art/foreshortening"
+      },
+      {
+        "title": "Wikipedia · Perspective (Graphical) — Foreshortening",
+        "url": "https://en.wikipedia.org/wiki/Perspective_(graphical)#Foreshortening"
+      }
+    ]
+  },
+  {
+    "slug": "telephoto-compression",
+    "zh": "长焦空间压缩",
+    "en": "Telephoto Spatial Compression",
+    "category": "composition",
+    "aliases": [
+      "长焦压扁空间",
+      "把大月亮拉到人背后",
+      "远景变巨大贴肩",
+      "长焦叠山压缩感",
+      "望远镜头空间贴近"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "光学透视",
+      "空间压迫"
+    ],
+    "plain": "人往远处退、镜头焦距往长里拧，保持主角在画面里大小不变，你就会看到神奇一幕：原本在十公里外的红日、大桥或连绵雪山突然像巨幅幕布一样扑到主角肩头，前后距离仿佛被液压机压扁了。",
+    "when": "拍摄“夕阳巨日悬在行人身后”、层峦叠嶂的群山剪影、拥挤都市车河或主角被庞然环境紧紧裹挟的压迫画面时。",
+    "scene": "400mm 长焦镜头从极远处拍去，山脊上剪影般的旅人身后，一轮大得惊人的赤红落日与层叠远峰紧密贴合在肩畔，原本数公里的纵深被压缩成密实浓烈的平面画卷。",
+    "definition": "长焦摄影与电影中因远机位视距（Camera-to-Subject Distance）导致的透视压缩效应（Telephoto Spatial Compression / Perspective Flattening）：严格来说压缩源于机位拉远使“背景物距/前景物距”比值趋近于 1，长焦镜头的窄视场角（FOV）仅负责将其裁切放大至填满画幅；其结果是弱化近大远小衰减、显著放大远景占比并压缩前景与背景间的心理纵深。",
+    "prompt": "400mm 超长焦空间压缩电影感摄影（Telephoto Spatial Compression, 400mm lens）：远距离机位拍摄山脊上的微小人物剪影，身后原本遥远的硕大赤红落日与层层叠叠的青灰群山被强烈拉近放大紧贴在人物肩后，前后空间被压实如浮世绘版画，极窄视场角、低失真且极具史诗压迫感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/telephoto-compression.js",
+      "caption": "左右拖动等效焦距从 24mm 推至 400mm，保持前景人物等大同时看远方红日与群山瞬间压近变巨。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/telephoto-compression",
+      "fit": "cover",
+      "alt": "超长焦镜头下，远方的硕大落日与层叠山脊被压缩拉近并紧贴在前景旅人肩头，消除空旷距离感。",
+      "look": "注意前景人物大小没变，变大的是背后整个世界——长焦压缩的物理真相是“人退远了再裁大”。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "wide-angle-expansion",
+      "dolly-zoom",
+      "shallow-depth-of-field",
+      "scale-reference-anchor"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Perspective Distortion",
+        "url": "https://en.wikipedia.org/wiki/Perspective_distortion"
+      },
+      {
+        "title": "Wikipedia · Telephoto Lens",
+        "url": "https://en.wikipedia.org/wiki/Telephoto_lens"
+      }
+    ]
+  },
+  {
+    "slug": "wide-angle-expansion",
+    "zh": "广角近大远小扩张",
+    "en": "Wide-Angle Spatial Expansion",
+    "category": "composition",
+    "aliases": [
+      "广角拉大空间",
+      "近大远小夸张张力",
+      "贴近拍出大长腿纵深",
+      "超广角临场感",
+      "狭小房间拍出气势"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "光学透视",
+      "临场沉浸"
+    ],
+    "plain": "凑到前景石头或阶梯跟前用广角镜头拍，脚下这一块会像吹气球一样戏剧性撑大，几步外的背景却迅速退远缩成一小点，把原本巴掌大的地方“吹”出极具临场感的辽阔张力。",
+    "when": "拍摄狭小室内空间、宏伟建筑大厅、极限运动第一人称视角或街头贴身纪实，想把观众直接拽进画面现场一起奔跑时。",
+    "scene": "16mm 超广角低机位紧贴湿润的青石台阶，最前一级石阶被夸张拉伸占满底部，两侧栏杆向远处急剧收拢，短短一条巷道仿佛延展出百米纵深。",
+    "definition": "近机位配合短焦大视场角镜头产生的透视扩张效应（Wide-Angle Spatial Expansion）：由于镜头极度靠近前景物体，前景与背景到镜头的距离比值急剧拉大，依据线性投影规律产生夸张的近大远小缩放梯度与边角拉伸感，显著强化画面纵向纵深、动作速度感与主观介入的沉浸氛围。",
+    "prompt": "16mm 超广角低机位空间扩张摄影（Wide-Angle Spatial Expansion, 16mm ultra-wide lens）：镜头极度贴近前景纹理丰富的湿润青石阶与野花，前景物体被戏剧性放大铺满画面下沿，中远景街巷建筑向深处急剧缩小推远，强烈近大远小透视与身临其境的宽广视觉冲击。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/wide-angle-expansion.js",
+      "caption": "左右拖动等效焦距并贴近前景，观察近处石阶戏剧性放大而远处景物被迅速推远的扩张临场感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/wide-angle-expansion",
+      "fit": "cover",
+      "alt": "超广角低机位贴近石阶，近景台阶被夸张放大，中远景街道与建筑则迅速缩小退远拉出辽阔纵深。",
+      "look": "把注意力放在前景和背景的大小反差上：广角真正出彩靠的不是站远拍全景，而是“凑得足够近”。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "telephoto-compression",
+      "dolly-zoom",
+      "foreshortening-depth",
+      "two-point-corner-perspective"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Wide-Angle Lens",
+        "url": "https://en.wikipedia.org/wiki/Wide-angle_lens"
+      },
+      {
+        "title": "Wikipedia · Perspective Distortion",
+        "url": "https://en.wikipedia.org/wiki/Perspective_distortion"
+      }
+    ]
+  },
+  {
+    "slug": "l-shaped-composition",
+    "zh": "L 形围合构图",
+    "en": "L-Shaped Composition",
+    "category": "composition",
+    "aliases": [
+      "L 字形构图",
+      "一竖一横托住画面",
+      "角落稳固护栏构图",
+      "树干配堤岸构图",
+      "半开放围合构图"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "几何构图",
+      "稳固留白"
+    ],
+    "plain": "左边立一根粗树干或建筑墙面，底下铺一条堤岸或矮墙，一竖一横拼成一个结实的“L”形护栏，既把画面兜得稳稳当当，又把右上方大片天空水面大方地敞开给远方主角。",
+    "when": "拍海景、山水、庭院或静物时，觉得全对称太死板、完全留白又飘着没根基，想同时拥有“稳固锚定”和“开阔呼吸感”时。",
+    "scene": "江南晨雾湖畔，画面左侧一株苍劲老松的深色树干笔直撑起，底部青石矮堤横贯向右，稳稳围出一个天然 L 形画架，将右上角淡金湖面上的一叶孤舟优雅托起。",
+    "definition": "经典平面几何构图骨架之一——L 形围合构图（L-Shaped Composition）：由一条强垂直视觉块面与一条水平基底在画幅一角正交汇合，构成不对称的半开放角框；垂直边建立视觉起点与稳重重心，水平边承托画面底盘，从而在余下的大面积开口象限（常落于三分交叉点附近）高效聚拢观者视线并保留充足负空间。",
+    "prompt": "宁静稳固的 L 形围合风景构图（L-Shaped Composition）：画面左侧前景以深色挺拔古树干形成垂直锚点，底部由苔藓青石矮堤横向延展，一竖一横构成沉稳的 L 形天然护栏，将右上开阔淡雾湖面与微小孤舟妥帖衬托在黄金开口区域，东方意境与经典黄金配比。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/l-shaped-composition.js",
+      "caption": "点击翻转 L 形围合的四个象限方向，对比厚重边角支架如何把开阔远景中的孤舟稳稳托住。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/l-shaped-composition",
+      "fit": "cover",
+      "alt": "左侧粗壮树干与底部青石矮墙合成天然 L 形支架，在右上角开阔雾气湖面上稳稳托出孤舟焦点。",
+      "look": "体会“两面围合、两面敞开”的巧妙平衡：既有框中框的安全锚定，又比四面封死多了一股透气自在。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "c-curve-embrace",
+      "frame-within-a-frame",
+      "rule-of-thirds",
+      "visual-weight-balance"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Composition (Visual Arts)",
+        "url": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+      },
+      {
+        "title": "Getty Museum · Principles of Design",
+        "url": "https://www.getty.edu/education/teachers/building_lessons/principles_design.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "c-curve-embrace",
+    "zh": "C 形环抱收束",
+    "en": "C-Curve Enclosure",
+    "category": "composition",
+    "aliases": [
+      "C 字形环抱构图",
+      "弧形拱廊兜住视线",
+      "弯月形包裹构图",
+      "把眼神圈回中心",
+      "海湾弧线收束构图"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "曲线动势",
+      "视线收束"
+    ],
+    "plain": "利用弯弯的海湾、低垂的树冠或圆弧拱廊拼出一个温柔的“C”字，像一只轻轻环抱的手臂，视线滑到画面边缘时不会溜出去，而是顺着弧线乖乖绕回怀里的主角身上。",
+    "when": "想营造温暖、庇护、浪漫或优雅静谧的情绪，同时防止画面边角的杂散线条把观众视线带跑偏时。",
+    "scene": "暮光海湾旁，前景弯曲的石拱长廊与低垂花枝沿左、上、下三侧顺滑勾勒出一道柔和 C 形曲线，将远方亮起微灯的灯塔与海岸线温柔揽在怀中。",
+    "definition": "曲线构图体系中的向心收束范式——C 形环抱构图（C-Curve Composition）：借助单侧连续大弧线在画幅三边形成柔和的半封闭势场，依据格式塔良好连续律与向心弯曲张力将逸向画外的视线柔和折返至弧心视觉焦点，兼具曲线的优雅流动感与围合的心理安宁感。",
+    "prompt": "优雅温柔的 C 形环抱曲线构图（C-Curve Enclosure Composition）：前景圆弧石拱廊与垂落枝叶自然弯成流畅饱满的 C 字形弧线，沿左、上、下边界温柔环抱画面中央的暖灯海岸与人物主体，利用自然弧势将观者视线稳稳锁回画面怀抱之中，柔和黄昏光影。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/c-curve-embrace.js",
+      "caption": "拖动指针调节弧形拱廊与枝叶的 C 字开口弧度，感受柔和曲线把视线温柔兜回中心主体的秘密。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/c-curve-embrace",
+      "fit": "cover",
+      "alt": "前景弯弧石拱与垂枝构成温柔的 C 字曲线，如环抱手臂般将观者目光稳稳收束至怀中的灯塔主角。",
+      "look": "顺着弧线走一圈：每当目光快要滑出画框边缘时，弯曲的内凹弧度总会把它轻巧地推回怀心。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "l-shaped-composition",
+      "s-curve-flow",
+      "frame-within-a-frame",
+      "gestalt-continuation"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Composition (Visual Arts)",
+        "url": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+      },
+      {
+        "title": "Rudolf Arnheim · Art and Visual Perception",
+        "url": "https://www.ucpress.edu/book/9780520243835/art-and-visual-perception"
+      }
+    ]
+  },
+  {
+    "slug": "dynamic-symmetry-armature",
+    "zh": "动态对称巴洛克对角网",
+    "en": "Dynamic Symmetry Armature",
+    "category": "composition",
+    "aliases": [
+      "巴洛克对角线网格",
+      "古典大师构图骨架",
+      "主对角线配反斜线",
+      "动态对称黄金网格",
+      "汉比奇构图网"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "古典网格",
+      "精密比例"
+    ],
+    "plain": "三分法只是入门格子，古典油画大师和电影摄影师真正爱用的秘密骨架是“动态对称”：先拉两条穿角主对角线，再从另外两个顶点向对角线作垂直反斜线，交点天生自带黄金比例与凌厉动势。",
+    "when": "画群像史诗油画、商业主视觉海报或复杂电影场面调度，觉得三分法太松散单调、需要严密又充满斜向张力的几何锚点把十几个元素拴成一体时。",
+    "scene": "古典暗调油画布上浮起细密精致的暖金几何辅助线：左下至右上的“巴洛克主对角线”与垂落相交的反斜线（Reciprocal）构成正交网，主角眼眸、光束走向与配角手势严丝合缝卡在交汇锚点之上。",
+    "definition": "由美国艺术理论家 Jay Hambidge 在《动态对称》（Dynamic Symmetry, 1920）中归纳、源自古希腊根号矩形（√2、√3、√5 与黄金矩形 φ）的经典构图网格体系（Armature of the Rectangle）：由两条主对角线（Sinister / Baroque Diagonal）与四条正交反斜线（Reciprocals）交织生成垂直交点与比例切分，广泛见于鲁本斯、伦勃朗、亨利·卡蒂埃-布列松与现代电影宽银幕构图中。",
+    "prompt": "古典油画与现代构成融合的动态对称骨架图解（Dynamic Symmetry Armature Grid）：在深邃文艺复兴明暗对照群像构图之上，叠加精细纤细的金色几何网格——巴洛克主对角线与垂直正交反斜线精准穿透人物动态线与高光锚点，展现理性几何秩序与澎湃情感动势的共振。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/dynamic-symmetry-armature.js",
+      "caption": "移动指针悬停或点击不同几何区块，点亮隐藏在古典大师构图背后的主对角线、反斜线与黄金正交锚点。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/dynamic-symmetry-armature",
+      "fit": "cover",
+      "alt": "深色古典画面上叠映纤细金色巴洛克对角线与垂直反斜线，所有视觉重心与动势精确落在正交锚点。",
+      "look": "特别观察反斜线与主对角线呈 90° 相交的四个黄金眼点——它们天生串联着动势与稳定。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "dynamic-diagonal",
+      "golden-spiral",
+      "rule-of-thirds",
+      "triangular-stability"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Dynamic Symmetry",
+        "url": "https://en.wikipedia.org/wiki/Dynamic_symmetry"
+      },
+      {
+        "title": "Wikipedia · Jay Hambidge",
+        "url": "https://en.wikipedia.org/wiki/Jay_Hambidge"
+      }
+    ]
+  },
+  {
+    "slug": "rhythm-and-pattern-break",
+    "zh": "秩序重复与破格",
+    "en": "Pattern Rhythm & Break",
+    "category": "composition",
+    "aliases": [
+      "万绿丛中一点红构图",
+      "整齐排队唯独一个反着来",
+      "重复节奏加破局点",
+      "阵列破格焦点",
+      "打破单调的异类"
+    ],
+    "tags": [
+      "几何骨架与动势",
+      "节奏对比",
+      "焦点制造"
+    ],
+    "plain": "整屏一模一样的物体排排站，大脑看两秒就打哈欠；可只要在严丝合缝的秩序里故意放进唯一一个颜色、方向或姿态唱反调的“叛逆者”，全画面的注意力会瞬间炸向那一个破格点。",
+    "when": "拍摄建筑立面窗格、队列人群、货架商品或设计创意平面广告，想用极简反差一眼讲出“独立、觉醒或唯一主角”的故事时。",
+    "scene": "细雨街头整排低头向左倾斜的墨黑雨伞铺成严密斜线阵列，唯独中右处一把朱红雨伞迎风逆向昂扬撑起，瞬间击碎沉闷单调，点亮整幅叙事。",
+    "definition": "构图节奏与异常显著性（Visual Salience / Oddball Pop-Out）的经典协同技法（Pattern & Break）：先借高度一致的重复单元建立强烈的知觉预期与视觉韵律，再在黄金焦区精准打破单一维度（色相、朝向、形体或空缺），利用预期违背（Expectation Violation）瞬间引爆不可抗拒的视线锁定与隐喻张力。",
+    "prompt": "高概念秩序重复与破格摄影（Pattern Rhythm & Break）：俯拍雨中整整齐齐向同一方向倾斜的数十把深灰雨伞阵列形成催眠般的几何重复节奏，唯有黄金分割点处一把高饱和朱红色雨伞逆向抬起打破秩序（single red umbrella breaking the pattern），极简电影感、叙事张力拉满。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/rhythm-and-pattern-break.js",
+      "caption": "点击阵列中任意一把雨伞令其破格逆风翻转，亲历“先建严密秩序、再破一处”的瞬间吸睛妙趣。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/rhythm-and-pattern-break",
+      "fit": "cover",
+      "alt": "整齐向左倾斜的深灰雨伞阵列中，唯有一把朱红雨伞逆风昂起，瞬间打破重复秩序成为绝对视觉中心。",
+      "look": "体会背景阵列越规整、破格者的力量就越强——没有前置的“秩序”，所谓的“打破”就毫无分量。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "focal-point-isolation",
+      "gestalt-similarity",
+      "achromatic-accent",
+      "rule-of-odds"
+    ],
+    "sources": [
+      {
+        "title": "Getty Museum · Principles of Design",
+        "url": "https://www.getty.edu/education/teachers/building_lessons/principles_design.pdf"
+      },
+      {
+        "title": "Wikipedia · Composition (Visual Arts)",
+        "url": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+      }
+    ]
+  },
+  {
+    "slug": "scale-reference-anchor",
+    "zh": "尺度参照物锚点",
+    "en": "Scale Reference Anchor",
+    "category": "composition",
+    "aliases": [
+      "放个小人显山大",
+      "巨物比例尺参照",
+      "史诗宏大尺度锚点",
+      "红衣旅人衬巨岩",
+      "点景人物显宏伟"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "尺度美学",
+      "场景叙事"
+    ],
+    "plain": "光拍一块怪石或一座外星遗迹，观众根本猜不出它是一米高的盆景还是千米高的悬崖；只要在脚下放进一个熟悉的“比例尺”——比如一只飞鸟或一个穿红衣的小小旅人，宏伟史诗感立刻炸裂。",
+    "when": "创作科幻巨构、奇幻遗迹、自然奇观或建筑外观概念图，想在第一眼就让观众真切感受到建筑或自然之磅礴与人类之渺小时。",
+    "scene": "雾气弥漫的玄武岩巨峰原本尺度莫辨，一旦在山脚冰碛上点缀一名身披红斗篷的微小旅人（背影仅占画高数十分之一），陡壁刹那间化作遮天蔽日的神迹。",
+    "definition": "绘画与概念设计中的尺度锚定手法（Scale Reference / Staffage，西方称“点景人物”，中国传统山水画亦讲究“丈山尺树，寸马分人”）：通过在陌生或宏观地景中置入人体、飞鸟、灯塔、车辆等人类具有先验绝对尺寸认知的参照物（Familiar Size Cue），瞬间标定整幅场景的真实物理量级，并借浪漫主义大师 Caspar David Friedrich 式的“背影观者（Rückenfigur）”唤起崇高（Sublime）代入感。",
+    "prompt": "史诗概念艺术尺度参照锚点构图（Scale Reference Anchor / Epic Scale Concept Art）：云雾缭绕的巍峨黑曜石孤峰与远古巨型石门占据绝大部分画幅，山脚冰原上站立着一名极微小却醒目的红斗篷旅人背影（tiny red-cloaked traveler for scale），辅以盘旋微小的飞鸟群，极致宏伟的浪漫主义崇高氛围。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/scale-reference-anchor.js",
+      "caption": "点击在孤峰山脚放入或移走红衣旅人，并拖动调节旅人比例，见证同一座山岩瞬间炸出史诗巨物尺度。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/scale-reference-anchor",
+      "fit": "cover",
+      "alt": "云雾巨峰脚下伫立着一名针尖般微小的红衣旅人，瞬间把原本难以辨别大小的岩石标定为千米史诗峭壁。",
+      "look": "试着遮住山脚那抹小红点再看山峰——参照物一拿走，整座山立刻退化成桌案上巴掌大的奇石盆景。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "establishing-shot",
+      "three-point-vertigo",
+      "negative-space",
+      "focal-point-isolation"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Staffage",
+        "url": "https://en.wikipedia.org/wiki/Staffage"
+      },
+      {
+        "title": "Wikipedia · Caspar David Friedrich",
+        "url": "https://en.wikipedia.org/wiki/Caspar_David_Friedrich"
+      }
+    ]
+  },
+  {
+    "slug": "tilt-shift-miniature",
+    "zh": "移轴微缩景观焦带",
+    "en": "Tilt-Shift Miniature Plane",
+    "category": "composition",
+    "aliases": [
+      "小人国移轴特效",
+      "城市变成玩具模型",
+      "上下虚化微缩摄影",
+      "沙盘模型滤镜效果",
+      "倾斜焦平面微缩"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "光学景深",
+      "微缩错觉"
+    ],
+    "plain": "居高临下俯拍车水马龙的真实城市，把画面上下两端狠狠虚化成极窄一条清晰焦带，再微微提亮饱和度，大脑就会误以为自己凑得极近在看微距沙盘，整座城市瞬间缩成精致的小人国玩具模型。",
+    "when": "拍摄城市延时、节庆人群、港口集装箱或游戏上帝视角场景，想把宏大现实转化为俏皮童话感或精致沙盘微缩质感时。",
+    "scene": "高空斜俯视角下的海滨立交桥，画面中段一条斜切的细窄清晰焦带锁住鲜亮的小汽车与渡轮，上下两端急剧落入奶油般浅景深虚化，宛如匠人手工搭就的微缩铁路模型。",
+    "definition": "利用移轴镜头倾斜光轴（Tilt）打破常规焦平面平行关系的沙姆定律（Scheimpflug Principle）反向应用——微缩伪造摄影（Tilt-Shift Miniature Faking）：通过制造高俯视角下极窄的倾斜选择性合焦带，精准模拟微距摄影中物理景深极浅的光学特征，从而诱发大脑的尺码错判，将真实宏景知觉重构为精细比例模型。",
+    "prompt": "高空俯拍移轴微缩景观摄影（Tilt-Shift Miniature Faking Photography）：45 度高角度俯瞰阳光下的海滨城市立交桥与港口车流，画面上下边缘施加极强倾斜渐进焦外虚化（narrow selective focus band），中段合焦区域色彩明快高对比，真实街道与车辆宛如精巧手工微缩玩具沙盘模型。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/tilt-shift-miniature.js",
+      "caption": "上下拖动焦带位置并调节倾角，看宏大俯拍城市车流在窄焦带游走间瞬间幻化为精巧玩具模型。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/tilt-shift-miniature",
+      "fit": "cover",
+      "alt": "高角度俯瞰的城市车流上下落入强烈焦外虚化，仅中段一条极窄清晰带锁住建筑与小车，宛若精巧沙盘玩具。",
+      "look": "看清晰带上下急剧跌落的模糊梯度——大脑习惯了“只有凑很近看小东西景深才这么浅”，于是自动把城市缩小了。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "shallow-depth-of-field",
+      "bokeh",
+      "isometric",
+      "scale-reference-anchor"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Miniature Faking",
+        "url": "https://en.wikipedia.org/wiki/Miniature_faking"
+      },
+      {
+        "title": "Wikipedia · Scheimpflug Principle",
+        "url": "https://en.wikipedia.org/wiki/Scheimpflug_principle"
+      }
+    ]
+  },
+  {
+    "slug": "split-diopter-dual-focus",
+    "zh": "双焦距分镜片景深",
+    "en": "Split-Diopter Dual Focus",
+    "category": "composition",
+    "aliases": [
+      "近处远处同时清晰",
+      "半凸透镜双焦点镜头",
+      "悬疑片前后同时合焦",
+      "德帕尔马分焦镜头",
+      "左右双景深构图"
+    ],
+    "tags": [
+      "纵深透视与空间层次",
+      "电影光学",
+      "双线悬念"
+    ],
+    "plain": "普通镜头近处清楚远处就糊，可如果在镜头一半前面加上一块半圆形放大镜，就能让左边伸手可及的毒药瓶和右边走廊尽头的黑影同时锋利无比，只在正中间留下一条藏在柱子或墙壁里的模糊接缝，紧张感瞬间拉满。",
+    "when": "拍摄悬疑惊悚片、心理对峙戏或双线信息同框镜头，不想靠来回切镜破坏紧张感，要让前景致命线索与远景危机同时死死钉在观众眼前时。",
+    "scene": "昏暗书房内，左侧前景桌角一只泛着冷光的毒药瓶细节纤毫毕现，右侧十米外虚掩门缝后窥视的双眼同样锐利如刀，画面中央一条垂直门框巧妙藏住了半镜片的柔焦过渡带。",
+    "definition": "1970 年代在好莱坞惊悚片中大放异彩的经典光学附件技法——双焦距分镜片（Split-Diopter Lens，由 Robert Wise《仙女座菌株》与 Brian De Palma《魔女嘉莉》《凶线》推至巅峰）：在摄影机主镜前端加装半片近摄凸透镜，使画幅一侧聚焦于极近前景、另一侧维持中远景深，实现无需极小光圈的“人造超深景深”；双区交界处的微弱柔焦接缝通常借门柱、墙角或阴影巧妙遮掩，强力服务于双焦点悬念与心理割裂叙事。",
+    "prompt": "经典 1970 年代悬疑电影双焦距分镜片构图（Split-Diopter Dual Focus Cinematography）：画面左侧超近前景玻璃毒药瓶锐利合焦，右侧遥远昏暗走廊中的人物神情同样清晰锋利，中央借一根暗色垂直门柱巧妙隐藏微弱柔焦接缝，高对比黑色电影布光，强烈的希区柯克与德帕尔马式双焦点悬念张力。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/split-diopter-dual-focus.js",
+      "caption": "左右拖动分镜片柔焦接缝线，观察近处毒药瓶与远处人物双双锐利合焦制造的双焦点悬念。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/split-diopter-dual-focus",
+      "fit": "cover",
+      "alt": "左侧极近处的毒药瓶与右侧远景走廊人物双双清晰锐利，中间由一道细微柔焦分界带自然隔开。",
+      "look": "把视线在左侧极近前景与右侧远景人物间来回扫视，并寻找画面中间那条藏在暗柱上的淡淡柔焦线。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "rack-focus",
+      "shallow-depth-of-field",
+      "diptych",
+      "split-screen"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Split Diopter",
+        "url": "https://en.wikipedia.org/wiki/Split_diopter"
+      },
+      {
+        "title": "Wikipedia · Deep Focus",
+        "url": "https://en.wikipedia.org/wiki/Deep_focus"
+      }
+    ]
+  }
+]

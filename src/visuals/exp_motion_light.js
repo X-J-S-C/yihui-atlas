@@ -7,8 +7,7 @@ import {
   lerp,
   smoothstep,
   easeInOutCubic,
-  easeOutCubic,
-  springEval,
+
   roundRect,
   drawBadge,
   drawImageFit,
@@ -64,13 +63,6 @@ function drawMagneticHover(ctx, w, h, t, state) {
   ctx.fillStyle = '#efe9de';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle photographic magnetic iron-filings field texture if reference image loaded
-  if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover' });
-    ctx.restore();
-  }
 
   // Editorial warm vignette
   const bgVig = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
@@ -271,7 +263,7 @@ function drawParallaxTilt(ctx, w, h, t, state) {
   roundRect(ctx, cardX, cardY, cw, ch, 10);
   ctx.clip();
 
-  // Warm paper base + subtle lenticular reference photo sheen
+  // Warm paper base beneath the moving texture
   const surfGrad = ctx.createLinearGradient(cardX, cardY, cardX + cw, cardY + ch);
   surfGrad.addColorStop(0, '#f3eadb');
   surfGrad.addColorStop(0.5, '#e7dbc6');
@@ -279,12 +271,6 @@ function drawParallaxTilt(ctx, w, h, t, state) {
   ctx.fillStyle = surfGrad;
   ctx.fillRect(cardX, cardY, cw, ch);
 
-  if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    ctx.save();
-    ctx.globalAlpha = 0.22;
-    drawImageFit(ctx, state.img, cardX - 10 + nx * 10, cardY - 6 + ny * 6, cw + 20, ch + 12, { fit: 'cover' });
-    ctx.restore();
-  }
 
   // Layer 1 (mid depth): fine architectural diagonal texture shifting with tilt
   ctx.strokeStyle = 'rgba(42, 34, 28, 0.09)';
@@ -367,28 +353,12 @@ function drawInertiaScroll(ctx, w, h, t, state) {
   const listX = pad;
   const listY = pad;
 
-  // Cycle 5.6s: flick launch -> inertial glide -> overscroll rubber-band stretch -> spring settle
-  const cycle = 5.6;
-  const u = ((t + 0.6) % cycle) / cycle;
-  let scroll = 0;
-  let stretch = 0;
-  let vel = 0;
-  if (u < 0.52) {
-    const p = u / 0.52;
-    scroll = 138 * easeOutCubic(p);
-    vel = Math.pow(1 - p, 1.8);
-  } else if (u < 0.72) {
-    const p = (u - 0.52) / 0.20;
-    const band = Math.sin(p * Math.PI);
-    scroll = 138 + band * 24;
-    stretch = band * 1.0;
-    vel = Math.cos(p * Math.PI) * 0.45;
-  } else {
-    const p = (u - 0.72) / 0.28;
-    const sp = springEval(p * 1.4, 150, 14);
-    scroll = lerp(138, 0, clamp(sp, 0, 1.12));
-    vel = -Math.sin(p * Math.PI) * 0.65;
-  }
+  const u = state.pointer.inside ? state.pointer.x : ((t + .6) % 5.6) / 5.6;
+  // Position and velocity are one underdamped step response and its derivative.
+  const decay = 5.8, frequency = 9;
+  const distance = s => 1 - Math.exp(-decay*s) * (Math.cos(frequency*s) + decay/frequency * Math.sin(frequency*s));
+  const velocityY = s => Math.exp(-decay*s) * Math.sin(frequency*s) * .58 * listH;
+  const stretch = clamp((distance(u) - 1) * 8);
 
   // Phone/viewport frame
   ctx.save();
@@ -416,11 +386,12 @@ function drawInertiaScroll(ctx, w, h, t, state) {
   ctx.save();
   roundRect(ctx, listX + 2, listY + 2, listW - 4, listH - 4, 8);
   ctx.clip();
-  const rowH = compact ? 32 : 38;
   const rowGap = compact ? 6 : 8;
+  const rowH = Math.max(compact ? 32 : 38, (listH - 20 - 3 * rowGap) / 4);
+  const limit = items.length * (rowH + rowGap) - rowGap + 20 - listH;
+  const scroll = limit * distance(u);
   items.forEach((it, i) => {
-    const gapBoost = stretch * (i * 2.2);
-    const ry = listY + 10 + i * (rowH + rowGap) + gapBoost - scroll;
+    const ry = listY + 10 + i * (rowH + rowGap) - scroll;
     roundRect(ctx, listX + 9, ry, listW - 22, rowH, 6);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
@@ -444,7 +415,7 @@ function drawInertiaScroll(ctx, w, h, t, state) {
 
   // Scrollbar thumb
   const thumbH = Math.max(18, listH * 0.32 - stretch * 8);
-  const thumbY = listY + 8 + clamp(scroll / 145) * (listH - thumbH - 16);
+  const thumbY = listY + 8 + clamp(scroll / limit) * (listH - thumbH - 16);
   roundRect(ctx, listX + listW - 7, thumbY, 3.5, thumbH, 2);
   ctx.fillStyle = stretch > 0.1 ? VERMILION : 'rgba(28, 26, 23, 0.32)';
   ctx.fill();
@@ -476,8 +447,7 @@ function drawInertiaScroll(ctx, w, h, t, state) {
   for (let i = 0; i <= steps; i++) {
     const s = i / steps;
     const px = gx + s * gw;
-    const decay = Math.exp(-s * 3.1) * Math.cos(s * 9.5 - u * 6.5);
-    const py = gMidY - decay * (listH * 0.28);
+    const py = gMidY - velocityY(s);
     if (i === 0) ctx.moveTo(px, py);
     else ctx.lineTo(px, py);
   }
@@ -485,7 +455,7 @@ function drawInertiaScroll(ctx, w, h, t, state) {
 
   // Live velocity dot
   const dotX = gx + u * gw;
-  const dotY = gMidY - vel * (listH * 0.25);
+  const dotY = gMidY - velocityY(u);
   ctx.beginPath();
   ctx.arc(dotX, dotY, 4, 0, TAU);
   ctx.fillStyle = VERMILION;
@@ -493,7 +463,7 @@ function drawInertiaScroll(ctx, w, h, t, state) {
 
   ctx.font = `600 ${compact ? 8 : 9.5}px ui-monospace, monospace`;
   ctx.fillStyle = stretch > 0.1 ? VERMILION : '#5c5248';
-  ctx.fillText(stretch > 0.1 ? 'RUBBER-BAND' : `DAMP ζ=0.82`, gx, listY + listH - 22);
+  ctx.fillText(stretch > 0.1 ? 'RUBBER-BAND' : 'DAMPED', gx, listY + listH - 22);
 
   if (!compact) {
     drawBadge(ctx, stretch > 0.1 ? 'OVERSCROLL · RUBBER-BAND' : 'INERTIA · EXPONENTIAL DAMP', w, h, false);
@@ -581,20 +551,11 @@ function drawGoboShadow(ctx, w, h, t, state) {
   const sunNorm = clamp(p.x / w, 0.08, 0.92);
   const azDeg = Math.round(lerp(22, 68, sunNorm));
 
-  if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    // Draw authentic sunlit breeze-block gobo facade with subtle parallax shift
-    const shift = (sunNorm - 0.5) * 18;
-    drawImageFit(ctx, state.img, -12 + shift, -6, w + 24, h + 12, { fit: 'cover' });
-    // Deepen moody wall shadows so gobo slats carve cleanly
-    ctx.fillStyle = 'rgba(18, 14, 10, 0.34)';
-    ctx.fillRect(0, 0, w, h);
-  } else {
-    const bg = ctx.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, '#362d24');
-    bg.addColorStop(1, '#1a1612');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-  }
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, '#362d24');
+  bg.addColorStop(1, '#1a1612');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
 
   // Animated diagonal Venetian-louver gobo light/shadow bars gliding across the facade
   const angle = lerp(-0.46, -0.18, sunNorm);

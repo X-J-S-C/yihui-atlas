@@ -5,7 +5,6 @@ import {
   clamp,
   lerp,
   smoothstep,
-  easeInOutCubic,
   easeOutCubic,
   easeInCubic,
   easeOutBack,
@@ -42,7 +41,7 @@ function fillInk(ctx, w, h) {
   ctx.fillRect(0, 0, w, h);
 }
 
-// 1. Golden Spiral — 黄金螺旋构图 (Nautilus Shell + Luminous φ = 1.618 Fibonacci Overlay)
+// 1. Golden Spiral — 黄金螺旋构图 (logarithmic spiral in a golden rectangle)
 function drawGoldenSpiral(ctx, w, h, t, state) {
   const isCard = Boolean(state?.isCard) || w < 290;
   fillInk(ctx, w, h);
@@ -58,125 +57,45 @@ function drawGoldenSpiral(ctx, w, h, t, state) {
   const rx0 = (w - rw) / 2;
   const ry0 = (h - rh) / 2;
 
-  // Draw authentic Nautilus shell photograph clipped inside the Golden Rectangle
-  ctx.save();
-  roundRect(ctx, rx0, ry0, rw, rh, 4);
-  ctx.clip();
-  if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    drawImageFit(ctx, state.img, rx0, ry0, rw, rh, { fit: 'cover' });
-    ctx.fillStyle = 'rgba(14, 13, 12, 0.34)';
-    ctx.fillRect(rx0, ry0, rw, rh);
-  } else {
-    const g = ctx.createRadialGradient(rx0 + rw * 0.65, ry0 + rh * 0.52, 4, rx0 + rw * 0.5, ry0 + rh * 0.5, rw * 0.7);
-    g.addColorStop(0, '#3a3228');
-    g.addColorStop(1, '#151311');
-    ctx.fillStyle = g;
-    ctx.fillRect(rx0, ry0, rw, rh);
+  // One quarter turn rotates clockwise and divides the radius by phi.
+  // The spiral starts at the lower left and passes through the first square's upper right.
+  const q = 1 / PHI;
+  const dx = rw / (1 + q * q);
+  const fx = rx0 + dx, fy = ry0 + dx * q;
+  function point(turns) {
+    const angle = turns * Math.PI / 2;
+    const c = Math.cos(angle), s = Math.sin(angle), scale = q ** turns;
+    const dy = ry0 + rh - fy;
+    return [fx - scale * (dx * c + dy * s), fy + scale * (dy * c - dx * s)];
   }
-  ctx.restore();
-
-  // Build Fibonacci subdivision rectangles and quarter-arc specs
-  const steps = isCard ? 7 : 9;
-  let x = rx0;
-  let y = ry0;
-  let bw = rw;
-  let bh = rh;
-  const rects = [];
-  const arcs = [];
-
-  for (let i = 0; i < steps; i++) {
-    const dir = i % 4;
-    let sq = 0, cx = 0, cy = 0, a0 = 0, a1 = 0;
-    if (dir === 0) {
-      sq = bh; rects.push({ x, y, w: sq, h: sq });
-      cx = x + sq; cy = y + sq; a0 = Math.PI; a1 = Math.PI * 1.5;
-      x += sq; bw -= sq;
-    } else if (dir === 1) {
-      sq = bw; rects.push({ x, y, w: sq, h: sq });
-      cx = x; cy = y + sq; a0 = Math.PI * 1.5; a1 = Math.PI * 2;
-      y += sq; bh -= sq;
-    } else if (dir === 2) {
-      sq = bh; rects.push({ x: x + bw - sq, y, w: sq, h: sq });
-      cx = x + bw - sq; cy = y; a0 = 0; a1 = Math.PI * 0.5;
-      bw -= sq;
-    } else {
-      sq = bw; rects.push({ x, y: y + bh - sq, w: sq, h: sq });
-      cx = x + sq; cy = y + bh - sq; a0 = Math.PI * 0.5; a1 = Math.PI;
-      bh -= sq;
-    }
-    arcs.push({ cx, cy, r: Math.max(0.5, sq), a0, a1 });
-  }
-
-  // Outer golden frame
+  const progress = state.isCleanThumb ? .28 : state.pointer.inside
+    ? clamp((state.pointer.x - .08) / .84) : (t % 6) / 6;
+  const turns = 8 * progress;
   ctx.save();
-  ctx.strokeStyle = 'rgba(246, 224, 178, 0.55)';
-  ctx.lineWidth = isCard ? 1 : 1.3;
+  ctx.strokeStyle = '#f6e0b246';
+  ctx.lineWidth = 1;
   ctx.strokeRect(rx0, ry0, rw, rh);
-
-  // Always show base Fibonacci grid clearly, pulsing highlight wave inward
-  const cycle = ((t + 1.8) * 0.16) % 1;
-  const drawProg = 0.35 + 0.65 * smoothstep(0, 0.72, cycle);
-  for (let i = 0; i < rects.length; i++) {
-    const segAlpha = clamp(drawProg * rects.length - i * 0.45, 0.25, 1);
-    const rc = rects[i];
-    ctx.strokeStyle = `rgba(246, 224, 178, ${lerp(0.16, 0.42, segAlpha)})`;
-    ctx.lineWidth = 0.85;
-    ctx.strokeRect(rc.x, rc.y, rc.w, rc.h);
+  // Consecutive corners are opposite vertices of each inscribed square.
+  for (let i = 0; i < 8; i++) {
+    const [x, y] = point(i), [endX, endY] = point(i + 1);
+    ctx.fillStyle = i === Math.floor(turns) ? '#f8c97724' : '#f8c97705';
+    ctx.fillRect(x, y, endX - x, endY - y);
+    ctx.strokeRect(x, y, endX - x, endY - y);
   }
-
-  // Smooth luminous Fibonacci spiral
-  const totalArc = arcs.length;
-  const revealed = easeInOutCubic(drawProg) * totalArc;
-  ctx.strokeStyle = 'rgba(255, 240, 206, 0.92)';
   ctx.lineWidth = isCard ? 1.6 : 2.2;
   ctx.lineCap = 'round';
-  for (let i = 0; i < totalArc; i++) {
-    const f = clamp(revealed - i, 0, 1);
-    if (f <= 0.001) continue;
-    const arc = arcs[i];
+  for (const end of [8, turns]) {
+    ctx.strokeStyle = end === turns ? '#fff0ce' : '#cfb89093';
     ctx.beginPath();
-    ctx.arc(arc.cx, arc.cy, arc.r, arc.a0, lerp(arc.a0, arc.a1, f), false);
+    for (let i = 0; i < end * 32; i++) ctx.lineTo(...point(i / 32));
+    ctx.lineTo(...point(end));
     ctx.stroke();
   }
-
-  // Focus point (convergence center)
-  const fx = x + bw * 0.5;
-  const fy = y + bh * 0.5;
-  const pulse = 0.5 + 0.5 * Math.sin(t * 2.6);
-
-  const fRingR = (isCard ? 7 : 12) + pulse * (isCard ? 2 : 3.5);
-  ctx.strokeStyle = 'rgba(216, 90, 71, 0.75)';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.arc(fx, fy, fRingR, 0, Math.PI * 2);
-  ctx.stroke();
-
   ctx.fillStyle = '#fff6e6';
-  ctx.beginPath();
-  ctx.arc(fx, fy, isCard ? 2.5 : 3.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Vermilion tracer dot gliding along the spiral toward focus
-  const tracerPos = clamp(easeInOutCubic((t * 0.24) % 1), 0, 0.999) * totalArc;
-  const tIdx = Math.min(totalArc - 1, Math.floor(tracerPos));
-  const tFrac = tracerPos - tIdx;
-  const tArc = arcs[tIdx];
-  const ang = lerp(tArc.a0, tArc.a1, tFrac);
-  const tx = tArc.cx + Math.cos(ang) * tArc.r;
-  const ty = tArc.cy + Math.sin(ang) * tArc.r;
-
-  const halo = ctx.createRadialGradient(tx, ty, 1, tx, ty, isCard ? 12 : 18);
-  halo.addColorStop(0, 'rgba(224, 96, 74, 0.72)');
-  halo.addColorStop(1, 'rgba(224, 96, 74, 0)');
-  ctx.fillStyle = halo;
-  ctx.beginPath();
-  ctx.arc(tx, ty, isCard ? 12 : 18, 0, Math.PI * 2);
-  ctx.fill();
-
+  ctx.beginPath(); ctx.arc(fx, fy, 2, 0, Math.PI * 2); ctx.fill();
+  const [tx, ty] = point(turns);
   ctx.fillStyle = VERMILION_BRIGHT;
-  ctx.beginPath();
-  ctx.arc(tx, ty, isCard ? 3.2 : 4.4, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(tx, ty, isCard ? 3.2 : 4.4, 0, Math.PI * 2); ctx.fill();
 
   if (!isCard && w >= 320) {
     ctx.font = '600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
@@ -308,19 +227,12 @@ function drawAnamorphicFlare(ctx, w, h, t, state) {
   ctx.rect(0, barH, w, innerH);
   ctx.clip();
 
-  // Authentic anamorphic photograph blended under the optical streak when available
-  if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    drawImageFit(ctx, state.img, 0, barH, w, innerH, { fit: 'cover' });
-    ctx.fillStyle = 'rgba(6, 10, 18, 0.54)';
-    ctx.fillRect(0, barH, w, innerH);
-  } else {
-    const bg = ctx.createLinearGradient(0, barH, 0, barH + innerH);
-    bg.addColorStop(0, '#090c12');
-    bg.addColorStop(0.55, '#0e131c');
-    bg.addColorStop(1, '#08090c');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, barH, w, innerH);
-  }
+  const bg = ctx.createLinearGradient(0, barH, 0, barH + innerH);
+  bg.addColorStop(0, '#090c12');
+  bg.addColorStop(0.55, '#0e131c');
+  bg.addColorStop(1, '#08090c');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, barH, w, innerH);
 
   // Subtle ambient cyan/cobalt optical scatter
   const hazeR = Math.max(1, w * 0.52);
@@ -561,7 +473,7 @@ function drawOpticalAlignment(ctx, w, h, t, state) {
   const rx = w * 0.5 + r + gap * 0.5;
 
   const triR = r * 0.44;
-  const opticalShift = r * 0.11; // ~1.5px+ visually proportional shift
+  // The triangle spans [-R/2, R] about its centroid; its bounding box is centred at R/4.
   const guidePulse = 0.5 + 0.5 * Math.sin(t * 2.0);
 
   const drawPlayCircle = (cx, isOptical) => {
@@ -582,8 +494,7 @@ function drawOpticalAlignment(ctx, w, h, t, state) {
     }
 
     // Play triangle (geometric center vs optical center)
-    const shift = isOptical ? opticalShift : 0;
-    const tx = cx + shift;
+    const tx = isOptical ? cx : cx - triR / 4;
     const p0x = tx + triR;
     const p0y = cy;
     const p1x = tx - triR * 0.5;
@@ -810,7 +721,7 @@ function drawVariableFontAxis(ctx, w, h, t, state) {
   drawAxisSlider(ay2, wdNorm, 'wdth', `${wdth}%`, '75', '125');
 
   if (!isCard && w >= 320) {
-    drawBadge(ctx, `双轴字体标本 · wght ${wght} / wdth ${wdth}%`, w, h, false);
+    drawBadge(ctx, `双轴示意 · wght ${wght} / wdth ${wdth}%`, w, h, false);
   }
   ctx.restore();
 }

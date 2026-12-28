@@ -32,6 +32,18 @@ function copyDirTo(srcAbs, destAbs) {
   fs.cpSync(srcAbs, destAbs, { recursive: true });
 }
 
+function copyWebpRefsTo(srcDirAbs, destDirAbs) {
+  if (!fs.existsSync(srcDirAbs)) return 0;
+  fs.mkdirSync(destDirAbs, { recursive: true });
+  let count = 0;
+  for (const file of fs.readdirSync(srcDirAbs).sort()) {
+    if (!file.endsWith(".webp")) continue;
+    fs.copyFileSync(path.join(srcDirAbs, file), path.join(destDirAbs, file));
+    count++;
+  }
+  return count;
+}
+
 function collectFiles(dir, baseDir = dir, out = []) {
   const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
   for (const entry of entries) {
@@ -152,7 +164,9 @@ function main() {
   assertExists("dist/app.html");
   assertExists("dist/server.cjs");
   assertExists("hana-app/ui/panel.html");
+  assertExists("hana-app/shared/categories.js");
 
+  const refsDir = path.join(ROOT, "data", "refs");
   const releaseDir = path.join(ROOT, "release");
   fs.mkdirSync(releaseDir, { recursive: true });
 
@@ -175,6 +189,7 @@ function main() {
         copyFileTo(src, path.join(agTop, rel));
       }
     }
+    const agRefCount = copyWebpRefsTo(refsDir, path.join(agTop, "data", "refs"));
     const agZip = path.join(releaseDir, `yihui-atlas-antigravity-v${version}.zip`);
     createZip(agStage, agZip);
 
@@ -187,7 +202,7 @@ function main() {
         copyFileTo(src, path.join(hanaStage, file));
       }
     }
-    for (const dir of ["assets", "data", "sdk", "ui"]) {
+    for (const dir of ["assets", "data", "sdk", "shared", "ui"]) {
       copyDirTo(path.join(hanaRoot, dir), path.join(hanaStage, dir));
     }
     const hanaZipName = `app-yihui-atlas-${version}.zip`;
@@ -223,6 +238,7 @@ function main() {
     for (const rel of ["dist/server.cjs", "dist/app.html", "data/terms.json", "README.md"]) {
       copyFileTo(path.join(ROOT, rel), path.join(mcpbStage, rel));
     }
+    const mcpbRefCount = copyWebpRefsTo(refsDir, path.join(mcpbStage, "data", "refs"));
     const iconSrc = path.join(ROOT, "assets", "icon-512.png");
     const hasIcon = fs.existsSync(iconSrc);
     if (hasIcon) {
@@ -273,10 +289,10 @@ function main() {
     createZip(mcpbStage, mcpbPath);
 
     console.log("Packed release artifacts:");
-    console.log(`- ${path.relative(ROOT, agZip)}`);
+    console.log(`- ${path.relative(ROOT, agZip)} (${agRefCount} data/refs/*.webp)`);
     console.log(`- ${path.relative(ROOT, hanaZip)}`);
     console.log(`- ${path.relative(ROOT, hanaEntryPath)}`);
-    console.log(`- ${path.relative(ROOT, mcpbPath)}`);
+    console.log(`- ${path.relative(ROOT, mcpbPath)} (${mcpbRefCount} data/refs/*.webp)`);
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }

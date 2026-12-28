@@ -1,4 +1,5 @@
-// Unified 160-term 60fps Canvas visual registry & lifecycle manager.
+// Unified 60fps Canvas visual registry & lifecycle manager (v3 160 terms + v4 extensible packs).
+import { CATEGORY_BADGES } from '../shared/categories.js';
 import { mountCanvas } from './engine.js';
 import { DEMOS as MOTION_A } from './motion_a.js';
 import { DEMOS as MOTION_B } from './motion_b.js';
@@ -18,6 +19,9 @@ import { DEMOS as EXP_MOTION_LIGHT } from './exp_motion_light.js';
 import { DEMOS as EXP_FRAME_TYPE } from './exp_frame_type.js';
 import { DEMOS as EXP_PRODUCT_CRAFT } from './exp_product_craft.js';
 import { DEMOS as EXP_ARCH_SYS } from './exp_arch_sys.js';
+import { V4_DEMOS, V4_META } from './v4/index.js';
+
+export const DEFAULT_GOLDEN_TIME = 1.65;
 
 export const ALL_DEMOS = {
   ...MOTION_A,
@@ -38,7 +42,31 @@ export const ALL_DEMOS = {
   ...EXP_FRAME_TYPE,
   ...EXP_PRODUCT_CRAFT,
   ...EXP_ARCH_SYS,
+  ...V4_DEMOS,
 };
+
+export const DEMO_META = {
+  ...V4_META,
+};
+
+export function getDemoMeta(slug) {
+  const explicit = (slug && DEMO_META[slug]) || {};
+  const fn = slug ? ALL_DEMOS[slug] : null;
+  const fnMeta = fn && typeof fn.meta === 'object' ? fn.meta : {};
+  const goldenTime =
+    typeof explicit.goldenTime === 'number' && Number.isFinite(explicit.goldenTime)
+      ? explicit.goldenTime
+      : typeof fnMeta.goldenTime === 'number' && Number.isFinite(fnMeta.goldenTime)
+        ? fnMeta.goldenTime
+        : typeof fn?.goldenTime === 'number' && Number.isFinite(fn.goldenTime)
+          ? fn.goldenTime
+          : DEFAULT_GOLDEN_TIME;
+  return {
+    ...fnMeta,
+    ...explicit,
+    goldenTime,
+  };
+}
 
 export function hasLiveDemo(slug) {
   return Object.prototype.hasOwnProperty.call(ALL_DEMOS, slug);
@@ -54,19 +82,7 @@ export function renderVisual(term, refImgUrl = '') {
     return `<div class="demo-stage vstage" data-vslug="${escapeHtml(slug)}"><canvas class="vcanvas"></canvas></div>`;
   }
 
-  const catBadge = {
-    motion: 'MOTION',
-    camera: 'CAMERA',
-    lighting: 'LIGHT',
-    composition: 'FRAME',
-    typography: 'TYPE',
-    code: 'CODE',
-    product: 'PRODUCT',
-    ai: 'AI / LLM',
-    audio: 'AUDIO',
-    architecture: 'ARCH',
-    custom: 'CUSTOM',
-  }[term?.category] || 'TERM';
+  const catBadge = CATEGORY_BADGES[term?.category] || 'TERM';
 
   const label = term?.en || term?.zh || slug;
   return `<div class="demo-stage demo-schematic">
@@ -83,7 +99,8 @@ export function mountVisual(container, term, refImgUrl = '') {
     ? container
     : container.querySelector('.vstage');
   if (!stage) return () => {};
-  return mountCanvas(stage, refImgUrl, (ctx, w, h, t, state) => drawFn(ctx, w, h, t, state, term));
+  const liveUrl = term.ref?.frameSheet ? refImgUrl.replace(/\/refs\/(?=[^/]+\.webp$)/, '/frames/') : refImgUrl;
+  return mountCanvas(stage, liveUrl, (ctx, w, h, t, state) => drawFn(ctx, w, h, t, state, term));
 }
 
 export function escapeHtml(str) {

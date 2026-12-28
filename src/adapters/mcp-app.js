@@ -26,7 +26,106 @@ function applyMcpHostContext(ctx) {
 
 const app = new App({ name: '意会图鉴', version: '3.1.1' }, {});
 let connected = false;
+let connectSettled = null;
 let detectedHost = 'Antigravity / Claude Desktop';
+
+const REF_BATCH_MAX = 24;
+const REF_BATCH_WINDOW_MS = 16;
+const refCache = new Map();
+const refInFlight = new Map();
+let pendingRefQueue = [];
+let pendingRefTimer = null;
+
+function flushRefQueue() {
+  if (pendingRefTimer !== null) {
+    clearTimeout(pendingRefTimer);
+    pendingRefTimer = null;
+  }
+  while (pendingRefQueue.length > 0) {
+    const batch = pendingRefQueue.splice(0, REF_BATCH_MAX);
+    const slugs = batch.map((item) => item.slug);
+    app
+      .callServerTool({ name: 'glossary_get_ref_images', arguments: { slugs } })
+      .then((res) => {
+        const images = res?.structuredContent?.images || {};
+        for (const item of batch) {
+          const url =
+            typeof images[item.slug] === 'string' && images[item.slug].startsWith('data:image/')
+              ? images[item.slug]
+              : null;
+          refCache.set(item.slug, url);
+          refInFlight.delete(item.slug);
+          item.resolve(url);
+        }
+      })
+      .catch(() => {
+        for (const item of batch) {
+          refInFlight.delete(item.slug);
+          item.resolve(null);
+        }
+      });
+  }
+}
+
+async function loadRefImages(slugs) {
+  const list = Array.isArray(slugs) ? slugs : [slugs];
+  const unique = [];
+  const seen = new Set();
+  for (const s of list) {
+    if (typeof s !== 'string' || !s || seen.has(s)) continue;
+    seen.add(s);
+    unique.push(s);
+  }
+  if (unique.length === 0) return {};
+
+  if (!connected && connectSettled) {
+    await connectSettled;
+  }
+
+  const out = {};
+  const tasks = [];
+  const embedded = window.__EMBEDDED_REFS__ || {};
+
+  for (const slug of unique) {
+    if (refCache.has(slug)) {
+      const cached = refCache.get(slug);
+      if (cached) out[slug] = cached;
+      continue;
+    }
+    if (embedded[slug]) {
+      refCache.set(slug, embedded[slug]);
+      out[slug] = embedded[slug];
+      continue;
+    }
+    if (!connected) continue;
+
+    let promise = refInFlight.get(slug);
+    if (!promise) {
+      let resolveFn;
+      promise = new Promise((resolve) => {
+        resolveFn = resolve;
+      });
+      refInFlight.set(slug, promise);
+      pendingRefQueue.push({ slug, resolve: resolveFn });
+    }
+    tasks.push(
+      promise.then((url) => {
+        if (url) out[slug] = url;
+      })
+    );
+  }
+
+  if (pendingRefQueue.length >= REF_BATCH_MAX) {
+    flushRefQueue();
+  } else if (pendingRefQueue.length > 0 && pendingRefTimer === null) {
+    pendingRefTimer = setTimeout(flushRefQueue, REF_BATCH_WINDOW_MS);
+  }
+
+  if (tasks.length > 0) {
+    await Promise.all(tasks);
+  }
+  return out;
+}
 
 const atlas = createAtlasApp({
   visuals,
@@ -34,9 +133,16 @@ const atlas = createAtlasApp({
     return detectedHost;
   },
   getRefImgUrl(term) {
-    if (!term) return null;
-    return window.__EMBEDDED_REFS__?.[term.slug] || null;
+    if (!term?.slug) return null;
+    if (refCache.has(term.slug)) return refCache.get(term.slug);
+    const embedded = window.__EMBEDDED_REFS__?.[term.slug];
+    if (embedded) {
+      refCache.set(term.slug, embedded);
+      return embedded;
+    }
+    return null;
   },
+  loadRefImages,
   async init({ applyPayload, onToolInput }) {
     applyFallbackSystemTheme();
     window.matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener?.('change', () => {
@@ -44,17 +150,28 @@ const atlas = createAtlasApp({
     });
     app.ontoolinput = ({ arguments: args }) => onToolInput(args);
     app.ontoolresult = (result) => {
+      connected = true;
       if (result?.structuredContent) applyPayload(result.structuredContent);
     };
     app.onhostcontextchanged = (ctx) => {
       applyMcpHostContext(ctx);
     };
 
+    const connectAttempt = Promise.race([
+      app.connect(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1800)),
+    ]);
+    connectSettled = connectAttempt.then(
+      () => {
+        connected = true;
+      },
+      () => {
+        connected = false;
+      }
+    );
+
     try {
-      await Promise.race([
-        app.connect(),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1800)),
-      ]);
+      await connectAttempt;
       connected = true;
       document.documentElement.classList.add('mcp-host');
       applyMcpHostContext(app.getHostContext());
@@ -63,8 +180,7 @@ const atlas = createAtlasApp({
         if (/claude/i.test(hv.name)) {
           detectedHost = 'Claude 桌面端';
           document.documentElement.classList.add('claude-desktop-host');
-        }
-        else if (/antigravity/i.test(hv.name)) detectedHost = '反重力 (Antigravity)';
+        } else if (/antigravity/i.test(hv.name)) detectedHost = '反重力 (Antigravity)';
         else detectedHost = hv.name;
       }
       const caps = app.getHostCapabilities() || {};

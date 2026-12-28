@@ -1,0 +1,1826 @@
+[
+  {
+    "slug": "salt-crystal-burst",
+    "zh": "撒盐结晶星斑技法",
+    "en": "Watercolor Salt Texture Burst",
+    "category": "artcraft",
+    "aliases": [
+      "水彩撒盐星空",
+      "盐巴吸水开花效果",
+      "水彩雪花结晶斑",
+      "湿画撒粗盐肌理",
+      "水彩星云放射斑点"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "特殊肌理",
+      "水彩技法"
+    ],
+    "plain": "趁水彩纸还湿漉漉泛着水光时撒上一撮盐粒，盐巴会像小海绵一样猛吸周围的水分，把颜料往外推，干透后自然长出雪花和星云一样的放射状亮斑。",
+    "when": "画漫天星河、冬夜飘雪、海底珊瑚光斑、斑驳旧墙或需要不可复制的有机自然肌理时。",
+    "scene": "靛蓝与普鲁士蓝交融的湿润夜空水彩上，粗粒海盐落下的地方迅速绽开淡青星芒，像冬夜结霜的窗花般散落整片天幕。",
+    "definition": "一种利用高渗透压晶体（食盐或粗海盐）与未干水彩湿膜产生毛细回流的水彩特殊肌理技法。盐晶在半干微亮（sheen stage）的水彩表面溶解并局部强力吸水，驱动悬浮色粉向外缘迁移聚集，形成中心泛白、边缘深暗的放射状树枝或星芒结晶斑。",
+    "prompt": "水彩撒盐结晶星斑技法，深靛蓝与群青湿润夜空底色上自然绽放放射状雪花星云亮斑，粗颗粒水彩棉纸肌理清晰可见，盐晶边缘沉淀深色色粉环，手工透明水彩质感，浪漫空灵",
+    "demo": {
+      "type": "animation",
+      "src": "demos/salt-crystal-burst.js",
+      "caption": "在湿润夜空水彩上移动或点击撒下细盐，观察盐晶吸走水分推开色粉长出放射星芒。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/salt-crystal-burst",
+      "fit": "cover",
+      "alt": "深蓝与紫靛交融的湿润夜空水彩纸面，数枚白色盐晶周围辐射出雪花星云般的浅色结晶斑与深色色粉堆积边。",
+      "look": "看盐粒落点中心如何变亮、周围泛起放射状冰晶纹路，同时最外圈堆出更深的颜料暗边。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "wet-on-wet-bloom",
+      "watercolor-cauliflower-backrun",
+      "pigment-granulation",
+      "cold-press-tooth"
+    ],
+    "sources": [
+      {
+        "title": "Handprint · Watercolor Special Surface Effects (Salt & Texture)",
+        "url": "https://www.handprint.com/HP/WCL/tech29.html"
+      },
+      {
+        "title": "Winsor & Newton · Creating Texture with Salt in Watercolour",
+        "url": "https://www.winsornewton.com/blogs/guides/watercolour-techniques"
+      }
+    ]
+  },
+  {
+    "slug": "masking-fluid-preserve",
+    "zh": "留白液锐利护白",
+    "en": "Masking Fluid Negative Reserve",
+    "category": "artcraft",
+    "aliases": [
+      "水彩留白胶",
+      "撕膜露纯白高光",
+      "液态橡胶护白法",
+      "水彩浪花飞沫留白",
+      "防染留白胶水"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "负形留白",
+      "水彩技法"
+    ],
+    "plain": "先用橡皮泥似的液体留白胶把要发亮的地方盖住，接着就能放心大胆地满纸泼色；等颜料全干透再把胶膜搓掉，底下露出的纸白干净得像刀裁一样锋利。",
+    "when": "画翻涌浪花的飞沫、逆光发丝、玻璃反光点、雪中枝桠或大面积湿画渲染里必须保住的细碎锐利高光时。",
+    "scene": "深青与群青的狂澜大笔泼满整张冷压水彩纸，指尖轻轻揭起淡黄乳胶膜的一角，瞬间蹦出一簇如雪般刺眼清脆的飞溅浪花。",
+    "definition": "利用可剥离天然乳胶或合成橡胶乳液（Masking Fluid / Liquid Frisket）在水性媒介上色前封闭纸面纤维的负形保白技法。乳胶干燥后形成疏水弹性膜，使大面积罩染与湿画铺色不受干扰，揭除后完整保留原纸的高明度与锐利硬边。",
+    "prompt": "水彩留白液护白技法，深海普鲁士蓝与青碧大笔湿画泼染背景，前景揭除留白膜后露出无比洁净锐利的纯白飞溅浪花与细碎水珠高光，冷压棉纸纹理，高对比通透水彩插画",
+    "demo": {
+      "type": "animation",
+      "src": "demos/masking-fluid-preserve.js",
+      "caption": "点击画布或拖动揭膜进度，体验留白胶撕起瞬间从深海蓝彩下迸出纯白浪花高光。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/masking-fluid-preserve",
+      "fit": "cover",
+      "alt": "深蓝泼彩海浪水彩画面中，一条卷起的淡黄半透明留白胶膜正被揭开，下方露出锋利洁净的纸白浪花与水珠。",
+      "look": "对比仍被乳胶膜遮盖的微黄半透明区与已撕开区，感受留白边线刀切般的洁净度与水彩底色对比。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "wax-crayon-resist",
+      "graded-wash-sky",
+      "negative-space",
+      "cold-press-tooth"
+    ],
+    "sources": [
+      {
+        "title": "Handprint · Liquid Frisket & Masking Methods in Watercolor",
+        "url": "https://www.handprint.com/HP/WCL/tech28.html"
+      },
+      {
+        "title": "Tate Art Terms · Watercolour",
+        "url": "https://www.tate.org.uk/art/art-terms/w/watercolour"
+      }
+    ]
+  },
+  {
+    "slug": "drybrush-sparkle-water",
+    "zh": "干笔掠纸水面碎光",
+    "en": "Drybrush Broken Sparkle",
+    "category": "artcraft",
+    "aliases": [
+      "干笔飞白画水波",
+      "枯笔扫纸留碎白",
+      "水彩水面波光粼粼",
+      "扁笔轻擦粗纸反光",
+      "西画枯笔扫纹理"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "笔触肌理",
+      "光影表现"
+    ],
+    "plain": "毛笔里水别蘸太多，压低笔杆在粗糙水彩纸上快速轻扫过去，颜料只挂在纸面凸起的小山尖上，凹坑全留白，一瞬间就长出满河面跳动的碎碎阳光。",
+    "when": "表现烈日下波光粼粼的湖海、雪坡斑驳积雪、风化粗木皮、石墙糙面或需要透气松动感的写意笔触时。",
+    "scene": "宽幅扁头狼毫微倾贴着 300g 粗纹棉纸飞快掠过，深钴蓝只咬住颗粒凸峰，留下一片星点密布、仿佛在风里眨眼的耀眼白光。",
+    "definition": "控制画笔含水量极低并将笔腹与粗糙纸面（如 Rough 或 Cold-Press 纸）保持小倾角高速轻掠的笔法。颜料仅借摩擦力附着于纸纹凸峰，跳过凹谷形成自然断续的微白空隙（broken color），高效模拟高频闪烁高光与粗粝材质。",
+    "prompt": "干笔掠纸水面碎光水彩画，粗纹冷压水彩纸上宽扁笔微倾高速扫过深群青与靛蓝，纸纹凹处留下密集闪耀的纯白碎波反光，阳光下湖面波光粼粼，笔触潇洒透气",
+    "demo": {
+      "type": "animation",
+      "src": "demos/drybrush-sparkle-water.js",
+      "caption": "上下移动指针改变扁笔倾角与压纸力度，观察粗纸凸峰如何筛选出疏密有致的水面碎白。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/drybrush-sparkle-water",
+      "fit": "cover",
+      "alt": "粗纹棉纸上深蓝扁笔干刷横扫而过，留下一大片随纸纹起伏跳跃的细碎纯白水面高光与斜倾画笔示角。",
+      "look": "注意纸面凹坑留出的纯白碎点并非人为点画，而是由笔腹倾角与纸纹粗细自然“筛”出来的。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "flying-white-feibai",
+      "cold-press-tooth",
+      "scumbling-broken-veil",
+      "masking-fluid-preserve"
+    ],
+    "sources": [
+      {
+        "title": "Handprint · Drybrush & Skipped Wash Technique",
+        "url": "https://www.handprint.com/HP/WCL/tech24.html"
+      },
+      {
+        "title": "MoMA Art Terms · Drybrush",
+        "url": "https://www.moma.org/collection/terms"
+      }
+    ]
+  },
+  {
+    "slug": "wax-crayon-resist",
+    "zh": "油水分离蜡笔抗染",
+    "en": "Wax / Oil Resist Technique",
+    "category": "artcraft",
+    "aliases": [
+      "油画棒水彩排水",
+      "白蜡笔隐形画显影",
+      "蜡染防染儿童插画",
+      "水油不溶留肌理",
+      "蜡笔隔水罩染"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "混合防染",
+      "绘本肌理"
+    ],
+    "plain": "先拿白色蜡笔或油画棒在纸上画出看不太清的暗纹，再用大刷子唰唰涂过水彩，有蜡的地方因为油水不相溶把颜料全弹开，隐藏的图案和颗粒纹就魔术般浮出来了。",
+    "when": "制作温暖质朴的绘本插画、手工蜡染风纹样、毛衣织纹高光、树干斑驳裂纹或富有惊喜感的童趣肌理时。",
+    "scene": "原本空白如雪的棉纸被大号排笔扫过清澈的钴蓝水彩，蓝水自动绕开白蜡笔划痕聚成晶莹小水珠，鱼群与星月暗纹在颗粒蜡痕中豁然现身。",
+    "definition": "利用石蜡、蜂蜡或油性粉棒的疏水性与水性颜料（水彩、墨水、彩墨）互不相溶的物理排斥现象构建的抗染（Resist）技法。蜡质层保留粗颗粒触感并排开水色，在色液边缘形成天然微珠与柔和断续的质朴肌理。",
+    "prompt": "油水分离蜡笔抗染绘本插画，白色蜡笔在粗纹水彩纸上绘制星月与游鱼暗纹，大笔钴蓝与青碧水彩液刷过时被疏水蜡痕自然排斥，边缘凝结细微水色颗粒，温润质朴的手工绘本肌理",
+    "demo": {
+      "type": "animation",
+      "src": "demos/wax-crayon-resist.js",
+      "caption": "移动刷子在看似空白的纸面刷过蓝彩水洗，看隐藏的白色蜡笔星月游鱼图案瞬间抗水浮现。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/wax-crayon-resist",
+      "fit": "cover",
+      "alt": "宽幅蓝色水彩排笔自左向右扫过米白棉纸，水彩流经处自动排开白蜡笔颗粒纹路，显露出星月与小鱼的童趣图案。",
+      "look": "观察水彩在白蜡笔粗糙蜡屑边沿停顿聚珠的效果，比留白液更松动、更有绘本颗粒温度。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "masking-fluid-preserve",
+      "drybrush-sparkle-water",
+      "cold-press-tooth",
+      "wet-on-wet-bloom"
+    ],
+    "sources": [
+      {
+        "title": "Tate Art Terms · Wax Resist",
+        "url": "https://www.tate.org.uk/art/art-terms/w/wax-resist"
+      },
+      {
+        "title": "Handprint · Resist Methods with Wax & Masking",
+        "url": "https://www.handprint.com/HP/WCL/tech28.html"
+      }
+    ]
+  },
+  {
+    "slug": "soft-pastel-velvet",
+    "zh": "色粉指擦丝绒氤氲",
+    "en": "Soft Pastel Finger Blending",
+    "category": "artcraft",
+    "aliases": [
+      "干色粉手指抹匀",
+      "粉彩画绒面朦胧感",
+      "德加舞女裙摆质感",
+      "色粉棒蹭出柔和雾气",
+      "哑光粉质感渐变"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "干湿粉彩",
+      "朦胧质感"
+    ],
+    "plain": "高纯度的干色粉条像彩色粉笔一样在粗糙绒面纸上划出松软颗粒，用手指肚顺着轻轻一揉，生硬笔触立刻化作天鹅绒般蓬松柔滑的梦幻雾气。",
+    "when": "表现印象派舞裙薄纱、柔光肖像肌肤、暮色云霞、梦幻氛围插画或需要高度哑光丝绒触感的画面时。",
+    "scene": "深暖灰砂纸上几笔高饱和珊瑚粉、丁香紫与暖杏色粉颗粒饱满，指腹轻扫划弧的瞬间，颗粒被揉进纸绒化作德加笔下摇曳生辉的薄纱裙摆。",
+    "definition": "使用含极少量黏合剂的高色粉软性干粉彩棒（Soft Pastel）在带粗绒纹（tooth）的色粉纸或砂纸上干画，再借助指腹、纸擦笔或绒布局部擦揉（stumping/blending）的技法。未擦处保留跳跃粉粒，擦揉处呈现极低镜面反射的哑光丝绒渐层。",
+    "prompt": "软性干色粉指擦丝绒氤氲画风，有色绒面粉彩纸上叠加珊瑚粉、淡紫罗兰、暖金与钴蓝粉彩颗粒，局部经指腹轻柔晕抹成德加舞女薄纱般的朦胧光雾，极度哑光的天鹅绒质感与柔和空气感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/soft-pastel-velvet.js",
+      "caption": "移动指腹在颗粒饱满的色粉条笔触上轻轻晕抹，把干爽粉粒揉化成丝绒般的柔光薄纱。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/soft-pastel-velvet",
+      "fit": "cover",
+      "alt": "暖灰绒面纸上交叠珊瑚粉、淡紫与金黄的粗糙粉彩笔触，中心经指腹螺旋晕抹出梦幻丝绒薄纱光晕。",
+      "look": "对比外缘粗糙跳跃的纯粉彩颗粒与中心被指腹揉匀后的丝绒渐变，体会刚柔并济的粉画节奏。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "charcoal-reductive-erase",
+      "sfumato-smoky-veil",
+      "matte-chalky-diffuse",
+      "velvet-sheen-fuzz"
+    ],
+    "sources": [
+      {
+        "title": "The Metropolitan Museum of Art · Pastel Drawing Technique",
+        "url": "https://www.metmuseum.org/toah/hd/pstl/hd_pstl.htm"
+      },
+      {
+        "title": "Tate Art Terms · Pastel",
+        "url": "https://www.tate.org.uk/art/art-terms/p/pastel"
+      }
+    ]
+  },
+  {
+    "slug": "alcohol-ink-cellular",
+    "zh": "酒精墨水流体边界",
+    "en": "Alcohol Ink Fluid Veins",
+    "category": "artcraft",
+    "aliases": [
+      "酒精墨水大理石纹",
+      "翡翠金线流体画",
+      "高挥发彩墨扩散环",
+      "流沙金边水墨画",
+      "合成纸彩墨晕染"
+    ],
+    "tags": [
+      "水彩与水性媒介",
+      "流体艺术",
+      "边界沉淀"
+    ],
+    "plain": "把带酒精的鲜艳墨水滴在不吸水的光滑纸上，酒精几秒就挥发干了，墨滴互相推挤冲撞，退潮后的边沿会留下一圈圈薄纱般的彩环和亮晶晶的金属细线。",
+    "when": "设计轻奢包装背景、大理石矿脉纹理、抽象装饰画、音视觉流体背景或追求鲜活通透又犀利的分层边界时。",
+    "scene": "雪白光滑的 Yupo 合成纸上，翡翠绿、钴青与香槟金酒精墨水随气吹急速铺展碰撞，挥发瞬间凝结出薄如蝉翼的半透明叠环与锐利闪耀的流金细脉。",
+    "definition": "以异丙醇为溶剂的高饱和染料墨水在无孔合成纸（如 Yupo）表面进行高速扩散、相斥推挤与快速蒸发的流体绘画技法。因表面张力梯度（马兰戈尼效应）与挥发速度差，染料与金属粉在液膜前沿富集沉淀，形成多重半透明阶梯环晕与纤细清晰的金线脉络。",
+    "prompt": "酒精墨水流体边界抽象艺术，光滑纯白合成纸上翡翠绿、孔雀青与深海蓝半透明彩墨层层扩散推挤，干涸边界沉淀出犀利闪耀的流沙金线与大理石细胞脉络，轻盈通透，高清晰装饰美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/alcohol-ink-cellular.js",
+      "caption": "移动指针引导风向或点击吹散墨滴，看翡翠与钴青彩墨在挥发边缘沉淀出犀利流金细线。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/alcohol-ink-cellular",
+      "fit": "cover",
+      "alt": "纯白光滑合成纸上翡翠绿与深青半透明酒精墨水相互推挤出多重波状环晕，边沿镶嵌着纤细璀璨的金属金脉。",
+      "look": "聚焦不同色瓣碰撞停驻的交界线——酒精急速蒸发把金属粉推挤到最前沿，凝出清晰锐利的金丝。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "wet-on-wet-bloom",
+      "veined-marble-stone",
+      "kiln-transmutation-glaze",
+      "watercolor-cauliflower-backrun"
+    ],
+    "sources": [
+      {
+        "title": "Yupo Corporation · Alcohol Ink Techniques on Synthetic Paper",
+        "url": "https://yupousa.com/industries/fine-art/techniques/"
+      },
+      {
+        "title": "ACS · Coffee-Ring & Marangoni Flow in Evaporating Ink Drops",
+        "url": "https://pubs.acs.org/doi/10.1021/la4000838"
+      }
+    ]
+  },
+  {
+    "slug": "cross-hatching-volume",
+    "zh": "交叉排线雕琢体块",
+    "en": "Cross-Hatching Contour Shading",
+    "category": "artcraft",
+    "aliases": [
+      "素描交叉排线",
+      "钢笔画网线明暗",
+      "顺结构弧线叠影",
+      "黑白线描立体感",
+      "达芬奇式排线阴影"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "排线造型",
+      "明暗塑造"
+    ],
+    "plain": "手里只有一支不会变浅的黑钢笔，想画出圆鼓鼓的明暗立体感，就把细线顺着物体表面弧度一排排叠上去：亮处稀疏一两层，越暗的地方换着角度交叉叠三四层。",
+    "when": "钢笔速写、古典插画、建筑手绘、铜版画或黑白漫画需要只凭纯黑白线条建立扎实三维体块与光影纵深时。",
+    "scene": "米黄素描纸上的石膏球与圆柱被细腻黑墨线条包裹，受光面仅留几根呼吸般的弧线，背光暗部则由三组呈 45° 交错的致密线网稳稳托出沉厚体积。",
+    "definition": "通过多组不同角度、沿形体截面结构（cross-contour）走向叠印的平行细线来调节光学灰度与塑造三维体块的经典素描与版画技法。排线密度与叠层次数直接决定明度层级，线条曲率同时交代物体表面的法线转折。",
+    "prompt": "古典钢笔交叉排线素描，米白复古棉纸上以纯黑针管笔等宽细线沿球体与圆柱结构曲面交错排线，受光面清透留白，明暗交界线与投影区三层 45 度交叉加密成网，丢勒与莫兰迪版画级严谨体积感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cross-hatching-volume.js",
+      "caption": "移动指针转动虚拟光源方向，观察球面与圆柱上的结构弧线如何自动增减交叉叠层。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cross-hatching-volume",
+      "fit": "cover",
+      "alt": "米黄素描纸上由纯黑结构弧线与多层交叉排线织就的球体与圆柱，暗部线网层层加密出扎实的版画立体感。",
+      "look": "看排线既遵循球面纬线弧度来交代转折，又随背光程度从单层逐渐叠加至三层菱形交叉网。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "copperplate-engraving",
+      "stippling-ink-density",
+      "egg-tempera-hatching",
+      "line-weight-hierarchy"
+    ],
+    "sources": [
+      {
+        "title": "Tate Art Terms · Hatching & Cross-Hatching",
+        "url": "https://www.tate.org.uk/art/art-terms/h/hatching"
+      },
+      {
+        "title": "The Metropolitan Museum of Art · Renaissance Pen & Ink Drawing",
+        "url": "https://www.metmuseum.org/toah/hd/draw/hd_draw.htm"
+      }
+    ]
+  },
+  {
+    "slug": "stippling-ink-density",
+    "zh": "针管笔点画密度明暗",
+    "en": "Ink Stippling Pointillist Shading",
+    "category": "artcraft",
+    "aliases": [
+      "针管笔点点画",
+      "博物学点绘插画",
+      "黑白圆点疏密明暗",
+      "点刻法素描",
+      "昆虫贝壳科普点画"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "点绘技法",
+      "博物插画"
+    ],
+    "plain": "连一根线都不画，只拿极细针管笔在纸上一点一点地戳出成千上万个小黑点——点挤在一起就是深暗阴影，点稀疏散开就是柔亮高光，退远看居然比铅笔还丝滑。",
+    "when": "绘制博物学科学图鉴、昆虫与贝壳标本、古典药典插画、精致纹身草稿或需要极高静谧耐看度的黑白图文时。",
+    "scene": "泛黄标本纸上一枚鹦鹉螺贝壳完全由数万枚 0.1mm 墨点构成：凑近放大镜下颗颗圆润独立，退后半步却平滑过渡出珍珠般的优雅曲面。",
+    "definition": "纯粹利用大小相近的离散墨点在二维平面上的空间疏密分布（stipple density）来编码明暗调子的黑白线描与版画技法。因无方向性笔触干扰，点画能产出极其均匀、柔和且科学精确的灰度渐变，常见于 19 世纪自然科学插图与点刻铜版画。",
+    "prompt": "19 世纪古典博物学针管笔点画插画，泛黄档案棉纸上仅用数万枚纯黑细密墨点靠疏密排布勾勒鹦鹉螺贝壳与甲虫标本，无任何实线轮廓，亮面疏点透气，暗部点群聚合成天鹅绒般细腻灰度，科学严谨又充满手工温度",
+    "demo": {
+      "type": "animation",
+      "src": "demos/stippling-ink-density.js",
+      "caption": "移动放大镜巡检鹦鹉螺壳面，细看数千枚独立黑点如何仅靠疏密密度织出丝滑立体感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/stippling-ink-density",
+      "fit": "cover",
+      "alt": "暖白博物标本纸上完全由黑墨细点疏密堆叠出的螺旋鹦鹉螺贝壳，右上角浮动圆形放大镜展示颗颗分明的圆点。",
+      "look": "把视线先看整体螺壳柔和的明暗，再看放大镜里的离散圆点，感受“离散编码连续”的视觉魔术。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "cross-hatching-volume",
+      "pointillism-optical-mix",
+      "halftone-screen-grain",
+      "ben-day-comic-dots"
+    ],
+    "sources": [
+      {
+        "title": "Guild of Natural Science Illustrators · Pen & Ink Stippling",
+        "url": "https://www.gnsi.org/"
+      },
+      {
+        "title": "Tate Art Terms · Stipple Engraving",
+        "url": "https://www.tate.org.uk/art/art-terms/s/stipple-engraving"
+      }
+    ]
+  },
+  {
+    "slug": "line-weight-hierarchy",
+    "zh": "线宽轻重空间层次",
+    "en": "Line-Weight Modulation",
+    "category": "artcraft",
+    "aliases": [
+      "线条粗细变化",
+      "外粗内细专业线稿",
+      "背光加粗受光变细",
+      "近粗远细空间线",
+      "漫画钩线轻重顿挫"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "线稿基础",
+      "空间纵深"
+    ],
+    "plain": "别把整张画的线条都画得一样粗——把外轮廓、离眼近的地方和背光压暗的边画粗画重，把里面细碎结构和迎光面画细画轻，哪怕不上色，平平的线稿也会立刻鼓出立体感和前后层次。",
+    "when": "漫画勾线、概念设计三视图、建筑钢笔画、产品手绘稿或任何想让黑白线稿瞬间“立起来”的线描阶段。",
+    "scene": "左边全等粗 1.5px 的茶壶与几何体显得像呆板的铁丝框架；右边开启线宽分级后，外剪影与底座暗边沉稳加粗、受光顶边细若游丝，整幅线稿瞬间有了重量和空气。",
+    "definition": "在线描作品中系统性地调控线条粗细与墨色轻重（Line-Weight Hierarchy），以单靠轮廓线传达空间前后关系、体块重量与光照方向的造型法则。核心遵循“外轮廓粗于内结构、前景粗于远景、背光闭塞边粗于受光亮边”三大层级规律。",
+    "prompt": "专业漫画与工业设计线宽轻重对比线稿，干净米白纸面上纯黑墨线精确区分外廓重线、内部精细结构线与受光轻细游丝线，底部闭塞缝隙自然加重，不用任何阴影涂色即呈现饱满三维体块与前后纵深",
+    "demo": {
+      "type": "animation",
+      "src": "demos/line-weight-hierarchy.js",
+      "caption": "左右滑动对比分界线，把呆板的等宽火柴线实时调制成外粗内细、背光压重的专业立体线稿。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/line-weight-hierarchy",
+      "fit": "cover",
+      "alt": "分屏线稿对比：左侧等宽细线显得扁平单薄，右侧经外廓加粗、受光减细、内结构收轻后立刻鼓出扎实立体层次。",
+      "look": "盯住中线滑过前后物体底缘与叠压交界处：只要把外剪影和遮挡缝隙加粗，平稿就会立刻长出空间前后。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "baimiao-line-modulation",
+      "ligne-claire-clean",
+      "cross-hatching-volume",
+      "visual-hierarchy"
+    ],
+    "sources": [
+      {
+        "title": "Scott Robertson · How to Draw (Line Weight & Overlap Hierarchy)",
+        "url": "https://designstudiopress.com/products/how-to-draw"
+      },
+      {
+        "title": "Drawabox · Line Weight & Clarity Principles",
+        "url": "https://drawabox.com/lesson/1"
+      }
+    ]
+  },
+  {
+    "slug": "ligne-claire-clean",
+    "zh": "清线派等宽平涂",
+    "en": "Ligne Claire (Clear Line)",
+    "category": "artcraft",
+    "aliases": [
+      "丁丁历险记画风",
+      "法比欧漫清晰线条",
+      "无渐变平涂黑线",
+      "清晰派漫画风格",
+      "均匀黑线配硬影"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "欧漫风格",
+      "平涂线稿"
+    ],
+    "plain": "像《丁丁历险记》那样，全图用同样粗细、干脆利落的黑线把人、车、楼房都勾得清清楚楚，颜色平平实实涂满不搞花哨渐变，再配上一块切得干脆的投影，画面再复杂也一眼读明白。",
+    "when": "绘制叙事漫画、城市建筑插画、品牌信息图解、复古旅行海报或追求极高画面整洁度与信息可读性的商业插画时。",
+    "scene": "阳光明媚的布鲁塞尔复古街角，等宽墨线一丝不苟地勾出红砖洋楼、柠檬黄老爷车与蓝条纹雨棚，平涂色块清亮明快，一道利落硬影稳稳切过石板路。",
+    "definition": "由比利时漫画家埃尔热（Hergé）开创并由约斯特·斯瓦特命名的法比漫画核心美学体系。特征为全程采用均匀等宽、不带晕染排线的闭合黑线，配合高辨识度无渐变平涂色块、简洁几何硬影与写实精准的背景建筑，追求极致的叙事清晰度与装饰平衡。",
+    "prompt": "法比欧漫清线派等宽平涂插画，埃尔热《丁丁历险记》风格，全程均匀克制的闭合纯黑细线，干净无渐变复古平涂色块（赭红、芥末黄、钴蓝、奶油白），利落清晰的斜向投射硬影，复古港口街景建筑精准明快，极高可读性",
+    "demo": {
+      "type": "animation",
+      "src": "demos/ligne-claire-clean.js",
+      "caption": "移动指针调整日光角度或点击开关几何硬影，体会清线派等宽黑线与平涂色块的极高可读性。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/ligne-claire-clean",
+      "fit": "cover",
+      "alt": "法比欧漫清线派复古街景：均匀闭合黑线勾勒出灯塔、小楼与复古汽车，配以明快无渐变平涂与斜切干净硬影。",
+      "look": "注意整幅画完全没有渐变与乱排线，仅靠等宽闭合轮廓线、纯净平色和干脆投影就撑起明快立体感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "line-weight-hierarchy",
+      "cel-shading",
+      "screenprint-flat-stencil",
+      "vector-flat-grain-shading"
+    ],
+    "sources": [
+      {
+        "title": "Encyclopaedia Britannica · Hergé & Ligne Claire",
+        "url": "https://www.britannica.com/biography/Herge"
+      },
+      {
+        "title": "Lambiek Comiclopedia · Ligne Claire",
+        "url": "https://www.lambiek.net/artists/h/herge.htm"
+      }
+    ]
+  },
+  {
+    "slug": "risograph-misregistration",
+    "zh": "孔版印刷套色错位",
+    "en": "Risograph Overprint & Misregistration",
+    "category": "artcraft",
+    "aliases": [
+      "Riso孔版印刷风",
+      "套色印歪复古海报",
+      "大豆油墨荧光叠印",
+      "独立出版物粗糙印味",
+      "荧光粉黄蓝错位网点"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "独立印刷",
+      "叠印错位"
+    ],
+    "plain": "用像速印机一样的孔版机器一色一色套印半透明大豆油墨，纸张每过一趟滚筒总会微微跑偏一两毫米——边缘漏出的小错位、叠出的第三色和粗糙墨粒，反而成了独立刊物最迷人的呼吸感。",
+    "when": "设计独立艺术书（Zine）、音乐节与展览海报、复古文艺品牌视觉或想给数码插画注入手工印刷温度时。",
+    "scene": "暖白粗面道林纸上，荧光粉、葵花黄与联邦蓝三张油墨滚筒微微错开 2 像素叠印，重合处自然混出鲜活的暖橙、翠绿与深紫，边缘泛着迷人的细密网点颗粒。",
+    "definition": "指理想速印机（Risograph）采用冷压热敏蜡纸滚筒与半透明植物基（米糠/大豆）专色油墨分色套印所形成的独特版画美学。因机械走纸微差必然产生 0.5–2mm 的套准错位（misregistration），叠加半透明油墨的正片叠底（overprint）与细密网点颗粒，形成极具手工感的限量印品气质。",
+    "prompt": "Riso 孔版印刷套色错位艺术海报，暖白微粗印刷纸底，荧光粉、葵花黄、联邦蓝三层半透明大豆油墨正片叠底混出暖橙与森林绿，刻意保留 2 像素机械套准错位与细腻油墨颗粒网点，独立 Zine 复古平面设计",
+    "demo": {
+      "type": "animation",
+      "src": "demos/risograph-misregistration.js",
+      "caption": "移动指针微调荧光粉、葵花黄与联邦蓝三层滚筒的 1–4px 套准错位，观察正片叠底混色。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/risograph-misregistration",
+      "fit": "cover",
+      "alt": "暖白印刷纸上荧光粉、葵花黄与联邦蓝三层半透明油墨带微细错位叠印出的几何花瓶与太阳海报，颗粒质感分明。",
+      "look": "细看色块边缘 1–3 像素的微偏漏边与叠印交界处自然生出的橙绿深紫，正是 Riso 的灵魂印味。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "overprint-trapping",
+      "multiply-blend",
+      "screenprint-flat-stencil",
+      "halftone-screen-grain"
+    ],
+    "sources": [
+      {
+        "title": "Stencil.wiki · Risograph Printing & Overprint Color Guide",
+        "url": "https://stencil.wiki/"
+      },
+      {
+        "title": "RISO Kagaku · Digital Duplicator Printing Process",
+        "url": "https://www.riso.co.jp/english/"
+      }
+    ]
+  },
+  {
+    "slug": "linocut-gouge-chatter",
+    "zh": "麻胶版画留刀噪纹",
+    "en": "Linocut & Carving Chatter",
+    "category": "artcraft",
+    "aliases": [
+      "橡胶版画刻刀白纹",
+      "黑白版画噪刀肌理",
+      "粗犷手工木刻风",
+      "留黑雕白印痕",
+      "版画没铲干净的杂纹"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "凸版版画",
+      "刀刻肌理"
+    ],
+    "plain": "拿圆口刻刀在麻胶板上铲掉不要印黑的地方，刻意不去把底铲得干干净净，让残留的小凸棱沾上一点黑墨，印出来就会在空白里带出充满手工劲道和节奏感的细碎噪刀纹。",
+    "when": "制作民谣唱片封面、文学书籍插图、精酿酒标、手工艺品牌主视觉或需要朴拙力量感的黑白/双色插画时。",
+    "scene": "厚实纯黑滚墨印在米黄版画纸上，山脊与月轮周围保留着顺弧线排开的白色圆口刻刀痕，几缕未铲尽的锯齿状“噪刀纹”恰似夜风吹过松林的沙沙回响。",
+    "definition": "麻胶凸版版画（Linocut）中利用 U 形或 V 形圆口刻刀手工铲除负形后，刻意保留浅层未完全铲平的残脊而印出的细碎断续印痕（Chatter / Noise）。这种伴随手工运刀方向留下的“不完美”噪纹打破死板大色块，赋予画面强悍的版画韵律与触觉真实感。",
+    "prompt": "现代麻胶版画留刀噪纹艺术，浓黑油墨印于米白棉纸，大胆简练的黑白正负形对比，负形空白中顺着山风弧度保留圆口刻刀未铲净的细碎噪刀白纹与粗糙印边，手工凸版印刷质朴力量感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/linocut-gouge-chatter.js",
+      "caption": "移动指针模拟圆口刻刀运刀角度，实时感受麻胶版画黑白负形间跃动的留刀噪纹韵律。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/linocut-gouge-chatter",
+      "fit": "cover",
+      "alt": "米白版画纸上浓黑凸版油墨印出的山月与飞鸟，空白区域布满顺势排列的圆口刻刀留白槽与细碎噪刀黑纹。",
+      "look": "别把空白处的断续细黑丝当成瑕疵——它们顺着构图走势流动，是麻胶版画最有生命力的刀味。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "woodblock-print",
+      "scratchboard-white-on-black",
+      "seal-carving-zhuangke",
+      "negative-space"
+    ],
+    "sources": [
+      {
+        "title": "Tate Art Terms · Linocut",
+        "url": "https://www.tate.org.uk/art/art-terms/l/linocut"
+      },
+      {
+        "title": "MoMA · What Is a Print? (Relief / Linocut)",
+        "url": "https://www.moma.org/interactives/projects/2001/whatisaprint/"
+      }
+    ]
+  },
+  {
+    "slug": "copperplate-engraving",
+    "zh": "铜版雕刻精密线网",
+    "en": "Copperplate Engraving / Intaglio",
+    "category": "artcraft",
+    "aliases": [
+      "钞票雕刻线条风",
+      "古典凹版铜版画",
+      "两端尖中段粗的雕线",
+      "复古百科精密版画",
+      "金属雕刀平行曲网"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "凹版版画",
+      "精密雕刻"
+    ],
+    "plain": "就像放大看纸币上的人像那样，每根墨线都是推着菱形雕刀在铜板上硬刻出来的，两头尖锐、中间肥厚，密密麻麻顺着曲面起伏排成波浪，既有机械般的精密又透着古典威严。",
+    "when": "设计复古酒标、金融典藏证书、古典文学精装插图、奢华品牌徽章或追求庄重典雅与极致工艺精细度时。",
+    "scene": "象牙色蚀刻棉纸上，深墨绿与炭黑油墨从微凸的凹版沟槽里印出浮雕般的波浪线网——每一条顺着古典花瓶鼓腹弯曲的弧线都在暗部饱满加粗、亮部极细收尖。",
+    "definition": "在抛光铜板上以菱形推刀（Burin）直接雕凿出深浅不等的 V 形凹槽，擦墨后经高压滚筒将凹槽内油墨压印至湿润棉纸的传统凹版技法（Intaglio Engraving）。其核心视觉标志是线条两端锐利收尖、中段随下刀深浅流畅膨大（swell），借平行与菱形微交叉线距精准调变明暗。",
+    "prompt": "18 世纪古典铜版雕刻凹版版画，象牙白厚棉纸上墨绿与深炭黑精密雕刻线网，每根平行曲线两端尖锐收细、中段饱满加粗，严密顺着古典器皿与肖像曲面起伏流淌，钞票雕刻般的精密严谨与古典威严",
+    "demo": {
+      "type": "animation",
+      "src": "demos/copperplate-engraving.js",
+      "caption": "移动指针切换雕线密度与受光方向，细赏钞票级两头尖、中段饱满的平行起伏雕刻线网。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/copperplate-engraving",
+      "fit": "cover",
+      "alt": "象牙色棉纸上由精密平行起伏雕刻线织就的古典花瓶与球体，线条两端锐利、在暗部饱满膨大形成丝缎金属感。",
+      "look": "盯住单根波浪线的粗细变化：亮面细如蛛丝，转入暗面瞬间流畅加粗，靠粗细起伏而非涂黑塑出庄重立体感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "cross-hatching-volume",
+      "mezzotint-velvet-dark",
+      "stippling-ink-density",
+      "line-weight-hierarchy"
+    ],
+    "sources": [
+      {
+        "title": "The Metropolitan Museum of Art · Engraving Technique",
+        "url": "https://www.metmuseum.org/toah/hd/engr/hd_engr.htm"
+      },
+      {
+        "title": "Tate Art Terms · Line Engraving",
+        "url": "https://www.tate.org.uk/art/art-terms/l/line-engraving"
+      }
+    ]
+  },
+  {
+    "slug": "mezzotint-velvet-dark",
+    "zh": "美柔汀黑底刮亮",
+    "en": "Mezzotint Velvet Mezzotone",
+    "category": "artcraft",
+    "aliases": [
+      "黑丝绒凹版版画",
+      "无线条黑底磨亮",
+      "美柔汀暗调静物",
+      "从纯黑里擦出微光",
+      "摇刀铜版柔光影调"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "凹版版画",
+      "减法暗调"
+    ],
+    "plain": "先把整块铜板轧满无数细小毛刺，印出来像一块吸尽光线的纯黑天鹅绒；画师不画一根线，只拿刮刀和抛光棒把要发亮的地方一点点磨平，光晕就像在黑夜里慢慢点亮一样柔滑。",
+    "when": "表现烛光静物、静谧肖像、神秘诗意暗调插画或需要深不见底却丝毫不死板的丝绒暗部质感时。",
+    "scene": "深邃如午夜天鹅绒的墨黑背景里不见半根生硬轮廓线，一枚被抛光棒缓缓磨亮的瓷梨与摇曳烛火从幽暗中浮现，明暗过渡柔得像黑夜里的轻雾。",
+    "definition": "17 世纪诞生的纯色阶减法凹版版画工艺（Mezzotint，意为“半色调”）。制版先用弧形齿状摇刀（Rocker）在铜板上交错满轧出致密凹坑与毛刺使其印出极深丝绒纯黑，随后用刮刀（Scraper）与压光棒（Burnisher）局部削平抛光，实现由黑向白完全无线条、极其绵密的连续影调。",
+    "prompt": "美柔汀黑底刮亮古典版画，深不见底的丝绒墨黑微颗粒底面，完全无线条，仅凭由黑向白磨亮出的极柔连续灰阶塑造微光烛火与瓷碗静物，滨口阳三式静谧神秘暗调诗意，博物馆级凹版质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/mezzotint-velvet-dark.js",
+      "caption": "移动刮刀在满轧毛刺的丝绒黑铜板上打磨抛光，感受无任何线条、由黑向白浮现的柔和烛光。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/mezzotint-velvet-dark",
+      "fit": "cover",
+      "alt": "满布细密丝绒颗粒的深黑铜版画底面上，柔和无硬边地磨亮出一盏微光烛台与静物球体，暗调层次绵密。",
+      "look": "体会“从黑减到白”的反向逻辑：画面里找不到一根轮廓线，全靠暗底颗粒被磨平的程度长出丝绒柔光。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "charcoal-reductive-erase",
+      "tenebrism-spotlight-dark",
+      "copperplate-engraving",
+      "sfumato-smoky-veil"
+    ],
+    "sources": [
+      {
+        "title": "The Metropolitan Museum of Art · The Printed Image: Mezzotint",
+        "url": "https://www.metmuseum.org/toah/hd/mzzt/hd_mzzt.htm"
+      },
+      {
+        "title": "Tate Art Terms · Mezzotint",
+        "url": "https://www.tate.org.uk/art/art-terms/m/mezzotint"
+      }
+    ]
+  },
+  {
+    "slug": "screenprint-flat-stencil",
+    "zh": "丝网印刷高饱和平印",
+    "en": "Screenprint / Serigraph Layering",
+    "category": "artcraft",
+    "aliases": [
+      "波普丝网版画",
+      "刮板推过网纱套印",
+      "高饱和专色平涂海报",
+      "安迪沃霍尔式网版",
+      "分色漏版套印"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "孔版印刷",
+      "波普视觉"
+    ],
+    "plain": "把每一种颜色单独做成一张漏孔丝网，拿着橡皮刮板把浓稠鲜亮的不透明颜料唰地推过去，一版压一版叠出四五层——颜色扎实饱满、边缘利落，细看还带着微弱网纱肌理。",
+    "when": "制作波普风格演出海报、潮流 T 恤与帆布袋印花、限量艺术版画或需要浓烈平面冲击力的图形设计时。",
+    "scene": "刮板唰一声推过绷紧的细密网框，明黄、朱红、钴蓝与纯黑四层高遮盖力丝网专色逐层套印在厚卡纸上，像剪贴般干脆利落又带着油墨微凸的厚实感。",
+    "definition": "利用精细丝网或涤纶网纱经感光封膜形成镂空漏版（Stencil），以刮板挤压高遮盖力专色油墨透网转印至承印物的孔版印刷技法（Screenprint / Serigraphy）。每色独立制版套印，色域浓烈饱和、边缘锐利，是 1960 年代波普艺术与现代独立海报的核心媒介。",
+    "prompt": "波普艺术丝网印刷高饱和平印海报，厚卡纸上依次套印明黄、朱红、钴蓝与炭黑四层不透明丝网专色，边缘锐利带微细丝网漏墨颗粒与微米级套色错边，强烈几何图形与复古演出海报张力",
+    "demo": {
+      "type": "animation",
+      "src": "demos/screenprint-flat-stencil.js",
+      "caption": "点击或移动刮板逐层推印黄、红、蓝、黑四版丝网专色，并随时切换单版分色底片预览。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/screenprint-flat-stencil",
+      "fit": "cover",
+      "alt": "厚白卡纸上四层高饱和黄、红、蓝、黑丝网专色叠印出的波普几何海报，上方悬浮刮板推墨与分色版指示条。",
+      "look": "观察每层不透明专色盖住下层的干脆质感与细看下的微弱网纱质感，这正是丝网印刷区别于透明 Riso 之处。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "risograph-misregistration",
+      "bauhaus-primary-grid",
+      "duotone-poster",
+      "ben-day-comic-dots"
+    ],
+    "sources": [
+      {
+        "title": "Tate Art Terms · Screenprint",
+        "url": "https://www.tate.org.uk/art/art-terms/s/screenprint"
+      },
+      {
+        "title": "MoMA · What Is a Print? (Screenprint)",
+        "url": "https://www.moma.org/interactives/projects/2001/whatisaprint/"
+      }
+    ]
+  },
+  {
+    "slug": "charcoal-reductive-erase",
+    "zh": "炭笔擦亮减法素描",
+    "en": "Reductive Charcoal Drawing",
+    "category": "artcraft",
+    "aliases": [
+      "炭粉铺底橡皮擦亮",
+      "减法炭笔素描",
+      "可塑橡皮提白画法",
+      "先擦块面再定线",
+      "烟熏炭灰擦出光影"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "减法造型",
+      "块面光影"
+    ],
+    "plain": "别在白纸上战战兢兢抠轮廓线——干脆拿柳炭条把整张纸先揉成一片烟熏中灰，再把可塑橡皮当成发光的画笔，直接从暗底里“擦”出石膏和人脸的高光块面，瞬间抓准大明暗。",
+    "when": "训练素描大关系、快速抓取戏剧化强光肖像、营造电影感烟熏氛围或改掉死抠琐碎线条习惯时。",
+    "scene": "粗糙棉纸被揉匀成深沉细腻的烟熏柳炭灰，揉尖的可塑橡皮刷刷扫过眉弓、鼻梁与颧骨，刹那间把一束戏剧侧光从雾蒙蒙的炭尘里“雕”了出来。",
+    "definition": "一种“先铺中间调、再以橡皮减色提亮与深炭压暗双向推进”的减法炭笔素描技法（Reductive / Subtractive Charcoal）。通过在整纸建立统一烟熏中灰底调，迫使创作者跳过局部轮廓线、直接以受光面与暗面的块面关系塑形，产生极富雕塑感与呼吸感的空气氛围。",
+    "prompt": "炭笔擦亮减法素描，粗糙米白素描纸整体揉擦成浓郁烟熏柳炭中灰底调，用可塑橡皮大胆擦出雕塑般鲜明利落的侧光高光面，再用深黑炭条压实投影闭塞，笔触松动大气，充满古典学院炭画空气感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/charcoal-reductive-erase.js",
+      "caption": "移动可塑橡皮在烟熏炭灰纸面上直接擦出雕塑高光面，体验“先抓光影块面、后落暗线”的减法造型。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/charcoal-reductive-erase",
+      "fit": "cover",
+      "alt": "烟熏柳炭灰揉满的素描纸上，可塑橡皮擦出一道道通透有力的雕塑受光亮面，配合深炭暗影形成饱满立体感。",
+      "look": "看亮部边缘自然残留的松软炭粉晕雾——用橡皮把光“请”出来，比在白纸上硬涂黑更有呼吸感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "mezzotint-velvet-dark",
+      "value-grouping",
+      "soft-pastel-velvet",
+      "tenebrism-spotlight-dark"
+    ],
+    "sources": [
+      {
+        "title": "The Metropolitan Museum of Art · Charcoal Drawing",
+        "url": "https://www.metmuseum.org/toah/hd/draw/hd_draw.htm"
+      },
+      {
+        "title": "Tate Art Terms · Charcoal",
+        "url": "https://www.tate.org.uk/art/art-terms/c/charcoal"
+      }
+    ]
+  },
+  {
+    "slug": "gesture-drawing-flow",
+    "zh": "动态速写概括律动",
+    "en": "Gesture Drawing / Rhythmic Flow",
+    "category": "artcraft",
+    "aliases": [
+      "三秒人体动态线",
+      "速写抓势不抠细节",
+      "动作律动大弧线",
+      "人物姿态能量流",
+      "炭笔长线动态速写"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "人体动态",
+      "节奏韵律"
+    ],
+    "plain": "根本不管扣子、褶皱和肌肉块，用不到十根一气呵成的长弧线，几秒钟就从头顶顺着脊柱甩到脚尖，把人一瞬间拧身、起跳或奔跑的那股“劲儿”抓住，画起来活蹦乱跳绝不僵硬。",
+    "when": "动画关键帧起草、人体速写热身、舞蹈与运动插画草图、角色立绘定动态姿势（Line of Action）时。",
+    "scene": "赭红与炭黑两支粉笔大笔飞掠而过，仅凭一条贯穿头、胸腔、骨盆到踮起脚踝的 S 形大动态线与七八条呼应长弧，纸上的舞者便仿佛迎风旋转起来。",
+    "definition": "以极短时间（通常 30 秒至 2 分钟）舍弃表层轮廓与解剖细节、专注于捕捉对象核心动势线（Line of Action）、重心转移、挤压拉伸与整体韵律流向（Rhythmic Flow）的速写方法。由尼古拉德斯、迈克尔·马特西（FORCE）等系统化，是打破静态僵硬感的根本训练。",
+    "prompt": "动态速写概括律动艺术，暖米色新闻纸上仅用七八条一气呵成的炭黑与赭红长弧碳笔大线，贯通跃起舞者头颈、脊柱、骨盆与脚踝的能量流线，略去繁琐解剖细节，极具空气感、弹性张力与呼吸生命力",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gesture-drawing-flow.js",
+      "caption": "移动指针切换律动幅度，对比十条长弧大线贯通的能量流如何瞬间激活舞者姿态生命力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gesture-drawing-flow",
+      "fit": "cover",
+      "alt": "暖米纸上数条飞扬果断的炭黑大弧线与一条醒目赭红动态主轴（Line of Action）勾勒出旋转跃起的舞者劲势。",
+      "look": "顺着那条贯穿头脊脚的红色 S 形主动态线看下去，感受“少画细节、抓住力流”带来的鲜活生命力。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "s-curve-flow",
+      "dynamic-diagonal",
+      "blind-contour-line",
+      "charcoal-reductive-erase"
+    ],
+    "sources": [
+      {
+        "title": "Kimon Nicolaïdes · The Natural Way to Draw (Gesture Drawing)",
+        "url": "https://archive.org/details/naturalwaytodraw00nico"
+      },
+      {
+        "title": "Mike Mattesi · FORCE: Dynamic Life Drawing",
+        "url": "https://www.drawingforce.com/"
+      }
+    ]
+  },
+  {
+    "slug": "blind-contour-line",
+    "zh": "盲画单线连续轮廓",
+    "en": "Continuous / Blind Contour Line",
+    "category": "artcraft",
+    "aliases": [
+      "一笔画不抬笔人像",
+      "不看纸盲画线条",
+      "松弛感单线插画",
+      "毕加索式连续线条",
+      "笨拙诗意单线肖像"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "单线插画",
+      "松弛诗意"
+    ],
+    "plain": "眼睛只盯着对象看、尽量不偷瞄画纸，笔尖落在纸上就不抬起来，像蚂蚁爬过边缘一样一笔游走画完——画出来的比例歪歪扭扭却藏着机器学不来的松弛、幽默与鲜活诗意。",
+    "when": "设计极简文创包装、杂志专栏配图、咖啡馆品牌徽标、先锋时尚插画或寻找打破完美主义的灵动线条时。",
+    "scene": "象牙白卡纸上一根深墨黑钢笔线从耳垂起笔，毫不间断地绕过鼻尖、唇线、睫毛与垂肩长发，笔锋时而迟疑停顿、时而轻快滑过，满纸都是呼吸般的幽默与浪漫。",
+    "definition": "源自尼古拉德斯观察训练并经毕加索、席勒与现代插画发扬的连续单线造型语言（Blind / Continuous Contour）。要求落笔后笔尖永不离纸，使手眼以同步速度沿对象边缘游走；刻意保留轻微比例错位与回环连线，营造极度克制、优雅而富有人味的表现力。",
+    "prompt": "极简连续单线盲画插画，米白纹理纸上仅用一根永不离纸的深炭黑墨线流畅游走，一气呵成勾勒出带微妙错位与松弛诗意的侧脸人像与花瓶，局部穿插克制的陶土红几何色块点缀，毕加索与巴黎独立杂志插画风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/blind-contour-line.js",
+      "caption": "横向拖动指针充当进度条，完整回放这根永不抬笔的单线如何伴着呼吸停顿一气游走成型。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/blind-contour-line",
+      "fit": "cover",
+      "alt": "米白肌理纸上一根绵延不断的炭黑单线勾勒出带着优雅错位与松弛感的人像轮廓，行笔处闪动笔尖光点与进度标尺。",
+      "look": "跟着发光笔尖从起点一路走完，留意眼睛、鼻翼和下巴间那几条没抬笔留下的连线，正是单线画的灵魂。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "gesture-drawing-flow",
+      "line-weight-hierarchy",
+      "ligne-claire-clean",
+      "baimiao-line-modulation"
+    ],
+    "sources": [
+      {
+        "title": "Tate Art Terms · Continuous Line Drawing",
+        "url": "https://www.tate.org.uk/art/art-terms/l/line"
+      },
+      {
+        "title": "Betty Edwards · Drawing on the Right Side of the Brain (Blind Contour)",
+        "url": "https://www.drawright.com/"
+      }
+    ]
+  },
+  {
+    "slug": "ben-day-comic-dots",
+    "zh": "美漫本戴复古网点",
+    "en": "Ben-Day Comic Halftone Dots",
+    "category": "artcraft",
+    "aliases": [
+      "美式波普漫画圆点",
+      "利希滕斯坦波普风",
+      "红蓝黄等大复古网点",
+      "60年代报纸漫画肌理",
+      "粗黑框漫画波普点"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "波普艺术",
+      "印刷网点"
+    ],
+    "plain": "老式美漫报纸印刷省钱想出个妙招：把红蓝黄小圆点排得整整齐齐，靠点子疏密和叠印骗过眼睛混出皮肤粉、天空蓝——放大到海报里，配上粗黑漫画框，瞬间就是扑面而来的 60 年代波普味。",
+    "when": "做复古美漫风视觉、潮流品牌联名海报、音乐节动态图形、漫画拟声词炸裂特效或高冲击力波普艺术设计时。",
+    "scene": "粗黑浓墨漫画框内，明黄闪电与爆炸云气泡背后铺满 45° 整齐排列的品红与青蓝本戴圆点，一眼看过去满是 1960 年代廉价新闻纸与美术馆波普巨画的双重戏剧感。",
+    "definition": "1879 年由印刷商本杰明·戴（Benjamin Henry Day Jr.）发明、经 1950–60 年代美国廉价漫画书与波普大师罗伊·利希滕斯坦（Roy Lichtenstein）经典化的规则机械网点着色法。区别于按灰度变径的照相半调，经典本戴网点多为同尺寸、等间距排布的青/品红/黄/黑原色圆点阵，兼具廉价印刷感与强烈现代图形冲击力。",
+    "prompt": "1960 年代美漫本戴网点波普艺术，粗黑墨水漫画边框与爆炸动感线条内，以等大规整的品红、青蓝、明黄本戴复古圆点阵构成脸颊肤色与高冲击背景，罗伊·利希滕斯坦波普美术馆级构图，鲜明复古廉价新闻纸印味",
+    "demo": {
+      "type": "animation",
+      "src": "demos/ben-day-comic-dots.js",
+      "caption": "移动指针切换网点排布角度与间距密度，体验粗黑漫框与等大红蓝黄圆点的 60 年代波普爆发力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/ben-day-comic-dots",
+      "fit": "cover",
+      "alt": "粗黑漫画框内明黄闪电与红蓝波普分格，规整等大的品红与青蓝本戴圆点构成高冲击 60 年代美漫视觉。",
+      "look": "细看这些圆点大小几乎一致、排列如军阵般规整，与随机噪点或渐变半调截然不同，自带浓烈波普气场。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "halftone-screen-grain",
+      "screenprint-flat-stencil",
+      "risograph-misregistration",
+      "bauhaus-primary-grid"
+    ],
+    "sources": [
+      {
+        "title": "Tate Art Terms · Ben-Day Dots",
+        "url": "https://www.tate.org.uk/art/art-terms/b/ben-day-dots"
+      },
+      {
+        "title": "MoMA · Roy Lichtenstein & Pop Art Print Processes",
+        "url": "https://www.moma.org/artists/3542"
+      }
+    ]
+  },
+  {
+    "slug": "scratchboard-white-on-black",
+    "zh": "刮墨板黑底白线",
+    "en": "Scratchboard / Scraperboard",
+    "category": "artcraft",
+    "aliases": [
+      "刮画纸黑底刮白",
+      "猫头鹰羽毛精细刮画",
+      "暗夜发光白线插画",
+      "陶土黑板针刻画",
+      "黑白反色细毛雕线"
+    ],
+    "tags": [
+      "素描线稿与版画工艺",
+      "刮画技法",
+      "减法线描"
+    ],
+    "plain": "在一块涂满墨黑的白色陶土板上，拿极细的金属尖针一刀一刀刮掉表层黑墨，露出底下的亮白细线——画出来的动物绒毛和夜空星辉像自己在黑暗里发着微光一样精致得让人挪不开眼。",
+    "when": "表现猫头鹰羽毛、猛兽毛发、夜色林间微光、神秘童话书籍插画或需要极高锐度黑底白线精细质感时。",
+    "scene": "深邃哑光的纯黑陶土板面，钢针顺着猫头鹰羽冠与羽翼弧度细密刮出成千上万根银白发光细丝，两枚琥珀色圆眼在极夜般的黑底中熠熠生辉。",
+    "definition": "在覆有白瓷土（高岭土）底层与印度黑墨表层的专业硬板（Scratchboard / Scraperboard）上，使用尖针、刻刀或钢丝刷刮除黑墨显露纯白底层的逆向线描技法。因无需印版即可达到媲美木口木刻的极致锐利白线，特别擅长刻画皮毛、羽翼与逆光细节。",
+    "prompt": "专业刮墨板黑底白线精细插画，深邃哑光墨黑陶土板上用金属尖针细密刮刻出猫头鹰层层叠叠的纯白发光羽毛线簇，边缘纤毫毕现，极高黑白锐度对比，神秘静谧的暗夜博物版画气质",
+    "demo": {
+      "type": "animation",
+      "src": "demos/scratchboard-white-on-black.js",
+      "caption": "拖动金属尖针在纯黑陶土板上刻亮猫头鹰羽毛纹理，感受黑夜中逆向刮出的银白锐利细丝。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/scratchboard-white-on-black",
+      "fit": "cover",
+      "alt": "纯黑墨底陶土板上，成束顺羽向细密刮刻出的纯白发光细线浮现出猫头鹰面盘与羽翼，锐利如星芒。",
+      "look": "注意每根白线都是顺着羽毛生长走向一针针“刮”出来的，线密处发亮、留黑处自然退入深夜。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "linocut-gouge-chatter",
+      "copperplate-engraving",
+      "cross-hatching-volume",
+      "mezzotint-velvet-dark"
+    ],
+    "sources": [
+      {
+        "title": "International Society of Scratchboard Artists · What is Scratchboard?",
+        "url": "https://scratchboardsociety.com/about-scratchboard/"
+      },
+      {
+        "title": "Tate Art Terms · Wood Engraving & White-Line Technique",
+        "url": "https://www.tate.org.uk/art/art-terms/w/wood-engraving"
+      }
+    ]
+  },
+  {
+    "slug": "paper-collage-torn-edge",
+    "zh": "撕纸拼贴毛边层次",
+    "en": "Torn-Paper Collage & Deckle Edge",
+    "category": "artcraft",
+    "aliases": [
+      "手账撕纸拼贴风",
+      "纸边白毛纤维层次",
+      "牛皮纸报纸拼贴画",
+      "手撕毛边立体贴纸",
+      "复古杂志剪贴拼布"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "拼贴艺术",
+      "纸材触感"
+    ],
+    "plain": "不用剪刀齐刷刷地剪，而是直接用手把牛皮纸、旧报纸和彩色卡纸撕开——扯出的毛茸茸白纤维毛边叠在一起，再压上一丝真实的小投影，立刻有了温暖鲜活的手工拼贴味。",
+    "when": "制作文艺手账风海报、绘本插图、独立纪录片片头、品牌故事长图或想打破数码冷硬感营造触手可及的纸感层次时。",
+    "scene": "深墨蓝、赭土牛皮纸、旧报刊铅字页与明黄美纹纸沿着不规则白毛纤维撕裂叠压，每片纸边缘都悬着 2 毫米柔软投影，仿佛伸手就能摸到粗糙纸纤。",
+    "definition": "以手工撕裂替代直刃裁切的混合媒介拼贴语言（Torn-Paper Collage）。手撕动作暴露出纸芯内部浅色长纤维形成粗糙毛边（deckle / torn edge），借多层不同纸质纹理的叠压与微弱物理接触投影，在二维平面建立亲切真实的浅浮雕空间秩序。",
+    "prompt": "手工撕纸拼贴毛边层次插画，牛皮纸、旧报刊铅字纸、深钴蓝棉纸与暖赭色卡纸沿不规则白纤维毛边撕裂交错叠放，每层边缘带真实微悬空柔和投影与纸纹肌理，手工绘本与独立电影片头美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/paper-collage-torn-edge.js",
+      "caption": "移动指针拨动叠放的牛皮纸、旧报刊与彩卡纸片，细看手撕白纤维毛边与真实微悬空投影。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/paper-collage-torn-edge",
+      "fit": "cover",
+      "alt": "米白底纸上错落叠放着牛皮纸、印有排字的旧报页、钴蓝与暖橘色卡纸片，撕裂处毛茸茸白边与接触投影清晰逼真。",
+      "look": "把目光停在撕口处那圈毛茸茸的亮白纸芯纤维与底下淡淡的悬空投影上，正是手撕拼贴最动人的物理触感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "washi-long-fiber",
+      "papercut-lightbox-layers",
+      "photomontage-surreal-cut",
+      "cold-press-tooth"
+    ],
+    "sources": [
+      {
+        "title": "Tate Art Terms · Collage",
+        "url": "https://www.tate.org.uk/art/art-terms/c/collage"
+      },
+      {
+        "title": "MoMA Art Terms · Papier Collé & Collage",
+        "url": "https://www.moma.org/collection/terms/collage"
+      }
+    ]
+  },
+  {
+    "slug": "papercut-lightbox-layers",
+    "zh": "多层剪纸纸雕光箱",
+    "en": "Layered Papercut Lightbox",
+    "category": "artcraft",
+    "aliases": [
+      "3D纸雕灯箱效果",
+      "多层镂空剪纸夜灯",
+      "纸雕森林逆光层深",
+      "前后卡纸视差灯箱",
+      "立体剪纸暖光分层"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "纸艺空间",
+      "逆光层深"
+    ],
+    "plain": "把六七张镂空剪出山林、小鹿和树枝的白卡纸隔开几毫米一前一后排进盒子里，从最背面打上一盏暖黄小灯——透出来的光一层比一层深，活脱脱把一座微缩童话舞台装进了相框。",
+    "when": "设计节日主题贺卡与网页开屏、绘本风立体插画、品牌礼盒视觉或需要极具治愈感与空间纵深的剪影场景时。",
+    "scene": "六层纯白厚卡纸在木框内逐层退远，背后琥珀暖光穿过层层镂空松林与奔鹿剪影，由最深处的炽暖金白逐层衰减为前景温柔的蓝灰影调，微晃视角即现迷人视差。",
+    "definition": "将多张精确镂空雕刻的纯色厚卡纸按前景至远景顺序隔距层叠，并在最末层背置均匀面光源的立体纸艺装置语言（Shadowbox / Papercut Lightbox）。光线穿过逐层纸张形成物理透射衰减与柔和层间投影，配合运动视差营造强烈的舞台化三维景深。",
+    "prompt": "多层剪纸纸雕光箱立体艺术，六层镂空森林、远山、鹿群与枝叶纯白厚卡纸前后错落堆叠，背面暖金琥珀灯光透射，呈现由远及近细腻递暗的暖金到幽蓝渐变明暗衰减与真实层间纸影，童话微缩光影美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/papercut-lightbox-layers.js",
+      "caption": "左右轻摇指针感受六层镂空森林白卡纸的 3D 视差错动与背光由远及近的暖金明暗衰减。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/papercut-lightbox-layers",
+      "fit": "cover",
+      "alt": "六层错落堆叠的镂空森林与麋鹿剪纸光箱，最深处透出温暖金黄背光，逐层向前渐变为琥珀、暮蓝与深靛纸影。",
+      "look": "看相同材质的白卡纸如何在背光透射下分出六级清晰明暗，纸缘还挂着一圈柔和暖金透光晕边。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "paper-collage-torn-edge",
+      "displacement-parallax",
+      "atmospheric-color-fade",
+      "foreground-framing"
+    ],
+    "sources": [
+      {
+        "title": "Victoria and Albert Museum · Paper Cutting & Shadow Boxes",
+        "url": "https://www.vam.ac.uk/collections/prints-and-drawings"
+      },
+      {
+        "title": "Cooper Hewitt · Paper Engineering & Layered Depth",
+        "url": "https://www.cooperhewitt.org/"
+      }
+    ]
+  },
+  {
+    "slug": "stained-glass-leadline",
+    "zh": "哥特彩绘玻璃铅条",
+    "en": "Stained Glass & Lead Came",
+    "category": "artcraft",
+    "aliases": [
+      "教堂彩绘玻璃花窗",
+      "哥特玫瑰窗铅条画",
+      "粗黑线宝石玻璃片",
+      "透光彩色拼花玻璃",
+      "蒂芙尼彩玻风格"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "透光工艺",
+      "宗教装饰"
+    ],
+    "plain": "用粗实醒目的黑色 H 形铅条把一块块红宝石、蓝宝石、琥珀黄的彩色玻璃拼镶在一起；阳光从背后一照进来，黑铅条成了最稳的骨架，每一片厚薄带气泡的玻璃都在墙上流淌出宝石般的彩色光斑。",
+    "when": "设计奇幻史诗插画、节庆神圣氛围主视觉、教堂或复古酒吧装潢视觉、游戏技能徽章或高华丽度透光装饰图样时。",
+    "scene": "辐射对称的哥特玫瑰花窗被厚重铅条稳稳分割，阳光斜穿而过，钴蓝、红宝石与祖母绿玻璃片因手工吹制气泡与厚薄不均闪耀出斑斓流动的透射宝石光。",
+    "definition": "中世纪哥特教堂建筑与工艺美术代表语言，以 H 型截面铅条（Lead Came）将手工吹制染色的金属氧化物玻璃片嵌接焊合而成。粗黑不透光铅条兼具结构承重与强轮廓分割作用，使高饱和宝石色块在强逆光透射下既璀璨夺目又不互相浑浊溢色。",
+    "prompt": "哥特教堂彩绘玻璃玫瑰花窗，粗实深黑金属铅条勾勒出精密对称的几何与花瓣网格，镶嵌宝石红、钴蓝、琥珀金与祖母绿手工吹制透光彩玻，片内可见细微气泡与厚薄明暗变化，炽烈阳光斜射投下璀璨流光光晕",
+    "demo": {
+      "type": "animation",
+      "src": "demos/stained-glass-leadline.js",
+      "caption": "移动指针扫过玫瑰花窗背后的日光束，欣赏铅条骨架内不同气泡厚薄宝石玻璃的璀璨流光。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/stained-glass-leadline",
+      "fit": "cover",
+      "alt": "粗黑铅条勾勒的辐射状哥特玫瑰花窗，内部镶嵌钴蓝、宝石红、琥珀与翡翠玻璃片，斜向光束激起斑斓透射光晕。",
+      "look": "看粗黑铅条如何像围栏般锁住高纯度宝石色块，而光束扫过之处玻璃内部气泡与边缘折光立刻活了起来。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "jewel-tones",
+      "symmetrical-composition",
+      "dichroic-glass",
+      "fluted-reeded-glass"
+    ],
+    "sources": [
+      {
+        "title": "The Metropolitan Museum of Art · Stained Glass in Medieval Europe",
+        "url": "https://www.metmuseum.org/toah/hd/glas/hd_glas.htm"
+      },
+      {
+        "title": "Victoria and Albert Museum · Stained Glass Craft & Lead Came",
+        "url": "https://www.vam.ac.uk/articles/how-stained-glass-is-made"
+      }
+    ]
+  },
+  {
+    "slug": "mosaic-tesserae-flow",
+    "zh": "马赛克嵌片顺流排布",
+    "en": "Mosaic Tesserae & Andamento",
+    "category": "artcraft",
+    "aliases": [
+      "马赛克瓷砖流线拼贴",
+      "拜占庭马赛克走向",
+      "小瓷片顺轮廓排列",
+      "带灰浆缝的马赛克画",
+      "古典镶嵌画韵律"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "镶嵌工艺",
+      "流线构成"
+    ],
+    "plain": "高级马赛克绝不是拿方格子硬铺像素，而是把一颗颗彩色小瓷片、玻璃砖顺着浪花、发丝和轮廓的流向拐弯排成队伍，中间留出浅浅灰浆缝，整面墙就像跟着水流一起动了起来。",
+    "when": "设计古典壁画风装饰插画、地中海与拜占庭文化视觉、建筑立面艺术纹样或程序化流线拼贴特效时。",
+    "scene": "米灰灰浆底床上，成百上千颗海蓝、青金、陶土红与金箔小嵌片顺着翻卷海浪的流线紧密列队铺展，每颗小砖微倾着不同角度，在光线下闪烁着细碎生动的斑斓微光。",
+    "definition": "古典与现代马赛克镶嵌艺术的核心构图原则——走向律动（Andamento）。指将切割成微块的大理石、琉璃或陶瓷嵌片（Tesserae）沿主体形体轮廓与动势流场呈连续带状铺排，并保持均匀的灰浆缝隙（Interstices），既赋予画面极强流动性，又让微倾嵌片产生闪烁的光学丰富度。",
+    "prompt": "拜占庭与罗马古典马赛克嵌片顺流排布艺术，成千上万枚海蓝、青金石、暖金与陶土红微小玻璃瓷砖嵌片顺着海浪旋涡流线紧密排布，砖片间保留清晰米灰灰浆缝隙，微倾表面泛着细碎自然反光，庄重而生动",
+    "demo": {
+      "type": "animation",
+      "src": "demos/mosaic-tesserae-flow.js",
+      "caption": "移动指针在灰浆底面上牵引流向，看彩色瓷片嵌片顺着波浪与旋涡轨迹实时列队重排。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/mosaic-tesserae-flow",
+      "fit": "cover",
+      "alt": "米灰灰浆缝隙间，数百枚海蓝、青绿、琥珀金与珊瑚红小瓷片顺着翻卷波浪轨迹流畅列队铺排成动态马赛克。",
+      "look": "别把它看成规整网格——看嵌片队列如何贴着浪花转弯、分叉再汇合，这股流线韵律就是马赛克的 Andamento。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "stained-glass-leadline",
+      "generative-flow-field",
+      "voronoi-cellular-pattern",
+      "pointillism-optical-mix"
+    ],
+    "sources": [
+      {
+        "title": "Getty Museum · Roman Mosaics & Andamento Technique",
+        "url": "https://www.getty.edu/art/exhibitions/roman_mosaics/"
+      },
+      {
+        "title": "The Metropolitan Museum of Art · Byzantine Mosaic Art",
+        "url": "https://www.metmuseum.org/toah/hd/byza/hd_byza.htm"
+      }
+    ]
+  },
+  {
+    "slug": "low-poly-faceted-art",
+    "zh": "低多边形晶面切块",
+    "en": "Low-Poly Faceted Illustration",
+    "category": "artcraft",
+    "aliases": [
+      "低模三角形切面画",
+      "折纸宝石多边形风格",
+      "几何三角剖分插画",
+      "硬边平直着色低模",
+      "晶面狐狸矢量风"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "几何构成",
+      "三角剖分"
+    ],
+    "plain": "把圆润的动物或风景全拆成百来块尖锐的三角形平面，每块三角形只涂一个干净纯色，不柔化不抹平；光线一转，每块晶面像切磨过的宝石和折纸一样清脆跳色，现代感十足。",
+    "when": "制作科技品牌主视觉、独立游戏艺术风格、数字艺术海报、现代动物雕塑感插画或需要轻快利落几何现代感时。",
+    "scene": "深暮蓝几何天空前，一只腾空跃起的红狐被德劳内三角剖分为百余块橘红、琥珀、奶油白与暗赭切面，随着侧光缓缓游移，每块三角晶面都清脆跳跃着宝石般的折光。",
+    "definition": "源自早期 3D 实时渲染硬边平直着色（Flat Shading）并演变为当代数字插画流派的低多边形晶面语言。通过精简顶点与三角剖分（Delaunay / 手工布线）概括主体体块，每个三角面取统一面法线与单一色值，在极低几何复杂度下以明快棱角和跳跃色阶展现雕塑与折纸美感。",
+    "prompt": "低多边形晶面切块数字插画，一只腾空跃起的灵动红狐被精细三角剖分为百余块纯色平面切面，橘红、琥珀金、暖白与深赭硬边平直着色，完全无平滑渐变，呈现切割宝石与立体折纸般的利落几何美感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/low-poly-faceted-art.js",
+      "caption": "移动指针转动虚拟侧光，观察跃起狐狸身上的百余块三角晶面整体清脆跳色如宝石折纸。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/low-poly-faceted-art",
+      "fit": "cover",
+      "alt": "深蓝几何夜色中，一只由百余块橘红、金黄、暖白与暗棕纯色三角形拼成的低多边形跃起狐狸在侧光下折射晶面。",
+      "look": "注意每块三角形内部都是纯平单色，立体感全靠相邻晶面朝向不同产生的利落明暗阶梯跃变。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "cel-shading",
+      "triangular-stability",
+      "voronoi-cellular-pattern",
+      "vector-flat-grain-shading"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Low Poly (Art & 3D Flat Shading)",
+        "url": "https://en.wikipedia.org/wiki/Low_poly"
+      },
+      {
+        "title": "Timothy J. Reynolds · Low Poly Isometric & Faceted Illustration",
+        "url": "https://www.turnislefthome.com/"
+      }
+    ]
+  },
+  {
+    "slug": "pixel-art-dither-cluster",
+    "zh": "像素艺术聚类与抖动",
+    "en": "Pixel Art Clustering & Bayer Dither",
+    "category": "artcraft",
+    "aliases": [
+      "复古像素画棋盘抖动",
+      "16位游戏像素技巧",
+      "消除像素孤点杂色",
+      "低分辨率精致像素风",
+      "拜耳矩阵像素过渡"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "像素艺术",
+      "低分辨率工艺"
+    ],
+    "plain": "像素画不是把高清图直接缩小打马赛克——高手会先把零散孤立的杂点清理干净，把同色像素抱团组成有意思的大色块，色块交界再靠像国际象棋盘一样的交错点阵（抖动）柔和过渡，小小 64 格也能画得精致迷人。",
+    "when": "开发复古独立游戏、制作 8-bit/16-bit 角色与霓虹街景图标、创意像素动效或低色深复古屏幕 UI 设计时。",
+    "scene": "一块 64×64 像素的雨夜霓虹街景里，限定的 12 种色板经有序像素集群概括出招牌、雨棚与水面倒影，靛紫夜空靠规整 2×2 棋盘拜耳抖动过渡得细腻复古，毫无脏乱孤点。",
+    "definition": "低分辨率有限色板数字绘画的两大核心工艺：聚类（Clustering）强调将同色像素聚合为清晰有意图的块面并剔除杂乱孤立单点（orphan pixels / pillow shading）；抖动（Bayer / Ordered Dithering）则利用规整棋盘格或交错矩阵在仅存的少数色阶之间制造视觉混色渐变。",
+    "prompt": "精致 16-bit 复古像素艺术雨夜霓虹街景，严格限定 12 色调色板，清晰的像素块面聚类、零孤立杂点、无抗锯齿模糊，夜空与霓虹光晕采用工整的棋盘拜耳抖动过渡，经典复古游戏美术水准",
+    "demo": {
+      "type": "animation",
+      "src": "demos/pixel-art-dither-cluster.js",
+      "caption": "左右拖动分界线对比生硬降采样杂点与经过聚类清理+棋盘拜耳抖动的精致 64×64 霓虹街景。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/pixel-art-dither-cluster",
+      "fit": "cover",
+      "alt": "分屏 64x64 像素雨夜霓虹街景：左侧为满是孤立杂点的生硬缩放，右侧经聚类整洁化与棋盘拜耳抖动焕然一新。",
+      "look": "重点看夜空渐变区与霓虹灯牌周边：规整的棋盘交错点阵和干净的像素块面，才是像素画“少即是多”的精髓。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "color-banding-dither",
+      "halftone-screen-grain",
+      "ben-day-comic-dots",
+      "pointillism-optical-mix"
+    ],
+    "sources": [
+      {
+        "title": "Derek Yu · Pixel Art Tutorial (Clustering & Dithering)",
+        "url": "https://www.derekyu.com/makegames/pixelart.html"
+      },
+      {
+        "title": "Saint11 (Pedro Medeiros) · Pixel Art Tutorials",
+        "url": "https://blog.studiominiboss.com/pixelart"
+      }
+    ]
+  },
+  {
+    "slug": "vector-flat-grain-shading",
+    "zh": "扁平矢量噪点阴影",
+    "en": "Vector Flat + Noise Grain Shading",
+    "category": "artcraft",
+    "aliases": [
+      "扁平插画加颗粒阴影",
+      "噪点肌理商业插画",
+      "去冰冷企业扁平风",
+      "喷枪颗粒阴影矢量",
+      "杂志风噪点几何插画"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "编辑插画",
+      "噪点肌理"
+    ],
+    "plain": "纯色矢量画虽然干净利落，但很容易显得像冷冰冰的科技公司 PPT；只要在色块的暗面顺着转折喷上一层细碎温柔的颗粒噪点阴影，画面立刻多出纸书般的温度和立体呼吸感。",
+    "when": "绘制《纽约客》或科技媒体专栏配图、温暖系 App 引导页、播客封面或想把扁平矢量升级得更有手工温度时。",
+    "scene": "利落几何剪裁的暖陶土山丘、奶油月轮与深松青拱门组成清爽构图，暗面交界轻轻罩上一层暖炭色喷枪颗粒噪点，瞬间洗掉冰冷塑料感，透出独立画册的温情质感。",
+    "definition": "当代编辑与商业数字插画主流技法：在精准锐利的贝塞尔几何色块（Flat Vector）内部，沿受光背侧叠加带有密度衰减的随机颗粒噪点笔刷或解散阴影（Noise / Stipple Grain Shading）。它在保持现代图形高辨识度的同时，借类印刷微粒为扁平形体注入体积、暖意与触觉层次。",
+    "prompt": "现代编辑杂志风扁平矢量噪点阴影插画，简洁利落的几何建筑拱门、暖陶土山峦与悬浮金月，在每个几何色块的暗面叠加柔和细腻的喷枪颗粒噪点阴影，暖米白与松青陶土配色，温润富有书卷气，告别冰冷企业扁平风",
+    "demo": {
+      "type": "animation",
+      "src": "demos/vector-flat-grain-shading.js",
+      "caption": "左右滑动滑杆调节喷枪颗粒噪点粒度，一键对比冰冷纯扁平矢量与温润书卷感的颗粒阴影。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/vector-flat-grain-shading",
+      "fit": "cover",
+      "alt": "简洁几何拱门、山丘与明月的现代扁平矢量插画，左侧纯平滑冷硬，右侧叠加柔和喷枪颗粒噪点阴影显得温暖立体。",
+      "look": "把视线放在滑杆划过的暗面边缘：同一块几何色块，加上疏密衰减的细碎噪点立刻长出体积和纸感温度。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "film-grain-organic",
+      "risograph-misregistration",
+      "ligne-claire-clean",
+      "low-poly-faceted-art"
+    ],
+    "sources": [
+      {
+        "title": "It's Nice That · Textured Editorial Vector Illustration",
+        "url": "https://www.itsnicethat.com/categories/illustration"
+      },
+      {
+        "title": "Smashing Magazine · Adding Tactile Grain & Depth to Flat Vector Art",
+        "url": "https://www.smashingmagazine.com/"
+      }
+    ]
+  },
+  {
+    "slug": "cyanotype-prussian-blueprint",
+    "zh": "蓝晒法铁盐植物印痕",
+    "en": "Cyanotype Botanical Print",
+    "category": "artcraft",
+    "aliases": [
+      "日光蓝晒植物标本",
+      "普鲁士蓝显影印画",
+      "安娜阿特金斯蓝晒法",
+      "古典工程蓝图印痕",
+      "紫外晒蓝树叶剪影"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "古典摄影工艺",
+      "蓝晒印痕"
+    ],
+    "plain": "把刷了铁盐感光药水的棉纸铺平，压上一片蕨类植物拿到太阳底下晒十几分钟，再用清水冲走未感光的药液——晒到阳光的地方沉淀成深沉迷人的普鲁士蓝，被叶子挡住的地方留出幽白梦幻的叶脉剪影。",
+    "when": "创作植物艺术海报、诗集与散文装帧封面、手作摄影画册、静谧蓝色系品牌视觉或复古科学图鉴时。",
+    "scene": "粗糙手工棉纸的刷液毛边仍依稀可见，经紫外线充分曝光水洗后，整张纸浸染成沉静深邃的普鲁士蓝，半透明蕨叶与蒲公英绒毛在其间留出层次细腻的霜白幽影。",
+    "definition": "1842 年由约翰·赫歇尔爵士发明、经植物学家安娜·阿特金斯推广的古典无银铁盐日光摄影工艺（Cyanotype）。柠檬酸铁铵与铁氰化钾混合液经紫外线照射还原生成不溶于水的普鲁士蓝沉淀，水洗后遮光物体（如植物标本）在深蓝底上呈现出从纯白到浅青的柔和幽微负像。",
+    "prompt": "19 世纪古典蓝晒法铁盐植物印痕，粗糙手工棉纸四周保留淡淡刷液毛边，深邃沉静的普鲁士蓝感光底色上印出精致蕨类叶片与野花标本的梦幻幽白半透明剪影，叶脉纹理清晰柔美，安娜·阿特金斯博物美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cyanotype-prussian-blueprint.js",
+      "caption": "横向移动指针模拟紫外曝光与清水显影，看涂液棉纸渐渐沉入普鲁士蓝并浮出幽白蕨叶脉络。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cyanotype-prussian-blueprint",
+      "fit": "cover",
+      "alt": "带手刷感光液毛边的棉纸正经历紫外显影，深沉普鲁士蓝底色上清晰浮现出精致蕨类叶片的霜白半透明脉络剪影。",
+      "look": "注意透光率不同的叶缘与主脉并非死白，而是带着浅天青到纯白的细腻过渡，四周还留着粗犷手工刷痕。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "monochromatic-depth",
+      "cold-press-tooth",
+      "masking-fluid-preserve",
+      "negative-space"
+    ],
+    "sources": [
+      {
+        "title": "Victoria and Albert Museum · Cyanotypes & Anna Atkins",
+        "url": "https://www.vam.ac.uk/articles/cyanotypes"
+      },
+      {
+        "title": "The Metropolitan Museum of Art · Cyanotype Process",
+        "url": "https://www.metmuseum.org/art/collection/search?q=cyanotype"
+      }
+    ]
+  },
+  {
+    "slug": "photomontage-surreal-cut",
+    "zh": "超现实达达蒙太奇拼贴",
+    "en": "Surreal Photomontage",
+    "category": "artcraft",
+    "aliases": [
+      "达达主义荒诞拼贴",
+      "超现实复古照片嫁接",
+      "雕像配星云剪切拼贴",
+      "杂志复古照片拼图",
+      "反差尺度梦境拼贴"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "超现实拼贴",
+      "概念隐喻"
+    ],
+    "plain": "把完全不搭界的现成老照片剪下来拼成一幅画：让大理石雕像头顶盛开银河星云，把怀表变成满月，再让热气球飞进望远镜镜筒——靠荒诞的比例反差和剪切错位瞬间点燃梦境般的联想。",
+    "when": "制作先锋艺术展海报、哲思与心理学刊物封面、另类音乐专辑视觉或需要强烈概念隐喻与梦境张力的创意设计时。",
+    "scene": "泛黄铜版雕像半身像被利落剪开额顶，浩瀚彩噪星云与悬浮土星环从中喷涌而出，一架微缩复古黄铜望远镜斜切画面投下错位纸影，理性与荒诞在剪切边线上碰撞出诗意火花。",
+    "definition": "起源于一战后柏林达达主义（汉娜·霍克、约翰·哈特菲尔德）并被超现实主义深化的影像拼贴语言（Photomontage）。通过将来自不同时代、媒介与尺度的摄影或版画切片进行离奇嫁接、尺度倒置与错位投影重组，打破日常物理逻辑，激发强烈的诗意隐喻与心理反差。",
+    "prompt": "超现实达达蒙太奇拼贴艺术，复古黑白石膏雕像、黄铜望远镜、彩噪深空星云与悬浮土星环按荒诞反差尺度精确剪切嫁接，边缘保留克制的纸片剪切错位与微妙投影，颗粒胶片复古色调，诗意梦境概念海报",
+    "demo": {
+      "type": "animation",
+      "src": "demos/photomontage-surreal-cut.js",
+      "caption": "移动指针拨动错位剪切图层，感受雕像、星云与复古望远镜在尺度倒置与投影中激发的诗意反差。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/photomontage-surreal-cut",
+      "fit": "cover",
+      "alt": "深空复古胶片底上，黑白古典雕像切开额顶涌出彩色星云与土星环，前景悬浮斜切的黄铜望远镜与错位剪纸投影。",
+      "look": "体会三种不同来源、不同材质（石膏、天文星云、金属仪器）强行嫁接后，反差尺度催生出的超现实诗意。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "paper-collage-torn-edge",
+      "film-grain-organic",
+      "frame-within-a-frame",
+      "cropped-tension"
+    ],
+    "sources": [
+      {
+        "title": "Tate Art Terms · Photomontage",
+        "url": "https://www.tate.org.uk/art/art-terms/p/photomontage"
+      },
+      {
+        "title": "MoMA Art Terms · Photomontage & Dada",
+        "url": "https://www.moma.org/collection/terms/photomontage"
+      }
+    ]
+  },
+  {
+    "slug": "embroidery-thread-direction",
+    "zh": "刺绣针脚走丝光泽",
+    "en": "Embroidery Stitch Direction",
+    "category": "artcraft",
+    "aliases": [
+      "苏绣丝线走向反光",
+      "缎面绣针脚方向光泽",
+      "长短针丝绸刺绣感",
+      "针线顺花瓣排布",
+      "织物刺绣丝光质感"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "纤维工艺",
+      "各向异性丝光"
+    ],
+    "plain": "同样一团丝线，顺着花瓣弯度密密麻麻绣平针或长短针，哪怕颜色一样，只要针脚走的方向转了个弯，光打上去就会像丝绸一样滑出一道流动亮带——这正是苏绣让人一眼惊艳的秘密。",
+    "when": "制作国风文创插画、高定织物渲染、传统非遗主题视觉、3D 织物各向异性材质设计或细腻手工风格封面时。",
+    "scene": "深靛素缎绷面之上，一朵牡丹花瓣以密排丝线沿弧度施以平针与掺针，虚拟暖光缓缓转过，顺光处的丝束瞬间泛出柔润流动的缎面各向异性丝光。",
+    "definition": "刺绣工艺（尤以苏绣“丝理”与西方缎面绣 Satin / Long-and-Short Stitch 为代表）中，借精确控制针脚走向（Stitch Direction）诱导纤维各向异性反射的视觉法则。每一束蚕丝在垂直于纤维轴线的方向形成最强镜面高光带，因此顺应物体结构变化走丝方向，即可在同色区域雕琢出丝绸般流转的立体光感。",
+    "prompt": "苏绣刺绣针脚走丝光泽特写，深墨青素缎底布上以高光泽蚕丝线顺着牡丹花瓣弧度紧密排布平针与长短针，针脚微凸立体清晰，侧光斜照时不同走丝方向泛出细腻流动的各向异性缎面丝光，东方高定工艺美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/embroidery-thread-direction.js",
+      "caption": "移动指针旋转虚拟灯光方向，细赏顺着花瓣弧度排布的丝线针脚如何随角度流转出缎面丝光。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/embroidery-thread-direction",
+      "fit": "cover",
+      "alt": "深青素缎底面上，一朵由红珊瑚、浅粉与暖金丝线顺花瓣弧度密绣的盛开花朵在侧光下流转着各向异性缎面丝光。",
+      "look": "看相邻花瓣仅因走丝方向角度不同，就在同一束光下呈现出截然不同的明暗缎光带，丝毫不需要换色硬涂。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "anisotropic-brushed",
+      "knit-cable-stitch",
+      "silk-chiffon-sheer",
+      "linen-slub-weave"
+    ],
+    "sources": [
+      {
+        "title": "Victoria and Albert Museum · Embroidery Techniques & Satin Stitch",
+        "url": "https://www.vam.ac.uk/collections/embroidery"
+      },
+      {
+        "title": "Royal School of Needlework · Stitch Bank (Long and Short & Satin)",
+        "url": "https://rsnstitchbank.org/"
+      }
+    ]
+  },
+  {
+    "slug": "chalk-blackboard-handletter",
+    "zh": "黑板粉笔手绘肌理",
+    "en": "Chalkboard Dust & Handcraft",
+    "category": "artcraft",
+    "aliases": [
+      "咖啡馆黑板手写字",
+      "粉笔画板擦雾痕",
+      "黑板菜单粉尘肌理",
+      "墨绿黑板粉笔插画",
+      "手绘粉笔边框装饰"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "手绘字效",
+      "粉尘肌理"
+    ],
+    "plain": "真正有烟火气的黑板画绝不是纯黑背景上打亮白电脑字——墨绿石板底上必须留着一层淡淡的板擦白雾，粉笔划过的边缘毛糙断续、飘着细微粉灰，看一眼就像闻到了街角咖啡馆的现磨豆香。",
+    "when": "设计咖啡馆与烘焙坊菜单、市集招牌、轻松亲切的教育课程封面、手作节日海报或营造温暖质朴的社区日常感时。",
+    "scene": "深墨绿石板黑板上残留着斜向板擦轻拂的淡淡粉雾，暖白、鹅黄与粉蓝粉笔绘出拉花咖啡杯与手写卷草字，笔锋起落间散落着轻盈细腻的微粒粉尘。",
+    "definition": "模拟天然碳酸钙粉笔在微糙石板或哑光黑板漆表面摩擦附着的视觉工艺语言。核心真实感由三层构成：板面经反复擦拭沉淀的不均匀粉雾底痕（ghosting）、粉笔头随压力在石板微坑中留下的断续颗粒笔触，以及边缘自然飞散的轻盈白灰微粒。",
+    "prompt": "街角咖啡馆黑板粉笔手绘肌理，深墨绿磨砂黑板底面残留淡淡板擦擦拭粉雾，暖白、淡鹅黄与薄荷绿粉笔手绘手冲咖啡壶与复古手写花体字，笔触粗糙透出底色微坑，边缘飞散细腻粉灰微粒，温暖质朴手作气息",
+    "demo": {
+      "type": "animation",
+      "src": "demos/chalk-blackboard-handletter.js",
+      "caption": "移动指针充当板擦或粉笔在墨绿黑板上轻拂，感受板擦残雾、粗糙粉笔颗粒与飘落粉尘微粒。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/chalk-blackboard-handletter",
+      "fit": "cover",
+      "alt": "带淡淡板擦斜向雾痕的深墨绿黑板上，暖白与淡彩粉笔手绘出冒着热气的咖啡杯与装饰边框，笔缘微粒感细腻。",
+      "look": "仔细看黑板底面淡淡的白雾拖痕和粉笔线条里漏出的细微墨绿底坑——没有这两样，黑板字就会立刻变假。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "soft-pastel-velvet",
+      "matte-chalky-diffuse",
+      "charcoal-reductive-erase",
+      "editorial-grid"
+    ],
+    "sources": [
+      {
+        "title": "Dana Tanamachi · Chalk Lettering & Handcraft Process",
+        "url": "https://www.tanamachistudio.com/"
+      },
+      {
+        "title": "Tate Art Terms · Chalk Drawing",
+        "url": "https://www.tate.org.uk/art/art-terms/c/chalk"
+      }
+    ]
+  },
+  {
+    "slug": "generative-flow-field",
+    "zh": "生成艺术流场绘线",
+    "en": "Generative Flow-Field Plotting",
+    "category": "artcraft",
+    "aliases": [
+      "代码生成流场曲线",
+      "柏林噪声粒子轨迹",
+      "永不交叉发丝流线",
+      "绘图仪生成艺术",
+      "程序化洋流线条画"
+    ],
+    "tags": [
+      "混合媒介与现代插画",
+      "生成艺术",
+      "矢量流场"
+    ],
+    "plain": "先在画布上藏一张看不见的“风向地图”，再撒下几百个小点，让它们只管顺着脚下的风向一步步往前滑——画出来的千百条曲线像洋流、长发和树轮一样优雅并行、互不打架，充满数学的诗意。",
+    "when": "制作数字展览海报、科技品牌动态视觉、笔式绘图仪（Pen Plotter）艺术版画、音乐可视化或有机抽象背景时。",
+    "scene": "温润米白宣纸底面上，数百条墨青、藏蓝与朱砂细丝顺着光滑连续的二维噪声矢量流场缓缓生长，行至指针附近便优雅绕开卷起漩涡，宛若纸上流淌的精密洋流图谱。",
+    "definition": "生成艺术（Generative Art）与笔式绘图仪创作中最具代表性的算法造型体系。通过连续可微的二维噪声函数（如 Perlin / Curl Noise）在平面每点定义方向矢量角，驱动大量粒子沿切线积分步进绘制出密度均匀、流畅连续且互不杂乱相交的有机丝状流线集合。",
+    "prompt": "生成艺术矢量流场绘图仪版画，温润米白宣纸底面，数百条藏蓝、墨青与点缀朱砂细线顺着连续平滑的二维柏林噪声流场绘制出如洋流、山脉等高线与发丝般永不交叉的优雅曲线群，克制精密的算法诗意美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/generative-flow-field.js",
+      "caption": "在宣纸流场上移动指针制造漩涡扰动，观察数百条丝状流线如何如洋流与发丝般优雅分流并行。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/generative-flow-field",
+      "fit": "cover",
+      "alt": "暖白宣纸底面上，数百条藏青、墨蓝与暖赭极细流线顺着平滑矢量流场蜿蜒成发丝与洋流般的优雅曲线群。",
+      "look": "留意线条密集聚拢又舒展开的“河道”节奏——平滑连续的噪声角场保证它们如水流般齐整而不凌乱打结。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "procedural-perlin-noise",
+      "mosaic-tesserae-flow",
+      "s-curve-flow",
+      "leading-lines"
+    ],
+    "sources": [
+      {
+        "title": "Tyler Hobbs · Flow Fields in Generative Art",
+        "url": "https://www.tylerxhobbs.com/words/flow-fields"
+      },
+      {
+        "title": "The Coding Train · Perlin Noise Flow Field",
+        "url": "https://thecodingtrain.com/challenges/24-perlin-noise-flow-field"
+      }
+    ]
+  }
+]

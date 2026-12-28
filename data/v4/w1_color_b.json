@@ -1,0 +1,1742 @@
+[
+  {
+    "slug": "selective-desaturation",
+    "zh": "局部抽色留彩",
+    "en": "Selective Color Isolation",
+    "category": "color",
+    "aliases": [
+      "黑白画面只留一种颜色",
+      "只保留红色其余变黑白",
+      "局部留色特效",
+      "辛德勒名单红衣效果",
+      "抽色留彩调色"
+    ],
+    "tags": [
+      "电影调色与胶片影调",
+      "视觉焦点",
+      "饱和度控制"
+    ],
+    "plain": "把画面里其他颜色统统抽成黑白灰，只留下某一种高饱和色块，像聚光灯一样死死锁住观众视线。",
+    "when": "画面信息太杂、你想用极强的情绪反差把某个道具、人物或品牌主色直接拎到视觉最前面时。",
+    "scene": "灰冷阴雨的黑白街头上人群匆匆掠过，唯独画面中央撑着一把鲜红雨伞的身影在车流中格外刺眼。",
+    "definition": "通过 HSL 二级选色或色相-饱和度曲线（Hue vs. Sat），将目标色相通道以外的全部色度压降至零，仅保留单一或极窄色相区间的色彩信息，以制造强烈的视觉隔离与叙事聚焦。",
+    "prompt": "电影级局部抽色留彩画面，整体为高反差银盐黑白影调，唯独画面中的[红伞/黄出租车/青瓷杯]保留饱满真实的原生色彩，其余人物与背景建筑全部去色为层次细腻的冷灰黑白，电影胶片颗粒，强烈叙事焦点的视觉冲击。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/selective-desaturation.js",
+      "caption": "移动指针拨动六色相频谱环，观察仅目标色被点亮、其余色域瞬间抽灰。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/selective-desaturation",
+      "fit": "cover",
+      "alt": "六色相频谱控制环与多色几何静物场景同屏联动，仅被选中的单一色相保持浓彩，其余画面转为黑白灰。",
+      "look": "盯住选中的色相切片与画面高亮区块的一一对应关系。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "achromatic-accent",
+      "chroma-hierarchy",
+      "bleach-bypass",
+      "lut-color-mapping"
+    ],
+    "sources": [
+      {
+        "title": "Blackmagic Design · DaVinci Resolve HSL Qualifier & Hue vs. Sat Reference",
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve/color"
+      },
+      {
+        "title": "StudioBinder · Selective Color in Film",
+        "url": "https://www.studiobinder.com/blog/what-is-color-grading/"
+      }
+    ]
+  },
+  {
+    "slug": "day-for-night-blue",
+    "zh": "日拍夜冷蓝压暗",
+    "en": "Day-for-Night Grading",
+    "category": "color",
+    "aliases": [
+      "白天拍出夜晚效果",
+      "月光蓝电影夜景",
+      "假夜景冷蓝滤镜",
+      "大白天压暗变晚上",
+      "美国夜拍法"
+    ],
+    "tags": [
+      "电影调色与胶片影调",
+      "色温压暗",
+      "电影布光"
+    ],
+    "plain": "明明是大白天拍的画面，整体压暗两档再罩上一层幽深月光蓝，让大脑自动把它读成清冷的午夜。",
+    "when": "受限于夜间布光成本、想在户外保留远山与云层清晰细节，又需要神秘月夜氛围时。",
+    "scene": "烈日下的荒漠公路被压低曝光并推向深邃普鲁士蓝，亮白沙丘变成银蓝月光反照，只有车头灯切出两道微暖光柱。",
+    "definition": "电影摄影与后期调色经典技法（法语 La Nuit Américaine）。在白昼逆光或侧光下欠曝约 1.5–2.5 档拍摄，并结合色温向冷蓝偏移、压低中灰与天空高光、适当降低彩度，模拟人眼暗视觉（浦肯野效应）下的清冷月夜观感。",
+    "prompt": "好莱坞经典日拍夜（Day-for-Night）电影剧照，清冷月光深蓝影调，整体欠曝两档、压低天空高光并保留远景山脉轮廓，画面笼罩靛青与普鲁士蓝冷色调，地面与水面泛出清冷银蓝反光，局部点缀微弱暖黄车灯或窗光作为对比。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/day-for-night-blue.js",
+      "caption": "横向滑动对比白昼原片与压暗两档叠加月光冷蓝后的电影伪夜景。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/day-for-night-blue",
+      "fit": "cover",
+      "alt": "同一片山谷湖泊风光在分屏对比中，左侧为温暖日光白昼，右侧为压暗两档并叠加冷蓝月光滤镜的电影夜景。",
+      "look": "观察分界线左右天空亮度压低与色温大幅转向靛蓝的对比。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "purkinje-shift",
+      "low-key-lighting",
+      "teal-and-orange",
+      "split-toning"
+    ],
+    "sources": [
+      {
+        "title": "American Cinematographer · The Art of Day-for-Night Cinematography",
+        "url": "https://theasc.com/"
+      },
+      {
+        "title": "StudioBinder · What is Day for Night in Film?",
+        "url": "https://www.studiobinder.com/blog/what-is-day-for-night/"
+      }
+    ]
+  },
+  {
+    "slug": "morandi-muted-palette",
+    "zh": "莫兰迪低饱和灰调",
+    "en": "Morandi Muted Palette",
+    "category": "color",
+    "aliases": [
+      "高级灰配色",
+      "莫兰迪色系",
+      "掺了灰的温柔颜色",
+      "不刺眼的低饱和配色",
+      "雾霾蓝豆沙粉配色"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "低饱和",
+      "高级灰"
+    ],
+    "plain": "像给每个颜色都均匀兑进了一勺细腻暖灰，去掉了锋芒和火气，摆在一起怎么搭都温柔耐看。",
+    "when": "需要优雅克制、久看不累的高级质感，比如家居软装、护肤品牌、人文摄影或静谧叙事画面时。",
+    "scene": "柔光窗台上的灰粉陶瓶、雾蓝釉杯与燕麦色亚麻桌布挨在一起，颜色彼此谦让，整个画面安静得像刚落过一层薄灰。",
+    "definition": "得名于意大利画家乔治·莫兰迪（Giorgio Morandi）的静物色彩体系。通过对各色相统一降低彩度（Chroma）并混入相近明度的中性暖灰或冷灰，大幅压缩色块间的纯度冲突，建立舒缓、内敛、高度协调的灰调色彩秩序。",
+    "prompt": "乔治·莫兰迪风格低饱和高级灰配色，统一掺入细腻暖灰调，主色为雾霾蓝、干枯玫瑰粉、燕麦灰与鼠尾草绿，哑光粗陶与柔焦漫反射质感，温和克制的明度过渡，无刺眼纯色，静谧优雅的画廊静物美学。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/morandi-muted-palette.js",
+      "caption": "水平拖动调节掺灰量，看几尊陶瓶从高饱和原色渐变为克制高级的莫兰迪灰调。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/morandi-muted-palette",
+      "fit": "cover",
+      "alt": "五尊并置的静物陶瓶与弧形壁龛在柔和漫射光下呈现雾霾蓝、干枯玫瑰、陶土灰与鼠尾草绿的莫兰迪低饱和配色。",
+      "look": "留意色相依然可辨，但所有颜色都收敛在同一层细腻暖灰之下。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "nordic-desaturated",
+      "earth-tone-palette",
+      "chroma-hierarchy",
+      "japanese-wabi-palette"
+    ],
+    "sources": [
+      {
+        "title": "Museo Morandi (Bologna) · Giorgio Morandi Still Life Collection",
+        "url": "https://www.museibologna.it/mambo/luoghi/66078/"
+      },
+      {
+        "title": "Metropolitan Museum of Art · Giorgio Morandi Essay",
+        "url": "https://www.metmuseum.org/art/collection/search?q=Giorgio+Morandi"
+      }
+    ]
+  },
+  {
+    "slug": "pastel-macaron",
+    "zh": "粉彩高明度轻调",
+    "en": "Pastel / High-Value Tint",
+    "category": "color",
+    "aliases": [
+      "马卡龙色系",
+      "糖果粉嫩配色",
+      "加牛奶白的浅色",
+      "奶油粉彩色调",
+      "甜美轻盈高明度色"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "高明度",
+      "轻盈甜美"
+    ],
+    "plain": "像把鲜艳颜料倒进一大杯热牛奶里搅匀，高明度、低到中彩度，软糯透亮又不发灰发脏。",
+    "when": "要做春日清新、甜品烘焙、童趣插画、轻盈梦幻的少女感或疗愈系品牌视觉时。",
+    "scene": "奶油樱花粉、薄荷冰蓝、柠檬奶黄与淡薰衣草紫的马卡龙排在白色骨瓷盘上，连阴影都带着通透的淡紫与暖桃色。",
+    "definition": "高明度（High Value / L* 约 75–92）、中低彩度的加白淡色系（Tints）。与混灰的莫兰迪色不同，粉彩色通过大幅提高明度而非混入暗灰来柔化纯色，并保持微暖或干净的色相偏移，避免画面发闷发脏。",
+    "prompt": "高明度粉彩马卡龙轻盈色调，奶油樱花粉、薄荷奶绿、淡鹅黄与天际淡蓝柔美衔接，画面高调透亮、阴影干净带淡彩反光绝不发灰发脏，绵软云朵与哑光糖霜质感，清新治愈的编辑插画氛围。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/pastel-macaron.js",
+      "caption": "移动指针查看高纯原色混入牛奶白后的明度 L 与彩度 C 变化轨迹。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/pastel-macaron",
+      "fit": "cover",
+      "alt": "高纯度色滴缓缓融入乳白奶油形成樱花粉、薄荷蓝、奶鹅黄与丁香紫粉彩色云，右侧显示明度与彩度坐标。",
+      "look": "观察明度持续抬升而彩度温和回落时，颜色为何依然清甜不发脏。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "morandi-muted-palette",
+      "tonal-key",
+      "perceptual-oklch",
+      "tinted-shadow"
+    ],
+    "sources": [
+      {
+        "title": "Munsell Color · Tints, Tones, and Shades in Color Value",
+        "url": "https://munsell.com/color-blog/tint-tone-shade/"
+      }
+    ]
+  },
+  {
+    "slug": "earth-tone-palette",
+    "zh": "大地矿物自然色系",
+    "en": "Earth Tone Palette",
+    "category": "color",
+    "aliases": [
+      "大地色系",
+      "陶土赭石棕色系",
+      "美拉德自然色",
+      "泥土石头森林配色",
+      "暖棕卡其自然调"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "自然矿物",
+      "暖哑光"
+    ],
+    "plain": "直接从泥土、岩层、枯叶和原麻里取出来的颜色，暖厚踏实、自带手工与晒过太阳的温度。",
+    "when": "表现户外自然、手作器物、精品咖啡、有机食品、建筑夯土或复古暖秋氛围时。",
+    "scene": "赤陶红的粗碗、焦糖赭石的夯土墙、苔藓深绿的枝叶与原色亚麻布叠放在午后斜阳下，每一寸都透着粗粝温润的土地感。",
+    "definition": "源于天然铁氧化物与自然地貌的色彩集群，涵盖生赭、熟褐、赤陶（Terracotta）、沙石米、苔藓绿与炭岩灰，以暖中低彩度与哑光漫反射质感著称，能迅速建立亲近、稳重与可持续的心理联想。",
+    "prompt": "自然大地矿物色系，赤陶红、生赭石、沙岩米、深苔绿与焦褐层叠交融，夯土与粗陶哑光肌理，午后温润侧光勾勒岩石与织物纹理，质朴手工与自然有机美学，胶片温厚质感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/earth-tone-palette.js",
+      "caption": "移动指针改变斜阳入射角，观察赭石、陶土、苔绿与亚麻沉积岩层的哑光漫反射质感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/earth-tone-palette",
+      "fit": "cover",
+      "alt": "如地质沉积岩层般起伏层叠的亚麻、沙岩、赭石、赤陶与苔绿色带，侧光照出细腻矿物颗粒质感。",
+      "look": "感受不同暖褐与苔绿在低光泽漫反射下如何自然融合而不冲突。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "morandi-muted-palette",
+      "chinese-mineral-palette",
+      "terrazzo-microcement",
+      "analogous-harmony"
+    ],
+    "sources": [
+      {
+        "title": "Pigments through the Ages · Earth Pigments (Ochre, Umber, Sienna)",
+        "url": "https://www.webexhibits.org/pigments/indiv/overview/yellowochre.html"
+      }
+    ]
+  },
+  {
+    "slug": "jewel-tones",
+    "zh": "宝石深邃浓彩",
+    "en": "Jewel Tones",
+    "category": "color",
+    "aliases": [
+      "宝石色系",
+      "祖母绿蓝宝石酒红",
+      "奢华浓重暗彩色",
+      "丝绒复古华贵配色",
+      "深饱和高级色"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "深饱和",
+      "华贵光泽"
+    ],
+    "plain": "明度压得很深、纯度却饱满得发亮，像暗丝绒盒里躺着的祖母绿、蓝宝石和石榴红，一看就贵气沉稳。",
+    "when": "需要营造剧场华丽感、高端珠宝钟表、节日礼盒、复古酒店或巴洛克式戏剧氛围时。",
+    "scene": "墨绿丝绒幕布前，一颗深蓝宝石吊坠和一只酒红水晶高脚杯在暖金点光下折射出浓郁而克制的内光。",
+    "definition": "以天然贵重宝石为参照的低明度（Dark Value）、高饱和度（High Saturation）色彩组合，典型代表包括祖母绿、皇家蓝宝石、红宝石、紫水晶与琥珀黄，常搭配深墨底色与局部金属高光以凸显深邃光泽与戏剧张力。",
+    "prompt": "深邃宝石浓彩色系（Jewel Tones），祖母绿、皇家蓝宝石、石榴石酒红与紫水晶在深黑丝绒背景上相互映衬，晶体切面折射锐利内光与暖金细微高光，低明度高饱和的华贵剧场质感，精致微距摄影光影。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/jewel-tones.js",
+      "caption": "移动指针扫过暗丝绒上的多面晶体，激发祖母绿、蓝宝石与石榴红的切面折射内光。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/jewel-tones",
+      "fit": "cover",
+      "alt": "祖母绿、蓝宝石、石榴红与紫水晶多面晶体悬浮于深黑丝绒底色之上，切面折射出清澈深邃的彩色内光。",
+      "look": "注意暗部极深沉但切面高光依然保真高饱和的光学通透感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "low-key-lighting",
+      "chiaroscuro",
+      "chroma-hierarchy",
+      "specular-highlight"
+    ],
+    "sources": [
+      {
+        "title": "GIA (Gemological Institute of America) · Colored Stone Color Factors",
+        "url": "https://www.gia.edu/gem-encyclopedia"
+      }
+    ]
+  },
+  {
+    "slug": "chinese-mineral-palette",
+    "zh": "中国传统矿物色系",
+    "en": "Traditional Chinese Mineral Palette",
+    "category": "color",
+    "aliases": [
+      "青绿山水配色",
+      "国画石青石绿朱砂",
+      "千里江山图色系",
+      "中国传统色矿石颜料",
+      "敦煌岩彩配色"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "东方传统色",
+      "岩彩矿物"
+    ],
+    "plain": "用蓝铜矿、孔雀石、辰砂磨出来的东方古色，铺在泛暖的绢纸上沉着典雅，千年不褪荧光气。",
+    "when": "创作新中式视觉、国风插画、青绿山水、节气海报、非遗文创或东方典雅包装时。",
+    "scene": "泛黄熟绢的画卷上，群山以石青石绿层层罩染，山脚晕染藤黄赭石，远处一点朱砂亭台与蛤粉云雾点醒整幅气韵。",
+    "definition": "中国传统绘画与工艺中以天然矿石（蓝铜矿制石青、孔雀石制石绿、辰砂制朱砂、贝壳制蛤粉）与植物胶质（藤黄、花青）研制的色彩体系，呈色厚重温润、覆盖力强、带细微矿石结晶光泽，与泛暖宣绢底色形成沉着高雅的东方美学。",
+    "prompt": "中国传统矿物岩彩色系，石青、石绿、朱砂、藤黄、赭石与蛤粉层层罩染在温润泛黄熟绢底纹上，细腻天然矿石颗粒肌理，宋代青绿山水画意境，色泽沉着雅致不浮艳，留白呼吸感与东方金石气韵。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/chinese-mineral-palette.js",
+      "caption": "点击或悬停绢本上的石青、石绿、朱砂、藤黄与蛤粉色标，查看传统矿石颗粒与色名。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/chinese-mineral-palette",
+      "fit": "cover",
+      "alt": "温润熟绢底纹上铺展石青、石绿与赭石晕染的青绿山峦，上方点缀朱砂印章与五大传统矿物色标。",
+      "look": "体会冷峻石青石绿与暖润熟绢、朱砂点睛之间的冷暖平衡。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "earth-tone-palette",
+      "japanese-wabi-palette",
+      "woodblock-print",
+      "warm-cool-contrast"
+    ],
+    "sources": [
+      {
+        "title": "故宫博物院 · 《千里江山图》卷数字藏品与设色研究",
+        "url": "https://www.dpm.org.cn/collection/paint/228354.html"
+      }
+    ]
+  },
+  {
+    "slug": "japanese-wabi-palette",
+    "zh": "日式侘寂幽玄色系",
+    "en": "Japanese Wabi-Sabi Palette",
+    "category": "color",
+    "aliases": [
+      "侘寂风配色",
+      "日式茶室幽暗灰调",
+      "利休鼠蓝染枯茶色",
+      "和风素雅禅意色",
+      "阴翳礼赞配色"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "东方传统色",
+      "侘寂禅意"
+    ],
+    "plain": "像雨后茶室透进障子纸的微光，是青苔灰、蓝染靛、枯茶褐与旧银灰，安静、带点岁月斑驳的留白。",
+    "when": "设计茶空间、极简东方器物、禅意建筑、独立文艺书籍装帧或需要沉静克制氛围的画面时。",
+    "scene": "半透和纸格子门滤过阴天柔光，落在利休鼠色泥墙、蓝染绀青粗布垫和枯茶色老木托盘上，微尘在光影里缓缓沉降。",
+    "definition": "植根于日本侘寂（Wabi-Sabi）与《阴翳礼赞》美学的传统低明低彩配色体系，代表色如利休鼠（带绿意的灰）、蓝染绀青、枯茶、墨染与银鼠，强调自然材质的岁月氧化、不完美纹理与柔和阴翳中的微妙色差。",
+    "prompt": "日式侘寂幽玄色系，利休鼠灰、天然蓝染绀青、枯茶褐、素和纸白与暗银灰交织，手工硅藻泥与半透障子纸滤光质感，低调阴翳与柔和散射光影，留白克制、充满静谧岁月感与东方禅意。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/japanese-wabi-palette.js",
+      "caption": "轻拂障子纸光影矩阵，看利休鼠、蓝染绀青与枯茶色间泛起静谧微尘与水墨晕气。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/japanese-wabi-palette",
+      "fit": "cover",
+      "alt": "障子纸木格滤过柔和阴翳光线，利休鼠、蓝染绀青、枯茶与银灰在和纸纤维上晕出静谧矩阵。",
+      "look": "观察近灰的不同色相如何在柔和阴影中保留细腻温度差。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "karesansui",
+      "engawa",
+      "chinese-mineral-palette",
+      "morandi-muted-palette"
+    ],
+    "sources": [
+      {
+        "title": "NIPPON COLORS · Traditional Colors of Japan Reference",
+        "url": "https://nipponcolors.com/"
+      }
+    ]
+  },
+  {
+    "slug": "nordic-desaturated",
+    "zh": "北欧清冷低彩度",
+    "en": "Nordic Muted Palette",
+    "category": "color",
+    "aliases": [
+      "北欧性冷淡配色",
+      "斯堪的纳维亚清冷风",
+      "原木白灰蓝配色",
+      "北欧极简家居色系",
+      "雾松蓝桦木白配色"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "高明冷清",
+      "空间美学"
+    ],
+    "plain": "高明度的冷白与雾松蓝打底，再塞进一抹温润的浅桦木和燕麦米，清冷干净却绝不让人发抖。",
+    "when": "表现极简室内空间、效率类软件 UI、生活方式家居品牌或冬日清朗通透的摄影氛围时。",
+    "scene": "大片冷灰白墙面和雾松蓝绒毯之间，一束低角度冬日斜阳打在浅桦木桌与燕麦色羊毛毯上，清冽中透出恰到好处的暖意。",
+    "definition": "斯堪的纳维亚现代设计形成的色彩范式。为应对高纬度漫长冬季的低照度环境，以高明度冷灰白与雾蓝（Fjord/Mist Blue）放大室内采光反射，并以低彩度浅原木（桦木/白橡）与燕麦色提供心理暖度平衡（Hygge）。",
+    "prompt": "北欧斯堪的纳维亚清冷低彩度配色，高明度雾松蓝、桦木原色、燕麦米白与冷岩灰构成极简室内空间，大片干净留白与低角度冬日斜阳长影，亚麻与浅木纹理柔和温润，通透宁静的现代生活美学。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/nordic-desaturated.js",
+      "caption": "左右拖动调节冬日斜阳入射角，感受清冷雾松蓝与冷岩灰中透出的桦木暖意。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/nordic-desaturated",
+      "fit": "cover",
+      "alt": "极简北欧室内切片由冷岩灰墙面、雾松蓝织物、燕麦米软装与桦木家具组成，一束冬日斜阳穿过窗格投下柔和暖光。",
+      "look": "体会大面积冷调高明底色如何被少量原木暖色点活而不显冰冷。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "morandi-muted-palette",
+      "negative-space",
+      "warm-cool-contrast",
+      "clerestory-light"
+    ],
+    "sources": [
+      {
+        "title": "NCS (Natural Colour System, Sweden) · Nordic Colour & Light Research",
+        "url": "https://ncscolour.com/"
+      }
+    ]
+  },
+  {
+    "slug": "acid-fluo-palette",
+    "zh": "酸性荧光冲击色",
+    "en": "Acid & Fluorescent Palette",
+    "category": "color",
+    "aliases": [
+      "酸性设计配色",
+      "荧光绿洋红配色",
+      "赛博电音高亮色",
+      "Y2K 荧光撞色",
+      "反重力高能霓虹色"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "高纯荧光",
+      "先锋视觉"
+    ],
+    "plain": "像在纯黑夜店里突然炸开的电光柠檬绿和镭射洋红，高饱和带铬银反光，专治视觉麻木。",
+    "when": "做先锋音乐节海报、潮流 streetwear、街头运动品牌、电子实验艺术或强刺激社交传播封面时。",
+    "scene": "纯黑底板上液态铬银字形扭曲反光，电光柠檬绿与镭射洋红的霓虹色带像高能电流一样划破边缘并带出红青色散。",
+    "definition": "源自 1980–90 年代 Acid House 锐舞文化与当代 Acid Graphics 的高冲击配色体系。以极端高彩度的荧光黄绿（Chartreuse/Acid Lime）、电光洋红、电子蓝叠加纯黑底色与液态金属铬质感，刻意制造视觉震颤与反传统张力。",
+    "prompt": "先锋酸性视觉（Acid Graphics）荧光冲击配色，深邃纯黑底板上跃动电光柠檬绿、镭射洋红与电子氰蓝高能色带，液态铬银金属反光与轻微边缘色散，锐利前卫的音乐节海报与实验平面设计风格。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/acid-fluo-palette.js",
+      "caption": "在纯黑底板上划动指针，激发液态金属波形的高能霓虹残影与色散偏移。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/acid-fluo-palette",
+      "fit": "cover",
+      "alt": "纯黑底板上流动的电光柠檬绿、镭射洋红与液态铬银波形带出强烈发光残影与边缘色散。",
+      "look": "注意纯黑负空间如何把超高彩度荧光色的发光势能放大到极致。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "neon-noir",
+      "vibrating-boundaries",
+      "chromatic-aberration-color",
+      "gamut-clipping"
+    ],
+    "sources": [
+      {
+        "title": "AIGA Eye on Design · Acid Graphics & Neo-Rave Color Culture",
+        "url": "https://eyeondesign.aiga.org/"
+      }
+    ]
+  },
+  {
+    "slug": "kodachrome-warmth",
+    "zh": "柯达克罗姆暖胶片色",
+    "en": "Kodachrome Vintage Palette",
+    "category": "color",
+    "aliases": [
+      "柯达复古暖胶片",
+      "60 年代国家地理色调",
+      "怀旧反转片暖红焦黄",
+      "复古公路胶片色",
+      "Kodachrome 64 色调"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "经典胶片",
+      "暖调怀旧"
+    ],
+    "plain": "太阳晒透了的饱满暖红、焦糖金黄和沉稳青蓝，反差扎实、颗粒细腻，一眼就是老《国家地理》的年代感。",
+    "when": "需要纪实人文厚重感、上世纪复古公路旅行、温暖怀旧人像或浓郁而不腻的夏日阳光氛围时。",
+    "scene": "午后斜阳下的美国西部加油站，红漆老车与焦黄路牌色彩饱满厚重，阴影沉稳压黑，天幕透出经典微青的深蓝。",
+    "definition": "致敬柯达经典减色法彩色反转片 Kodachrome（1935–2009）的标志性色彩曲线。特点为极高锐度与细腻银盐颗粒、浓郁偏暖的红黄表现、略微收敛偏青的绿蓝通道、以及高反差沉黑暗部，奠定了半个世纪纪实摄影的视觉记忆。",
+    "prompt": "经典 Kodachrome 64 彩色反转片美学，浓郁饱满的暖红与焦糖金黄高光，微微偏青的深邃天空蓝，扎实高反差阴影与细腻复古胶片颗粒，上世纪七十年代美国西部午后公路纪实摄影质感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/kodachrome-warmth.js",
+      "caption": "移动指针切换原片与 Kodachrome 反转片色卡，对比暖红焦黄浓郁度与细腻颗粒。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/kodachrome-warmth",
+      "fit": "cover",
+      "alt": "午后公路与复古指示牌沐浴在 Kodachrome 暖金焦黄与饱满红调中，右侧附带胶片齿孔与经典反转片色卡。",
+      "look": "观察红黄通道的浓郁厚重与深沉暗部共同撑起的怀旧反差。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "golden-hour",
+      "film-halation",
+      "technicolor-three-strip",
+      "crushed-blacks"
+    ],
+    "sources": [
+      {
+        "title": "George Eastman Museum · Kodachrome Color Transparency History",
+        "url": "https://www.eastman.org/"
+      },
+      {
+        "title": "Kodak · History of Kodachrome Film",
+        "url": "https://www.kodak.com/en/company/page/history/"
+      }
+    ]
+  },
+  {
+    "slug": "duotone-poster",
+    "zh": "双色调渐变映射",
+    "en": "Duotone Gradient Map",
+    "category": "color",
+    "aliases": [
+      "Spotify 双色封面风格",
+      "双色渐变映射海报",
+      "两色套印人像",
+      "暗部蓝亮部橙滤镜",
+      "双色潮酷封面"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "渐变映射",
+      "平面海报"
+    ],
+    "plain": "先把画面压成黑白明暗，再用一种颜色管住所有阴影、另一种颜色照亮所有高光，瞬间统一成先锋唱片封面。",
+    "when": "手头照片色彩杂乱不统一，你想一键做出极具品牌识别度的专辑封面、专题页头图或丝网印刷风海报时。",
+    "scene": "原本平淡的黑白侧脸人像经过梯度映射，暗部全染成深电光蓝、亮部化作炽热珊瑚橙，配上粗黑标题秒变音乐节海报。",
+    "definition": "起源于传统双色油墨套印（Duotone Halftone），在数字设计中通过亮度渐变映射（Gradient Map）将图像的 0–255 灰度阶连续重映射到指定的暗部主色与亮部副色之间，消除杂色干扰并强化图形节奏与品牌一致性。",
+    "prompt": "先锋双色调渐变映射（Duotone）海报设计，人像明暗灰度完全重映射为深邃电光蓝暗部与炽热珊瑚橙高光，带细微网点印刷肌理，强烈图形反差与现代唱片封面构成感，干净利落无杂色。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/duotone-poster.js",
+      "caption": "点击画布轮换 6 套唱片封面级双色映射配方，横向拖动调节明暗映射曲线。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/duotone-poster",
+      "fit": "cover",
+      "alt": "雕塑感人像轮廓被实时渐变映射为深电光蓝暗部与珊瑚橙亮部，底部呈现平滑双色梯度映射条与网点质感。",
+      "look": "看清同一张灰度明暗结构如何靠两组颜色彻底改变视觉情绪。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "split-toning",
+      "overprint-trapping",
+      "complementary-tension",
+      "editorial-grid"
+    ],
+    "sources": [
+      {
+        "title": "Adobe Photoshop Documentation · Gradient Map & Duotone Printing",
+        "url": "https://helpx.adobe.com/photoshop/using/duotones.html"
+      }
+    ]
+  },
+  {
+    "slug": "bauhaus-primary-grid",
+    "zh": "包豪斯三原色构成",
+    "en": "Bauhaus Primary System",
+    "category": "color",
+    "aliases": [
+      "包豪斯红黄蓝配色",
+      "蒙德里安三原色网格",
+      "几何原色构成",
+      "红方黄三角蓝圆",
+      "现代主义基础构成"
+    ],
+    "tags": [
+      "风格色系与文化色盘",
+      "几何构成",
+      "三原色"
+    ],
+    "plain": "纯正红、黄、蓝三种原色配上粗黑线条和大片米白留白，靠几何比例镇住全场，绝不互相打架。",
+    "when": "需要极强秩序感、现代主义设计史致敬、展览主视觉、理性清晰的模块化版式或信息图表骨架时。",
+    "scene": "暖米白底纸被利落的粗黑网格切分，大面积留白托着一块正红矩形、一角明黄三角和一枚深蓝正圆，稳重又充满张力。",
+    "definition": "源自德国包豪斯学院（康定斯基、伊顿）与风格派（蒙德里安）的现代主义视觉系统：将形态简化为正方形、三角形与圆形，色彩提炼为红、黄、蓝三原色及黑白灰无彩色，依赖非对称比例与充足白底留白达成动态平衡。",
+    "prompt": "经典包豪斯现代主义三原色构成海报，暖米白纸面底色配大片呼吸留白，精准粗黑网格分割中落入正红矩形、明黄三角形与深蓝正圆，非对称几何平衡比例，平涂丝网印刷纸张质感，瑞士国际主义清晰排版。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/bauhaus-primary-grid.js",
+      "caption": "左右拖动调节白底呼吸留白比例，观察红方、黄三角、蓝圆在黑线网格中如何保持平衡不互抢。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/bauhaus-primary-grid",
+      "fit": "cover",
+      "alt": "暖白纸面上的粗黑非对称网格内嵌入正红矩形、明黄三角与钴蓝正圆，四周留出克制的呼吸空白。",
+      "look": "体会白底留白与黑色骨架如何驯服高纯度红黄蓝三原色的冲突。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "triadic-balance",
+      "color-60-30-10",
+      "editorial-grid",
+      "negative-space"
+    ],
+    "sources": [
+      {
+        "title": "Bauhaus-Archiv Berlin · Color Theory & Basic Course (Vorkurs)",
+        "url": "https://www.bauhaus.de/en/"
+      }
+    ]
+  },
+  {
+    "slug": "perceptual-oklch",
+    "zh": "感知均匀色彩空间 OKLCH",
+    "en": "Perceptual Color Space (OKLCH)",
+    "category": "color",
+    "aliases": [
+      "OKLCH 色彩空间",
+      "人眼感知等亮配色",
+      "为什么 HSL 黄色比蓝色亮",
+      "感知均匀调色板",
+      "CSS OKLCH 颜色"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "色彩空间",
+      "设计系统"
+    ],
+    "plain": "传统 HSL 里“同样 60% 亮度”的黄色刺眼、蓝色发黑；OKLCH 按真实人眼校准，同一行亮度不管怎么换色相都齐平顺眼。",
+    "when": "搭建多主题 UI 设计系统、自动生成深浅色阶、做图表等权多分类配色或写现代 CSS 渐变时。",
+    "scene": "设计师把产品主色从蓝色一键切换成柠檬黄，因为用的是 OKLCH 固定 L=0.62，按钮上的白字对比度完全没崩，整套界面稳如磐石。",
+    "definition": "由 Björn Ottosson 于 2020 年提出并纳入 CSS Color Module Level 4 的感知均匀圆柱色彩空间，以感知明度（L）、彩度（C）与色相角（H）为轴。相同 L 值下不同色相拥有几乎一致的人眼主观亮度，克服了 HSL/HSV 的亮度失真问题。",
+    "prompt": "精密色彩科学可视化对比图，上下两条彩虹光谱条同屏呈现：上方 HSL 亮度不均导致黄色刺眼、深蓝暗沉，下方 OKLCH 感知等亮色带过渡如丝绸般均匀齐平，附带精密微距刻度标尺与纯黑极简实验室信息图风格。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/perceptual-oklch.js",
+      "caption": "横向扫查上下两条标称等亮光谱：上条 HSL 亮度剧烈起伏，下条 OKLCH 人眼感知亮度齐平。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/perceptual-oklch",
+      "fit": "cover",
+      "alt": "上方 HSL 与下方 OKLCH 两条同标称明度彩虹色带及下方真实感知亮度折线对比图。",
+      "look": "比较同一竖线上 HSL 亮度折线的剧烈波动与 OKLCH 水平直线的反差。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "color-interpolation-mud",
+      "semantic-color-tokens",
+      "gamut-clipping",
+      "wcag-contrast-ratio"
+    ],
+    "sources": [
+      {
+        "title": "Björn Ottosson · A Perceptual Color Space for Image Processing (Oklab / OKLCH)",
+        "url": "https://bottosson.github.io/posts/oklab/"
+      },
+      {
+        "title": "W3C · CSS Color Module Level 4 — oklch()",
+        "url": "https://www.w3.org/TR/css-color-4/#ok-lab"
+      }
+    ]
+  },
+  {
+    "slug": "gamut-clipping",
+    "zh": "广色域裁切溢色",
+    "en": "Gamut Clipping (sRGB vs P3)",
+    "category": "color",
+    "aliases": [
+      "色域溢出变灰",
+      "P3 转 sRGB 发灰失真",
+      "屏幕色域不够颜色被拍扁",
+      "广色域裁切",
+      "荧光色导出来暗了一截"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "广色域",
+      "色彩管理"
+    ],
+    "plain": "小盒子装不下大积木：当 Display-P3 里的鲜亮荧光色硬塞进窄小的 sRGB 屏幕时，超界部分会被强行压扁成发闷的边界色。",
+    "when": "你在广色域显示器上调出惊艳荧光红或翠绿，导出网页或发到普通屏幕却突然暗淡断层、需要排查色彩管理时。",
+    "scene": "CIE 马蹄形色度图里，那颗越出 sRGB 边界的炫目 P3 翠绿光球在强行截断后被啪地压回三角形边线上，彩度和层次瞬间塌了一截。",
+    "definition": "当源色彩空间（如 Display-P3、Rec.2020 或 ProPhoto RGB）中的高饱和色彩超出目标输出设备色域（如标准 sRGB 或 CMYK）边界时，直接截断（Hard Clipping）通道数值导致超界区域全部坍缩为边界同色、丢失高光细节与渐变层次的现象。",
+    "prompt": "专业色彩科学 CIE 1931 马蹄形色度图可视化，内部清晰嵌套 Display-P3 广色域与 sRGB 标准色域双三角边界线，一颗高饱和霓虹彩球越界后被投影裁切回 sRGB 边线，暗色精密光学仪器仪表板美学。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gamut-clipping.js",
+      "caption": "移动指针将彩球拖出 sRGB 三角边界，观察 P3 源色与被强行裁切拍扁后的 sRGB 色块对比。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gamut-clipping",
+      "fit": "cover",
+      "alt": "CIE 马蹄形色度图内嵌 Display-P3 虚线大三角与 sRGB 实线小三角，超界彩球与被裁切映射的落点以箭头相连。",
+      "look": "留意越界时右侧对比窗里“P3 原色”与“sRGB 裁切色”的鲜明落差。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "perceptual-oklch",
+      "acid-fluo-palette",
+      "color-banding-dither",
+      "additive-vs-subtractive"
+    ],
+    "sources": [
+      {
+        "title": "W3C · CSS Color Module Level 4 — Gamut Mapping",
+        "url": "https://www.w3.org/TR/css-color-4/#gamut-mapping"
+      },
+      {
+        "title": "WebKit Blog · Improving Color on the Web (Display-P3)",
+        "url": "https://webkit.org/blog/6682/improving-color-on-the-web/"
+      }
+    ]
+  },
+  {
+    "slug": "vibrance-vs-saturation",
+    "zh": "自然饱和度保护",
+    "en": "Vibrance vs Saturation",
+    "category": "color",
+    "aliases": [
+      "自然饱和度和饱和度区别",
+      "拉色不炸肤色",
+      "智能提鲜不糊脸",
+      "人像防胡萝卜脸",
+      "Vibrance 保护肤色"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "人像调色",
+      "饱和度曲线"
+    ],
+    "plain": "普通“饱和度”一刀切猛拉，背景刚鲜艳人脸先炸成红胡萝卜；“自然饱和度”专挑灰淡的地方提鲜，自动绕开保护肤色。",
+    "when": "给带有人物的风景、街拍或生活视频提亮气色，想让天空草地更通透但绝不能把皮肤拉成橘红蜡像时。",
+    "scene": "同一张海边人像同时把数值拉到 +70：左侧饱和度把脸颊烧成发腻的胡萝卜橙，右侧自然饱和度让大海变湛蓝，肤色却依然温润自然。",
+    "definition": "一种非线性自适应饱和度增强算法。与全局线性放大所有像素彩度的 Saturation 不同，Vibrance 对原本低饱和的灰淡区域施加更大增益，对已高饱和像素以及橙红肤色区段（Skin Tone Line）施加强衰减，防止色彩溢出与肤色畸变。",
+    "prompt": "摄影后期分屏对比示意图，同一幅海边逆光人像风景：左半边粗暴拉高饱和度导致人物肤色发红溢出、高光生硬，右半边启用自然饱和度（Vibrance）使蓝海与草木清澈鲜活而人物肤色依旧自然通透，干净的后期软件评测质感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/vibrance-vs-saturation.js",
+      "caption": "横向移动指针拉升增益强度，对比左半“饱和度”炸毁肤色与右半“自然饱和度”稳稳护肤。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/vibrance-vs-saturation",
+      "fit": "cover",
+      "alt": "左右分屏呈现同一幅海天人像在同等增益下的变化：左半肤色过曝发橘红，右半背景湛蓝而肤色自然柔和。",
+      "look": "同时盯住人物脸颊与背后天空草地，观察两条非线性增益曲线的差异。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "skin-tone-line",
+      "gamut-clipping",
+      "chroma-hierarchy",
+      "selective-desaturation"
+    ],
+    "sources": [
+      {
+        "title": "Adobe Help · Adjust Color Vibrance and Saturation",
+        "url": "https://helpx.adobe.com/photoshop/using/adjusting-color-saturation-vibrance.html"
+      }
+    ]
+  },
+  {
+    "slug": "color-banding-dither",
+    "zh": "色带断层与抖动",
+    "en": "Color Banding & Dithering",
+    "category": "color",
+    "aliases": [
+      "渐变出现一圈圈阶梯",
+      "天空色带断层怎么修",
+      "加噪点消渐变条纹",
+      "8bit 色彩断层",
+      "有序抖动平滑渐变"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "量化断层",
+      "抖动降噪"
+    ],
+    "plain": "渐变色阶不够细时，天空会裂成难看的一道道等高线；撒上一层肉眼几乎察觉不到的微米抖动噪点，阶梯瞬间融成丝绸。",
+    "when": "做暗色大背景渐变、视频压缩导出天空出现块状条纹、或低位深屏幕上想让微弱光晕顺滑过渡时。",
+    "scene": "深蓝午夜渐变被量化成 6 级明显阶梯，打开 Bayer 有序抖动遮罩扫过后，生硬的条纹边缘立刻化为丝绒般顺滑的夜空。",
+    "definition": "当平滑渐变跨越的色彩跨度远小于位深量化步长（如 8-bit 暗部）时，相邻色阶之间产生肉眼可见的突变边界，即色带断层（Color Banding）。抖动（Dithering）通过在量化前注入受控高频空间噪声（如 Bayer 矩阵或蓝噪声），利用人眼空间积分效应将硬边界转化为平滑视觉过渡。",
+    "prompt": "数字图像工程对比展示，深邃午夜蓝天空渐变在左侧呈现低位深量化产生的明显阶梯色带断层，右侧经过精细蓝噪声微米抖动（Dithering）处理后呈现如丝绸般顺滑的暗部光晕过渡，附局部放大镜细节展示。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/color-banding-dither.js",
+      "caption": "左右拖动分界线开关 Bayer 有序抖动，直观看见低位深阶梯断层被瞬间柔化为丝滑渐变。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/color-banding-dither",
+      "fit": "cover",
+      "alt": "深蓝夜空径向光晕左半边布满明显量化阶梯条纹，右半边施加 Bayer 有序抖动后恢复丝滑过渡，右下附像素放大镜。",
+      "look": "把视线移到分界线和放大镜内，看微米级抖动点阵如何骗过人眼消除硬边。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "mach-bands",
+      "gamut-clipping",
+      "gradient-mesh-aurora",
+      "crushed-blacks"
+    ],
+    "sources": [
+      {
+        "title": "Bart Wronski · Dithering in Graphics & Why Blue Noise Works",
+        "url": "https://bartwronski.com/2016/10/30/dithering-part-one/"
+      }
+    ]
+  },
+  {
+    "slug": "additive-vs-subtractive",
+    "zh": "加色光混与减色颜料",
+    "en": "Additive (RGB) vs Subtractive (CMYK)",
+    "category": "color",
+    "aliases": [
+      "RGB 和 CMYK 区别",
+      "光越叠越亮颜料越调越黑",
+      "屏幕色与印刷色原理",
+      "三原色发光与油墨",
+      "为什么打印出来比屏幕暗"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "光学物理",
+      "印刷色彩"
+    ],
+    "plain": "屏幕是往黑夜里打光，红绿蓝三束光叠一起越加越亮变成白；打印是往白纸上盖墨，青品黄三层墨叠一起越减越暗变成黑。",
+    "when": "搞懂为什么屏幕上绚丽的荧光图印出来总偏暗、或者需要向甲方解释 RGB 与 CMYK 底层光学差异时。",
+    "scene": "暗室里红绿蓝三道手电筒光交汇出耀眼白芯；切到白纸桌面，青、品红、黄三块半透明油墨交叠处却沉成了厚重深黑。",
+    "definition": "两种相反的物理混色机制：加色混合（Additive, RGB）适用于自发光介质（屏幕、舞台灯光），通过叠加不同波段光通量使亮度递增直至合成白光；减色混合（Subtractive, CMYK）适用于反射介质（油墨、水彩），颜料选择性吸收部分波段光，叠层越多反射光越少直至趋近黑色。",
+    "prompt": "光学原理双模式教学信息图，左侧纯黑背景上红绿蓝（RGB）三束发光光斑交叠出青、品红、黄与纯白中心；右侧暖白纸面上青品黄（CMY）三块半透明油墨叠印出红、绿、蓝与深黑交心，精致物理教科书极简风格。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/additive-vs-subtractive.js",
+      "caption": "移动指针拖拽三圆交叠范围，点击画布在 RGB 发光加色与 CMYK 油墨减色模式间切换。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/additive-vs-subtractive",
+      "fit": "cover",
+      "alt": "三枚透明色圆在黑底发光模式中交叠出纯白中心，对比白纸油墨模式下交叠出深黑核心。",
+      "look": "观察中心交叠区与外围二次色在加色与减色两种物理机制下的镜像反转。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "multiply-blend",
+      "screen-blend-glow",
+      "overprint-trapping",
+      "gamut-clipping"
+    ],
+    "sources": [
+      {
+        "title": "CIE · Principles of Additive and Subtractive Color Mixing",
+        "url": "https://cie.co.at/"
+      },
+      {
+        "title": "MDN Web Docs · Color Spaces and Models",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/RGB"
+      }
+    ]
+  },
+  {
+    "slug": "wcag-contrast-ratio",
+    "zh": "无障碍对比度阈值",
+    "en": "Luminance Contrast Ratio (WCAG)",
+    "category": "color",
+    "aliases": [
+      "文字看不清对比度标准",
+      "WCAG AA AAA 4.5:1",
+      "网页无障碍可读性配色",
+      "浅灰字看不清怎么测",
+      "界面亮度比检测"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "无障碍 A11Y",
+      "UI 可读性"
+    ],
+    "plain": "不是你自己盯紧屏幕能勉强看清就算合格——正文与底色亮度比至少要到 4.5:1，强光下和弱视用户才能轻松读完。",
+    "when": "设计网页正文、按钮标签、移动端卡片或数据看板，避免出现中看不中用的“高级浅灰小字”时。",
+    "scene": "带着文字样本的色标滑过浅灰到深靛的背景梯度，数值一跨过 4.5:1 立即亮起 AA 绿灯，冲破 7:1 时解锁 AAA 最高可读认证。",
+    "definition": "W3C WCAG 2.1 无障碍指南定义的前景与背景相对亮度比指标，公式为 (L1 + 0.05) / (L2 + 0.05)，取值 1:1 至 21:1。普通正文需达到 4.5:1（AA 级）或 7:1（AAA 级），大号文字与关键 UI 组件边界至少达到 3:1。",
+    "prompt": "现代 UI 无障碍对比度检测工具界面，前景色文字样本卡片在连续明度渐变背景上滑动，悬浮数字仪表实时显示 1.0:1 至 21:1 的相对亮度比，并在跨越 4.5:1 AA 与 7.0:1 AAA 门槛时点亮翠绿通行徽章，干净精密设计系统美学。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/wcag-contrast-ratio.js",
+      "caption": "在渐变背景上拖拽前景文字色标，实时演算 WCAG 亮度比并观察 AA 4.5:1 / AAA 7:1 绿灯切换。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/wcag-contrast-ratio",
+      "fit": "cover",
+      "alt": "连续明度色带上悬浮着带“Aa”文字的前景色卡，上方实时显示 7.4:1 亮度比及 AA/AAA 绿灯徽章。",
+      "look": "把前景色卡从亮区拖向暗区，观察数值跨过 4.5:1 临界点时阅读费力感的骤变。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "dark-mode-desaturation",
+      "cvd-colorblind-safety",
+      "perceptual-oklch",
+      "visual-hierarchy"
+    ],
+    "sources": [
+      {
+        "title": "W3C · WCAG 2.1 Understanding Contrast (Minimum) 1.4.3",
+        "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html"
+      }
+    ]
+  },
+  {
+    "slug": "dark-mode-desaturation",
+    "zh": "深色模式彩度降噪",
+    "en": "Dark Mode Chroma Taming",
+    "category": "color",
+    "aliases": [
+      "暗黑模式颜色刺眼发晕",
+      "深色主题按钮要降饱和",
+      "夜间模式护眼配色",
+      "深色背景文字光晕",
+      "Dark Mode 调色技巧"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "暗黑模式",
+      "视觉舒适"
+    ],
+    "plain": "白天白底上清爽的纯蓝纯红，直接搬到暗黑界面上会像霓虹灯管一样边缘发晕刺眼，必须稍微降一点彩度、提一点明度才耐看。",
+    "when": "把浅色系 App 或网页适配成深色模式，发现主按钮、红字警告或高亮链接在深灰底上发虚抖动时。",
+    "scene": "深炭灰卡片上，左边的原版高饱和纯蓝按钮边缘泛出刺眼紫晕，右边降彩度提明度后的柔雾蓝按钮却字迹锐利、久看不累。",
+    "definition": "深色 UI 色彩工程规范。由于暗背景上人眼瞳孔放大、高饱和高亮元素易引发光学晕光（Halation / Visual Vibration）与散光重影，深色模式需将品牌色与语义色从 500–600 阶迁移至更低彩度、更高明度的 200–300 柔化色阶，以兼顾对比度与阅读舒适度。",
+    "prompt": "深色模式 UI 色彩降噪对比面板，深炭灰界面上并排展示两枚主操作按钮与提示条：左侧照搬浅色高饱和纯蓝与正红导致边缘刺眼发晕，右侧经降彩度微提明度柔化后清透锐利、护眼耐看，附带彩度滑杆与对比度读数。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/dark-mode-desaturation.js",
+      "caption": "左右拖动深色适配滑杆，看深灰界面上的刺眼高饱和主色自动降彩提明恢复清晰舒适读感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/dark-mode-desaturation",
+      "fit": "cover",
+      "alt": "深灰暗黑界面卡片上并列对比未适配的刺眼高纯蓝红组件与经彩度降噪后通透舒适的柔雾蓝珊瑚红组件。",
+      "look": "聚焦按钮文字边缘，对比高纯色带来的光晕震颤与降彩柔化后的清晰度提升。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "wcag-contrast-ratio",
+      "vibrating-boundaries",
+      "semantic-color-tokens",
+      "perceptual-oklch"
+    ],
+    "sources": [
+      {
+        "title": "Material Design 3 · Dark Theme & Tonal Color Roles",
+        "url": "https://m3.material.io/styles/color/roles"
+      },
+      {
+        "title": "Apple Human Interface Guidelines · Dark Mode Color Guidance",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode"
+      }
+    ]
+  },
+  {
+    "slug": "color-interpolation-mud",
+    "zh": "渐变中段发灰陷阱",
+    "en": "Gradient Gray Dead Zone",
+    "category": "color",
+    "aliases": [
+      "渐变中间发灰显脏",
+      "红绿渐变中间变泥巴色",
+      "CSS 渐变脏灰怎么修",
+      "OKLCH 丝滑渐变",
+      "互补色渐变发暗"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "渐变算法",
+      "色彩插值"
+    ],
+    "plain": "红到青、蓝到黄在默认 sRGB 里直接拉直线，半路会一头扎进灰扑扑的泥巴区；换成 OKLCH 绕色轮弧线走，中段全程晶莹透亮。",
+    "when": "你在网页或海报里拉一对跨度大的彩色渐变，发现中间莫名灰暗发脏、像被抹了一把泥时。",
+    "scene": "上下两条同样起点珊瑚红、终点翡翠青的渐变：上面默认 sRGB 渐变正中央灰蒙蒙发暗，下面 OKLCH 弧线渐变却顺滑流过明艳的琥珀金或紫罗兰。",
+    "definition": "在笛卡尔 sRGB 空间中对高彩度近互补色做线性插值时，插值直线直接穿过色立方体中心的无彩灰轴，导致中段彩度骤降、明度发暗形成“发灰死区（Gray Dead Zone）”。改用柱面感知空间（如 OKLCH）沿色相弧线插值可保持中段彩度与亮度连续。",
+    "prompt": "现代色彩工程对比视觉：上下两条从珊瑚红过渡到翡翠青的宽幅渐变带同屏对比，上方 sRGB 线性插值中段明显发灰暗沉，下方 OKLCH 弧线插值全程通透明亮，右侧小色轮标注直线穿越灰心与弧线绕行的空间轨迹。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/color-interpolation-mud.js",
+      "caption": "悬停扫查红到青的两条渐变带，观察左侧 sRGB 直线穿灰心与 OKLCH 弧线绕行的轨迹差异。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/color-interpolation-mud",
+      "fit": "cover",
+      "alt": "珊瑚红到翡翠青的两条平行渐变带与右侧色相盘穿行路径图，上方 sRGB 中段明显发灰，下方 OKLCH 中段清澈绚丽。",
+      "look": "把目光停在两条渐变的正中央，再对照右侧色轮上直线与弧线的穿行路线。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "perceptual-oklch",
+      "gradient-mesh-aurora",
+      "complementary-tension",
+      "hue-shifting"
+    ],
+    "sources": [
+      {
+        "title": "W3C · CSS Color Module Level 4 — Color Interpolation Method",
+        "url": "https://www.w3.org/TR/css-color-4/#interpolation"
+      },
+      {
+        "title": "Josh W. Comeau · Make Beautiful Gradients (Avoiding the Gray Dead Zone)",
+        "url": "https://www.joshwcomeau.com/css/make-beautiful-gradients/"
+      }
+    ]
+  },
+  {
+    "slug": "semantic-color-tokens",
+    "zh": "语义色阶令牌体系",
+    "en": "Semantic Color Token Scale",
+    "category": "color",
+    "aliases": [
+      "设计系统颜色 Token",
+      "50到950色阶映射",
+      "一键换肤颜色变量",
+      "语义色 Surface Accent",
+      "前端主题变量架构"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "设计令牌",
+      "主题架构"
+    ],
+    "plain": "界面代码不直接写死“#2563EB 蓝色”，而是先建 50–950 基础色阶，再按用途起名 Surface、Accent、Danger——换主题只需改一层映射。",
+    "when": "搭建中大型设计系统、支持多品牌白标定制、或者需要一键无损切换浅色/深色/高对比主题时。",
+    "scene": "左侧 50–950 色阶矩阵亮起几条连线，精准指向右侧 UI 卡片的底面、主按钮和报错角标；点一下切换品牌主色，整张卡片瞬间无损换肤。",
+    "definition": "将颜色解耦为“基础原语层（Primitive Scale，如 blue-50..950）”与“语义角色层（Semantic Tokens，如 color.surface.canvas、color.accent.primary、color.status.danger）”的架构体系，使界面组件只依赖意图而非具体色值，实现跨主题、跨平台自动化换肤与无障碍保障。",
+    "prompt": "现代设计系统架构可视化：左侧排列整齐的 50 至 950 渐变基础色阶矩阵，通过发光贝塞尔连线映射到中间的 Surface / Accent / Danger 语义令牌胶囊，并实时驱动右侧精致 UI 卡片无损切换主题配色。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/semantic-color-tokens.js",
+      "caption": "点击画布切换品牌主色，观察 50–950 原语色阶如何经语义令牌连线驱动右侧 UI 卡片自动换肤。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/semantic-color-tokens",
+      "fit": "cover",
+      "alt": "左侧 50–950 色阶条经清晰连线映射至中间语义令牌层，驱动右侧完整微型 UI 卡片实时换肤。",
+      "look": "顺着连线看原语色值与语义用途分离后，一键换肤为何不会破坏层次关系。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "perceptual-oklch",
+      "dark-mode-desaturation",
+      "component",
+      "color-60-30-10"
+    ],
+    "sources": [
+      {
+        "title": "Design Tokens Community Group (W3C) · Design Tokens Format Module",
+        "url": "https://tr.designtokens.org/format/"
+      },
+      {
+        "title": "Radix Colors · Functional 12-Step Color Scales",
+        "url": "https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale"
+      }
+    ]
+  },
+  {
+    "slug": "cvd-colorblind-safety",
+    "zh": "色觉障碍友好配色",
+    "en": "Colorblind-Safe Palette (CVD)",
+    "category": "color",
+    "aliases": [
+      "色盲友好配色",
+      "红绿色弱图表怎么配色",
+      "Okabe-Ito 科研色盘",
+      "不靠颜色区分数据",
+      "色觉缺陷无障碍图表"
+    ],
+    "tags": [
+      "色彩科学与数字工程",
+      "无障碍 A11Y",
+      "数据可视化"
+    ],
+    "plain": "全球约 8% 的男性存在红绿色觉差异——别只拿红绿涨跌和纯色线条区分数据，用蓝橙安全色盘再配上虚线与形状标记才万无一失。",
+    "when": "制作论文图表、金融看板、医疗状态告警、地铁线路图或面向公众的交互式数据产品时。",
+    "scene": "一键切入绿色盲模拟滤镜，左边红绿配色的折线瞬间糊成一模一样的土黄；右边采用蓝橙紫安全色盘外加圆点与虚线差异，依然清清楚楚。",
+    "definition": "面向色觉缺陷（Color Vision Deficiency, 涵盖红色盲 Protanopia、绿色盲 Deuteranopia、蓝色盲 Tritanopia）的色彩工程准则。选用在色觉模拟矩阵下仍具高区分度的安全色盘（如 Okabe-Ito、Viridis），并坚持“冗余编码”原则——同时结合明度差、线型、图标或文字标签传达关键信息。",
+    "prompt": "科研与数据可视化无障碍对比图表：同一张多系列折线图一键切换红绿色觉障碍模拟视角，上方糟糕红绿配色瞬间混为一团，下方 Okabe-Ito 蓝橙安全配色搭配实线、虚线与几何端点标记依旧清晰可辨。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cvd-colorblind-safety.js",
+      "caption": "点击或滑动切换红绿色盲模拟滤镜，对比糟糕红绿配色与安全色盘+线型冗余编码的可辨度。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cvd-colorblind-safety",
+      "fit": "cover",
+      "alt": "上下对比两张折线数据图在 Deuteranopia 绿色盲滤镜下的观感：上方红绿曲线糊成相近土色，下方蓝橙紫安全色与虚线标记清晰分明。",
+      "look": "切换模拟开关，观察为什么“颜色 + 线型/形状”双重编码是数据图的底线。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "wcag-contrast-ratio",
+      "perceptual-oklch",
+      "semantic-color-tokens",
+      "value-grouping"
+    ],
+    "sources": [
+      {
+        "title": "Masataka Okabe & Kei Ito · Color Universal Design (CUD)",
+        "url": "https://jfly.uni-koeln.de/color/"
+      },
+      {
+        "title": "W3C · WCAG 2.1 Understanding Use of Color (1.4.1)",
+        "url": "https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html"
+      }
+    ]
+  },
+  {
+    "slug": "multiply-blend",
+    "zh": "正片叠底压暗融合",
+    "en": "Multiply Blend Mode",
+    "category": "color",
+    "aliases": [
+      "去白底留线稿",
+      "正片叠底混合模式",
+      "像水彩叠色越叠越深",
+      "透明彩片叠压变暗",
+      "阴影叠层不发灰"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "混合模式",
+      "压暗叠釉"
+    ],
+    "plain": "把两张画在透明胶片上的彩色墨水叠在一起看：纯白地方彻底隐形，有颜色的地方越叠越深邃浓郁。",
+    "when": "要把白底扫描线稿叠到水彩纸上、给物体铺自然不发脏的阴影、或者模拟赛璐璐和水彩透明叠釉质感时。",
+    "scene": "两张半透明青蓝与琥珀黄赛璐璐彩片在米白手绘纸上交错滑过，白色边框完全消失，重叠区域化作通透深邃的松石绿。",
+    "definition": "数字合成中最常用的减色型混合模式，数学公式为 Result = Base × Blend（通道归一化至 0..1）。纯白（1.0）作为乘法单位元完全透明，纯黑（0.0）保持纯黑，任意中间色相乘结果恒小于等于原值，物理上精准模拟透明颜料叠釉与光学滤片透射衰减。",
+    "prompt": "透明赛璐璐彩片正片叠底（Multiply）光学艺术插画，温暖水彩棉纸底纹上交错叠放青蓝、暖黄与品红半透明彩片，纯白底完全隐形，重叠交汇处如水彩叠釉般自然加深变浓，透出细腻纸张纤维肌理。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/multiply-blend.js",
+      "caption": "移动指针滑动两张半透明赛璐璐彩片，看纯白区域隐形而彩色交叠处如水彩叠釉般深邃。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/multiply-blend",
+      "fit": "cover",
+      "alt": "暖白水彩纸上两片半透明青蓝与暖黄赛璐璐片以 Multiply 模式重叠，交界处混合出浓郁通透的深翠绿并透出纸纹。",
+      "look": "注意白色区域完全消失、重叠部分比任意单层都更深邃的乘法特性。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "screen-blend-glow",
+      "overlay-contrast-punch",
+      "additive-vs-subtractive",
+      "overprint-trapping"
+    ],
+    "sources": [
+      {
+        "title": "W3C · Compositing and Blending Level 1 — multiply",
+        "url": "https://www.w3.org/TR/compositing-1/#blendingmultiply"
+      }
+    ]
+  },
+  {
+    "slug": "screen-blend-glow",
+    "zh": "滤色发光叠加",
+    "en": "Screen Blend Mode",
+    "category": "color",
+    "aliases": [
+      "去黑底只留光效",
+      "滤色混合发光",
+      "光斑星光叠上去",
+      "舞台投影仪叠光",
+      "提亮光晕不死白"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "混合模式",
+      "发光提亮"
+    ],
+    "plain": "跟正片叠底刚好相反——黑底彻底隐形，只把发光的部分温柔叠上去，越叠越亮却比直接硬加更不容易死白过曝。",
+    "when": "要把黑底镜头眩光、烟雾、星尘、胶片漏光或舞台光束无痕叠进画面里，营造通透辉光时。",
+    "scene": "幽暗剧场里两台投影仪射出青绿与珊瑚橙光束，黑色背景完全消失，光束交汇处柔和提亮成暖白光晕却保留细腻渐层。",
+    "definition": "模拟多台投影仪同时投射到同一银幕的加色型混合模式，数学公式为 Result = 1 - (1 - Base) × (1 - Blend)。纯黑（0.0）完全透明，纯白（1.0）保持纯白，亮色叠加时呈平滑渐近提亮曲线，避免线性相加（Add/Linear Dodge）带来的硬边死曝。",
+    "prompt": "暗室舞台滤色（Screen）叠光视觉，纯黑空间中两台投影仪射出青色与暖琥珀色通透光束，黑色区域彻底隐形，光斑交叠中心柔和提亮泛出清透奶白光晕而绝不死曝，悬浮微尘与电影级光学氛围。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/screen-blend-glow.js",
+      "caption": "拖拽指针移动两台投影仪光束交汇点，观察黑底完全透明且交叠处柔和提亮而不惨白死曝。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/screen-blend-glow",
+      "fit": "cover",
+      "alt": "暗黑空间中青蓝与珊瑚橙两道投影光锥以 Screen 模式交汇，交叠区自然柔和提亮成通透辉光。",
+      "look": "体会滤色模式在交叠核心柔和逼近白色、却仍保留柔润边缘滚落的特性。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "multiply-blend",
+      "overlay-contrast-punch",
+      "additive-vs-subtractive",
+      "anamorphic-flare"
+    ],
+    "sources": [
+      {
+        "title": "W3C · Compositing and Blending Level 1 — screen",
+        "url": "https://www.w3.org/TR/compositing-1/#blendingscreen"
+      }
+    ]
+  },
+  {
+    "slug": "overlay-contrast-punch",
+    "zh": "叠加对比增强",
+    "en": "Overlay & Soft Light Blending",
+    "category": "color",
+    "aliases": [
+      "叠加模式提反差",
+      "50%灰层加深减淡",
+      "柔光无损修容立体感",
+      "亮更亮暗更暗混合",
+      "Overlay 质感叠纹"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "混合模式",
+      "对比增强"
+    ],
+    "plain": "50% 中性灰完全隐形；往上面刷亮色就给画面提亮高光，刷暗色就压深阴影，一眼把平淡画面刷出立体反差。",
+    "when": "要做无损加深减淡（Dodge & Burn）塑形、给画面叠加电影颗粒或纸张肌理、或快速拉开暗亮立体反差时。",
+    "scene": "一张 50% 中性灰层盖在平光建筑上毫发无损，笔刷沾白扫过受光面立刻闪出暖高光，沾黑扫过转折面瞬间沉出立体暗影。",
+    "definition": "兼具正片叠底与滤色双重特性的对比型混合模式组（Overlay 与其柔化版 Soft Light）。以 50% 中性灰（0.5）为隐形中性点：暗于中灰的像素执行压暗运算，亮于中灰的像素执行提亮运算，在保留原图高光与黑位锚点的前提下显著增强局部对比与立体塑形。",
+    "prompt": "后期修图 50% 中性灰叠加（Overlay / Soft Light）无损加深减淡演示画面，左侧中性灰贴图完全透明隐形，受光笔刷扫过区域高光透亮提纯，暗部笔刷扫过区域阴影沉稳立体，精准专业摄影修图美学。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/overlay-contrast-punch.js",
+      "caption": "移动指针在 50% 中性灰层上涂抹亮/暗光影笔刷，点击切换亮笔与暗笔感受无损加深减淡。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/overlay-contrast-punch",
+      "fit": "cover",
+      "alt": "几何浮雕体在 50% 中性灰叠加层下，亮色光刷掠过处高光通透立体、暗色笔刷掠过处阴影扎实沉稳。",
+      "look": "注意未涂抹的 50% 灰区完全透明，只有偏亮或偏暗的笔触才改变反差。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "multiply-blend",
+      "screen-blend-glow",
+      "chiaroscuro",
+      "tonal-key"
+    ],
+    "sources": [
+      {
+        "title": "W3C · Compositing and Blending Level 1 — overlay & soft-light",
+        "url": "https://www.w3.org/TR/compositing-1/#blendingoverlay"
+      }
+    ]
+  },
+  {
+    "slug": "chromatic-aberration-color",
+    "zh": "色散红青边缘溢彩",
+    "en": "Chromatic Dispersion Fringe",
+    "category": "color",
+    "aliases": [
+      "红青重影色散",
+      "镜头紫边绿边彩边",
+      "RGB 通道错位特效",
+      "三棱镜分光边缘",
+      "赛博故障彩边"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "光学色散",
+      "镜头特性"
+    ],
+    "plain": "光线穿过镜片时红绿蓝弯折角度不一样，结果画面边角的黑白轮廓裂出一条微妙的红青微光边，既有复古镜头感也带前卫冲击力。",
+    "when": "模拟老式大光圈广角镜头真实光学瑕疵、营造眩晕冲击瞬间、或为赛博科幻界面增添光学玻璃质感时。",
+    "scene": "画框中央的白色几何标线纹丝不动，越往四角延伸，线条边缘越明显地裂成红、绿、青三道错位微光边，仿佛透过一枚厚重玻璃棱镜观看。",
+    "definition": "光学透镜材料对不同波长可见光具有不同折射率（色散），导致红、绿、蓝光无法汇聚于同一焦面或同一像高，在画面高反差轮廓外侧（尤其是远离光轴的边缘区域）形成径向红青或紫绿彩色镶边，分为轴向色差与横向色差。",
+    "prompt": "精密光学横向色散（Chromatic Aberration）视觉，深黑背景中一枚通透玻璃棱镜折射出锐利白色几何轮廓，中心清晰锐利而越靠近画框边缘越明显拆裂为红、绿、蓝青三道错位发光彩边，真实镜头光学质感。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/chromatic-aberration-color.js",
+      "caption": "移动指针偏转光学棱镜与焦点，看白色轮廓越靠画框外侧越明显拆裂为 RGB 三道微光边。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/chromatic-aberration-color",
+      "fit": "cover",
+      "alt": "深色光学台面上玻璃棱镜将白色几何线框与圆环按径向拆裂为红、绿、青三层微光错位边，边缘色散最显著。",
+      "look": "对比中心几乎零错位的白线与画框外缘明显的红青分光条纹。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "iridescent-spectral-shift",
+      "acid-fluo-palette",
+      "anamorphic-flare",
+      "film-halation"
+    ],
+    "sources": [
+      {
+        "title": "Edmund Optics · Chromatic Aberration & Dispersion",
+        "url": "https://www.edmundoptics.com/knowledge-center/application-notes/imaging/chromatic-aberration/"
+      }
+    ]
+  },
+  {
+    "slug": "gradient-mesh-aurora",
+    "zh": "流体网格弥散渐变",
+    "en": "Mesh Gradient / Aurora Diffusion",
+    "category": "color",
+    "aliases": [
+      "极光弥散背景",
+      "流体彩色渐变",
+      "苹果官网弥散光",
+      "多点网格自由渐变",
+      "梦境柔焦彩云背景"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "弥散渐变",
+      "流体色彩"
+    ],
+    "plain": "不再是呆板的从左到右一条直线渐变，而是像几滴彩色颜料落进丝滑牛奶里，被无形水流牵引着融成一片呼吸感极光。",
+    "when": "设计高端科技产品官网主背景、音乐播放页动态氛围底图、品牌情绪板或需要柔和流动感的现代 UI 时。",
+    "scene": "靛蓝、珊瑚粉、薄荷青与暖琥珀四个光点在暗夜丝绒上缓缓漂移，彼此边沿无痕融化，手指一拖就牵动整片极光云优雅变形。",
+    "definition": "基于二维双三次网格插值（Coons Patch / Gradient Mesh）或径向高斯场叠加的多锚点自由渐变技术。通过在画布内布置多个可移动彩色控制点并结合平滑噪声扰动与微米颗粒，打破线性/径向渐变的机械感，生成富有有机生命力的弥散色云。",
+    "prompt": "高端科技感流体网格弥散渐变（Mesh Gradient / Aurora），深靛夜底上靛紫、电青、珊瑚桃与柔金四个极光色团丝滑融混，柔和无痕的有机液态边界，叠加极细防断层微米胶片颗粒，宁静灵动的苹果级视觉氛围。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/gradient-mesh-aurora.js",
+      "caption": "移动或拖拽指针牵引四个极光控制锚点，观察丝滑噪声场中整片弥散色云随之变形融混。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/gradient-mesh-aurora",
+      "fit": "cover",
+      "alt": "四个发光锚点驱动的流体弥散极光色云在深底上丝滑融合出靛紫、湖青、珊瑚粉与琥珀金光晕，带细微控制网线。",
+      "look": "观察多锚点自由场如何在避免灰区的同时营造出有机液态呼吸感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "color-interpolation-mud",
+      "color-banding-dither",
+      "glassmorphism",
+      "perceptual-oklch"
+    ],
+    "sources": [
+      {
+        "title": "Stripe Engineering · Animated WebGL Mesh Gradients",
+        "url": "https://stripe.com/blog"
+      }
+    ]
+  },
+  {
+    "slug": "tinted-shadow",
+    "zh": "彩色透明投影",
+    "en": "Tinted & Translucent Shadow",
+    "category": "color",
+    "aliases": [
+      "彩色影子不发灰",
+      "玻璃球彩色透光影",
+      "UI 弥散彩色投影",
+      "焦散彩色影子",
+      "图标自带彩色柔光影"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "光学透射",
+      "UI 质感"
+    ],
+    "plain": "现实里阳光穿过彩色玻璃或鲜艳物体落在地上的影子，从不是脏兮兮的纯黑灰，而是带着本体通透色泽的柔焦彩影。",
+    "when": "设计精致玻璃拟态、高质感 App 图标按钮阴影、透明材质静物摄影或想让插画阴影显得轻盈透亮不发脏时。",
+    "scene": "一颗琥珀橙玻璃球和一枚青翠水晶块摆在暖白桌面上，斜光穿过球体，在桌面投出一片带着焦散亮芯的通透橘红与湖蓝柔影。",
+    "definition": "模拟光线透过半透明有色介质（光学透射与焦散）以及环境漫反射色溢（Color Bounce）所产生的有色投影效果。在平面与 UI 设计中，以主体同色系低明度彩影取代纯黑灰色 `rgba(0,0,0)` 投影，可大幅提升画面的通透度、轻量感与色彩整体性。",
+    "prompt": "极简静物光学摄影，一颗通透鲜橙玻璃球与一枚青蓝水晶方块置身纯净暖白亚光桌面，斜射日光穿过玻璃投射出带有鲜活彩色焦散亮斑与柔焦边缘的通透彩色投影，告别死灰黑影，清澈干净的现代设计美学。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/tinted-shadow.js",
+      "caption": "移动指针改变光源方向，观察玻璃球与鲜橙图标投射出通透彩色焦散柔影而非死灰影子。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/tinted-shadow",
+      "fit": "cover",
+      "alt": "纯净暖白台面上，一颗青蓝玻璃球与一枚鲜橙圆角图标受斜光照射，向右侧投出带焦散亮芯的通透彩色柔焦阴影。",
+      "look": "留意投影并非灰黑色，而是携带着物体本色的柔焦色晕与明亮透射光斑。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "caustics",
+      "color-bleed",
+      "glassmorphism",
+      "pastel-macaron"
+    ],
+    "sources": [
+      {
+        "title": "Josh W. Comeau · Designing Beautiful Colored Shadows in CSS",
+        "url": "https://www.joshwcomeau.com/css/designing-shadows/"
+      }
+    ]
+  },
+  {
+    "slug": "overprint-trapping",
+    "zh": "叠印套色混合",
+    "en": "Overprint Color Mixing",
+    "category": "color",
+    "aliases": [
+      "Risograph 孔版叠印",
+      "两色油墨叠出第三色",
+      "专色套印轻微错位",
+      "独立杂志叠印效果",
+      "丝网印刷叠色混色"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "专色印刷",
+      "独立出版"
+    ],
+    "plain": "只买荧光粉和湖蓝两罐油墨，把它们故意叠着印在一起，重叠处免费多生出一种浓郁迷人的深紫，微错位边更有手作灵魂。",
+    "when": "做独立杂志、艺术书展海报、Risograph 孔版印刷插画或想用极低成本的 2–3 个专色印出丰富层次时。",
+    "scene": "微黄粗纹道林纸上，荧光粉圆块与湖蓝方阵半透明叠压，交叠区自然透出醇厚深紫，边缘刻意留出半毫米的呼吸错位感。",
+    "definition": "传统胶印、丝网印与 Risograph 孔版印刷中的核心技法：不将底层油墨挖空（Knockout），而是让半透明专色油墨直接叠加印制（Overprint），借助减色混色规律用两种油墨诞生极具质感的第三色，并结合陷印（Trapping）或刻意微错位营造手工印艺魅力。",
+    "prompt": "Risograph 孔版印刷叠印（Overprint）独立杂志插画，微黄粗纹美术纸上叠加半透明荧光粉与湖蓝两层油墨，交叠区域自然融混出浓郁深紫色，带细腻油墨颗粒、网点肌理与 1 毫米手工套版微错位趣味。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/overprint-trapping.js",
+      "caption": "移动指针微调荧光粉与湖蓝两块印刷版片错位，体验交叠处诞生浓郁深紫第三色的魅力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/overprint-trapping",
+      "fit": "cover",
+      "alt": "暖白美术纸上荧光粉与湖蓝两层半透明油墨图形叠印交错，重叠区域生成浓郁深紫并带有精致套准十字线与纸纹。",
+      "look": "盯住两层版片交叠处免费诞生的深紫色，以及边缘套准十字的微错位手作感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "multiply-blend",
+      "additive-vs-subtractive",
+      "duotone-poster",
+      "woodblock-print"
+    ],
+    "sources": [
+      {
+        "title": "Stencil Wiki · Risograph Overprinting & Spot Color Mixing",
+        "url": "https://stencil.wiki/overprinting"
+      }
+    ]
+  },
+  {
+    "slug": "iridescent-spectral-shift",
+    "zh": "虹彩视角变色",
+    "en": "Spectral Color Shift",
+    "category": "color",
+    "aliases": [
+      "镭射炫彩变色",
+      "全息防伪卡反光",
+      "肥皂泡薄膜干涉色",
+      "贝母珠光随角度变色",
+      "闪蝶翅膀虹彩"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "薄膜干涉",
+      "结构色"
+    ],
+    "plain": "颜色不是死刷上去的颜料，而是光在微米薄膜里干涉打架的结果——歪一下头，紫罗兰瞬间流淌成翡翠青和香槟金。",
+    "when": "表现全息会员卡、高端美妆珠光包装、科幻液体金属、甲虫/蝴蝶结构色或强交互动效的质感高光时。",
+    "scene": "一张深底全息镭射卡随手腕轻轻倾斜，斜向光带扫过卡面，原本幽静的紫罗兰立刻在视网膜上折射流转出翡翠青与香槟金。",
+    "definition": "由薄膜干涉（Thin-Film Interference）或微纳衍射光栅引发的视角相关性结构色（Iridescence）。不同入射角与观察角改变上下表面反射光的光程差，使相长干涉波段连续偏移，从而在无颜料变化的前提下随角度呈现出动态流转的光谱虹彩。",
+    "prompt": "微距全息镭射虹彩（Iridescence）材质视觉，一张悬浮的极简全息防伪卡在斜射光下展现薄膜干涉光谱流转，随着倾角从深紫罗兰丝滑变幻为翡翠青、冰蓝与香槟金，精细拉丝衍射光纹与高光反差。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/iridescent-spectral-shift.js",
+      "caption": "移动指针倾斜全息镭射卡面，实时观察入射角与薄膜干涉相位驱动紫罗兰、翡翠青与香槟金流转。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/iridescent-spectral-shift",
+      "fit": "cover",
+      "alt": "一张立体倾斜的全息防伪镭射卡在暗调空间中泛出紫罗兰、翡翠青与香槟金流转的薄膜干涉光带。",
+      "look": "倾斜卡面时注意光谱相位条与卡面反光波段同步漂移的物理联动。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "chromatic-aberration-color",
+      "specular-highlight",
+      "parallax-tilt",
+      "gradient-mesh-aurora"
+    ],
+    "sources": [
+      {
+        "title": "Physics LibreTexts · Thin-Film Interference & Iridescence",
+        "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/University_Physics_III_-_Optics_and_Modern_Physics_(OpenStax)/03%3A_Interference/3.04%3A_Interference_in_Thin_Films"
+      }
+    ]
+  },
+  {
+    "slug": "atmospheric-color-fade",
+    "zh": "空气透视青灰退色",
+    "en": "Aerial Color Perspective",
+    "category": "color",
+    "aliases": [
+      "远山发青发灰",
+      "空气透视层次感",
+      "近深远淡雾气空间感",
+      "山水远近灰蓝渐变",
+      "瑞利散射远景退色"
+    ],
+    "tags": [
+      "混合模式与透明光学",
+      "空气透视",
+      "空间纵深"
+    ],
+    "plain": "空气其实不是完全透明的——隔着越厚的大气看远山，黑色暗部越被抬亮、反差越低，最后轻轻融进天际的青灰雾气里。",
+    "when": "画宏大风景插画、做 3D 场景雾效、安排前中后景图层空间纵深，不想让远山和近树糊在同一个平面上时。",
+    "scene": "七重起伏山峦层层推远，脚下近山墨绿漆黑、细节锐利，中景转成柔和黛蓝，最远一重几乎化作与天青雾色融为一体的浅灰剪影。",
+    "definition": "由达·芬奇系统阐述的经典空间深度线索（Aerial / Atmospheric Perspective）。源于大气分子对短波蓝光的瑞利散射及气溶胶的米氏散射：随观测距离增加，景物对比度持续压缩、暗部明度抬升、饱和度下降，色相整体向冷天青或暖雾背景色趋近。",
+    "prompt": "史诗感空气透视（Aerial Perspective）群山晨景，七重绵延山峦由近及远逐层降低对比度并抬升暗部明度，前景山脊墨黛锐利、中景化为雾松青蓝、远山轻轻融入淡天青晨雾之中，极强空间纵深与东方静谧诗意。",
+    "demo": {
+      "type": "animation",
+      "src": "demos/atmospheric-color-fade.js",
+      "caption": "横向拖动指针调节大气雾气湿度，看七重山峦的反差与青灰退色如何实时推远或拉近空间纵深。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/atmospheric-color-fade",
+      "fit": "cover",
+      "alt": "七重层叠山峦在清朗天青晨光中由近及远逐层降反差并融入青灰大气雾色，左侧标注景深对比度衰减。",
+      "look": "盯住从第一重墨黑近山到第七重淡青远山的黑位抬升与反差压缩。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_then_photo"
+    },
+    "related": [
+      "parallax",
+      "volumetric-light",
+      "value-grouping",
+      "chinese-mineral-palette"
+    ],
+    "sources": [
+      {
+        "title": "Leonardo da Vinci · Treatise on Painting (Perspective of Color & Disappearance)",
+        "url": "https://www.britannica.com/art/aerial-perspective"
+      }
+    ]
+  }
+]

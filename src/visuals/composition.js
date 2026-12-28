@@ -360,224 +360,36 @@ export const DEMOS = {
     drawBadge(ctx, `f/${fStop.toFixed(1)} · ${modeLabel}`, w, h, true);
   },
 
-  // 2. RULE OF THIRDS — Lone fir tree on snowy ridge (trunk on x=2/3, tree foot at (2/3, 2/3))
+  // The portrait and the grid share a frame: never project thirds across the side margins.
   'rule-of-thirds': (ctx, w, h, t, state) => {
-    const compact = w < 300;
-    ctx.fillStyle = '#181c22';
-    ctx.fillRect(0, 0, w, h);
-
-    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'cover' });
-
-    // Exact 1/3 and 2/3 lines mapped onto the photo's real geometry
-    const x1 = map.mx(1 / 3);
-    const x2 = map.mx(2 / 3);
-    const y1 = map.my(1 / 3);
-    const y2 = map.my(2 / 3);
-
-    // Sequential grid draw-in cycle (5.5s loop, holds cleanly)
-    const cyc = (t % 5.5) / 5.5;
-    const drawProg = state.pointer.inside
-      ? 1
-      : smoothstep(0.0, 0.28, cyc) * (1 - smoothstep(0.92, 1.0, cyc) * 0.25);
-
+    ctx.fillStyle = '#171919'; ctx.fillRect(0, 0, w, h);
+    const m = drawMappedImage(ctx, state.img, w, h, { fit: 'contain' });
+    const u = state.pointer.inside ? state.pointer.x : .5 - .5 * Math.cos(t * 1.45);
     ctx.save();
-    // Subtle golden highlight column along the right third (where the fir tree stands)
-    const colGrad = ctx.createLinearGradient(x2 - 22, 0, x2 + 22, 0);
-    colGrad.addColorStop(0, 'rgba(242, 193, 78, 0)');
-    colGrad.addColorStop(0.5, `rgba(242, 193, 78, ${(0.12 * drawProg).toFixed(3)})`);
-    colGrad.addColorStop(1, 'rgba(242, 193, 78, 0)');
-    ctx.fillStyle = colGrad;
-    ctx.fillRect(x2 - 22, 0, 44, h);
-
-    // Draw the 4 golden 3x3 lines with animated trace
-    const lineAlpha = 0.78 * drawProg;
-    ctx.strokeStyle = `rgba(242, 193, 78, ${lineAlpha.toFixed(3)})`;
-    ctx.lineWidth = compact ? 1.1 : 1.35;
-
-    // Vertical lines
-    const vLen = h * easeOutCubic(clamp(drawProg * 1.15));
+    ctx.globalAlpha = smoothstep(0, .55, u);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#ffe5a8';
     ctx.beginPath();
-    ctx.moveTo(x1, 0); ctx.lineTo(x1, vLen);
-    ctx.moveTo(x2, 0); ctx.lineTo(x2, vLen);
-    ctx.stroke();
-
-    // Horizontal lines
-    const hLen = w * easeOutCubic(clamp((drawProg - 0.1) * 1.15));
-    ctx.beginPath();
-    ctx.moveTo(0, y1); ctx.lineTo(hLen, y1);
-    ctx.moveTo(0, y2); ctx.lineTo(hLen, y2);
-    ctx.stroke();
-
-    // Embolden the active right vertical trunk line
-    ctx.strokeStyle = `rgba(255, 218, 108, ${(0.92 * drawProg).toFixed(3)})`;
-    ctx.lineWidth = compact ? 1.5 : 2.0;
-    ctx.beginPath();
-    ctx.moveTo(x2, map.my(0.08));
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-
-    // 4 Power-point intersection nodes
-    const points = [
-      { x: x1, y: y1, active: false },
-      { x: x1, y: y2, active: false },
-      { x: x2, y: y1, active: true, primary: false }, // upper tree canopy
-      { x: x2, y: y2, active: true, primary: true },  // tree base anchor
-    ];
-
-    const pulse = (t * 0.9) % 1;
-    for (const p of points) {
-      if (p.primary) {
-        // Concentric radar pulse on the primary tree-foot intersection (2/3, 2/3)
-        const rPulse = lerp(6, compact ? 20 : 28, easeOutCubic(pulse));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, rPulse, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 214, 88, ${(0.85 * (1 - pulse)).toFixed(3)})`;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, compact ? 5.5 : 7, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 214, 88, 0.25)';
-        ctx.fill();
-        ctx.strokeStyle = '#ffd658';
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff';
-        ctx.fill();
-      } else if (p.active) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, compact ? 4.5 : 5.5, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 214, 88, 0.85)';
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffd658';
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
+    for (const f of [1/3, 2/3]) {
+      ctx.moveTo(m.mx(f), m.ry); ctx.lineTo(m.mx(f), m.my(1));
+      ctx.moveTo(m.rx, m.my(f)); ctx.lineTo(m.mx(1), m.my(f));
     }
-
-    // Minimal editorial callout pointing to the primary anchor
-    if (!compact) {
-      drawPill(ctx, x2 - 14, y2 - 24, 'ANCHOR (2/3, 2/3)', {
-        dark: true,
-        accent: '#ffd658',
-        align: 'right',
-      });
-    }
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(m.mx(1/3), m.my(1/3), m.ms(.09 * (1.2-u*.35)), 0, Math.PI*2); ctx.stroke();
     ctx.restore();
-
-    drawBadge(ctx, 'Rule of Thirds · 3×3 Power Point', w, h, true);
   },
 
-  // 3. NEGATIVE SPACE — Lone tree in lower-right of vast Yellowstone snowfield (~14% subject / 86% void)
+  // Change the crop, not the artwork. The diagonal gap between the two birds is the subject.
   'negative-space': (ctx, w, h, t, state) => {
-    const compact = w < 300;
-    ctx.fillStyle = '#dde6ee';
-    ctx.fillRect(0, 0, w, h);
-
-    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'cover' });
-
-    // Exact bounding box of the lone bare tree in negative-space.webp
-    const tx1 = map.mx(0.61);
-    const ty1 = map.my(0.54);
-    const tx2 = map.mx(0.83);
-    const ty2 = map.my(0.865);
-    const tw = tx2 - tx1;
-    const th = ty2 - ty1;
-
-    // Breathing analysis reveal (0..1)
-    const breath = state.pointer.inside
-      ? clamp(state.pointer.x * 1.15)
-      : 0.5 + 0.5 * Math.sin(t * 1.15 - Math.PI / 2);
-    const reveal = smoothstep(0.05, 0.9, breath);
-
-    // Tint the negative space (everything OUTSIDE the tree box) with an ultra-subtle editorial blueprint wash
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, 0, w, h);
-    roundRect(ctx, tx1, ty1, tw, th, 6);
-    ctx.clip('evenodd');
-
-    // Subtle cool breathing wash + faint architectural dot grid
-    ctx.fillStyle = `rgba(38, 108, 178, ${(0.14 * reveal).toFixed(3)})`;
-    ctx.fillRect(0, 0, w, h);
-
-    if (reveal > 0.15) {
-      const step = compact ? 16 : 20;
-      ctx.fillStyle = `rgba(255, 255, 255, ${(0.34 * reveal).toFixed(3)})`;
-      for (let gx = step * 0.5; gx < w; gx += step) {
-        for (let gy = step * 0.5; gy < h; gy += step) {
-          ctx.fillRect(gx - 0.75, gy - 0.75, 1.5, 1.5);
-        }
-      }
-    }
-    ctx.restore();
-
-    // Crisp subject focus box around the lone tree
-    ctx.save();
-    roundRect(ctx, tx1, ty1, tw, th, 4);
-    ctx.strokeStyle = `rgba(232, 93, 63, ${(0.55 + 0.35 * reveal).toFixed(2)})`;
-    ctx.lineWidth = 1.3;
-    ctx.setLineDash([4, 3]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    drawBrackets(ctx, tx1 - 2, ty1 - 2, tw + 4, th + 4, compact ? 7 : 10, '#e85d3f', 1.8);
-
-    // Curved breathing sightline from the vast quiet snowfield toward the lone tree
-    if (!compact) {
-      const sx = map.mx(0.24);
-      const sy = map.my(0.36);
-      const ex = tx1 - 10;
-      const ey = ty1 + th * 0.45;
-      ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.quadraticCurveTo(map.mx(0.45), map.my(0.42), ex, ey);
-      ctx.strokeStyle = `rgba(28, 42, 62, ${(0.45 * reveal).toFixed(3)})`;
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([4, 4]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Quiet space label in the open snow/sky
-      drawPill(ctx, map.mx(0.26), map.my(0.31), '86% NEGATIVE SPACE', {
-        dark: false,
-        accent: '#266cb2',
-        align: 'center',
-      });
-    }
-
-    // Top-left ratio telemetry bar
-    const barW = compact ? 118 : 156;
-    const barH = compact ? 18 : 22;
-    roundRect(ctx, 10, 10, barW, barH, 6);
-    ctx.fillStyle = 'rgba(246, 243, 236, 0.90)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(28, 26, 23, 0.12)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    const innerX = 16, innerY = 10 + barH / 2 - 3, innerW = barW - 12;
-    // 14% subject coral segment
-    ctx.fillStyle = '#e85d3f';
-    roundRect(ctx, innerX, innerY, innerW * 0.14, 6, 3);
-    ctx.fill();
-    // 86% void blue segment
-    ctx.fillStyle = 'rgba(38, 108, 178, 0.45)';
-    roundRect(ctx, innerX + innerW * 0.16, innerY, innerW * 0.84, 6, 3);
-    ctx.fill();
-    ctx.restore();
-
-    drawBadge(ctx, '14% Subject · 86% Negative Space', w, h, false);
+    ctx.fillStyle = '#242421'; ctx.fillRect(0, 0, w, h);
+    const img = state.img;
+    if (!img?.naturalWidth) return;
+    const u = state.pointer.inside ? state.pointer.x : .5 - .5 * Math.cos(t * 1.2);
+    const crop = 1 - .43 * u;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const rw = Math.min(w, h * iw / ih / crop), rh = rw * ih / iw * crop;
+    ctx.drawImage(img, 0, ih * (1-crop) * .49, iw, ih * crop, (w-rw)/2, (h-rh)/2, rw, rh);
   },
 
   // 4. SAFE AREA — Official 9:16 TikTok safe area template (720x1280) with live danger-zone pulse & subtitle test
@@ -861,157 +673,38 @@ export const DEMOS = {
     drawBadge(ctx, `Bokeh · f/${fStop.toFixed(1)} · ${shapeLabel}`, w, h, true);
   },
 
-  // 7. ISOMETRIC — Kenney isometric city on #3a7bb6 with animated parallel X/Y/Z axes
+  // Isometric projection: equal unit lengths and three 120-degree axes.
   'isometric': (ctx, w, h, t, state) => {
-    const compact = w < 300;
-    // Exact Kenney steel-blue background so contain blends edge-to-edge seamlessly
-    ctx.fillStyle = '#3a7bb6';
-    ctx.fillRect(0, 0, w, h);
-
-    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'contain' });
-
-    // Classic 2:1 isometric projection angle (~26.565 deg) matches Kenney's city tiles 1-to-1
-    const isoAngle = Math.atan(0.5);
-    const cosA = Math.cos(isoAngle);
-    const sinA = Math.sin(isoAngle);
-
-    // Animated parallel line sweep proving zero perspective convergence
-    const sweep = state.pointer.inside
-      ? clamp(state.pointer.x)
-      : (t * 0.35) % 1;
-    const pulse = 0.55 + 0.45 * Math.sin(t * 2.2);
-
-    ctx.save();
-    // Group 1: Parallel X-axis rays (down-right along city streets & roofs)
-    const xSeeds = [
-      { nx: 0.22, ny: 0.48, len: 0.42 },
-      { nx: 0.32, ny: 0.36, len: 0.44 },
-      { nx: 0.46, ny: 0.22, len: 0.36 },
-    ];
-    for (let i = 0; i < xSeeds.length; i++) {
-      const s = xSeeds[i];
-      const sx = map.mx(s.nx);
-      const sy = map.my(s.ny);
-      const dist = s.len * map.rw;
-      const ex = sx + dist * cosA;
-      const ey = sy + dist * sinA;
-
-      ctx.strokeStyle = 'rgba(130, 240, 255, 0.58)';
-      ctx.lineWidth = compact ? 1.1 : 1.4;
-      ctx.setLineDash([5, 4]);
-      ctx.lineDashOffset = -t * 18;
+    const unit = Math.min(w / 10, h / 7);
+    const u = state.pointer.inside ? state.pointer.x : .5 - .5 * Math.cos(t * 1.35);
+    const point = (x, y, z) => [w/2 + (x-y)*unit*Math.sqrt(3)/2, h*.35 + ((x+y)*.5-z)*unit];
+    ctx.fillStyle = '#f3ecdc'; ctx.fillRect(0, 0, w, h);
+    function face(points, color) {
       ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.lineTo(ex, ey);
-      ctx.stroke();
+      for (const p of points) ctx.lineTo(...point(...p));
+      ctx.closePath(); ctx.fillStyle = color; ctx.fill();
     }
-
-    // Group 2: Parallel Y-axis rays (up-right along perpendicular streets)
-    const ySeeds = [
-      { nx: 0.39, ny: 0.64, len: 0.34 },
-      { nx: 0.50, ny: 0.54, len: 0.32 },
-    ];
-    for (let i = 0; i < ySeeds.length; i++) {
-      const s = ySeeds[i];
-      const sx = map.mx(s.nx);
-      const sy = map.my(s.ny);
-      const dist = s.len * map.rw;
-      const ex = sx + dist * cosA;
-      const ey = sy - dist * sinA;
-
-      ctx.strokeStyle = 'rgba(255, 226, 122, 0.62)';
-      ctx.lineWidth = compact ? 1.1 : 1.4;
-      ctx.setLineDash([5, 4]);
-      ctx.lineDashOffset = -t * 18;
-      ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.lineTo(ex, ey);
-      ctx.stroke();
+    function block(x, y, z, size, height, colors) {
+      const X=x+size, Y=y+size, Z=z+height;
+      face([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]], colors[1]);
+      face([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]], colors[2]);
+      face([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]], colors[0]);
     }
-    ctx.setLineDash([]);
-
-    // Group 3: Vertical Z-axis elevation highlights on central tall building & left tower
-    const zPosts = [
-      { nx: 0.50, yTop: 0.195, yBot: 0.465 },
-      { nx: 0.218, yTop: 0.255, yBot: 0.505 },
-    ];
-    for (const z of zPosts) {
-      const zx = map.mx(z.nx);
-      const yt = map.my(z.yTop);
-      const yb = map.my(z.yBot);
-      const curY = lerp(yb, yt, smoothstep(0, 1, Math.abs(Math.sin(t * 1.1))));
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(zx, yb);
-      ctx.lineTo(zx, yt);
-      ctx.stroke();
-
-      // Elevation dot
-      ctx.beginPath();
-      ctx.arc(zx, curY, 3, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
+    const red = ['#f39b69','#c64c33','#81352a'];
+    const stone = ['#fff9e6','#c6bd9f','#8e8978'];
+    const sea = ['#bdd2c4','#528783','#2b5557'];
+    block(-.08,-.08,-.26,4.16,.26,sea);
+    for (let x=0;x<4;x++) for (let y=0;y<4;y++) {
+      const accent = x===y && (x===0 || x===3);
+      const rise = accent ? .96 : .10 + (x===3 || y===3 ? .08 : .22) * (1+Math.sin(x*2+y+u*4));
+      block(x+.02,y+.02,0,.96,rise,accent?red:stone);
     }
-
-    // Top-right crisp 3D Isometric Axis Triad Gizmo (X 30° / Y 30° / Z 90°)
-    const gx = w - (compact ? 30 : 42);
-    const gy = compact ? 32 : 44;
-    const gl = compact ? 15 : 22;
-    const floatY = Math.sin(t * 2.0) * 2.5;
-
-    // Backing disc
+    ctx.strokeStyle = '#b45436'; ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.arc(gx, gy + floatY, gl + 9, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(18, 28, 42, 0.62)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    const oy = gy + floatY + 3;
-    // Z axis (up)
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(gx, oy);
-    ctx.lineTo(gx, oy - gl);
-    ctx.stroke();
-    // X axis (down-right 30°)
-    ctx.strokeStyle = '#82f0ff';
-    ctx.beginPath();
-    ctx.moveTo(gx, oy);
-    ctx.lineTo(gx + gl * 0.866, oy + gl * 0.5);
-    ctx.stroke();
-    // Y axis (down-left 30°)
-    ctx.strokeStyle = '#ffe27a';
-    ctx.beginPath();
-    ctx.moveTo(gx, oy);
-    ctx.lineTo(gx - gl * 0.866, oy + gl * 0.5);
-    ctx.stroke();
-
-    if (!compact) {
-      ctx.font = '700 8px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText('Z 90°', gx, oy - gl - 4);
-      ctx.fillStyle = '#82f0ff';
-      ctx.fillText('X', gx + gl * 0.96, oy + gl * 0.62);
-      ctx.fillStyle = '#ffe27a';
-      ctx.fillText('Y', gx - gl * 0.96, oy + gl * 0.62);
-      ctx.textAlign = 'left';
-
-      // Top-left parallel proof pill
-      drawPill(ctx, 10, 10, '∥ NO VANISHING POINT', {
-        dark: true,
-        accent: '#82f0ff',
-      });
+    for (const axis of [[1,0,0],[0,1,0],[0,0,1]]) {
+      ctx.moveTo(...point(0,0,.96)); ctx.lineTo(...point(axis[0],axis[1],.96+axis[2]));
     }
-    ctx.restore();
-
-    // Subtle floating badge (kept compact so it stays clear)
-    drawBadge(ctx, 'Isometric · X 30° · Y 30° · Z 90°', w, h, true);
+    ctx.stroke();
   },
 
   // 8. FRAME WITHIN A FRAME — Portrait sunlit church framed by overarching tree canopy & trunks

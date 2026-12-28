@@ -1,0 +1,2168 @@
+[
+  {
+    "slug": "arc-motion-trajectory",
+    "zh": "弧线运动轨迹",
+    "en": "Arcs in Animation",
+    "category": "animation",
+    "aliases": [
+      "自然抛物弧线",
+      "挥手别走直线",
+      "动作带弧度不僵硬",
+      "机械感与有机感区别",
+      "运动轨迹曲线"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "迪士尼十二原则",
+      "运动轨迹"
+    ],
+    "plain": "生物的关节都是绕着轴转的，抬手、转头、迈步天然走圆弧，硬走直线就会瞬间像坏掉的机械臂。",
+    "when": "制作角色挥手、转头、抛投、跳跃等几乎所有有机生物运动，想摆脱僵硬的线性插值机械味时。",
+    "scene": "同样是挥手打招呼，左侧手腕直来直去像雨刮器，右侧沿着温柔的抛物弧线画出一道亮晶晶的残影轨迹，瞬间有了活人感。",
+    "definition": "迪士尼动画十二原则之一（Arcs）。除刻意表现机械装置外，大多数自然界与生物体的位移和肢体旋转均遵循圆弧或抛物线轨迹；通过控制弧线曲率与速度变化，可赋予动作流畅、优雅且符合关节力学的真实质感。",
+    "prompt": "动画原理教学分屏图解，左侧为僵硬直线挥臂的机械感轮廓，右侧为沿发光抛物弧线优雅挥手的角色并叠加金色轨迹残影与弧度采样点，深暖灰作画桌背景，克制线条美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/arc-motion-trajectory.js",
+      "caption": "左右拖动调节弧线曲率，对比僵硬直线摆臂与自然抛物弧线的残影轨迹差异。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/arc-motion-trajectory",
+      "fit": "cover",
+      "alt": "双角色手臂轨迹对照图：左侧直折线机械摆动，右侧沿柔和发光抛物弧线挥舞并留出等距轨迹点。",
+      "look": "盯住手腕留下的金色点阵轨迹，感受从直线过渡到圆润弧线后动作瞬间摆脱机械感的瞬间。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "line-of-action",
+      "reversal-c-to-s",
+      "breakdown-passing-pose",
+      "ease-in-out"
+    ],
+    "sources": [
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life: Disney Animation (Arcs)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Arc"
+      },
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Arcs & Flexibility)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      }
+    ]
+  },
+  {
+    "slug": "staging-clear-focus",
+    "zh": "动画舞台焦点调度",
+    "en": "Staging for Unmistakable Idea",
+    "category": "animation",
+    "aliases": [
+      "让观众一眼看主角",
+      "画面别一窝蜂都在动",
+      "配角让出焦点",
+      "舞台场面调度",
+      "视觉主次编排"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "迪士尼十二原则",
+      "焦点调度"
+    ],
+    "plain": "一帧画面里别让所有人都抢戏，配角安静定格让出空间，把光和动作都交给主角，观众半秒就懂你要演什么。",
+    "when": "群像镜头、多角色对话或复杂交互场景里，观众视线发散、分不清当下谁在主导剧情时。",
+    "scene": "原本三个小人同时上蹿下跳让人眼花缭乱；开启舞台调度后，左右两位立刻压暗静止侧身让位，一束顶光打在中央主角身上独舞，主意图一秒清晰。",
+    "definition": "迪士尼动画十二原则之一（Staging）。通过机位构图、光影明暗、负空间留白与动作时序错排，把观众的注意力精准引导至单一明确的表演核心，确保情绪、性格或剧情意图在刹那间清晰可读。",
+    "prompt": "剧场舞台焦点调度示意图，一束暖琥珀顶光打在中央独舞的主角剪影上，左右两名配角退居冷暗蓝阴影并静止朝向主角让出视线通道，清晰层次感，电影分镜质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/staging-clear-focus.js",
+      "caption": "点击画布切换“全员抢戏”与“舞台调度”，观察配角定格让位后主视觉意图的瞬间清晰化。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/staging-clear-focus",
+      "fit": "cover",
+      "alt": "暗蓝色剧场舞台中央聚光灯照亮跃动的主角，左右两名配角降调静止并面向中央构成引导视线。",
+      "look": "对比配角静止退隐前后的视觉噪音，体会好调度就是让观众无需思考就知道该看哪里。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "silhouette-readability",
+      "beat-and-pause-rhythm",
+      "eyebrow-asymmetry-subtext",
+      "anticipation"
+    ],
+    "sources": [
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Staging)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Staging"
+      },
+      {
+        "title": "Alan Becker · 12 Principles of Animation: Staging",
+        "url": "https://www.youtube.com/watch?v=0-6-H_nQ1mQ"
+      }
+    ]
+  },
+  {
+    "slug": "silhouette-readability",
+    "zh": "动作剪影可读性",
+    "en": "Silhouette Readability",
+    "category": "animation",
+    "aliases": [
+      "涂黑还能认出动作",
+      "剪影清晰不糊成一团",
+      "负形空间检验",
+      "黑影辨识度",
+      "姿态轮廓清楚"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "姿态检验",
+      "负形空间"
+    ],
+    "plain": "把角色整个涂成一团纯黑，如果不用看五官和衣服线也能一眼认出他在挥剑还是递东西，这个姿势才算过关。",
+    "when": "设计关键帧姿势、打斗动作或角色待机造型，检查肢体是否贴在躯干前糊成难以分辨的黑块时。",
+    "scene": "同样是奔跑挥剑，左边手臂紧贴胸口，切到纯黑剪影立马变成一坨模糊黑影；右边把持剑臂与后腿舒展拉出清亮负形，黑影里剑锋和发力方向一眼看穿。",
+    "definition": "动画构图与姿态设计的黄金检核法（Silhouette Test）。将角色填充为纯黑剪影，剔除色彩与内部线条干扰，仅凭外轮廓与肢体间的负形空隙判断动作意图、力量方向与角色身份是否具备瞬时可读性。",
+    "prompt": "动画剪影可读性对比图，暖米色灯箱背景下左右两个纯黑剑客剪影，左侧双臂重叠贴胸糊成一团标红叉，右侧剑锋与肢体舒展拉出清晰负形空间标青绿对勾，设计教学风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/silhouette-readability.js",
+      "caption": "横向拖动滑杆在彩色线稿与纯黑剪影检验间切换，对比贴胸糊团与舒展负形的可读性差距。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/silhouette-readability",
+      "fit": "cover",
+      "alt": "暖白灯箱前左右两个奔跑挥剑角色切入纯黑剪影测试：左侧肢体叠压难辨，右侧负形空隙分明。",
+      "look": "把视线落到纯黑轮廓间的白色空隙上，清晰负形是高速动作中保住可读性的决定性因素。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "staging-clear-focus",
+      "line-of-action",
+      "avoiding-twinning",
+      "character-appeal-shape"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Silhouettes & Clarity)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Walt Stanchfield · Drawn to Life: 20 Golden Years of Disney Master Classes",
+        "url": "https://en.wikipedia.org/wiki/Walt_Stanchfield"
+      }
+    ]
+  },
+  {
+    "slug": "pose-to-pose-vs-straight-ahead",
+    "zh": "关键帧法与逐帧直绘",
+    "en": "Pose-to-Pose vs Straight Ahead",
+    "category": "animation",
+    "aliases": [
+      "先定起止再补中间",
+      "一帧帧顺着往下画",
+      "姿态到姿态法",
+      "直线前进画法",
+      "关键帧和即兴逐帧"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "迪士尼十二原则",
+      "作画工序"
+    ],
+    "plain": "关键帧法是先钉死起跳和落地的几个大姿势再往中间填帧，稳准狠；逐帧直绘是从第 1 帧顺手往下长，狂野又鲜活。",
+    "when": "规划角色精准走位与严格卡拍表演时选关键帧法，表现火焰、水流、烟雾等不可预测的流体爆发时选逐帧直绘。",
+    "scene": "上排跃动角色先亮出起跳、腾空、落地三枚琥珀色关键帧锚点，再补全蓝色中间帧，落点分毫不差；下排炽热火舌从第 1 帧逐帧即兴蹿升，每帧都迸发野性流动感。",
+    "definition": "迪士尼动画十二原则中两种互补的核心制作范式。Pose-to-Pose（关键帧法）先确立首尾关键帧与中割再插补中间帧，保证体积、时长与构图精准可控；Straight Ahead（逐帧直绘）按时间顺序从第一帧连续绘制到结尾，擅长创造不可预测的有机流动与自发能量。",
+    "prompt": "上下分屏动画制作工序图解，上排展示角色跳跃的三枚高亮关键帧锚点与半透明中间帧路径，下排展示逐帧即兴生长翻卷的橘红火焰序列，底部带胶片帧轴刻度，精致作画纸质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/pose-to-pose-vs-straight-ahead.js",
+      "caption": "左右拖动时间游标逐帧检视：上排关键帧锚点精准可控，下排逐帧直绘火焰野性生长。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/pose-to-pose-vs-straight-ahead",
+      "fit": "cover",
+      "alt": "上下双轨对照：上轨跳蛙角色以金色关键帧锚点定位并补中间帧，下轨火焰从第 1 帧逐帧即兴翻涌。",
+      "look": "对比上排锚定起止点的可控秩序，与下排火焰逐帧演变带来的自然不可预测张力。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "breakdown-passing-pose",
+      "timing-spacing-chart",
+      "onion-skinning-ghost",
+      "drag-and-wave-principle"
+    ],
+    "sources": [
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Straight Ahead & Pose to Pose)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Straight_ahead_action_and_pose_to_pose"
+      },
+      {
+        "title": "Preston Blair · Cartoon Animation (Workflow & Timing)",
+        "url": "https://en.wikipedia.org/wiki/Preston_Blair"
+      }
+    ]
+  },
+  {
+    "slug": "exaggeration-push",
+    "zh": "表演夸张张力",
+    "en": "Exaggeration Push",
+    "category": "animation",
+    "aliases": [
+      "把动作拉到极致",
+      "夸张到下巴掉地",
+      "比真实更真实",
+      "突破写实上限",
+      "喜剧式推极限"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "迪士尼十二原则",
+      "情绪张力"
+    ],
+    "plain": "完全照抄真人动作在动画里往往显得木讷发虚；把惊讶、喜悦或冲击往极限多推三成，反而让人觉得“真传神”。",
+    "when": "觉得角色表演平淡无味、缺乏记忆点，需要把核心情绪瞬间放大并直击观众神经时。",
+    "scene": "同一个受惊后仰的角色，随着夸张倍率拉高，从微微挑眉演进到脊背反弓成满月、瞳孔暴缩、下巴直坠地面，连发丝都炸成闪电。",
+    "definition": "迪士尼动画十二原则之一（Exaggeration）。不是胡乱扭曲，而是提炼动作与情绪的本质，在保持内在逻辑与物理可信度的前提下放大姿态弧度、表情幅度与时间反差，达成沃尔特·迪士尼所言“更真实的真实”。",
+    "prompt": "动画表演夸张递进对比插画，角色从左侧拘谨写实的微惊姿态一路演化至右侧反弓后仰、双眼暴凸、下巴拉长落地的极致卡通张力，配红色能量爆发线与倍率刻度尺，温暖作画台风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/exaggeration-push.js",
+      "caption": "左右拖动“夸张倍率”滑杆，看受惊角色从拘谨写实一路推向反弓爆眼的卡通极限。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/exaggeration-push",
+      "fit": "cover",
+      "alt": "惊愕角色随夸张倍率推满后仰成大反弓，下巴夸张拉长、帽檐弹飞，背景迸发暖红冲击放射线。",
+      "look": "观察倍率从 1x 推到 3x 时，头身反弓与五官聚散如何协同放大“惊呆了”的核心意图。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "squash-and-stretch",
+      "facial-squash-anticipation",
+      "double-take-reaction",
+      "line-of-action"
+    ],
+    "sources": [
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Exaggeration)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Exaggeration"
+      },
+      {
+        "title": "Chuck Jones · Chuck Amuck: The Life and Times of an Animated Cartoonist",
+        "url": "https://en.wikipedia.org/wiki/Chuck_Jones"
+      }
+    ]
+  },
+  {
+    "slug": "solid-drawing-volume",
+    "zh": "立体造型体积守恒",
+    "en": "Solid Drawing & Volume Conservation",
+    "category": "animation",
+    "aliases": [
+      "转起来不扁不瘪",
+      "压扁拉长总大小不变",
+      "三维结构线立体感",
+      "体量感不发飘",
+      "扎实造型功底"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "迪士尼十二原则",
+      "体积守恒"
+    ],
+    "plain": "角色哪怕是二维手绘，脑子里也要当成实心黏土团来画：压扁多少就得横向鼓出多少，转过身去绝不能像纸片一样发飘。",
+    "when": "手绘角色转身、大幅度挤压拉伸或透视角度剧烈变化，防止角色忽大忽小、发虚变形时。",
+    "scene": "一只绕纵轴优雅旋转的卡通小熊，表面缠绕着清晰的经纬透视结构线；每次弹跳压扁变宽、拉长变窄，右下角实时面积读数纹丝不动稳在 100%。",
+    "definition": "迪士尼动画十二原则中“扎实造型（Solid Drawing）”与体积守恒律的结合。要求二维画面具备三维体块、透视绕线、重量感与空间纵深，且在形变（挤压拉伸）过程中保持总体积（二维近似面积）恒定，避免造型坍缩失真。",
+    "prompt": "二维卡通角色的立体体块结构图解，旋转中的圆润躯干表面缠绕青色透视经纬缠绕线，叠加挤压与拉长态的体积守恒示意框，暗炭纸背景配米白结构粉笔线条，专业原画质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/solid-drawing-volume.js",
+      "caption": "点击开关三维经纬结构线，拖动指针旋转视角，观察挤压拉长时总面积恒定在 100%。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/solid-drawing-volume",
+      "fit": "cover",
+      "alt": "旋转中的卡通体块表面覆盖青色透视经纬网格，随着弹跳挤压拉伸保持恒定体积并实时显示 100% 面积读数。",
+      "look": "盯住缠绕躯干的椭圆结构线随旋转俯仰变弧度，感受二维线条撑起真实三维体量的魔法。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "squash-and-stretch",
+      "character-appeal-shape",
+      "weight-shift-contrapposto",
+      "silhouette-readability"
+    ],
+    "sources": [
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Solid Drawing)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Solid_drawing"
+      },
+      {
+        "title": "Glenn Vilppu · Vilppu Drawing Manual (Spherical Volume & Cross-Contour)",
+        "url": "https://en.wikipedia.org/wiki/Glenn_Vilppu"
+      }
+    ]
+  },
+  {
+    "slug": "character-appeal-shape",
+    "zh": "角色造型魅力语言",
+    "en": "Appeal & Shape Language",
+    "category": "animation",
+    "aliases": [
+      "圆润好人尖锐反派",
+      "方圆三角性格密码",
+      "角色几何原型",
+      "第一眼讨喜魅力",
+      "形状决定人设"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "迪士尼十二原则",
+      "角色设计"
+    ],
+    "plain": "圆形看着软萌亲切，方形透着稳重可靠，尖三角自带危险和狡黠——角色还没开口，他的基本几何外轮廓已经把性格交代完了。",
+    "when": "做角色概念设计、反派/盟友区分、图标吉祥物塑造，希望观众第一眼就对角色产生明确情感直觉时。",
+    "scene": "同一只小怪兽在舞台中央无缝变形：化作圆球时眯眼微笑暖橘讨喜；方正化后厚重蓝灰眼神坚定；拉成锐角三角瞬间泛起冷紫幽光、狡黠危险。",
+    "definition": "结合迪士尼原则“吸引力（Appeal）”与造型心理学中的形状语言（Shape Language）。利用圆（亲和、柔软、天真）、方（稳固、顽固、可靠）、三角（锐利、敏捷、危险）三大基础几何原型主导头身比与剪影，赋予角色强烈辨识度与即时情绪共鸣。",
+    "prompt": "角色形状语言概念设计三联态，同一小怪兽分别以暖橙圆形友善态、沉稳钴蓝方形可靠态、冷紫尖锐三角危险态呈现，伴随几何辅助线与情绪神态变化，干净动画设定集排版",
+    "demo": {
+      "type": "animation",
+      "src": "demos/character-appeal-shape.js",
+      "caption": "点击或横向移动指针在圆润友善、方形可靠、尖锐危险三种几何原型间实时变形。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/character-appeal-shape",
+      "fit": "cover",
+      "alt": "同一小怪兽在圆形友善、方形稳重、三角形锋利三大几何原型间流畅变形，配以几何辅助框与神态联动。",
+      "look": "看轮廓曲率刚一变尖，哪怕颜色和五官只微调，角色的气场就立刻从憨厚切换成了危险。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "silhouette-readability",
+      "solid-drawing-volume",
+      "eyebrow-asymmetry-subtext",
+      "morphing"
+    ],
+    "sources": [
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Appeal)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Appeal"
+      },
+      {
+        "title": "Pixar in a Box · Character Design & Shape Language",
+        "url": "https://www.khanacademy.org/computing/pixar"
+      }
+    ]
+  },
+  {
+    "slug": "line-of-action",
+    "zh": "全身贯通动态线",
+    "en": "Line of Action",
+    "category": "animation",
+    "aliases": [
+      "贯通全身的脊柱大弧线",
+      "动作主脉络",
+      "C形和S形力线",
+      "姿势不散架的骨架线",
+      "动态张力主轴"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "动态素描",
+      "姿态张力"
+    ],
+    "plain": "画任何动作前先一笔甩出一条贯穿头顶、脊背直到脚尖的 C 形或 S 形大弧线，全身肢体都顺着这股劲走，姿势绝不会僵成拼积木。",
+    "when": "起草角色奔跑、冲刺、跃起或优雅伸展的关键姿势，感觉肢体各自为战、缺乏一气呵成的动势时。",
+    "scene": "一条炽热发光的橙金色大弧线从角色头顶一路滑过脊背贯通蹬地脚尖，鼠标轻轻拨动弧线控制点，整个身体立刻顺着新力线舒展成爆发冲刺或柔美 S 弯。",
+    "definition": "动画姿态设计的核心骨架抽象（Line of Action）。指一条贯穿角色头、脊柱与支撑腿的假想单曲线（通常为蓄力/爆发的 C 弧或舒展/平衡的 S 弧），用来统一全身发力方向、强化视觉动势与清晰度。",
+    "prompt": "动画动态素描教学图，剪影化跃动角色身上叠绘一条炽热发光的金色 C 形/S 形贯通动态线，从头顶顺脊柱直达蹬地脚尖，辅以微弱动势箭头，深炭黑工作台质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/line-of-action.js",
+      "caption": "移动指针拖拽中央发光动态线控制点，实时重塑角色全身姿势的 C 弧爆发与 S 弧优雅。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/line-of-action",
+      "fit": "cover",
+      "alt": "跃动角色被一条从头顶经脊柱贯通至脚尖的发光橙金大弧线串联，头、胸、髋与四肢顺弧线紧密协调。",
+      "look": "把全身简化成那一条发光弧线来看：弧线越干净果断，整个动作的力量感和可读性就越强。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "reversal-c-to-s",
+      "arc-motion-trajectory",
+      "silhouette-readability",
+      "avoiding-twinning"
+    ],
+    "sources": [
+      {
+        "title": "Preston Blair · Cartoon Animation (Line of Action)",
+        "url": "https://en.wikipedia.org/wiki/Preston_Blair"
+      },
+      {
+        "title": "Walt Stanchfield · Drawn to Life (Gesture & Line of Action)",
+        "url": "https://en.wikipedia.org/wiki/Walt_Stanchfield"
+      }
+    ]
+  },
+  {
+    "slug": "avoiding-twinning",
+    "zh": "破除镜像对称动作",
+    "en": "Avoiding Twinning (Asymmetric Posing)",
+    "category": "animation",
+    "aliases": [
+      "别左右完全一样动",
+      "打破对称僵硬感",
+      "左右手错开高度和节拍",
+      "去机器人感姿势",
+      "不对称生动摆姿"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "姿态表演",
+      "错拍设计"
+    ],
+    "plain": "真人站着或挥手时，左右肩、左右手几乎从不会像照镜子一样完全齐平同拍；稍微错开高度、角度和时间，人物马上活起来。",
+    "when": "发现角色站姿或动作显得呆板、廉价像木偶机器人，检查左右肢体是否镜像同步时。",
+    "scene": "左边人物双手双脚完全镜像齐抬齐落，像发条玩具；右边仅把左肩微沉、右手高举半拍、脚尖略错步幅，瞬间透出松弛自然的人味。",
+    "definition": "角色动画中的基础避忌法则（Avoiding Twinning）。避免左右肢体、双肩、双脚在空间位置、角度轮廓或时间节拍上形成完全镜像对称；通过打破对称（倾角、重心偏置、动作错拍）营造自然有机感与立体层次。",
+    "prompt": "动画表演正误对照图，左侧角色双手双脚镜像对称僵硬摆臂并标注红线对称轴，右侧角色肩线倾斜、双手错高错拍、重心微偏显得灵动自然，复古动画讲义风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/avoiding-twinning.js",
+      "caption": "左右拖动滑杆调节不对称错拍度，对比左侧镜像机器人摆臂与右侧松弛活泛的自然表演。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/avoiding-twinning",
+      "fit": "cover",
+      "alt": "双角色对照：左侧镜像对称挥臂像发条机器人，右侧肩髋错倾、双手错拍错高显得生动自然。",
+      "look": "留意右侧角色倾斜的肩线与错开半拍的手腕高度，细微不对称正是消除木偶感的关键。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "weight-shift-contrapposto",
+      "eyebrow-asymmetry-subtext",
+      "silhouette-readability",
+      "stagger"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Avoiding Twinning)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Keith Lango · Twinning & Asymmetric Posing in Character Animation",
+        "url": "https://en.wikipedia.org/wiki/Character_animation"
+      }
+    ]
+  },
+  {
+    "slug": "weight-shift-contrapposto",
+    "zh": "重心转移与负重感",
+    "en": "Weight Shift & Gravity Feel",
+    "category": "animation",
+    "aliases": [
+      "东西看着沉不沉",
+      "提重物压弯腰",
+      "重心落在哪条腿",
+      "重力分量感",
+      "对立平衡站姿"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "力学与重力",
+      "角色负重"
+    ],
+    "plain": "动画里物体本身没有重量，观众觉得它沉，全靠你让角色先沉胯、曲膝、慢吞吞起势、把重心稳稳压在支撑脚上。",
+    "when": "表现角色搬起重物、扛兵器、跳跃落地或自然换脚站立，不想让物体显得像充气塑料泡沫一样轻飘飘时。",
+    "scene": "同一个角色切换举起对象：捧起红气球时昂首轻快单脚踮起；换抱灰色巨石后，髋部立刻深沉下压、双膝紧绷、重心铅垂线贴紧脚掌中心，落地还震起微尘。",
+    "definition": "通过重心投影线（Center of Gravity）、支撑面转移、肩髋反向倾斜（对立平衡 Contrapposto）以及蓄力与落地的速度衰减，在二维或三维画面中可信地传达物体质量、重力牵引与肌肉对抗感。",
+    "prompt": "角色负重力学对比图，左侧轻举红气球身姿轻盈笔直，右侧深蹲怀抱巨石髋部下沉脊背弯曲，脚下标注金色重心铅垂线与地面受力震波，工业教学板画风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/weight-shift-contrapposto.js",
+      "caption": "点击画布在“轻盈气球”与“沉重巨石”间切换，观察髋部深沉、重心垂线偏移与落地震颤。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/weight-shift-contrapposto",
+      "fit": "cover",
+      "alt": "角色怀抱沉重巨石深屈双膝、脊背微弓，金色重心铅垂线稳稳落入双脚支撑区并激起地面微尘。",
+      "look": "盯住那根垂直下坠的金色重心线和起势时的滞缓节奏——分量感是靠“慢”和“压”演出来的。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "solid-drawing-volume",
+      "stagger-frame-tremble",
+      "walk-cycle-four-poses",
+      "anticipation"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Weight & Balance)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Alejandro Garcia · Physics for Animators (Center of Gravity & Weight)",
+        "url": "https://www.physicsforanimators.com/"
+      }
+    ]
+  },
+  {
+    "slug": "reversal-c-to-s",
+    "zh": "动作弧线反转弹力",
+    "en": "Curve Reversal (C-Curve Flip)",
+    "category": "animation",
+    "aliases": [
+      "蓄力反弓再甩出",
+      "像弯竹弓一样回弹",
+      "C弧翻转爆发力",
+      "脊柱反折发力",
+      "动作折返弹力"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "发力力学",
+      "弹性动势"
+    ],
+    "plain": "想让一拳或一鞭打得狠，蓄力时把脊背弯成向左的 C 字，出击瞬间啪地反折成向右的 C 字，像松开满弓一样弹出去。",
+    "when": "制作挥拳、甩鞭、跳水起跳、挥剑斩击等爆发型动作，需要传递干脆利落的弹性与鞭打冲击感时。",
+    "scene": "角色先向后拉满一道蓄力的冷蓝左向 C 弧，蓄满一瞬猛然越过中轴翻折成炽橙右向 C 弧，拳风顺着反折弧线呼啸劈出。",
+    "definition": "指角色动态线在蓄力（Anticipation）与释放（Action）之间由一个方向的 C 形弧线迅速翻转至相反方向 C 形弧线的过程（Line of Action Reversal），利用强烈的曲率反转制造弹性势能释放与视觉冲击力。",
+    "prompt": "动画弧线反转爆发示意图，残影叠印角色向后蓄力的冷蓝左弯 C 弧与出拳瞬间反折的炽橙右弯 C 弧，中心标注弹性折返箭头与冲击光弧，高对比原画风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/reversal-c-to-s.js",
+      "caption": "点击触发或拖动进度，看脊柱动态线从蓄力左 C 弧猛然翻折为出击右 C 弧的竹弓弹力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/reversal-c-to-s",
+      "fit": "cover",
+      "alt": "蓄力残影呈冷蓝左向 C 弧，挥拳出击态猛然翻折为炽橙右向 C 弧，如满弓松弦迸发强劲弹性。",
+      "look": "注意前后两道相反弯弧的重叠对比，曲率反转越彻底，出击瞬间的鞭打弹性就越痛快。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "line-of-action",
+      "counter-action-torque",
+      "anticipation",
+      "hitstop-impact-freeze"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Reversals & Whip Action)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Eric Goldberg · Character Animation Crash Course (Curves & Reversals)",
+        "url": "https://en.wikipedia.org/wiki/Eric_Goldberg_(animator)"
+      }
+    ]
+  },
+  {
+    "slug": "drag-and-wave-principle",
+    "zh": "甩动拖拽与波浪传递",
+    "en": "Drag & Wave Principle",
+    "category": "animation",
+    "aliases": [
+      "披风头发延迟飘动",
+      "像甩绸带一样的S波",
+      "惯性拖尾",
+      "根部先动梢头后追",
+      "柔软附着物随动"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "随动与重叠",
+      "波浪传递"
+    ],
+    "plain": "长发、披风、狐尾和丝带不会跟身体一块死板齐动，而是根部先出发，中段慢半拍被拽着走，梢头最后甩出一条丝滑的 S 形水波。",
+    "when": "制作披风、长发、尾巴、旗帜、飘带或柔软触手的运动，追求灵动柔顺的空气阻力感时。",
+    "scene": "龙头带着一条绯红镶金的长绸带在墨夜里穿梭，鼠标拽着龙头折返，能量沿着每节链段依次向尾梢延迟传递，卷出层叠如水墨的 S 波浪。",
+    "definition": "跟随与重叠动作（Follow Through & Overlapping Action）在柔性连体结构上的典型法则。当主体加速或转向时，柔性附属物因惯性与空气阻力滞后（Drag），弯折曲率沿链节自根部向末端依次传导，形成连续的 S/C 波浪交替形态。",
+    "prompt": "暗墨背景下绯红与鎏金渐变长绸带随龙头快速折返舞动，沿柔顺链节形成清晰延迟传导的 S 形波浪残影，带淡淡微光粒子，流畅手绘原画质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/drag-and-wave-principle.js",
+      "caption": "移动指针拖拽龙头挥舞，观察能量沿链节自根部向尾梢延迟传递出的 S 波浪曳尾。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/drag-and-wave-principle",
+      "fit": "cover",
+      "alt": "绯红鎏金长绸带与狐尾随前端引导点折返舞动，沿多节链段依次延迟传导形成优美 S 波浪曳尾。",
+      "look": "注意前端已经转向时末端还在按旧惯性前行，这种相位滞后造就了绸带如丝般的柔软质感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "pendulum-chain-physics",
+      "follow-through",
+      "secondary-action",
+      "arc-motion-trajectory"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Successive Breaking of Joints & Wave Principle)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Follow Through & Overlapping Action)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Follow_through_and_overlapping_action"
+      }
+    ]
+  },
+  {
+    "slug": "counter-action-torque",
+    "zh": "反向发力与躯干扭转",
+    "en": "Counter-Action & Torso Torque",
+    "category": "animation",
+    "aliases": [
+      "蹬地转胯带肩甩手",
+      "拧麻花式蓄力",
+      "动力链逐级传导",
+      "肩髋交叉发力",
+      "鞭打式投掷挥剑"
+    ],
+    "tags": [
+      "动画表演核心法则",
+      "生物力学",
+      "动力链"
+    ],
+    "plain": "真正有力的投球或挥剑绝不是光靠胳膊抡，而是先拧胯、再转胸、最后肩肘手像甩鞭子一样逐节爆出去，肩线和胯线交叉拧出满格扭矩。",
+    "when": "设计投掷、挥剑、挥棒、重拳或转身反击等需要极致力量传导的动作镜头时。",
+    "scene": "俯视与侧视联动展示挥剑动力链：青色髋轴率先猛转，琥珀色肩轴紧随其后错角追上，手腕与刀锋在最后一拍如鞭梢轰然甩出，逐级速度条一路飙红。",
+    "definition": "运动生物力学中的近端到远端动力链（Kinetic Chain）与躯干扭矩法则。动作由下盘与骨盆率先启动，胸腔与肩带滞后拧转产生弹性势能（肩髋夹角 / X-Factor），随后角动量依次传递至上臂、前臂与末端手腕，实现爆发速度的逐级倍增。",
+    "prompt": "角色挥剑动力链与躯干扭转解析图，叠加青色骨盆轴线与暖橙肩部轴线的交叉扭矩夹角，右侧展示髋-胸-臂逐级加速波形与挥斩光弧，精密作画分析图风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/counter-action-torque.js",
+      "caption": "点击切换慢放检视，观察骨盆→胸腔→手腕逐级解锁的肩髋交叉扭矩与鞭梢加速链。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/counter-action-torque",
+      "fit": "cover",
+      "alt": "俯视与侧姿联动剖析挥斩动作：青色髋线率先转动、琥珀肩线延迟拧转交叉，手臂最后鞭梢甩出光弧。",
+      "look": "盯住髋轴和肩轴之间张开的交叉夹角——正是这段“拧麻花”的先后差，把力量一层层甩到了末端。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "reversal-c-to-s",
+      "weight-shift-contrapposto",
+      "pendulum-chain-physics",
+      "anticipation"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Torque & Successive Breaking of Joints)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Alejandro Garcia · Physics for Animators (Torque & Angular Momentum)",
+        "url": "https://www.physicsforanimators.com/"
+      }
+    ]
+  },
+  {
+    "slug": "animating-on-twos",
+    "zh": "一拍二节奏韵味",
+    "en": "Animating on Twos (12fps in 24fps)",
+    "category": "animation",
+    "aliases": [
+      "12帧手绘质感",
+      "蜘蛛侠纵横宇宙抽帧感",
+      "一拍一和一拍二区别",
+      "隔帧停拍韵味",
+      "手绘爽脆帧率"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "抽帧美学",
+      "传统手绘"
+    ],
+    "plain": "电影每秒 24 帧，但手绘动画常故意“每张画拍两帧”（12fps）——少了一半帧数反而去除了油腻顺滑感，换来爽脆利落的节奏和手工温度。",
+    "when": "在 2D 手绘或风格化 3D（如《蜘蛛侠：平行宇宙》）中想刻意摆脱过于丝滑的 CG 塑料感、强化打击干脆度与艺术笔触时。",
+    "scene": "三条跑道并排弹跳的三颗球：上排一拍一（24fps）丝滑柔顺，中排一拍二（12fps）干脆利落透着手绘爽劲，下排一拍三（8fps）自带俏皮顿挫，底部胶片律表格实时闪烁。",
+    "definition": "电影 24fps 放映标准下的经典曝光节奏（Animating on Twos），即每张独立画面连续曝光 2 帧（实际每秒 12 张画）。相比丝滑但易显轻浮的“一拍一（24fps）”，一拍二在保持视觉连贯的同时赋予画面鲜明节奏感、笔触存在感与更高制作性价比。",
+    "prompt": "三条电影胶片跑道并排对比弹跳球：24fps一拍一连续残影、12fps一拍二爽脆手绘双格曝光、8fps一拍三顿挫停拍，底部附带经典日本律表曝光格标识，暗室胶片美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/animating-on-twos.js",
+      "caption": "点击高亮切换，同屏直感一拍一（24fps）、一拍二（12fps）与一拍三（8fps）的节奏质地差异。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/animating-on-twos",
+      "fit": "cover",
+      "alt": "三条并行胶片轨展示弹跳球分别以 1s（24fps）、2s（12fps）与 3s（8fps）步进，底部同步亮起律表曝光格。",
+      "look": "把目光停在中轨的 2s（一拍二）：它在流畅与顿挫之间踩中了手绘动画最具嚼劲的黄金平衡点。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "timing-spacing-chart",
+      "smear-frame-motion",
+      "boiling-line-jitter",
+      "holds-and-hits-rhythm"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Ones vs Twos)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Sony Pictures Imageworks · Animating on Twos in Into the Spider-Verse",
+        "url": "https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse#Animation"
+      }
+    ]
+  },
+  {
+    "slug": "smear-frame-motion",
+    "zh": "涂抹帧高速残影",
+    "en": "Smear Frame / Multiple Limb",
+    "category": "animation",
+    "aliases": [
+      "一帧画好几只手和眼睛",
+      "搞笑的拉伸残影帧",
+      "手绘版动态模糊",
+      "高速甩头糊成扇形",
+      "残像拉伸帧"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "高速视觉欺骗",
+      "夸张技法"
+    ],
+    "plain": "动作快到单靠一拍二接不上的时候，干脆在中间只插 1 帧把脸拉成扇子、画出三四双眼睛和残影手——定格看荒诞好笑，连播起来顺滑炸裂。",
+    "when": "表现极速甩头、连环重拳、闪电出剑等超高位移速度，不想用呆板的高斯模糊、想做出满格卡通爆发感时。",
+    "scene": "卡通角色猛力甩头挥拳，正常播快如闪电无比丝滑；按住慢放定格，恰好抓到中段那 1 帧拉成弧形彩带的疯狂扇面脸与四重眼珠残影，令人忍俊不禁。",
+    "definition": "传统手绘动画用于模拟高速运动模糊的视觉欺骗技法（Smear Frame / Multiple）。在极大间距的两张关键帧之间插入 1–2 帧沿运动弧线剧烈拉伸变形、带色彩扫痕或多重肢体/五官复影的过渡画面，在正常放映速率下让人眼脑补出极速且充满冲击力的流畅位移。",
+    "prompt": "高速甩头与挥拳的经典涂抹帧定格拆解，中段单帧呈现沿扇形弧线拉伸的色彩残影带与三对叠影眼睛，顶部显示 24fps 慢放胶片帧槽，复古美式卡通与日系作画结合风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/smear-frame-motion.js",
+      "caption": "按住画布或点击开启慢放定格，精准抓拍高速甩动中那 1 帧疯狂又丝滑的扇形涂抹与多眼残影。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/smear-frame-motion",
+      "fit": "cover",
+      "alt": "角色极速甩头挥臂中段定格出夸张扇形彩色涂抹带与多重眼珠残影，底部帧轨标红当前 1 帧涂抹位。",
+      "look": "别被定格时的荒诞变形骗了——它在 1/24 秒里替大脑无缝桥接了原本会跳帧的巨大位移。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "animating-on-twos",
+      "kinetic-blur",
+      "exaggeration-push",
+      "impact-frame-flash"
+    ],
+    "sources": [
+      {
+        "title": "Chuck Jones & Looney Tunes · The Dover Boys & Smear Animation",
+        "url": "https://en.wikipedia.org/wiki/Smear_frame"
+      },
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Fast Action & Multiples)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      }
+    ]
+  },
+  {
+    "slug": "timing-spacing-chart",
+    "zh": "轨目表间距图",
+    "en": "Timing & Spacing Chart",
+    "category": "animation",
+    "aliases": [
+      "原画刻度条",
+      "一样的时间不同的加速感",
+      "缓入缓出间距分配",
+      "时间与空间分布",
+      "原画中割轨目"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "迪士尼十二原则",
+      "原画规范"
+    ],
+    "plain": "“时间”决定一共花几帧到达，“间距”决定这些帧在路上怎么排：两端挤密中间拉疏就是丝滑缓入缓出，一头极疏一头挤爆就是猛刹急停。",
+    "when": "总时长已经固定，但需要精细雕琢物体是沉重启动、弹性弹出还是干脆刹停的性格差别时。",
+    "scene": "下方是一条经典的动画原画轨目刻度条，鼠标横向拖动中间偏向点把刻度往两端挤或往单侧堆，上方两颗同时起跑同时撞线的小球立刻演化出截然不同的脾气。",
+    "definition": "传统动画原画师写在纸角的核心控制图谱（Timing Chart / Spacing Guide）。Timing 规定起止关键帧之间的总帧数，Spacing 则以竖短线标示每一张中间帧的空间位置分布——间距越密速度越慢，间距越疏速度越快，是实现缓入缓出与动作性格的底层语言。",
+    "prompt": "传统原画轨目间距图交互界面，上方小球沿轨迹留出不等距蓝色残影，下方绘制经典原画横向括号轨目刻度条与编号关键帧圆圈，米白原画纸配蓝铅笔与红锚点标注",
+    "demo": {
+      "type": "animation",
+      "src": "demos/timing-spacing-chart.js",
+      "caption": "左右拖动下方轨目刻度条改变帧间距疏密，观察同时间抵达终点却截然不同的加速性格。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/timing-spacing-chart",
+      "fit": "cover",
+      "alt": "原画纸上方小球沿轨道滑行并留下疏密不等的间距点，下方绘制带编号圆圈与垂直刻度线的传统原画轨目表。",
+      "look": "把下方刻度线的疏密直接当速度表看：线挤在一起的地方慢如凝脂，拉得最开的地方快如闪电。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "ease-in-out",
+      "breakdown-passing-pose",
+      "cushioning-settle",
+      "onion-skinning-ghost"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Timing & Spacing Charts)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Slow In and Slow Out)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Slow_in_and_slow_out"
+      }
+    ]
+  },
+  {
+    "slug": "breakdown-passing-pose",
+    "zh": "中割关键过渡帧",
+    "en": "Breakdown Pose / Favoring",
+    "category": "animation",
+    "aliases": [
+      "决定动作性格的中间那张画",
+      "中割帧偏向",
+      "同样起点终点走出不同路",
+      "关键过渡姿势",
+      "原画中割"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "关键帧法",
+      "表演过渡"
+    ],
+    "plain": "起止两个姿势完全一样，只要改改正中间那 1 张“中割帧”是向上绕弧还是向下沉肘，就能把一次抬手变成轻柔拂面或霸气挥斩。",
+    "when": "已经定好 A、B 两个主要关键帧，想让过渡过程告别死板机械插值、注入鲜明情绪和力学弧线时。",
+    "scene": "画面两端钉死完全相同的低垂手与高举手关键帧；点击切换正中那 1 张高亮琥珀色中割帧——向下画弧是沉稳礼让，向内收肘猛抬则是凌厉挥斩。",
+    "definition": "位于两个主要关键帧（Key Poses）之间的核心过渡帧（Breakdown Pose）。它决定了运动路径的弧线方向、肢体先后错拍（Overlap）以及向起始或结束端倾斜的偏向（Favoring），是把“位移”升华为“表演”的枢纽帧。",
+    "prompt": "动画中割关键过渡帧图解，左右两端呈现完全相同的半透明青色起止姿势，正中央一张发光琥珀色中割帧清晰改写手腕弧线轨迹，展示温柔上弧与凌厉下沉两种截然不同性格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/breakdown-passing-pose.js",
+      "caption": "点击画布切换中割帧性格，看完全相同的起止姿势如何凭 1 张中间过渡帧改写动作灵魂。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/breakdown-passing-pose",
+      "fit": "cover",
+      "alt": "起止两张半透明关键姿态保持不变，中央高亮中割帧切换不同弧线与手腕折角，彻底改变动作性格。",
+      "look": "盯住正中间那张琥珀色中割帧：A 到 B 怎么去，往往比 A 和 B 本身更能交代角色的内心戏。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "pose-to-pose-vs-straight-ahead",
+      "arc-motion-trajectory",
+      "timing-spacing-chart",
+      "blink-on-head-turn"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Keys, Extremes & Breakdowns)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Animation Mentor · The Power of the Breakdown Pose",
+        "url": "https://www.animationmentor.com/blog/"
+      }
+    ]
+  },
+  {
+    "slug": "hitstop-impact-freeze",
+    "zh": "打击感顿帧停顿",
+    "en": "Hitstop / Impact Freeze Frame",
+    "category": "animation",
+    "aliases": [
+      "拳拳到肉的卡肉感",
+      "击中瞬间硬停几帧",
+      "打斗顿帧",
+      "格斗游戏卡顿反馈",
+      "重击停顿感"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "格斗与打击感",
+      "游戏动画"
+    ],
+    "plain": "重拳砸中沙袋如果不停顿直接滑过去，看着就像挥拳打空气；在接触那一瞬硬卡住 3–5 帧再叠一点微震屏，肉感与分量立马上头。",
+    "when": "制作动作游戏、格斗招式、武器劈砍或强烈碰撞反馈，想让玩家和观众真切感受到击中阻力与冲击力时。",
+    "scene": "铁拳呼啸砸向悬挂沙袋，命中刹那画面硬生生冻住 4 帧，沙袋深陷、打击火花炸开并伴随细微高频震屏；拖动滑杆降到 0 帧，打击感瞬间泄气发飘。",
+    "definition": "动作动画与格斗游戏中强化打击反馈的核心时空操控技巧（Hitstop / Hitlag）。在攻击判定命中的瞬间短暂冻结角色与受击目标运动 2–8 帧，常辅以受击微颤、屏幕抖动与打击火花，给大脑留出处理“动量剧烈碰撞”的感知窗口。",
+    "prompt": "格斗动画打击顿帧示意图，发光铁拳深陷拳击沙袋瞬间画面硬停并迸发锐利橘金十字打击火花与微幅震屏残影，下方显示 0F 到 6F 顿帧时长条，高对比街机美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/hitstop-impact-freeze.js",
+      "caption": "左右拖动滑杆调节顿帧时长（0F–7F），对比 0 帧打空气与 4–5 帧拳拳到肉的爽脆卡肉感。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/hitstop-impact-freeze",
+      "fit": "cover",
+      "alt": "重拳深陷沙袋瞬间画面锁定顿帧，爆出炽白与橘金十字打击火花并带出细微高频震屏残影。",
+      "look": "把顿帧从 0F 推到 5F，留意命中瞬间短暂“咬住肉”的停顿如何把重量感放大数倍。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "impact-frame-flash",
+      "holds-and-hits-rhythm",
+      "stagger-frame-tremble",
+      "reversal-c-to-s"
+    ],
+    "sources": [
+      {
+        "title": "Masahiro Sakurai on Creating Games · Hitstop (Impact Freeze)",
+        "url": "https://en.wikipedia.org/wiki/Hit_stop"
+      },
+      {
+        "title": "Jan Willem Nijman · The Art of Screenshake & Game Feel",
+        "url": "https://en.wikipedia.org/wiki/Game_feel"
+      }
+    ]
+  },
+  {
+    "slug": "impact-frame-flash",
+    "zh": "冲击黑闪高反差帧",
+    "en": "Impact Frame (Black & White Flash)",
+    "category": "animation",
+    "aliases": [
+      "大招瞬间的黑白闪帧",
+      "日漫作画黑白高反差帧",
+      "拔刀炸裂那一帧黑屏白线",
+      "极速反色冲击帧",
+      "燃向作画黑闪"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "日系作画",
+      "爆发特效"
+    ],
+    "plain": "绝招爆发那一刹那，突然闪入 1–2 帧去掉所有彩色的纯黑白版画剪影和狂暴放射线，视网膜被瞬间电击，炸裂感直接顶穿屏幕。",
+    "when": "表现拔刀居合、终极必杀、闪电劈落或重击引爆，想在 1/12 秒内制造毁天灭地的视觉能量峰值时。",
+    "scene": "深青夜色中刀光蓄势斩出，爆发刹那轰然闪入 2 帧极端纯黑底纯白锯齿放射线与反色剪影，随后回归漫天火星；点击慢放即可逐帧拆解这两帧秘密武器。",
+    "definition": "日系高级作画（Sakuga）中标志性的视觉引爆技法（Impact Frame）。在冲击发生的 1–3 帧内剥离常规色彩与渐变，骤然切入极高对比度的纯黑/纯白反色剪影、木刻风放射线与抽象能量纹理，利用亮度剧变直接刺激视觉皮层强化爆发张力。",
+    "prompt": "日系顶级作画冲击黑闪定格画面，极高对比纯黑底色与锋利纯白刀刻锯齿放射线、撕裂状斜向斩击光刃与反色剑士剪影，局部点缀一抹绯红电弧，极具版画视觉冲击力",
+    "demo": {
+      "type": "animation",
+      "src": "demos/impact-frame-flash.js",
+      "caption": "点击或按住开启慢动作逐帧步进，揭秘斩击爆发瞬间 2 帧纯黑白刀刻剪影的视网膜冲击力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/impact-frame-flash",
+      "fit": "cover",
+      "alt": "居合拔刀斩击爆发瞬间切入纯黑白反色冲击帧，撕裂状刀光与尖锐放射线占据全屏。",
+      "look": "哪怕只存留 1/12 秒，纯黑白亮度反转在视网膜上留下的残像能量远超常规彩色特效。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "hitstop-impact-freeze",
+      "smear-frame-motion",
+      "holds-and-hits-rhythm",
+      "sakuga-background-animation"
+    ],
+    "sources": [
+      {
+        "title": "Sakugablog · The Art and History of Impact Frames in Anime",
+        "url": "https://blog.sakugabooru.com/"
+      },
+      {
+        "title": "Yutaka Nakamura · Impact Frames & Sakuga Action Craft",
+        "url": "https://en.wikipedia.org/wiki/Yutaka_Nakamura"
+      }
+    ]
+  },
+  {
+    "slug": "moving-hold-breath",
+    "zh": "动态停顿微幅呼吸",
+    "en": "Moving Hold",
+    "category": "animation",
+    "aliases": [
+      "停住但不死僵",
+      "定格里的2%微动",
+      "角色停下依然活着",
+      "活着的停顿",
+      "缓慢缓渗的定格"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "角色生命感",
+      "停顿表演"
+    ],
+    "plain": "角色摆好姿势停住说话或发呆时，千万别像按了暂停键一样死冻住；让肩膀继续极缓地沉 2%、头微偏一丁点，他停在那里也依然像个活人。",
+    "when": "角色说完台词停顿、凝视远方或蓄势对峙，需要保持构图稳定但绝不能出现“画面死机感”时。",
+    "scene": "左右同屏对比同一停顿姿态：左侧完全冻结如蜡像，右侧在停顿期间胸腔和双肩保持 2% 的极细微下沉、眼帘缓动与发梢轻漂，下方放大曲线一目了然。",
+    "definition": "高级角色动画的核心秘诀之一（Moving Hold）。在角色到达目标姿势后的停留期，并不完全冻结骨骼（Dead Hold），而是沿着原动势或呼吸方向继续施加极小幅度（约 1%–3%）的渐缓微移，维持视觉连续性与生物存在感。",
+    "prompt": "左右对比动态停顿动画分析图，左侧为完全冻结带灰色冰霜标尺的死定格角色，右侧为停顿中肩头微沉 2%、带细微暖金位移微弧与放大位移曲线的鲜活动态停顿，优雅原画风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/moving-hold-breath.js",
+      "caption": "左右同屏对比“死定格”与“动态停顿”，观察放大曲线里那 2% 缓慢沉降赋予角色的生命力。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/moving-hold-breath",
+      "fit": "cover",
+      "alt": "双栏对照：左侧角色完全僵死定格，右侧停顿中保持 2% 缓慢下沉呼气与衣领微飘，底部附微幅位移放大曲线。",
+      "look": "把视线从左侧僵硬的直线曲线移到右侧微微延续的柔弧上——生命感往往藏在几乎察觉不到的 2% 里。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "breathing-idle-loop",
+      "cushioning-settle",
+      "beat-and-pause-rhythm",
+      "holds-and-hits-rhythm"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Moving Holds)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Holds & Subtle Life)",
+        "url": "https://en.wikipedia.org/wiki/The_Illusion_of_Life:_Disney_Animation"
+      }
+    ]
+  },
+  {
+    "slug": "beat-and-pause-rhythm",
+    "zh": "表演停拍与情绪留白",
+    "en": "Acting Beat & Comedic Pause",
+    "category": "animation",
+    "aliases": [
+      "喜剧悬空停半秒再掉",
+      "猫和老鼠式停拍",
+      "情绪留白节拍",
+      "欲落又止的笑点",
+      "黄金停顿半拍"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "喜剧节拍",
+      "表演留白"
+    ],
+    "plain": "冲出悬崖马上掉下去只剩惊吓，悬在半空刻意多停 0.6 秒、低头看一眼再委屈眨眼朝镜头招手才直坠而下，笑点瞬间拉满。",
+    "when": "制作喜剧桥段、反转惊喜、情绪消化或重要台词前后，需要把时间留给观众预期发酵时。",
+    "scene": "角色冲过断崖边缘后居然定在半空：低头一瞅、无奈朝镜头眨了两下眼、停拍计数走满 0.6 秒才唰地拉成一条竖线垂直下坠，滑杆可随意拉长缩短停拍感受笑点变化。",
+    "definition": "戏剧与动画表演中的核心节拍设计（Acting Beat / Comedic Pause）。在两个事件之间刻意插入一段沉默停顿，打断物理或叙事惯性，用来表现角色的思考、察觉与情绪消化，通过操纵观众预期制造强烈的喜剧反差或戏剧张力。",
+    "prompt": "经典喜剧动画停拍场景，角色冲出悬崖后悬空定在半空，低头看脚下并无奈瞪眼望向镜头，旁边标注 0.6s 节拍停顿进度环，温暖复古华纳赛璐珞配色风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/beat-and-pause-rhythm.js",
+      "caption": "左右拖动滑杆调节悬空停拍时长（0.0s–1.2s），亲测卓别林与猫和老鼠的黄金喜剧节拍。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/beat-and-pause-rhythm",
+      "fit": "cover",
+      "alt": "角色冲出断崖后在半空悬停，低头瞥见深渊后朝镜头无奈眨眼，身旁亮起停拍节拍环。",
+      "look": "把停拍调到 0 秒和 0.6 秒各看一遍：真正逗笑人的不是坠落本身，而是坠落前那半秒的“糟糕”。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "double-take-reaction",
+      "holds-and-hits-rhythm",
+      "moving-hold-breath",
+      "staging-clear-focus"
+    ],
+    "sources": [
+      {
+        "title": "Chuck Jones · Nine Rules of Wile E. Coyote & Comedic Timing",
+        "url": "https://en.wikipedia.org/wiki/Wile_E._Coyote_and_the_Road_Runner"
+      },
+      {
+        "title": "Ed Hooks · Acting for Animators (Beats & Thinking)",
+        "url": "https://en.wikipedia.org/wiki/Ed_Hooks"
+      }
+    ]
+  },
+  {
+    "slug": "cushioning-settle",
+    "zh": "缓冲落位细微余震",
+    "en": "Cushioning & Subtle Settle",
+    "category": "animation",
+    "aliases": [
+      "停住不急刹车",
+      "过冲一点再柔和落回",
+      "末端微弧收尾",
+      "动作收口余韵",
+      "柔软着陆落位"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "缓动收尾",
+      "质感打磨"
+    ],
+    "plain": "人抬手或落座停下来绝不会像撞墙一样戛然而止，而是略微冲过头几像素，再极轻柔地回落到平衡点，像气垫一样托住收尾。",
+    "when": "打磨角色落座、伸手定位、镜头推拉停稳或高端 UI 动效收尾，想消除廉价急刹撞墙感时。",
+    "scene": "人物落座与抬手停稳时，下方放大镜窗口把末端位移曲线放大 4 倍：对比死硬折角急停，缓冲落位在终点划出一道精致的微过冲余弧，轻柔归零。",
+    "definition": "指动作临近静止目标时，通过末端间距逐帧加密并配合极小幅度的弹性过冲与回落（Cushioning / Settle），消解动量骤停带来的生硬割裂感，使姿势收口自然、沉稳而富有质感。",
+    "prompt": "动画缓冲落位微观剖析图，上方角色轻柔落座与抬手收稳，下方局部放大镜特写末端位移曲线：灰色硬刹折线与暖金色柔和过冲回落微弧鲜明对照，精致工程图鉴风",
+    "demo": {
+      "type": "animation",
+      "src": "demos/cushioning-settle.js",
+      "caption": "左右拖动调节末端缓冲阻尼，在底部放大曲线里细看微过冲柔和落回与硬刹车的差别。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/cushioning-settle",
+      "fit": "cover",
+      "alt": "角色轻柔抬手落位并伴随微幅回弹归稳，底部放大视图高亮末端暖金微过冲缓冲曲线对比硬刹折线。",
+      "look": "盯住放大镜里终点处那几像素的小弧峰——正是这丝温柔的收口余韵，决定了动画的高级感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "overshoot-spring",
+      "timing-spacing-chart",
+      "moving-hold-breath",
+      "follow-through"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Cushioning & Settles)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Slow Out & Settle)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Slow_in_and_slow_out"
+      }
+    ]
+  },
+  {
+    "slug": "onion-skinning-ghost",
+    "zh": "洋葱皮前后透叠帧",
+    "en": "Onion Skinning",
+    "category": "animation",
+    "aliases": [
+      "透写台前后残影",
+      "红绿半透明叠帧",
+      "同时看前几帧和后几帧",
+      "校准动作间距的透纸",
+      "洋葱皮预览"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "作画工具法",
+      "轨迹校准"
+    ],
+    "plain": "传统画师把几张半透明薄纸叠在透光灯箱上，软件里就成了洋葱皮：过去帧透红、未来帧透绿，弧线顺不顺、步子匀不匀一眼就能校出来。",
+    "when": "逐帧绘制或精修关键帧曲线，需要同时检视当前帧与前后多帧的空间间距、弧线连续性与体积是否走样时。",
+    "scene": "暖光透写台上，当前跃动角色以 crisp 墨线居正中，身后透出由浓渐淡的珊瑚红过去帧，身前浮现青翠未来帧，拖动底部游标即可实时扫视整段运动密度。",
+    "definition": "源自传统手绘动画灯箱叠加半透明硫酸纸（Onion Skin Paper）的制作辅助技术。在编辑当前帧时，以不同色相（惯例为红/品红表过去帧，绿/青表未来帧）和递减不透明度叠绘前后相邻帧，让动画师直观校验弧线平滑度与间距分布。",
+    "prompt": "动画师透光灯箱洋葱皮透叠示意图，跃动角色当前帧以深墨实线居中，身后透叠三张递减透明度的珊瑚红过去帧，身前透叠青绿色未来帧，底部带胶片定位孔与时间游标",
+    "demo": {
+      "type": "animation",
+      "src": "demos/onion-skinning-ghost.js",
+      "caption": "左右拖动时间游标滑动灯箱胶片，透过红（过去）绿（未来）半透明残影校准弧线与间距。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/onion-skinning-ghost",
+      "fit": "cover",
+      "alt": "透写灯箱上当前实线帧前后透叠渐隐的珊瑚红过去残影与青绿未来残影，清晰勾勒出抛物跃动弧线。",
+      "look": "把红绿残影连起来看：它们之间的空隙宽窄直接暴露了哪一帧突然加速、哪一帧弧线磕绊。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "pose-to-pose-vs-straight-ahead",
+      "timing-spacing-chart",
+      "arc-motion-trajectory",
+      "boiling-line-jitter"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Onion Skinning in Traditional & Digital Animation",
+        "url": "https://en.wikipedia.org/wiki/Onion_skinning"
+      },
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Flipping & Lightbox)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      }
+    ]
+  },
+  {
+    "slug": "stagger-frame-tremble",
+    "zh": "高频震颤咬牙帧",
+    "en": "Stagger Frame / Tension Tremble",
+    "category": "animation",
+    "aliases": [
+      "拼命使劲抖动帧",
+      "拔剑咬牙发抖",
+      "憋大招高频颤动",
+      "前后交替抖动张力",
+      "颤抖蓄力帧"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "极限张力",
+      "手绘技法"
+    ],
+    "plain": "角色使出吃奶的劲拔石中剑、扛巨石或气到发抖时，故意让画面在相邻两三张微错位的画之间高频跳来跳去，肌肉快崩断的极限感直接透出屏幕。",
+    "when": "表现极度用力、推举巨物、剧烈恐惧、愤怒发抖或大笑震颤，需要传递高压对抗与濒临爆发的紧绷感时。",
+    "scene": "勇者双手紧攥石中剑柄全力上拔，躯干与手臂在 1–3 像素的不规则微距间高频咬牙震颤，额头青筋与汗珠飞溅，点击即可引爆蓄满后的瞬间拔出。",
+    "definition": "传统动画律表中的经典震颤技法（Stagger Timing）。通过在极短的 2–4 张微移画稿间按非单调序列（如 1-3-2-4-3-5）来回跳拍，制造高频率、略带不规则阻滞感的肌肉颤抖，极具说服力地表现极限角力、惊恐或剧烈震动。",
+    "prompt": "动画高频震颤张力示意图，勇者紧握石中剑柄全力上拔，轮廓叠印高频微距抖动残影、汗珠与赤红爆发张力线，底部标注 1-3-2-4 错位跳帧律表节奏，复古动漫原画质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/stagger-frame-tremble.js",
+      "caption": "横向调节蓄力张力或点击释放，观察 1-3-2-4 错位高频震颤如何传出肌肉绷紧的极限力量。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/stagger-frame-tremble",
+      "fit": "cover",
+      "alt": "勇者咬牙死拽石中剑柄，身躯与剑身呈现高频微距残影颤抖，额头汗滴迸溅、裂石微光翻涌。",
+      "look": "看底部跳动的 1-3-2-4 序列指示——不按顺序匀速前进，而是进两步退一步地抖，才有憋足狠劲的张力。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "weight-shift-contrapposto",
+      "holds-and-hits-rhythm",
+      "hitstop-impact-freeze",
+      "boiling-line-jitter"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Staggers & Shakes)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Preston Blair · Cartoon Animation (Action Vibration & Tension)",
+        "url": "https://en.wikipedia.org/wiki/Preston_Blair"
+      }
+    ]
+  },
+  {
+    "slug": "holds-and-hits-rhythm",
+    "zh": "静蓄与瞬爆极端节奏",
+    "en": "Holds and Hits Extreme Timing",
+    "category": "animation",
+    "aliases": [
+      "极静突然极动",
+      "憋很久两帧瞬爆",
+      "今石洋之式极端节奏",
+      "动静极致反差",
+      "定格蓄力秒杀出击"
+    ],
+    "tags": [
+      "帧率与轨目节奏",
+      "风格化节奏",
+      "张弛反差"
+    ],
+    "plain": "全场死寂纹丝不动憋足 18 帧，突然只用 2 帧轰地瞬移出击再狠狠钉死——把中间拖沓的过渡全砍掉，极致反差才造就最爽的视觉炸药。",
+    "when": "打造凌厉帅气的战斗突袭、风格化喜剧转折或极具作者辨识度的强节奏剪辑与动效设计时。",
+    "scene": "武士低伏蓄力纹丝不动，顶部时间条在“静蓄 HOLD”区间缓慢压缩出暗蓝高压气流；倒数归零一瞬仅跨 2 帧闪现至右侧斩击定格，滑动静动比可体会平庸匀速与极致瞬爆的天壤之别。",
+    "definition": "查克·琼斯与今石洋之等大师炉火纯青运用的极端时空分配美学（Holds and Hits / Snappy Timing）。将绝大部分帧数倾注于静止蓄势与终点定格（Holds），而将位移本身压缩至极少帧数（Hits），以剧烈的动静反差激发远超写实速度的爽感与读图效率。",
+    "prompt": "极端动静节奏对照分镜图，左侧武士低伏深蓝静蓄气场占满 18 帧进度格，右侧仅跨 2 帧赤金闪电瞬移出击定格，极简强对比构图，Trigger 工作室式凌厉视觉风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/holds-and-hits-rhythm.js",
+      "caption": "左右拖动调节静蓄与爆发比例，感受从平淡匀速蜕变为“18帧静蓄 + 2帧瞬爆”的凌厉反差。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/holds-and-hits-rhythm",
+      "fit": "cover",
+      "alt": "时间轴显示长达 18 帧的静蓄压缩后仅用 2 帧划出炽金闪斩瞬移定格，残影与冲击星芒炸裂。",
+      "look": "留意越是把中间移动压短、把两端定格拉长，动作反而显得越凌厉、越有王牌高手的压迫感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "impact-frame-flash",
+      "hitstop-impact-freeze",
+      "beat-and-pause-rhythm",
+      "speed-ramp"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Snappy Timing & Accents)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Hiroyuki Imaishi & Studio Trigger · Snappy Limited-Frame Action Timing",
+        "url": "https://en.wikipedia.org/wiki/Hiroyuki_Imaishi"
+      }
+    ]
+  },
+  {
+    "slug": "walk-cycle-four-poses",
+    "zh": "步态循环四关键态",
+    "en": "Walk Cycle (Contact-Down-Passing-Up)",
+    "category": "animation",
+    "aliases": [
+      "走路动画四个标准动作",
+      "着地下压经过升起",
+      "走路头顶波浪线",
+      "角色循环步态",
+      "走路骨架四拍"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "基础步态",
+      "循环动画"
+    ],
+    "plain": "人类每迈出一步都离不开四个铁打的瞬间：脚跟着地（Contact）、承重下压（Down）、双腿交错经过（Passing）、蹬地最高点（Up），头顶自然走出一条起伏波浪。",
+    "when": "从零搭建角色走路循环，或调整下压深度与步频把普通行走改成垂头丧气、元气大步等性格步态时。",
+    "scene": "侧视行走角色迈着清晰步点前行，头顶实时绘出青金色正弦高度轨迹，底部四枚状态灯随步态在 Contact / Down / Passing / Up 间精准轮转，滑杆可一键切换垂头丧气与得意大步。",
+    "definition": "角色行走循环的标准四关键帧体系（Contact - Down - Passing - Up）。由理查德·威廉姆斯系统总结：双脚张开着地（Contact）、全重落入前腿达到最低点（Down）、后腿向前摆过支撑腿（Passing）、脚尖蹬起达到最高点（Up），四态构成一步循环并驱动头髋起伏正弦波。",
+    "prompt": "经典侧视走路循环四关键态教学图解，四名剪影步态依次标示 Contact、Down、Passing、Up，头顶串联发光起伏正弦波轨迹，复古动画学院蓝图风",
+    "demo": {
+      "type": "animation",
+      "src": "demos/walk-cycle-four-poses.js",
+      "caption": "左右拖动调节步频与昂扬度（垂头丧气↔得意大步），实时观察头顶正弦波与四关键态高亮。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/walk-cycle-four-poses",
+      "fit": "cover",
+      "alt": "侧视行走角色头顶拖出连续起伏的暖金正弦轨迹，底部实时点亮 Contact、Down、Passing、Up 四步态标签。",
+      "look": "注意最低点不在脚刚着地时，而是在着地之后的 Down 帧——承重那一沉才是走路有分量的秘诀。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "leading-with-head-hips",
+      "weight-shift-contrapposto",
+      "arc-motion-trajectory",
+      "breathing-idle-loop"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (The Basic Walk: Contact, Down, Passing, Up)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Preston Blair · Cartoon Animation (Walks & Runs)",
+        "url": "https://en.wikipedia.org/wiki/Walk_cycle"
+      }
+    ]
+  },
+  {
+    "slug": "eye-dart-saccade",
+    "zh": "眼神跳动微扫表演",
+    "en": "Eye Dart / Saccade Acting",
+    "category": "animation",
+    "aliases": [
+      "真人的眼珠是一跳一跳的",
+      "眼神瞬跳不匀速滑行",
+      "角色有思考灵魂的眼睛",
+      "微扫视眼动",
+      "眼神灵动戏"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "眼神表演",
+      "微表情"
+    ],
+    "plain": "活人的眼珠在切换焦点时从来不是慢悠悠滑过去的，而是 1–2 帧啪地瞬跳到位、中间停住思考——慢滑的眼珠瞬间就会显得像恐怖谷假人。",
+    "when": "制作角色特写对话、思考、警惕环顾或虚拟人交互，想消除死鱼眼、一秒点亮角色灵魂时。",
+    "scene": "画面上方一只灵动大眼随你的鼠标指针或目标光点做 1–2 帧干脆瞬跳并偶发微眨眼；下方对比栏里一颗匀速慢滑的假眼珠立刻显得木讷出戏。",
+    "definition": "源自人类视觉生理学中的快速扫视运动（Saccade）。真实眼球在两个注视点间的切换几乎是瞬时弹道跳跃（约 1–2 帧），随后短暂锁定凝视（Fixation）；在角色动画中还原这种“快跳+停顿”的眼动节奏，是赋予角色思考感与生命力的关键。",
+    "prompt": "角色眼神微扫表演对比特写，主画面精致手绘眼眸随悬浮荧光焦点做锐利阶梯式瞬跳并带湿润高光，底部波形对比阶跃式真实眼动与平滑呆板假眼曲线，电影级精细动画风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/eye-dart-saccade.js",
+      "caption": "移动指针吸引角色视线，对比上部 1–2 帧干脆瞬跳的活眼神与底部呆板匀速滑行的假眼珠。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/eye-dart-saccade",
+      "fit": "cover",
+      "alt": "精细动画双眼随注视光点做 1–2 帧干脆瞬跳，下方实时曲线对比阶跃真实眼动与平滑呆板插值。",
+      "look": "把下方两条眼动波形对比着看：尖锐阶梯波代表“正在思考”，慢悠悠的斜坡线只会透出塑料木偶味。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "blink-on-head-turn",
+      "eyebrow-asymmetry-subtext",
+      "double-take-reaction",
+      "breathing-idle-loop"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Saccade (Rapid Eye Movement Physiology)",
+        "url": "https://en.wikipedia.org/wiki/Saccade"
+      },
+      {
+        "title": "Ed Hooks · Acting for Animators (Eyes & Inner Monologue)",
+        "url": "https://en.wikipedia.org/wiki/Ed_Hooks"
+      }
+    ]
+  },
+  {
+    "slug": "blink-on-head-turn",
+    "zh": "转头借眨眼顺滑过渡",
+    "en": "Head-Turn Blink Bridge",
+    "category": "animation",
+    "aliases": [
+      "转头中间顺带眨一下眼",
+      "眨眼过场去僵硬",
+      "转头加弧线压头",
+      "自然转头法则",
+      "眼睛先动再转头"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "转头表演",
+      "视觉桥接"
+    ],
+    "plain": "人类大幅度转头看另一边时，本能会在正中间顺手眨一下眼并微微低头走弧线，顺带帮大脑遮掉视场切换的突兀感；少这一眨立马像转轴人偶。",
+    "when": "制作角色左右回望、对话切换倾听对象或镜头转向，发现平直转头显得生硬滑稽时。",
+    "scene": "角色在左右回望之间往复转头：开启眨眼桥接后，视线先切、转到正中半程眼睑自然轻合且鼻尖微沉画出一道温柔下弧；关掉眨眼后，僵直死盯的平移转头瞬间暴露机械感。",
+    "definition": "角色面部表演中的经典桥接技巧（Blink on Head Turn）。当头部大幅转向新方向时，视线率先跳往目标，随后在头部转至中程（Breakdown）同步触发一次眨眼与轻微俯仰弧线，既符合生理习惯，又能自然遮蔽视角切换并柔化过渡。",
+    "prompt": "角色转头眨眼桥接三态连拍，左看、正中微沉闭眼过渡、右看三阶段以柔和下弯鼻尖弧线串联，配双眼视线先行指引虚线，温暖电影故事板美术风格",
+    "demo": {
+      "type": "animation",
+      "src": "demos/blink-on-head-turn.js",
+      "caption": "点击画布开关“中程眨眼 + 压头弧线”，直观感受少了这一下转头为何秒变机械木偶。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/blink-on-head-turn",
+      "fit": "cover",
+      "alt": "角色左右转头路径绘出温柔下沉弧线，正中半程自然闭眼眨动，底部标注视线先行与中程闭眼时序。",
+      "look": "留意头部转过正中那瞬的闭眼与微微压低弧度——它像剪辑里的柔焦转场一样抹平了生硬感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "eye-dart-saccade",
+      "breakdown-passing-pose",
+      "arc-motion-trajectory",
+      "double-take-reaction"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Head Turns & Blinks)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Keith Osborn · Cartoon Character Animation with Maya (Eye Lead & Blink Bridge)",
+        "url": "https://en.wikipedia.org/wiki/Character_animation"
+      }
+    ]
+  },
+  {
+    "slug": "lip-sync-viseme",
+    "zh": "口型同步与提前两帧",
+    "en": "Lip-Sync Visemes & Audio Lead",
+    "category": "animation",
+    "aliases": [
+      "对口型要提前两帧",
+      "嘴型表 A O M F",
+      "音画对嘴技巧",
+      "可视音素口型",
+      "为什么准点对嘴反而显慢"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "口型同步",
+      "音画心理"
+    ],
+    "plain": "人脑处理声音比处理画面更快，而且说话前嘴唇本来就会先摆好架势；所以动画口型要故意比音轨波形提前 1–2 帧，看过去才严丝合缝。",
+    "when": "给动画角色配音对口型、做虚拟主播嘴型驱动，发现按波形严格对齐反而觉得嘴慢半拍时。",
+    "scene": "下方彩色语音波形流淌过播放头，驱动上方角色在 A / O / M / F / E 五种经典可视音素口型间精准切换；拖动提前量滑杆在 0 帧与提前 2 帧间切换，对比感知上的严丝合缝。",
+    "definition": "基于可视音素（Viseme，将多种相近音素归并为少量可辨识口型，如 A/O/M/F/E）驱动的动画对口型工艺。因人类发声前肌肉预备与大脑视听整合的时间差，行业标准惯例是将关键嘴型较对应声波峰值提前 1–2 帧（Audio Lead / Lip-Sync Offset）以获得最自然的同步感知。",
+    "prompt": "动画对口型音素表与波形同步工作台，上方生动卡通角色清晰切换 A/O/M/F/E 五种标准口型，下方彩色语音波形与提前 2 帧偏移标尺高亮对齐，专业配音动画制作界面美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/lip-sync-viseme.js",
+      "caption": "左右拖动滑杆微调口型提前量（-2F 至 +3F），观察语音波形与 A/O/M/F 嘴型提前 2 帧的自然契合。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/lip-sync-viseme",
+      "fit": "cover",
+      "alt": "卡通角色随声轨流利切换 A/O/M/F/E 可视音素口型，下方波形轨亮起提前 2 帧的黄金偏移标线。",
+      "look": "看下方波形上那条向左错开 2 帧的琥珀预备线：嘴唇先一步到位，声音随后冲出，最符合真实发声规律。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "facial-squash-anticipation",
+      "hand-gesture-punctuation",
+      "beat-sync",
+      "anticipation"
+    ],
+    "sources": [
+      {
+        "title": "Preston Blair · Cartoon Animation (Phoneme & Mouth Chart)",
+        "url": "https://en.wikipedia.org/wiki/Viseme"
+      },
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Dialogue & 2-Frame Lead)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      }
+    ]
+  },
+  {
+    "slug": "leading-with-head-hips",
+    "zh": "部位领动性格暗示",
+    "en": "Body Part Leading (Head/Chest/Hips)",
+    "category": "animation",
+    "aliases": [
+      "鼻子先走像好奇侦探",
+      "挺胸领路显傲慢",
+      "胯部先甩显慵懒",
+      "领动中心决定性格",
+      "走路姿态演人设"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "性格表演",
+      "领动中心"
+    ],
+    "plain": "同样是从左走到右，谁牵着身体往前走直接暴露性格：鼻尖牵头是好奇鬼精，胸膛挺在最前是傲慢将军，胯部先晃出去就是散漫老炮。",
+    "when": "需要用同一套基础步态快速区分不同角色性格，让人物光凭走路就把身份演出来时。",
+    "scene": "侧视行走的同一角色身上亮起一枚可切换的领动牵引光环：挂在鼻尖立刻探头探脑、挂在胸口立刻昂首阔步、降到骨盆立刻松垮摇摆，点击切换一秒变人设。",
+    "definition": "源自迈克尔·契诃夫表演体系与动画角色设计的“领动中心（Leading Center）”法则。通过指定身体某一部位（头/鼻尖、胸腔、骨盆或膝盖）在空间上略微超前牵引躯干位移，迅速塑造出好奇、自负、慵懒、怯懦等鲜明角色性格。",
+    "prompt": "动画领动中心性格对比三联图，同一行走角色分别以发光光环牵引鼻尖（探头好奇）、胸膛（昂首傲慢）与骨盆（松弛慵懒），带清晰重心斜轴标注，极简剧场教学风",
+    "demo": {
+      "type": "animation",
+      "src": "demos/leading-with-head-hips.js",
+      "caption": "点击画布在“鼻尖领路（好奇）”“胸膛领路（傲慢）”“骨盆领路（慵懒）”间一键切换性格。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/leading-with-head-hips",
+      "fit": "cover",
+      "alt": "行走角色身上亮起领动牵引环，分别拉动鼻尖、胸膛或骨盆领路，瞬间改变躯干倾角与步态性格。",
+      "look": "盯住那个像牵线一样拉在最前方的发光圆点——换个部位领路，连性格和台词气质都跟着变了。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "walk-cycle-four-poses",
+      "character-appeal-shape",
+      "weight-shift-contrapposto",
+      "avoiding-twinning"
+    ],
+    "sources": [
+      {
+        "title": "Michael Chekhov · To the Actor (Psychological Centers & Leading)",
+        "url": "https://en.wikipedia.org/wiki/Michael_Chekhov"
+      },
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Personality Walks)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      }
+    ]
+  },
+  {
+    "slug": "breathing-idle-loop",
+    "zh": "待机微呼吸生命感",
+    "en": "Idle Breathing Loop",
+    "category": "animation",
+    "aliases": [
+      "站着不动也要有呼吸",
+      "角色待机胸口起伏",
+      "不死僵的站立循环",
+      "呼吸频率表现情绪",
+      "游戏待机动画"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "生命感",
+      "待机循环"
+    ],
+    "plain": "哪怕角色什么也不干只站在原地，胸口缓慢起伏、双肩微扬微沉、手指与衣摆顺带松一松，才显得活生生；把呼吸调急促，紧张和疲惫立刻溢出来。",
+    "when": "制作游戏待机站姿、对话聆听态、静谧长镜头或虚拟助手空闲状态，想避免塑像僵死感并暗藏情绪张力时。",
+    "scene": "站立角色在暖光下安静呼吸，胸廓舒展带动双肩略升、手指微张、衣摆轻晃，胸前叠绘半透明肺息波动环；横向拖动心率滑杆，即刻从平静深息过渡到战后急促喘息。",
+    "definition": "角色在静止待机状态下以周期性呼吸为核心驱动源的微动作循环（Idle Breathing Loop）。通过胸腔扩张带动肩带、脊柱微伸、下颌及手指衣袂的相位错开随动，同时借呼吸速率与幅度直接外化角色平静、戒备、疲惫或紧张的内在生理状态。",
+    "prompt": "角色待机微呼吸循环示意图，静立人物胸腔泛起柔光呼吸波动环，细微箭头标示吸气时胸廓外扩、双肩微扬与衣摆滞后轻荡，底部附心率与呼吸波形曲线，静谧工作室氛围",
+    "demo": {
+      "type": "animation",
+      "src": "demos/breathing-idle-loop.js",
+      "caption": "左右拖动调节心率与呼吸深度，看站立角色从平静悠长深息自然过渡到急促起伏喘息。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/breathing-idle-loop",
+      "fit": "cover",
+      "alt": "静立角色胸廓起伏并泛出呼吸光环，双肩、手指与衣摆滞后微动，底部实时绘制呼吸节律波形。",
+      "look": "注意吸气时双肩比胸腔晚半拍抬起、呼气时手指最晚垂落——细微的错拍让待机彻底告别机械上下摇。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "moving-hold-breath",
+      "secondary-action",
+      "eye-dart-saccade",
+      "follow-through"
+    ],
+    "sources": [
+      {
+        "title": "Ed Hooks · Acting for Animators (Breathing & Emotional State)",
+        "url": "https://en.wikipedia.org/wiki/Ed_Hooks"
+      },
+      {
+        "title": "Jonathan Cooper · Game Anim: Video Game Animation Explained (Idle Loops)",
+        "url": "https://www.gameanim.com/"
+      }
+    ]
+  },
+  {
+    "slug": "facial-squash-anticipation",
+    "zh": "表情先收后放张力",
+    "en": "Facial Compression & Expansion",
+    "category": "animation",
+    "aliases": [
+      "大笑前先挤眉弄眼缩一下",
+      "五官先聚拢再绽放",
+      "表情蓄力感",
+      "脸部挤压拉伸",
+      "情绪爆发前先收紧"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "面部表演",
+      "预备蓄力"
+    ],
+    "plain": "想让一声大笑、大喊或惊喜格外有感染力，别直接平平地张嘴；先让眉毛、眼睛、嘴角朝鼻尖狠挤紧缩 3 帧，再轰然绽开，情绪立刻像烟花一样炸亮。",
+    "when": "表现角色由平静转入狂笑、呐喊、打喷嚏或惊喜绽放，觉得直接变表情平淡无力时。",
+    "scene": "左右两张卡通脸同步表演大喊绽放：左侧直接平滑张嘴显得敷衍发虚；右侧先让眉眼脸颊齐齐向鼻尖聚拢压缩 3 帧，下一拍骤然弹开灿烂绽放，感染力判若云泥。",
+    "definition": "将预备动作（Anticipation）与挤压拉伸（Squash & Stretch）运用于面部表演的核心法则。在表情大幅舒张前，先通过眉眼下压、面颊内收、嘴角紧抿向面部中心短暂压缩蓄势，随后骤然反向释放扩张，极大增强情绪切换的鲜活度与传染力。",
+    "prompt": "动画表情先收后放对比特写，左侧平淡直张嘴，右侧三阶段清晰展示五官先向鼻尖紧缩聚拢蓄力、再猛然绽放张开的弹性张力，带放射状收放引导虚线，明快赛璐珞画风",
+    "demo": {
+      "type": "animation",
+      "src": "demos/facial-squash-anticipation.js",
+      "caption": "同屏对比左侧平淡直张嘴与右侧“先向鼻尖聚拢 3 帧再猛然绽放”的情绪感染力差距。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/facial-squash-anticipation",
+      "fit": "cover",
+      "alt": "双面孔对比：左侧平缓张嘴乏味，右侧先将眉眼嘴角向鼻尖挤压聚拢蓄势，随即轰然绽放笑颜。",
+      "look": "盯住右侧爆发前那一瞬紧紧挤成一团的“收”——没有先收紧的压缩，就没有后放开的痛快。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "exaggeration-push",
+      "squash-and-stretch",
+      "anticipation",
+      "lip-sync-viseme"
+    ],
+    "sources": [
+      {
+        "title": "Frank Thomas & Ollie Johnston · The Illusion of Life (Facial Squash & Stretch)",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation#Squash_and_stretch"
+      },
+      {
+        "title": "Jason Osipa · Stop Staring: Facial Modeling and Animation Done Right",
+        "url": "https://en.wikipedia.org/wiki/Facial_motion_capture"
+      }
+    ]
+  },
+  {
+    "slug": "hand-gesture-punctuation",
+    "zh": "手势重音情绪标点",
+    "en": "Hand Gesture Punctuation",
+    "category": "animation",
+    "aliases": [
+      "说话手势打节拍",
+      "像指挥棒一样点重音",
+      "手腕先扬后切定格",
+      "台词手势节奏",
+      "肢体标点符号"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "台词表演",
+      "手部动画"
+    ],
+    "plain": "角色开口说重点词时，手腕先轻扬起拍，在关键词那一拍果断下切定格、指尖微松余震——就像乐队指挥棒给台词打上感叹号和逗号。",
+    "when": "制作角色演讲、争辩、解释说明或带配音的对话镜头，想避免双手像风车乱挥、让肢体精准咬住台词重音时。",
+    "scene": "角色边讲边比划，下方台词重音节拍尺依次亮起预备（Prep）、击拍（Stroke）与松停（Hold）；手腕顺弧线轻扬蓄拍，踩准重音干脆下切定格，指梢柔和回弹。",
+    "definition": "戏剧肢体语言与角色动画中的手势标点法则（Gesture Punctuation / Beat Gestures）。手部动作严格遵循“预备起拍（Preparation）→ 重音下切（Stroke）→ 缓冲定格（Hold/Recovery）”三段结构，与台词重音精准咬合，将听觉抑扬顿挫外化为清晰视觉节奏。",
+    "prompt": "动画台词手势重音图解，手掌沿优美弧线先扬起预备、在金色重音节拍点果断下切定格并微松指尖，下方配台词重音波形与指挥棒轨迹弧线，精致电影故事板美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/hand-gesture-punctuation.js",
+      "caption": "点击触发重音节拍或观看自动演说，细看手腕“轻扬预备→重音下切→指尖微松”的指挥棒节奏。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/hand-gesture-punctuation",
+      "fit": "cover",
+      "alt": "角色手腕先扬起画出青色预备弧，在金色台词重音拍果断下切定格并微松手指，底部同步高亮节拍点。",
+      "look": "感受重音落下后手掌短暂稳住的那一拍——有定格才有标点，不停乱晃只会稀释台词分量。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "lip-sync-viseme",
+      "cushioning-settle",
+      "beat-and-pause-rhythm",
+      "arc-motion-trajectory"
+    ],
+    "sources": [
+      {
+        "title": "David McNeill · Hand and Mind: Gesture Phases (Preparation, Stroke, Hold)",
+        "url": "https://en.wikipedia.org/wiki/Gesture#Gesture_phases"
+      },
+      {
+        "title": "Ed Hooks · Acting for Animators (Gesture & Subtext)",
+        "url": "https://en.wikipedia.org/wiki/Ed_Hooks"
+      }
+    ]
+  },
+  {
+    "slug": "double-take-reaction",
+    "zh": "二次回眸惊觉反应",
+    "en": "Comedic Double Take",
+    "category": "animation",
+    "aliases": [
+      "扫一眼没反应过来又猛回头",
+      "延时惊觉三连拍",
+      "喜剧式回神",
+      "等等刚才看到了啥",
+      "二次转头惊呆"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "喜剧表演",
+      "反应三拍"
+    ],
+    "plain": "第一眼漫不经心扫过去以为没事，淡定转回头半秒，大脑突然卡壳反应过来“等等刚才那是啥？！”再猛甩回脑袋瞪大双眼——这是百试不爽的喜剧反应三拍。",
+    "when": "表现角色撞见离谱奇观、突然意识到危险或反转真相，想用极佳的喜剧节奏让观众同步笑出声时。",
+    "scene": "角色悠闲瞄向右侧漂浮的诡异外星物体，淡定扭回头眨了眨眼；半秒延迟后惊叹号炸响，脑袋猛地拉出残影甩回右侧，双眼暴凸、帽子弹起半尺高，点击即可随时重播三拍。",
+    "definition": "源自默片喜剧并在卡通动画中发扬光大的经典反应表演结构（Double Take）。完整包含三拍：①漫不经心的初瞥（First Look）→ ②转回原位后的短暂认知延迟（Delayed Processing）→ ③猛然高速回甩并伴随夸张惊愕（Explosive Second Take），将“大脑慢半拍”的心理过程具象化。",
+    "prompt": "经典喜剧动画二次回眸三拍分镜图：第一拍淡定瞥视、第二拍转回原位微眨眼迟疑、第三拍猛然甩头瞪大双眼帽檐弹飞并伴感叹号爆发，复古暖色卡通分镜质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/double-take-reaction.js",
+      "caption": "点击画布重播喜剧三拍：①漫不经心初瞥 → ②转回半秒回神 → ③猛甩回眸暴眼惊愕。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/double-take-reaction",
+      "fit": "cover",
+      "alt": "角色在第三拍猛然甩头回望异象，双眼暴凸、帽檐弹飞、头顶爆出醒目感叹号，底部三拍进度灯全亮。",
+      "look": "最妙的不是最后那一下惊吓，而是第二拍“转回去还装没事”的那半秒停顿，它把喜剧反差直接拉满。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "beat-and-pause-rhythm",
+      "exaggeration-push",
+      "blink-on-head-turn",
+      "eye-dart-saccade"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Double Take (Comedy Technique)",
+        "url": "https://en.wikipedia.org/wiki/Double_take"
+      },
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Takes & Double Takes)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      }
+    ]
+  },
+  {
+    "slug": "sakuga-background-animation",
+    "zh": "背景全动画空间狂飙",
+    "en": "Background Animation (BG Anim)",
+    "category": "animation",
+    "aliases": [
+      "背景跟着镜头一起逐帧画",
+      "日漫经费燃烧背景狂转",
+      "手绘透视翻滚街道",
+      "背景动起来的空间感",
+      "顶级作画环绕镜头"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "日系作画",
+      "空间透视"
+    ],
+    "plain": "普通动画里背景是死图横着平移，顶级作画直接把整条街道、大楼和云海跟着角色疾驰逐帧重画透视，镜头一甩仿佛置身过山车般空间狂飙。",
+    "when": "制作高速追逐、立体机动、空中缠斗或情绪彻底释放的高潮长镜头，需要把速度感与三维空间张力拉到极致时。",
+    "scene": "疾驰身影穿行于剧烈翻滚旋转的高楼峡谷与流云之间，楼体立面和霓虹招牌随镜头俯仰实时扭曲重绘；点击即可叠加发光透视灭点网格，瞬间看穿手绘空间狂飙的底层几何。",
+    "definition": "日系高规格作画（Sakuga）中极具难度的技法（Background Animation / 背景動画）。摒弃传统静止背景板平移，由原画师逐帧重绘随虚拟摄像机高速旋转、推拉、俯仰而剧烈透视畸变的环境建筑与地景，在纯 2D 画面中爆发惊人的三维立体纵深与失重临场感。",
+    "prompt": "日系顶级作画背景全动画高速俯冲场景，扭曲旋转的摩天楼峡谷、流云与霓虹线条向动态灭点狂飙倾泻，主角剪影穿梭其中，可叠现青色三维动态透视辅助网格，剧场版动画质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/sakuga-background-animation.js",
+      "caption": "移动指针偏移灭点、点击开关透视网格，揭秘逐帧重绘扭曲街道狂飙背后的三维几何骨架。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/sakuga-background-animation",
+      "fit": "cover",
+      "alt": "动态旋转的摩天楼与霓虹街道沿弯曲灭点向镜头呼啸扑来，主角高速穿梭其中，叠加青色透视辅助线。",
+      "look": "点击开启透视网格，观察整座城市如何围绕动态灭点翻滚变形——这不是贴图平移，而是真空间狂飙。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "impact-frame-flash",
+      "arc-motion-trajectory",
+      "holds-and-hits-rhythm",
+      "parallax-tilt"
+    ],
+    "sources": [
+      {
+        "title": "Sakugablog · Background Animation (BG Anim) & Dynamic 2D Camera",
+        "url": "https://blog.sakugabooru.com/"
+      },
+      {
+        "title": "Arifumi Imai & Shingo Yamashita · Modern Anime Background Animation",
+        "url": "https://en.wikipedia.org/wiki/Sakuga"
+      }
+    ]
+  },
+  {
+    "slug": "pendulum-chain-physics",
+    "zh": "多节链摆延迟传递",
+    "en": "Multi-Joint Pendulum Chain",
+    "category": "animation",
+    "aliases": [
+      "尾巴一节节跟着甩",
+      "多关节延迟摆动",
+      "错开相位的正弦波形",
+      "机械臂和辫子随动",
+      "重叠运动数学原理"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "重叠运动",
+      "链节物理"
+    ],
+    "plain": "动物尾巴、长辫子或串起来的多节吊灯，绝不会像一根铁棍齐刷刷摆动；每一节都比上一节慢一小拍，把各节角度画成波形，就是五条整齐错开相位的优美正弦波。",
+    "when": "制作动物长尾、麻花辫、耳环吊坠、触手或长袖的随动动画，想从底层相位差把控柔顺与弹性感时。",
+    "scene": "五节渐彩串联摆链悬挂在顶部滑轨上，随你的鼠标左右摇曳划出顺滑 S 弧；底部示波器同步绘出五条颜色对应、相位依次后移的正弦角度曲线，把重叠运动的数学美一眼拆透。",
+    "definition": "重叠运动（Overlapping Action）在串联多关节刚体系统上的经典力学模型（Multi-Joint Pendulum Chain）。驱动力从根节点向下游关节逐级耦合传递，每增加一节便累积固定相位延迟（Phase Lag）与角速度衰减，在时空域呈现出层叠错相的谐振波形。",
+    "prompt": "多节链摆延迟传递物理可视化，上部五节渐彩发光链摆随驱动点摇曳出优雅延迟 S 弧，底部示波器同步绘制五条色码对应、相位依次后移的正弦角速度波形，精密暗色实验室美学",
+    "demo": {
+      "type": "animation",
+      "src": "demos/pendulum-chain-physics.js",
+      "caption": "左右晃动指针驱动顶部根节点，对照底部五条错相正弦波形拆解重叠运动的相位延迟。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/pendulum-chain-physics",
+      "fit": "cover",
+      "alt": "五节多彩串联摆链随顶部滑块左右摆动呈优美滞后曲线，底部实时绘制五条错开相位的对应正弦角度波。",
+      "look": "把上方每一节的颜色和底部波形一一对应：每一节的波峰都比上一节晚到一点点，正是这份延迟造就了灵动感。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "drag-and-wave-principle",
+      "follow-through",
+      "counter-action-torque",
+      "stagger"
+    ],
+    "sources": [
+      {
+        "title": "Richard Williams · The Animator's Survival Kit (Pendulum & Chain Overlap)",
+        "url": "https://www.theanimatorssurvivalkit.com/"
+      },
+      {
+        "title": "Alejandro Garcia · Physics for Animators (Coupled Pendulums & Wave Motion)",
+        "url": "https://www.physicsforanimators.com/"
+      }
+    ]
+  },
+  {
+    "slug": "eyebrow-asymmetry-subtext",
+    "zh": "眉眼不对称潜台词",
+    "en": "Asymmetric Eyebrow Subtext",
+    "category": "animation",
+    "aliases": [
+      "挑一边眉毛的小心机",
+      "眉眼微调出潜台词",
+      "狐疑嘲讽委屈一念切换",
+      "不对称表情更有戏",
+      "皮克斯式单挑眉"
+    ],
+    "tags": [
+      "角色表演与步态力学",
+      "微表情",
+      "角色潜台词"
+    ],
+    "plain": "对称的眉毛只能演“开心”“生气”这种大字报情绪；只要把一边眉毛悄悄挑高 3 像素、另一边微压，狐疑、嘲讽、心虚、狡黠这些复杂潜台词全出来了。",
+    "when": "塑造机智、狡黠、半信半疑、傲娇或欲言又止的角色特写，告别呆板对称表情包时。",
+    "scene": "特写角色的左右双眉分别由精细坐标驱动：移动指针（X 控左眉、Y 控右眉）或点击预设情绪标签，仅凭几像素的高度与倾角错位，神态瞬间在狐疑、嘲讽、委屈与狡黠之间千变万化。",
+    "definition": "面部动画表演中表达复杂心理潜台词（Subtext）的核心手法。利用左右眉弓高度、眉尾倾角及眼睑开合度的细微不对称（Asymmetry），打破单一基础情绪的直白感，呈现出“嘴上说没事、心里在打鼓”等高阶复合神态。",
+    "prompt": "角色眉眼不对称微表情交互图鉴，居中精致动画角色特写单挑左眉微压右眉呈现狡黠狐疑神态，两侧悬浮左右眉高度与倾角微调标尺及潜台词情绪标签，柔和影棚灯光感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/eyebrow-asymmetry-subtext.js",
+      "caption": "移动指针分别微调左/右眉高度与倾角（点击切换情绪预设），看 3 像素不对称如何翻出万千潜台词。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/eyebrow-asymmetry-subtext",
+      "fit": "cover",
+      "alt": "动画角色特写左眉微挑、右眉轻压呈现鲜明狐疑潜台词，两侧标示左右眉独立像素偏移量与情绪读数。",
+      "look": "把鼠标移到画面中心看完全对称，再稍微偏开一点点——角色立刻从扁平表情包变成了满肚子心思的活人。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "avoiding-twinning",
+      "eye-dart-saccade",
+      "facial-squash-anticipation",
+      "character-appeal-shape"
+    ],
+    "sources": [
+      {
+        "title": "Paul Ekman · Facial Action Coding System (Brow Action Units AU1/AU2/AU4)",
+        "url": "https://en.wikipedia.org/wiki/Facial_Action_Coding_System"
+      },
+      {
+        "title": "DreamWorks & Pixar · Asymmetric Brow Acting & Subtext",
+        "url": "https://www.khanacademy.org/computing/pixar"
+      }
+    ]
+  },
+  {
+    "slug": "boiling-line-jitter",
+    "zh": "手绘线条呼吸抖动",
+    "en": "Line Boil / Boiling Line",
+    "category": "animation",
+    "aliases": [
+      "静止画面的铅笔微抖",
+      "三张重描线稿循环",
+      "蜡笔小新和独立动画手绘颤线",
+      "线条沸腾感",
+      "温暖手工抖线"
+    ],
+    "tags": [
+      "作画风格与传统工艺",
+      "手绘质感",
+      "传统工艺"
+    ],
+    "plain": "就算画面里的杯子和小人纹丝不动，把同一张画手工重描 3 遍按低帧率循环播放，铅笔线条微微颤动“沸腾”起来，整张画瞬间有了暖烘烘的手工生命气。",
+    "when": "制作绘本风、独立手绘动画、复古插画动效或温柔标题卡片，想打破冰冷精准矢量死板感时。",
+    "scene": "暖米色水彩纸上一只冒热气的瓷杯与打盹小猫一动不动，但它们的石墨铅笔轮廓在 3 张微异手描稿（Frame A / B / C）间以 8fps 轻柔循环沸腾，拖动滑杆可对比 0% 死板矢量线与手工沸腾线的温度差。",
+    "definition": "传统手绘与独立动画的标志性风格化技法（Line Boil / Boiling Line）。通过将静止主体手工重绘 2–4 张存在细微笔触偏差的线稿，并以约 6–12fps 循环播映，让原本静止的轮廓呈现出类似水面微沸的有机颤动，赋予画面浓厚的手作温度与情绪张力。",
+    "prompt": "暖米色粗纹素描纸上安静冒热气的陶瓷茶杯与蜷睡小猫，石墨铅笔轮廓叠映 3 张微异重描手绘线的柔和呼吸抖动，底部显示 A/B/C 三帧循环指示器，温暖独立手绘动画质感",
+    "demo": {
+      "type": "animation",
+      "src": "demos/boiling-line-jitter.js",
+      "caption": "左右拖动滑杆调节线条沸腾振幅（0% 死板矢量↔100% 三稿重描），感受手绘铅笔线的呼吸温度。"
+    },
+    "ref": {
+      "status": "ok",
+      "src": "refs/boiling-line-jitter",
+      "fit": "cover",
+      "alt": "素描纸上静止的茶杯与小猫轮廓在 A/B/C 三张微异铅笔重描稿间以 8fps 轻柔抖动，散发温暖手作气息。",
+      "look": "把振幅拉到 0 再拉回 60%：明明物体分毫未动，却仅仅因为三张笔触的微小差异而瞬间活了过来。",
+      "author": "意会图鉴艺术引擎",
+      "license": "CC0 / 2x HiDPI 离线渲染",
+      "source": "https://github.com/X-J-S-C/yihui-atlas",
+      "fetched": "2026-12-25",
+      "layout": "intrinsic",
+      "strategy": "procedural_art"
+    },
+    "related": [
+      "animating-on-twos",
+      "onion-skinning-ghost",
+      "moving-hold-breath",
+      "stagger-frame-tremble"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia · Line Boil (Traditional Hand-Drawn Animation Effect)",
+        "url": "https://en.wikipedia.org/wiki/Line_boil"
+      },
+      {
+        "title": "Bill Plympton · Hand-Drawn Boiling Lines & Indie Animation Craft",
+        "url": "https://en.wikipedia.org/wiki/Bill_Plympton"
+      }
+    ]
+  }
+]

@@ -812,78 +812,22 @@ export const DEMOS = {
     drawBadge(ctx, `TYNDALL SCATTER · MIST ${pct}%`, w, h, true);
   },
 
-  // 7. Low-Key Lighting — Georges de La Tour Oil Lamp + Organic Candle Flicker & Shadow Ratio
+  // Reveal how a lifted black point changes the low-key balance without moving the highlights.
   'low-key-lighting': (ctx, w, h, t, state) => {
-    drawDarkBackdrop(ctx, w, h, '#0c0907');
+    drawDarkBackdrop(ctx, w, h, '#100e0b');
     const img = state.img;
-
-    // Interactive darkness ratio (left = extreme low-key 14:1, right = lifted fill 3:1)
-    const darkness = state.pointer.inside
-      ? clamp(1 - state.pointer.x * 0.75, 0.25, 1)
-      : 0.78 + 0.18 * Math.sin(t * 0.75);
-
-    if (img) {
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.5 });
-    }
-
-    // Exact oil-lamp flame center on La Tour's painting (640x400)
-    const flame = coverCoord(img, w, h, 0.658, 0.53, 0.5, 0.5);
-    const flicker =
-      0.92 +
-      0.045 * Math.sin(t * 7.3) +
-      0.03 * Math.sin(t * 13.7 + 1.2) +
-      0.02 * Math.cos(t * 21.1);
-
-    // Crushing velvety low-key shadow vignette centered on the lamp + face
-    ctx.save();
-    ctx.globalCompositeOperation = 'multiply';
-    const focusX = lerp(flame.x, w * 0.45, 0.36);
-    const focusY = flame.y;
-    const shadow = ctx.createRadialGradient(
-      focusX,
-      focusY,
-      Math.min(w, h) * 0.16,
-      focusX,
-      focusY,
-      Math.max(w, h) * 0.72
-    );
-    shadow.addColorStop(0, 'rgba(255, 252, 245, 1)');
-    shadow.addColorStop(0.55, `rgba(165, 130, 102, ${lerp(0.95, 0.62, darkness)})`);
-    shadow.addColorStop(1, `rgba(18, 12, 9, ${lerp(0.55, 0.94, darkness)})`);
-    ctx.fillStyle = shadow;
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
-
-    // Warm candlelight radial bloom & delicate rising smoke wisp
+    if (!img?.naturalWidth) return;
+    const u = state.pointer.inside ? state.pointer.x : .5 - .5 * Math.cos(t * 1.37);
+    const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+    const rw = img.naturalWidth * scale, rh = img.naturalHeight * scale;
+    const x = (w-rw)/2, y = (h-rh)/2;
+    ctx.drawImage(img, x, y, rw, rh);
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    const r = Math.min(w, h) * 0.52 * flicker;
-    const glow = ctx.createRadialGradient(flame.x, flame.y, 2, flame.x, flame.y, r);
-    glow.addColorStop(0, `rgba(255, 240, 190, ${(0.55 * flicker).toFixed(3)})`);
-    glow.addColorStop(0.22, `rgba(255, 168, 66, ${(0.28 * flicker).toFixed(3)})`);
-    glow.addColorStop(0.6, `rgba(215, 96, 28, ${(0.10 * flicker).toFixed(3)})`);
-    glow.addColorStop(1, 'rgba(215, 96, 28, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle curled smoke filament rising from the flame tip
-    ctx.beginPath();
-    const tipY = flame.y - h * 0.08;
-    ctx.moveTo(flame.x, tipY);
-    for (let i = 1; i <= 14; i++) {
-      const p = i / 14;
-      const sx = flame.x + Math.sin(t * 2.2 - p * 4.5) * (3 + p * 8);
-      const sy = tipY - p * h * 0.34;
-      ctx.lineTo(sx, sy);
-    }
-    ctx.strokeStyle = 'rgba(230, 210, 185, 0.14)';
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
+    ctx.globalAlpha = .32 * u;
+    ctx.fillStyle = '#f8ebdc';
+    ctx.fillRect(x, y, rw, rh);
     ctx.restore();
-
-    const ratio = Math.round(lerp(3, 14, darkness));
-    const shadowPct = Math.round(lerp(48, 82, darkness));
-    drawBadge(ctx, `LOW-KEY · ${ratio}:1 · ${shadowPct}% SHADOW`, w, h, true);
   },
 
   // 8. Chiaroscuro — Caravaggio's Calling of Saint Matthew + Diagonal Tenebrist Light Wedge

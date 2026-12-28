@@ -2,6 +2,10 @@ export const REPO_URL = 'https://github.com/X-J-S-C/yihui-atlas';
 export const APP_VERSION = '3.1.1';
 const MAX_URL_LENGTH = 6000;
 
+export function getVersionLabel() {
+  return `意会图鉴 v${APP_VERSION} · 离线图鉴`;
+}
+
 function trimField(v, max = 1200) {
   return String(v || '').trim().slice(0, max);
 }

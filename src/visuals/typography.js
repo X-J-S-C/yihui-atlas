@@ -371,8 +371,8 @@ function drawVisualHierarchy(ctx, w, h, t, state) {
 }
 
 // ============================================================================
-// 3. LINE HEIGHT — Side-by-side Hitchhiker's Guide serif specimen + live morph
-// Ref: Left cramped paragraph vs Right airy paragraph ("Far out in the uncharted...")
+// 3. LINE HEIGHT — Side-by-side ferry journal specimen + live morph
+// Compare the same passage at two line heights.
 // ============================================================================
 function drawLineHeight(ctx, w, h, t, state) {
   const compact = w < 290;
@@ -381,20 +381,14 @@ function drawLineHeight(ctx, w, h, t, state) {
   ctx.fillRect(0, 0, w, h);
 
   const lines = compact
-    ? [
-        'Far out in the',
-        'uncharted back-',
-        'waters of the',
-        'western spiral',
-        'arm lies a sun.',
-      ]
+    ? ['At dusk the', 'last ferry', 'leaves a blue', 'seam across', 'the river.']
     : [
-        'Far out in the uncharted',
-        'backwaters of the',
-        'unfashionable end of the',
-        'western spiral arm of the',
-        'Galaxy lies a small',
-        'unregarded yellow sun.',
+        'At dusk the last ferry',
+        'leaves a blue seam',
+        'across the river.',
+        'For a minute the town',
+        'has two rows of lamps,',
+        'one on either bank.',
       ];
 
   // Center hairline divider
@@ -518,7 +512,7 @@ function drawLineHeight(ctx, w, h, t, state) {
   ctx.restore();
 
   const status = lh < 1.3 ? 'CRAMPED' : lh > 1.85 ? 'LOOSE' : 'OPTIMAL';
-  drawBadge(ctx, `LEADING ${lh.toFixed(2)}× · ${status}`, w, h, false);
+  if (!state.isCleanThumb) drawBadge(ctx, `LEADING ${lh.toFixed(2)}× · ${status}`, w, h, false);
 }
 
 // ============================================================================
@@ -1040,8 +1034,7 @@ function drawColor603010(ctx, w, h, t, state) {
 }
 
 // ============================================================================
-// 7. LETTER SPACING — Live MDN "letter spacing" tracking morph + gap calipers
-// Ref: 4 stacked rows of "letter spacing" at tight / normal / wide / extra-wide
+// 7. LETTER SPACING — Ferry title, tracking and gap calipers
 // ============================================================================
 function drawLetterSpacing(ctx, w, h, t, state) {
   const compact = w < 290;
@@ -1103,7 +1096,8 @@ function drawLetterSpacing(ctx, w, h, t, state) {
   const heroSize = clamp(w * 0.068, 16, 26);
   const heroY = h * 0.34;
   drawLine(ctx, 16, heroY + 2, w - 16, heroY + 2, 'rgba(28, 26, 23, 0.1)', 1);
-  drawTracked('letter spacing', 18, heroY, heroSize, trackEm, '#181614', true);
+  const sample = 'Last Ferry';
+  drawTracked(sample, 18, heroY, heroSize, trackEm, '#181614', true);
 
   // Divider between live hero and MDN reference stack
   drawLine(ctx, 16, h * 0.45, w - 16, h * 0.45, 'rgba(28, 26, 23, 0.08)', 1, [3, 3]);
@@ -1138,7 +1132,7 @@ function drawLetterSpacing(ctx, w, h, t, state) {
     }
 
     drawTracked(
-      'letter spacing',
+      sample,
       compact ? 28 : 78,
       ry,
       refSize,
@@ -1149,7 +1143,7 @@ function drawLetterSpacing(ctx, w, h, t, state) {
   }
 
   const sign = trackEm >= 0 ? '+' : '';
-  drawBadge(ctx, `TRACKING ${sign}${trackEm.toFixed(2)}em`, w, h, false);
+  if (!state.isCleanThumb) drawBadge(ctx, `TRACKING ${sign}${trackEm.toFixed(2)}em`, w, h, false);
 }
 
 // ============================================================================

@@ -1039,7 +1039,7 @@ export const DEMOS = {
     ctx.restore();
 
     const mode = widthPct < 15 ? 'MONO' : widthPct > 110 ? 'WIDE STEREO' : 'STEREO';
-    drawBadge(ctx, `${mode} · ${widthPct}%`, w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, `${mode} · ${widthPct}%`, w, h, true);
   },
 
   // 8. REVERB SPACE: Grand concert hall engraving + spatial reflection rays & RT60 exponential IR decay
@@ -1180,7 +1180,7 @@ export const DEMOS = {
   'dynamic-compression': (ctx, w, h, t, state) => {
     const compact = w < 300;
     // Crop the rich warm VU + Distressor middle section of the tall rack photo
-    drawStudioBackdrop(ctx, w, h, state.img, 0.78, { sy: 0.18, sh: 0.54 });
+    drawStudioBackdrop(ctx, w, h, null);
 
     const pad = compact ? 10 : 14;
     const panelH = h - pad * 2 - 26;
@@ -1327,7 +1327,7 @@ export const DEMOS = {
     ctx.fillText('GR', grX + grW / 2, pad + 11);
     ctx.textAlign = 'left';
 
-    drawBadge(ctx, `COMP ${ratio}:1 · GR ${curGr.toFixed(1)} dB`, w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, `COMP ${ratio}:1 · GR ${curGr.toFixed(1)} dB`, w, h, true);
   },
 
   // 10. DE-ESSING: REAL vocal spectrogram + live sweeping playhead dynamically notching 5-8kHz "S" bursts
@@ -1543,7 +1543,7 @@ export const DEMOS = {
 
     ctx.restore();
 
-    drawBadge(
+    if (!state.isCleanThumb) drawBadge(
       ctx,
       inDrop ? 'DROPOUT · -∞ dB SILENCE' : slamFlash > 0.2 ? 'SLAM IN · IMPACT!' : 'FULL MIX · ACTIVE',
       w,
@@ -1555,7 +1555,7 @@ export const DEMOS = {
   // 12. BPM GRID: Producer DAW studio backdrop + razor-sharp 128 BPM 4/4 quantized grid (1.1 - 1.4 & 1/16)
   'bpm-grid': (ctx, w, h, t, state) => {
     const compact = w < 300;
-    drawStudioBackdrop(ctx, w, h, state.img, 0.78);
+    drawStudioBackdrop(ctx, w, h, null, 0.78);
 
     const bpm = 128;
     const barSec = (60 / bpm) * 4; // 1.875s per 4/4 bar
@@ -1669,6 +1669,6 @@ export const DEMOS = {
 
     ctx.restore();
 
-    drawBadge(ctx, `${bpm} BPM · BAR 1.${beatIdx + 1} · 1/16`, w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, `${bpm} BPM · BAR 1.${beatIdx + 1} · 1/16`, w, h, true);
   },
 };
