@@ -118,7 +118,14 @@
       flex-wrap: nowrap;
     }
     :root.hana-host .topbar {
-      padding-right: 142px;
+      padding-top: 52px;
+    }
+    :root.hana-host .sidebar {
+      top: 114px;
+      max-height: calc(100vh - 130px);
+    }
+    :root.hana-host .drawer-panel {
+      padding-top: 56px;
     }
 
     .brand {
@@ -1492,7 +1499,8 @@
     @media (max-width: 680px) { .mast-title { font-size: 28px; } .mast-seal { display: none; } .brand h1::after { display: none; } }
 
     /* Visual refinement v3.1 — editorial atlas system */
-    :root.hana-host .topbar { padding-right: 142px; }
+    :root.hana-host .topbar { padding-top: 52px; }
+    :root.hana-host .drawer-panel { padding-top: 56px; }
     .topbar { min-height: 58px; padding: 10px clamp(14px, 2.2vw, 28px); gap: 14px; background: color-mix(in srgb, var(--atlas-bg) 94%, transparent); border-bottom-color: var(--atlas-border-strong); }
     .brand { gap: 10px; }
     .brand-mark { border-radius: 2px; background: var(--atlas-accent); color: var(--atlas-on-accent); box-shadow: 2px 2px 0 var(--atlas-text-1); }

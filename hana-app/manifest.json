@@ -57,7 +57,7 @@
         "siteNavEntry": true,
         "cardForm": "edge-to-edge",
         "titleMode": "auto",
-        "pageIcon": "assets/icon.svg",
+        "pageIcon": "assets/page-icon.svg",
         "face": {
           "image": "assets/cover.webp"
         }

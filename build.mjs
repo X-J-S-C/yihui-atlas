@@ -101,6 +101,10 @@ if (fs.existsSync(hanaAppDir)) {
   if (fs.existsSync(hanaRootIcon)) {
     fs.copyFileSync(hanaRootIcon, path.join(hanaAssetsDir, 'icon.svg'));
   }
+  const hanaPageIcon = path.join(hanaAppDir, 'assets', 'page-icon.svg');
+  if (fs.existsSync(hanaPageIcon)) {
+    fs.copyFileSync(hanaPageIcon, path.join(hanaAssetsDir, 'page-icon.svg'));
+  }
 
   for (const oldFile of fs.readdirSync(hanaRefsDir)) {
     if (isWebP(oldFile) && !validRefs.has(oldFile)) {
