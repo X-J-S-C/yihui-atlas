@@ -15,6 +15,9 @@ import { sinIn, sinOut } from './vendor/d3-ease-sin.js';
 import { interpolateRings } from './vendor/flubber-rings.js';
 import interpolateDiscrete from './vendor/d3-discrete.js';
 import interpolateZoom from './vendor/d3-zoom-interpolator.js';
+import bezier from './vendor/bezier-easing.js';
+import { monotoneX } from './vendor/d3-monotone.js';
+import interpolateBasis from './vendor/d3-basis.js';
 
 const FONT_MONO = '600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
@@ -68,30 +71,224 @@ function drawBeatSync(ctx, w, h, t, state) {
   ctx.textBaseline = 'middle'; ctx.fillText('120 BPM',w-10,y);
 }
 
-// Match the ground clearance on both sides; only the right ball deforms.
+// Weisensee et al. (2016), Scientific Reports, DOI:10.1038/srep30328 (CC BY 4.0).
+// 60 frames (10×6, 240×180 per cell) of a water droplet impacting a superhydrophobic surface.
+// Measured dimensionless width W/D0, height H/D0, and normalized droplet bounding boxes.
+const DROP_W = [1.01,1.01,1,1,1,1,1,0.98,1,1.09,1.34,1.53,1.63,1.73,1.79,1.84,1.87,1.87,1.85,1.82,1.79,1.73,1.67,1.56,1.46,1.37,1.31,1.21,1.15,1.07,1.03,0.98,0.97,0.92,0.89,0.84,0.83,0.81,0.79,0.81,0.78,0.73,0.73,0.72,0.69,0.67,0.69,0.7,0.7,0.69,0.69,0.7,0.73,0.75,0.75,0.78,0.81,0.81,0.83,0.84];
+const DROP_H = [0.98,1,1,1,1.01,1.01,1.07,0.97,0.84,0.73,0.62,0.51,0.42,0.34,0.3,0.2,0.19,0.2,0.22,0.23,0.27,0.28,0.3,0.33,0.34,0.39,0.64,0.86,1.06,1.23,1.4,1.56,1.7,1.84,1.96,2.04,2.04,2.04,2.04,2.04,2.04,2.04,2.04,2.04,2.04,2.04,1.95,1.88,1.84,1.77,1.71,1.65,1.59,1.54,1.46,1.4,1.34,1.28,1.2,1.18];
+const DROP_BOX = [[0.35,0.1,0.621,0.45],[0.35,0.139,0.621,0.494],[0.354,0.178,0.621,0.533],[0.354,0.222,0.621,0.578],[0.354,0.261,0.621,0.622],[0.354,0.3,0.621,0.661],[0.354,0.344,0.621,0.728],[0.358,0.383,0.621,0.728],[0.358,0.428,0.625,0.728],[0.346,0.467,0.638,0.728],[0.313,0.506,0.671,0.728],[0.288,0.544,0.696,0.728],[0.275,0.578,0.713,0.728],[0.263,0.606,0.725,0.728],[0.254,0.622,0.733,0.728],[0.25,0.656,0.742,0.728],[0.246,0.661,0.746,0.728],[0.246,0.656,0.746,0.728],[0.25,0.65,0.746,0.728],[0.254,0.644,0.742,0.728],[0.258,0.633,0.738,0.728],[0.267,0.628,0.729,0.728],[0.275,0.622,0.721,0.728],[0.288,0.611,0.704,0.728],[0.3,0.606,0.692,0.728],[0.313,0.589,0.679,0.728],[0.321,0.5,0.671,0.728],[0.333,0.422,0.658,0.728],[0.342,0.35,0.65,0.728],[0.35,0.289,0.638,0.728],[0.358,0.228,0.633,0.728],[0.367,0.172,0.629,0.728],[0.375,0.122,0.633,0.728],[0.383,0.072,0.629,0.728],[0.392,0.028,0.629,0.728],[0.404,0,0.629,0.728],[0.404,0,0.625,0.728],[0.404,0,0.621,0.728],[0.404,0,0.617,0.728],[0.396,0,0.613,0.728],[0.396,0,0.604,0.728],[0.4,0,0.596,0.728],[0.404,0,0.6,0.728],[0.408,0,0.6,0.728],[0.417,0,0.6,0.728],[0.425,0,0.604,0.728],[0.425,0,0.608,0.694],[0.425,0,0.613,0.672],[0.425,0,0.613,0.656],[0.425,0,0.608,0.633],[0.421,0,0.604,0.611],[0.417,0,0.604,0.589],[0.408,0,0.604,0.567],[0.404,0,0.604,0.55],[0.408,0,0.608,0.522],[0.408,0,0.617,0.5],[0.408,0,0.625,0.478],[0.413,0,0.629,0.456],[0.413,0,0.633,0.428],[0.408,0,0.633,0.422]];
+const SQUASH_DROP = bezier(0.30, 0.0, 0.24, 1.0);
+const SQUASH_REBOUND = bezier(0.42, 0.04, 0.24, 1.0);
+
+function squashFramePos(u) {
+  u = clamp(u, 0, 1);
+  if (u <= 0.42) return 18 * SQUASH_DROP(u / 0.42);
+  return 18 + 41 * SQUASH_REBOUND((u - 0.42) / 0.58);
+}
+
 function drawSquashAndStretch(ctx, w, h, t, state) {
-  const u = progress(state, t, 2.4, .5);
-  const distance = Math.abs(2*u - 1);
-  const air = clamp((distance - .12) / .88);
-  const lift = air * (2-air);
-  const sy = 1 - .4 * (1-smoothstep(0,.12,distance))
-    + .32 * smoothstep(.12,.23,distance) * (1-smoothstep(.23,.65,distance));
-  const r = h*.108, floor = h*.82;
-  ctx.fillStyle = '#efe8da'; ctx.fillRect(0,0,w,h);
-  ctx.fillStyle = '#dfd5c4'; ctx.fillRect(0,floor,w,h-floor);
-  ctx.fillStyle = '#c6bbac'; ctx.fillRect(w*.5,h*.13,1,h*.59);
-  for (const side of [0,1]) {
-    const x = w*(.25 + .5*side), ry = side ? r*sy : r, rx = r*r/ry;
-    const y = floor - h*.48*lift - ry;
-    ctx.fillStyle = '#312a2433'; ctx.beginPath();
-    ctx.ellipse(x, floor, rx*(1.15-.55*lift), h*.017, 0, 0, Math.PI*2); ctx.fill();
-    ctx.save(); ctx.translate(x,y); ctx.scale(rx,ry);
-    const grad = ctx.createRadialGradient(-.38,-.46,0,0,0,1);
-    grad.addColorStop(0, side ? '#ffba77' : '#99bcb6');
-    grad.addColorStop(.72, side ? '#db5332' : '#337472');
-    grad.addColorStop(1, side ? '#862922' : '#1e4948');
-    disc(ctx, 0, 0, 1, grad); ctx.restore();
+  const { img } = state;
+  ctx.fillStyle = '#15171a';
+  ctx.fillRect(0, 0, w, h);
+  if (!img?.naturalWidth) return;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  if (iw !== 2400 || ih !== 1080) {
+    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'contain' });
+    return;
   }
+
+  const compact = w < 320;
+  const u = progress(state, t, 3.6, 0.34);
+  const fPos = squashFramePos(u);
+  const idx = Math.max(0, Math.min(59, Math.round(fPos)));
+  const wR = DROP_W[idx], hR = DROP_H[idx];
+  const isSquash = wR / hR > 1.35;
+  const isStretch = hR / wR > 1.35;
+  const accent = isSquash ? '#e27850' : isStretch ? '#6cc4a8' : '#d6cdb8';
+
+  const pad = compact ? 7 : 12;
+  const gap = compact ? 7 : 12;
+  const barH = compact ? 22 : 26;
+  const topH = h - barH - pad * 2;
+  const cellAspect = 240 / 180;
+  const stageW = Math.min(Math.round(w * 0.52), Math.round(topH * cellAspect));
+  const stageH = Math.min(topH, Math.round(stageW / cellAspect));
+  const stageX = pad;
+  const stageY = pad + Math.round((topH - stageH) / 2);
+
+  const drawCell = (f, dx, dy, dw, dh) => {
+    const col = f % 10, row = Math.floor(f / 10);
+    const inset = 0.004;
+    ctx.drawImage(
+      img,
+      (col + inset) * 240, (row + inset) * 180, (1 - 2 * inset) * 240, (1 - 2 * inset) * 180,
+      dx, dy, dw, dh
+    );
+  };
+
+  ctx.save();
+  // 1. Main locked-camera droplet frame with subtle real-measured caliper ticks
+  roundRect(ctx, stageX, stageY, stageW, stageH, 4);
+  ctx.save();
+  ctx.clip();
+  drawCell(idx, stageX, stageY, stageW, stageH);
+
+  const [bx0, by0, bx1, by1] = DROP_BOX[idx];
+  const lx = stageX + bx0 * stageW, rx = stageX + bx1 * stageW;
+  const ty = stageY + by0 * stageH, by = stageY + by1 * stageH;
+  // Horizontal width caliper along bottom edge (terracotta)
+  const wy = Math.min(stageY + stageH - 5, by + (compact ? 4 : 6));
+  ctx.strokeStyle = '#e27850';
+  ctx.lineWidth = compact ? 1.5 : 2;
+  ctx.beginPath();
+  ctx.moveTo(lx, wy - 3); ctx.lineTo(lx, wy + 2);
+  ctx.moveTo(lx, wy); ctx.lineTo(rx, wy);
+  ctx.moveTo(rx, wy - 3); ctx.lineTo(rx, wy + 2);
+  ctx.stroke();
+  // Vertical height caliper along left side of droplet (teal)
+  const hx = Math.max(stageX + 5, lx - (compact ? 5 : 8));
+  ctx.strokeStyle = '#6cc4a8';
+  ctx.beginPath();
+  ctx.moveTo(hx - 2, ty); ctx.lineTo(hx + 3, ty);
+  ctx.moveTo(hx, ty); ctx.lineTo(hx, by);
+  ctx.moveTo(hx - 2, by); ctx.lineTo(hx + 3, by);
+  ctx.stroke();
+  ctx.restore();
+
+  roundRect(ctx, stageX, stageY, stageW, stageH, 4);
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = compact ? 1.2 : 1.6;
+  ctx.stroke();
+
+  // 2. Right study panel: 2 real key-pose anchors (top) + d3-shape monotoneX dual curve (bottom)
+  const rightX = stageX + stageW + gap;
+  const rightW = w - rightX - pad;
+  const kGap = compact ? 5 : 8;
+  const kW = Math.floor((rightW - kGap) / 2);
+  const kH = Math.min(Math.round(kW / cellAspect), Math.round(topH * 0.44));
+  const kWFit = Math.round(kH * cellAspect);
+  const kStartX = rightX + Math.round((rightW - (kWFit * 2 + kGap)) / 2);
+  const anchors = [
+    { f: 16, label: '压扁 1.87×', active: isSquash, color: '#e27850' },
+    { f: 36, label: '拉长 2.04×', active: isStretch, color: '#6cc4a8' },
+  ];
+  for (let a = 0; a < 2; a++) {
+    const an = anchors[a];
+    const ax = kStartX + a * (kWFit + kGap);
+    const ay = stageY;
+    ctx.save();
+    roundRect(ctx, ax, ay, kWFit, kH, 3);
+    ctx.clip();
+    drawCell(an.f, ax, ay, kWFit, kH);
+    if (!an.active) {
+      ctx.fillStyle = 'rgba(15, 17, 20, 0.42)';
+      ctx.fillRect(ax, ay, kWFit, kH);
+    }
+    if (!compact) {
+      ctx.fillStyle = 'rgba(15, 17, 20, 0.74)';
+      ctx.fillRect(ax, ay + kH - 14, kWFit, 14);
+      ctx.fillStyle = an.active ? an.color : '#c7ccd1';
+      ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(an.label, ax + kWFit / 2, ay + kH - 7);
+    }
+    ctx.restore();
+    roundRect(ctx, ax, ay, kWFit, kH, 3);
+    ctx.strokeStyle = an.active ? an.color : 'rgba(220, 226, 232, 0.2)';
+    ctx.lineWidth = an.active ? 1.5 : 1;
+    ctx.stroke();
+  }
+
+  // 3. Real measured anti-phase W/D0 & H/D0 curves drawn with d3-shape monotoneX
+  const plotY = stageY + kH + (compact ? 6 : 10);
+  const plotH = Math.max(30, stageY + stageH - plotY);
+  roundRect(ctx, rightX, plotY, rightW, plotH, 4);
+  ctx.fillStyle = '#1e2126';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(220, 226, 232, 0.14)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  const px0 = rightX + (compact ? 6 : 10);
+  const px1 = rightX + rightW - (compact ? 6 : 10);
+  const pyTop = plotY + (compact ? 6 : 14);
+  const pyBot = plotY + plotH - (compact ? 6 : 10);
+  const ratioToY = (r) => lerp(pyBot, pyTop, clamp((r - 0.1) / 2.1, 0, 1));
+  const oneY = ratioToY(1.0);
+
+  // Dashed 1.0x spherical baseline
+  ctx.strokeStyle = 'rgba(220, 226, 232, 0.34)';
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath();
+  ctx.moveTo(px0, oneY); ctx.lineTo(px1, oneY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Plot both measured curves vs playback progress u using d3-shape monotoneX(ctx)
+  const plotSeries = (arr, stroke) => {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = compact ? 1.4 : 1.8;
+    ctx.beginPath();
+    const curve = monotoneX(ctx);
+    curve.lineStart();
+    for (let s = 0; s <= 40; s++) {
+      const pu = s / 40;
+      const fp = squashFramePos(pu);
+      const i0 = Math.floor(fp), i1 = Math.min(59, i0 + 1);
+      const val = lerp(arr[i0], arr[i1], fp - i0);
+      curve.point(lerp(px0, px1, pu), ratioToY(val));
+    }
+    curve.lineEnd();
+    ctx.stroke();
+  };
+  plotSeries(DROP_W, '#e27850');
+  plotSeries(DROP_H, '#6cc4a8');
+
+  // Playhead & dual dots
+  const curX = lerp(px0, px1, u);
+  ctx.strokeStyle = 'rgba(245, 240, 228, 0.45)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(curX, plotY + 2); ctx.lineTo(curX, plotY + plotH - 2);
+  ctx.stroke();
+  disc(ctx, curX, ratioToY(wR), compact ? 2.4 : 3.2, '#e27850');
+  disc(ctx, curX, ratioToY(hR), compact ? 2.4 : 3.2, '#6cc4a8');
+
+  if (!compact) {
+    ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#e27850';
+    ctx.fillText('— 横向宽 W', px0 + 2, plotY + 3);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#6cc4a8';
+    ctx.fillText('— 纵向高 H', px1 - 2, plotY + 3);
+  }
+
+  // 4. Bottom status strip
+  const barY = h - barH;
+  ctx.fillStyle = '#101215';
+  ctx.fillRect(0, barY, w, barH);
+  const labelW = compact ? 92 : 168;
+  const trackX = pad, trackW = Math.max(24, w - pad * 2 - labelW);
+  const trackY = barY + barH / 2;
+  ctx.fillStyle = '#2d323a';
+  ctx.fillRect(trackX, trackY - 2, trackW, 4);
+  ctx.fillStyle = accent;
+  ctx.fillRect(trackX, trackY - 2, trackW * u, 4);
+  disc(ctx, trackX + trackW * u, trackY, compact ? 3 : 3.6, '#f6efe0');
+
+  const tag = idx < 8 ? '下落' : isSquash ? '压扁' : isStretch ? '拉长' : '复圆';
+  const txt = compact
+    ? `W${wR.toFixed(2)} H${hR.toFixed(2)}`
+    : `宽 ${wR.toFixed(2)}× · 高 ${hR.toFixed(2)}× · ${tag}`;
+  ctx.font = compact ? '600 9px ui-monospace, monospace' : '600 10.5px ui-monospace, monospace';
+  ctx.fillStyle = accent;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(txt, w - pad, trackY + 0.5);
+  ctx.restore();
 }
 
 // Cézanne, Three Pears: foreground and right fruit, in the 840 × 640 source.
@@ -163,23 +360,247 @@ function drawSpeedRamp(ctx, w, h, t, state) {
   ctx.restore();
 }
 
-// The landing is the primary action. Concentric ripples only start after contact.
+// Muybridge, Animal Locomotion, Plate 44 (1887): Man walking and taking off a hat (Public Domain).
+// 12 ground-aligned lateral frames (6×2, 240×400 per cell). Locked camera framing.
+// Primary action: steady double-stride walking cadence (measured ankle span across F01..F12).
+// Secondary action: deliberate hat-tipping greeting arc (measured white boater hat coords F01..F12).
+const PLATE44_STRIDE = [0.40, 0.21, 0.12, 0.44, 0.62, 0.64, 0.54, 0.36, 0.20, 0.16, 0.39, 0.62];
+const PLATE44_FOOT_L = [0.17, 0.34, 0.42, 0.30, 0.18, 0.16, 0.14, 0.16, 0.27, 0.31, 0.26, 0.18];
+const PLATE44_FOOT_R = [0.57, 0.55, 0.54, 0.74, 0.80, 0.80, 0.68, 0.52, 0.47, 0.47, 0.65, 0.80];
+const PLATE44_HAT_X = [0.44, 0.45, 0.45, 0.46, 0.47, 0.52, 0.62, 0.68, 0.73, 0.72, 0.74, 0.76];
+const PLATE44_HAT_Y = [0.08, 0.08, 0.08, 0.07, 0.06, 0.05, 0.04, 0.11, 0.16, 0.22, 0.25, 0.25];
+const PLATE44_HAT_DISP = [0.00, 0.01, 0.01, 0.02, 0.04, 0.09, 0.18, 0.24, 0.30, 0.31, 0.34, 0.36];
+
+const hatXBasis = interpolateBasis(PLATE44_HAT_X);
+const hatYBasis = interpolateBasis(PLATE44_HAT_Y);
+const footLBasis = interpolateBasis(PLATE44_FOOT_L);
+const footRBasis = interpolateBasis(PLATE44_FOOT_R);
+
+function secondaryFramePos(u) {
+  u = clamp(u, 0, 1);
+  // Subtle d3-ease sin pacing blended with steady linear walk cadence
+  const eased = u < 0.5 ? sinOut(2 * u) / 2 : (1 + sinIn(2 * u - 1)) / 2;
+  return 11 * lerp(eased, u, 0.72);
+}
+
 function drawSecondaryAction(ctx, w, h, t, state) {
-  const u = progress(state, t, 3.2, .56);
-  const cx = w*.5, cy = h*.60, hit = .36;
-  const pool = ctx.createRadialGradient(cx,cy,0,cx,cy,w*.66);
-  pool.addColorStop(0,'#528d8a'); pool.addColorStop(.65,'#224c56'); pool.addColorStop(1,'#142a33');
-  ctx.fillStyle = pool; ctx.fillRect(0,0,w,h);
-  for (let i = 0; i < 4; i++) {
-    const age = (u-hit-i*.056)/.47;
-    if (age <= 0 || age >= 1) continue;
-    const r = w*.45*easeOutCubic(age);
-    ctx.strokeStyle = 'rgba(206,241,215,' + (.68*(1-age)) + ')'; ctx.lineWidth = 1.6-.75*age;
-    ctx.beginPath(); ctx.ellipse(cx,cy,r,r*.31,0,0,2*Math.PI); ctx.stroke();
+  const { img } = state;
+  ctx.fillStyle = '#1d1a16';
+  ctx.fillRect(0, 0, w, h);
+  if (!img?.naturalWidth) return;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  if (iw !== 1440 || ih !== 800) {
+    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'contain' });
+    return;
   }
-  const p = clamp(u/hit), r = h*.071*(1-smoothstep(.58,.98,u));
-  const y = cy - r - h*.48*(1-p*p);
-  disc(ctx, cx, y, r, '#f4aa65'); disc(ctx, cx-r*.3, y-r*.38, r*.24, '#ffedd0');
+
+  const compact = w < 320;
+  const u = progress(state, t, 2.4, 0.5);
+  const fPos = secondaryFramePos(u);
+  const idx = Math.max(0, Math.min(11, Math.round(fPos)));
+  const hatActive = idx >= 4;
+  const accent = hatActive ? '#e3854f' : '#7ebca0';
+
+  const pad = compact ? 7 : 12;
+  const gap = compact ? 7 : 12;
+  const barH = compact ? 22 : 26;
+  const topH = h - barH - pad * 2;
+  const cellAspect = 240 / 400; // exact 0.60
+  const stageH = topH;
+  const stageW = Math.min(Math.round(stageH * cellAspect), Math.round(w * 0.36));
+  const stageHFit = Math.round(stageW / cellAspect);
+  const stageX = pad;
+  const stageY = pad + Math.round((topH - stageHFit) / 2);
+
+  const drawCell = (f, dx, dy, dw, dh) => {
+    const col = f % 6, row = Math.floor(f / 6);
+    const inset = 0.004;
+    ctx.drawImage(
+      img,
+      (col + inset) * 240, (row + inset) * 400, (1 - 2 * inset) * 240, (1 - 2 * inset) * 400,
+      dx, dy, dw, dh
+    );
+  };
+
+  ctx.save();
+  // 1. Locked-camera main stage showing the walking figure + hat-lift arc
+  roundRect(ctx, stageX, stageY, stageW, stageHFit, 4);
+  ctx.save();
+  ctx.clip();
+  drawCell(idx, stageX, stageY, stageW, stageHFit);
+
+  // Subtle foot-stride span bar along the bottom rail (Primary Action: sage-teal)
+  const fNorm = fPos / 11;
+  const flX = stageX + footLBasis(fNorm) * stageW;
+  const frX = stageX + footRBasis(fNorm) * stageW;
+  const railY = stageY + 0.935 * stageHFit;
+  ctx.strokeStyle = 'rgba(126, 188, 160, 0.9)';
+  ctx.lineWidth = compact ? 1.6 : 2.2;
+  ctx.beginPath();
+  ctx.moveTo(flX, railY - 2); ctx.lineTo(flX, railY + 2);
+  ctx.moveTo(flX, railY); ctx.lineTo(frX, railY);
+  ctx.moveTo(frX, railY - 2); ctx.lineTo(frX, railY + 2);
+  ctx.stroke();
+
+  // Whisper-thin 2D B-spline hat trajectory arc (Secondary Action: warm amber)
+  ctx.strokeStyle = 'rgba(227, 133, 79, 0.72)';
+  ctx.lineWidth = compact ? 1.1 : 1.5;
+  ctx.setLineDash([2.5, 2.5]);
+  ctx.beginPath();
+  for (let s = 0; s <= 36; s++) {
+    const p = s / 36;
+    const hx = stageX + hatXBasis(p) * stageW;
+    const hy = stageY + hatYBasis(p) * stageHFit;
+    if (s === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // Live dot tracking the hat along its secondary arc
+  disc(ctx, stageX + hatXBasis(fNorm) * stageW, stageY + hatYBasis(fNorm) * stageHFit, compact ? 2.4 : 3.2, '#e3854f');
+  ctx.restore();
+
+  roundRect(ctx, stageX, stageY, stageW, stageHFit, 4);
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = compact ? 1.2 : 1.6;
+  ctx.stroke();
+
+  // 2. Right study panel: 3 real key-moment anchors (top) + dual-layer monotoneX chart (bottom)
+  const rightX = stageX + stageW + gap;
+  const rightW = w - rightX - pad;
+  const kGap = compact ? 4 : 7;
+  const kWMax = Math.floor((rightW - kGap * 2) / 3);
+  const kH = Math.min(Math.round(kWMax / cellAspect), Math.round(topH * 0.50));
+  const kWFit = Math.round(kH * cellAspect);
+  const kStartX = rightX + Math.round((rightW - (kWFit * 3 + kGap * 2)) / 2);
+  const keyDefs = [
+    { f: 1, label: '02 稳步', match: idx <= 3, color: '#7ebca0' },
+    { f: 6, label: '07 掀帽', match: idx >= 4 && idx <= 8, color: '#e3854f' },
+    { f: 10, label: '11 致意', match: idx >= 9, color: '#e3854f' },
+  ];
+  for (let k = 0; k < 3; k++) {
+    const kd = keyDefs[k];
+    const kx = kStartX + k * (kWFit + kGap);
+    const ky = stageY;
+    ctx.save();
+    roundRect(ctx, kx, ky, kWFit, kH, 3);
+    ctx.clip();
+    drawCell(kd.f, kx, ky, kWFit, kH);
+    if (!kd.match) {
+      ctx.fillStyle = 'rgba(20, 17, 13, 0.44)';
+      ctx.fillRect(kx, ky, kWFit, kH);
+    }
+    if (!compact) {
+      ctx.fillStyle = 'rgba(20, 17, 13, 0.74)';
+      ctx.fillRect(kx, ky + kH - 14, kWFit, 14);
+      ctx.fillStyle = kd.match ? kd.color : '#cfc5b4';
+      ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(kd.label, kx + kWFit / 2, ky + kH - 7);
+    }
+    ctx.restore();
+    roundRect(ctx, kx, ky, kWFit, kH, 3);
+    ctx.strokeStyle = kd.match ? kd.color : 'rgba(240, 232, 214, 0.18)';
+    ctx.lineWidth = kd.match ? 1.5 : 1;
+    ctx.stroke();
+  }
+
+  // 3. Synchronized dual-layer curves (Primary: walking stride; Secondary: hat displacement) via d3-shape monotoneX
+  const plotY = stageY + kH + (compact ? 6 : 10);
+  const plotH = Math.max(30, stageY + stageHFit - plotY);
+  roundRect(ctx, rightX, plotY, rightW, plotH, 4);
+  ctx.fillStyle = '#25211c';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(240, 232, 214, 0.12)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  const px0 = rightX + (compact ? 6 : 10);
+  const px1 = rightX + rightW - (compact ? 6 : 10);
+  const pyTop = plotY + (compact ? 6 : 14);
+  const pyBot = plotY + plotH - (compact ? 6 : 10);
+  const strideY = (v) => lerp(pyBot, pyTop, clamp(v / 0.72, 0, 1));
+  const hatY = (v) => lerp(pyBot, pyTop, clamp(v / 0.40, 0, 1));
+
+  // Plot Primary (walking stride) and Secondary (hat lift) using d3-shape monotoneX(ctx)
+  const plotArr = (arr, mapY, stroke, fillAlpha) => {
+    const pts = [];
+    for (let s = 0; s <= 36; s++) {
+      const pu = s / 36;
+      const fp = secondaryFramePos(pu);
+      const i0 = Math.floor(fp), i1 = Math.min(11, i0 + 1);
+      const val = lerp(arr[i0], arr[i1], fp - i0);
+      pts.push([lerp(px0, px1, pu), mapY(val)]);
+    }
+    if (fillAlpha) {
+      ctx.beginPath();
+      ctx.moveTo(px0, pyBot);
+      for (const [x, y] of pts) ctx.lineTo(x, y);
+      ctx.lineTo(px1, pyBot);
+      ctx.closePath();
+      ctx.fillStyle = fillAlpha;
+      ctx.fill();
+    }
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = compact ? 1.4 : 1.8;
+    ctx.beginPath();
+    const curve = monotoneX(ctx);
+    curve.lineStart();
+    for (const [x, y] of pts) curve.point(x, y);
+    curve.lineEnd();
+    ctx.stroke();
+  };
+  plotArr(PLATE44_STRIDE, strideY, '#7ebca0', null);
+  plotArr(PLATE44_HAT_DISP, hatY, '#e3854f', 'rgba(227, 133, 79, 0.20)');
+
+  // Playhead & dual dots
+  const curX = lerp(px0, px1, u);
+  const i0 = Math.floor(fPos), i1 = Math.min(11, i0 + 1), fr = fPos - i0;
+  const curStride = lerp(PLATE44_STRIDE[i0], PLATE44_STRIDE[i1], fr);
+  const curHat = lerp(PLATE44_HAT_DISP[i0], PLATE44_HAT_DISP[i1], fr);
+  ctx.strokeStyle = 'rgba(247, 238, 215, 0.42)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(curX, plotY + 2); ctx.lineTo(curX, plotY + plotH - 2);
+  ctx.stroke();
+  disc(ctx, curX, strideY(curStride), compact ? 2.4 : 3.2, '#7ebca0');
+  disc(ctx, curX, hatY(curHat), compact ? 2.4 : 3.2, '#e3854f');
+
+  if (!compact) {
+    ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7ebca0';
+    ctx.fillText('— 主：步行步幅', px0 + 2, plotY + 3);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#e3854f';
+    ctx.fillText('— 次：脱帽行程', px1 - 2, plotY + 3);
+  }
+
+  // 4. Bottom 12-frame phase strip
+  const barY = h - barH;
+  ctx.fillStyle = '#15120f';
+  ctx.fillRect(0, barY, w, barH);
+  const labelW = compact ? 52 : 118;
+  const trackX = pad, trackW = Math.max(24, w - pad * 2 - labelW);
+  const segGap = compact ? 2 : 3;
+  const segW = (trackW - segGap * 11) / 12;
+  const segH = compact ? 6 : 8;
+  const segY = barY + (barH - segH) / 2;
+  for (let i = 0; i < 12; i++) {
+    const sx = trackX + i * (segW + segGap);
+    const isAct = i === idx;
+    ctx.fillStyle = isAct ? '#fff3d4' : i < 4 ? '#4d7a66' : '#9c5933';
+    ctx.fillRect(sx, isAct ? segY - 1.5 : segY, segW, isAct ? segH + 3 : segH);
+  }
+  const fStr = 'F' + String(idx + 1).padStart(2, '0') + '/12';
+  const label = compact ? fStr : fStr + (hatActive ? ' 步+脱帽' : ' 稳步');
+  ctx.font = compact ? '600 9.5px ui-monospace, monospace' : '600 10.5px ui-monospace, monospace';
+  ctx.fillStyle = accent;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, w - pad, barY + barH / 2 + 0.5);
+  ctx.restore();
 }
 
 // ============================================================================

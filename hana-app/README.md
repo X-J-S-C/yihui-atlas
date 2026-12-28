@@ -2,6 +2,16 @@
 
 一个词，顶一段话。面向视觉创作、动效镜头、声音设计、建筑空间、软件工程与 AI 协作的离线交互式专业术语图鉴（Hana v2 App，`manifestVersion: 2`）。
 
+## 次级动作 · 3.1.11 后的本地修订
+
+- Eadweard Muybridge（1830–1904），*Animal Locomotion*, Plate 44（*Man walking and taking off a hat*），1884–1886（1887 年出版），USC Libraries Special Collections / [Wikimedia Commons 原档](https://commons.wikimedia.org/wiki/File:Man_walking_and_taking_off_a_hat_(rbm-QP301M8-1887-044).jpg)，[Public Domain](https://creativecommons.org/publicdomain/mark/1.0/)。9628×7750 原档 SHA-1 与 Commons API 一致：`5bbda0ca4cd051e4b76330690cd39a50ba58e464`。封面裁去扫描黑边与底部校色条，保留 1887 原版 12 格全图与镌刻题名（`840×650` WebP），不带演示标记；图集 `data/frames/secondary-action.webp`（`1440×800`，6 列 × 2 行，每格 `240×400`）按真实地面线对齐，全程锁死机位，区分主动作（双腿稳步前行）与主动次级动作（行进中脱帽致意，非被动惯性）。
+- 复用已核开源核心算法：[d3-interpolate 3.0.1 · basis.js](https://github.com/d3/d3-interpolate/blob/v3.0.1/src/basis.js)（ISC，计算草帽二维连续弧线与步幅锚点）、[d3-shape 3.2.0 · monotone.js](https://github.com/d3/d3-shape/blob/v3.2.0/src/curve/monotone.js)（ISC，绘制主/次双层单调三次 Hermite 曲线）与 [d3-ease 3.0.1 · sin.js](https://github.com/d3/d3-ease/blob/v3.0.1/src/sin.js)（BSD-3-Clause，微调步态节奏）。许可全文均保留于 `src/visuals/vendor/` 及小花构建产物。
+
+## 挤压与拉伸 · 3.1.11 后的本地修订
+
+- Weisensee P, Tian J, Miljkovic N, King W（2016），*Water droplet impact on elastic superhydrophobic surfaces*，*Scientific Reports*，DOI `10.1038/srep30328`，Supplementary Video S2，[Wikimedia Commons 原档](https://commons.wikimedia.org/wiki/File:Water-droplet-impact-on-elastic-superhydrophobic-surfaces-srep30328-s3.ogv)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0)。800×600 原片 SHA-1 与 Commons API 一致：`017a3187e4653a963841f75fe991743fcdf50dd4`；经由 Commons 480p WebM（640×480）在 0.00–5.85 秒等距提取 60 帧，排成 10 列 × 6 行图集 `data/frames/squash-and-stretch.webp`（`2400×1080`，每格 `240×180`），第 17 帧最扁瞬间另作无标记封面（`640×480` WebP）。机位全程静止，以逐像素背景差分实测全部 60 帧液滴宽高比（压扁 `1.87× / 0.19×` → 拉长 `0.83× / 2.04×`）。
+- Mike Bostock，[d3-shape 3.2.0 · monotone.js](https://github.com/d3/d3-shape/blob/v3.2.0/src/curve/monotone.js)（ISC，npm SHA-1 `a1a839cbd9ba45f28674c69d7f855bcf91dfc6a5`）。`src/visuals/vendor/d3-monotone.js` 原实现未改并附 ISC 许可全文，以 Steffen 单调三次 Hermite 样条绘制横向宽 `W/D₀` 与纵向高 `H/D₀` 反相双曲线，无插值过冲；并复用 [bezier-easing 2.1.0](https://github.com/gre/bezier-easing/blob/v2.1.0/src/index.js)（MIT）控制触面压扁与弹起拉伸两段节奏。
+
 ## 预备动作 · 3.1.11 后的本地修订
 
 - Eadweard Muybridge（1830–1904），*Animal Locomotion*, Plate 163（*Man in pelvis cloth jumping, standing broad jump*），1884–1886（1887 年出版），USC Libraries Special Collections / [Wikimedia Commons 原档](https://commons.wikimedia.org/wiki/File:Man_in_pelvis_cloth_jumping,_standing_broad_jump_(rbm-QP301M8-1887-163).jpg)，[Public Domain](https://creativecommons.org/publicdomain/mark/1.0/)。9559×7767 原档 SHA-1 与 Commons API 一致：`7aeeff544309240cf35b14fad4325b2cda43244f`。封面裁去扫描黑边与底部校色条，保留 1887 原版完整三行画格与镌刻题名（`840×764` WebP），不带演示标记；图集 `data/frames/anticipation.webp`（`1680×736`，6 列 × 2 行，每格 `280×368`）取前两行 12 帧侧视实拍并按真实地面线对齐。演示全程锁死机位，不以镜头运动冒充主体动作。
