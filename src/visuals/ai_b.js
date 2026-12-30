@@ -10,9 +10,7 @@ import {
   easeOutCubic,
   easeInCubic,
   easeOutBack,
-  springEval,
   roundRect,
-  drawImageFit,
   drawBadge,
 } from './engine.js';
 
@@ -617,176 +615,56 @@ export const DEMOS = {
 
   // ───────────────────────────────────────────────────────────────────────────
   // 4. GRID GROUNDING
-  // Ref: 6×6 numbered grid over Rembrandt portrait; right pupil at Row 4, Col 4!
-  // Real image overlay with animated vision scanner + snapping crosshair reticle
-  // ───────────────────────────────────────────────────────────────────────────
-  'grid-grounding': (ctx, w, h, t, state) => {
-    ctx.fillStyle = '#141210';
+  // Full portrait on the left, one cell enlarged on the right. Both use image coordinates.
+  'grid-grounding': (ctx, w, h, t, { img, pointer }) => {
+    ctx.fillStyle = '#191916';
     ctx.fillRect(0, 0, w, h);
-
-    const compact = w < 300;
-    const img = state.img;
-
-    // Compute contain-fitted rect of the 640×400 reference image
-    let rx = 0, ry = 0, rw = w, rh = h;
-    if (img && img.naturalWidth) {
-      const srcRatio = img.naturalWidth / img.naturalHeight;
-      const dstRatio = w / h;
-      if (srcRatio > dstRatio) {
-        rh = w / srcRatio;
-        ry = (h - rh) / 2;
-      } else {
-        rw = h * srcRatio;
-        rx = (w - rw) / 2;
-      }
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'contain' });
-    } else {
-      // Fallback portrait-grid silhouette while image loads
-      const size = Math.min(w, h) * 0.86;
-      rx = (w - size) / 2;
-      ry = (h - size) / 2;
-      rw = size;
-      rh = size;
-      ctx.fillStyle = '#252019';
-      ctx.fillRect(rx, ry, rw, rh);
-    }
-
-    // In grid-grounding.webp (640×400), the 6×6 portrait grid spans horizontally ~16.25% to 83.75%
-    const gx = img && img.naturalWidth ? rx + rw * 0.1625 : rx;
-    const gy = ry;
-    const gw = img && img.naturalWidth ? rw * 0.675 : rw;
-    const gh = rh;
-    const cellW = gw / 6;
-    const cellH = gh / 6;
-
-    // Draw subtle luminous grid reinforcement if fallback
-    if (!img || !img.naturalWidth) {
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= 6; i++) {
-        ctx.beginPath();
-        ctx.moveTo(gx + i * cellW, gy);
-        ctx.lineTo(gx + i * cellW, gy + gh);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(gx, gy + i * cellH);
-        ctx.lineTo(gx + gw, gy + i * cellH);
-        ctx.stroke();
-      }
-    }
-
-    // Target sequence: cycles through landmarks and dwells on (R4, C4) right pupil (exact ref look!)
-    const targets = [
-      { r: 4, c: 4, name: 'RIGHT PUPIL', conf: '0.98' },
-      { r: 4, c: 4, name: 'RIGHT PUPIL', conf: '0.98' },
-      { r: 4, c: 3, name: 'LEFT EYE', conf: '0.95' },
-      { r: 5, c: 3, name: 'NOSE TIP', conf: '0.93' },
-    ];
-
-    let targetR = 4, targetC = 4, targetName = 'RIGHT PUPIL', targetConf = '0.98';
-    let snapSpring = 1;
-
-    if (state.pointer.inside) {
-      const px = state.pointer.x * w;
-      const py = state.pointer.y * h;
-      targetC = clamp(Math.floor((px - gx) / cellW) + 1, 1, 6);
-      targetR = clamp(Math.floor((py - gy) / cellH) + 1, 1, 6);
-      targetName = targetR === 4 && targetC === 4 ? 'RIGHT PUPIL' : `CELL (${targetR},${targetC})`;
-      targetConf = '0.99';
-    } else {
-      const stepDur = 2.0;
-      const idx = Math.floor((t / stepDur) % targets.length);
-      const prevIdx = (idx - 1 + targets.length) % targets.length;
-      const localT = (t % stepDur) / stepDur;
-      const sp = springEval(localT * 1.4, 210, 16);
-      targetR = lerp(targets[prevIdx].r, targets[idx].r, sp);
-      targetC = lerp(targets[prevIdx].c, targets[idx].c, sp);
-      targetName = targets[idx].name;
-      targetConf = targets[idx].conf;
-      snapSpring = localT;
-    }
-
-    const dispR = Math.round(targetR);
-    const dispC = Math.round(targetC);
-    const cellX = gx + (targetC - 1) * cellW;
-    const cellY = gy + (targetR - 1) * cellH;
-    const cx = cellX + cellW * 0.5;
-    const cy = cellY + cellH * 0.5;
-
-    // Subtle vision-model horizontal scan line
-    const scanY = gy + ((t * 0.28) % 1) * gh;
-    const scanGrad = ctx.createLinearGradient(0, scanY - 12, 0, scanY + 2);
-    scanGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
-    scanGrad.addColorStop(1, 'rgba(56, 189, 248, 0.22)');
-    ctx.fillStyle = scanGrad;
-    ctx.fillRect(gx, scanY - 12, gw, 14);
-
-    // Highlighted cell glow + crisp amber/cyan bracket frame
+    if (!img?.naturalWidth) return;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const rh = Math.min(h * .78, w * .42 * ih / iw), rw = rh * iw / ih;
+    const top = h * .06, left = w * .265 - rw / 2, right = w * .735 - rw / 2;
+    const px = pointer.x * w, py = pointer.y * h;
+    const over = x => pointer.inside && px >= x && px < x + rw && py >= top && py < top + rh;
+    const full = over(left), zoom = over(right);
+    // Bronzino, Portrait of a Woman (701 × 900). Both pupils fall in R2 C3.
+    const eye = Math.floor(t / 1.6) % 2 ? 328 : 240;
+    const x = full ? (px - left) / rw : eye / 701;
+    const y = full ? (py - top) / rh : 247 / 900;
+    const col = Math.floor(x * 6), row = Math.floor(y * 6);
+    const u = zoom ? (px - right) / rw : x * 6 - col;
+    const v = zoom ? (py - top) / rh : y * 6 - row;
+    const cellW = iw / 6, cellH = ih / 6;
+    ctx.drawImage(img, 0, 0, iw, ih, left, top, rw, rh);
+    ctx.drawImage(img, col * cellW, row * cellH, cellW, cellH, right, top, rw, rh);
     ctx.save();
-    ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
-    ctx.fillRect(cellX, cellY, cellW, cellH);
-
-    ctx.strokeStyle = '#facc15';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(cellX + 1, cellY + 1, cellW - 2, cellH - 2);
-
-    // Corner ticks
-    const tick = Math.min(cellW, cellH) * 0.24;
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2;
-    const corners = [
-      [cellX, cellY, 1, 1],
-      [cellX + cellW, cellY, -1, 1],
-      [cellX, cellY + cellH, 1, -1],
-      [cellX + cellW, cellY + cellH, -1, -1],
-    ];
-    corners.forEach(([x, y, dx, dy]) => {
-      ctx.beginPath();
-      ctx.moveTo(x + dx * tick, y);
-      ctx.lineTo(x, y);
-      ctx.lineTo(x, y + dy * tick);
-      ctx.stroke();
-    });
-
-    // Crosshair reticle at cell center
-    const pulseR = 6 + 2 * Math.sin(t * 6);
-    ctx.beginPath();
-    ctx.arc(cx, cy, pulseR, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(250, 204, 21, 0.9)';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(cx - pulseR - 4, cy);
-    ctx.lineTo(cx - 3, cy);
-    ctx.moveTo(cx + 3, cy);
-    ctx.lineTo(cx + pulseR + 4, cy);
-    ctx.moveTo(cx, cy - pulseR - 4);
-    ctx.lineTo(cx, cy - 3);
-    ctx.moveTo(cx, cy + 3);
-    ctx.lineTo(cx, cy + pulseR + 4);
-    ctx.stroke();
-
-    // Floating coordinate callout tag (placed cleanly away from bottom-right pill)
-    const normX = Math.round(((targetC - 0.5) / 6) * 1000);
-    const normY = Math.round(((targetR - 0.5) / 6) * 1000);
-    const tagText = compact ? `R${dispR}·C${dispC}` : `R${dispR} C${dispC} · ${targetName}`;
-    ctx.font = `700 ${compact ? 8 : 9.5}px ${FONT_MONO}`;
-    const tw = ctx.measureText(tagText).width + 12;
-    const tagX = clamp(cx - tw / 2, 8, w - tw - 8);
-    const tagY = Math.max(8, cellY - 22);
-    roundRect(ctx, tagX, tagY, tw, 17, 4);
-    ctx.fillStyle = 'rgba(18, 17, 15, 0.88)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(250, 204, 21, 0.75)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = '#fde047';
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(tagText, tagX + 6, tagY + 8.5);
+    ctx.font = '600 ' + clamp(w * .032, 9, 15) + 'px ' + FONT_SANS;
+    function mark(origin, n, r, c) {
+      const dx = rw / n, dy = rh / n;
+      ctx.strokeStyle = 'rgba(255,248,226,.41)';
+      ctx.lineWidth = .8;
+      ctx.beginPath();
+      for (let i = 1; i < n; i++) {
+        ctx.moveTo(origin + i * dx, top); ctx.lineTo(origin + i * dx, top + rh);
+        ctx.moveTo(origin, top + i * dy); ctx.lineTo(origin + rw, top + i * dy);
+      }
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffca62';
+      ctx.strokeRect(origin + c * dx, top + r * dy, dx, dy);
+      ctx.fillStyle = '#f8e5bc';
+      ctx.fillText(n + '×' + n + '    ' + (r + 1) + ' 行 ' + (c + 1) + ' 列', origin + rw / 2, top + rh + h * .072, w * .44);
+    }
+    mark(left, 6, row, col);
+    mark(right, 4, Math.floor(v * 4), Math.floor(u * 4));
+    ctx.strokeStyle = '#e0c798';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    const mid = top + rh / 2;
+    ctx.moveTo(w * .49, mid - 4); ctx.lineTo(w * .51, mid); ctx.lineTo(w * .49, mid + 4);
+    ctx.stroke();
     ctx.restore();
-
-    drawBadge(ctx, `GRID 6×6 · (R${dispR}, C${dispC}) · [${normX},${normY}] · ${targetConf}`, w, h, true);
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -981,14 +859,18 @@ export const DEMOS = {
     const pad = Math.max(10, Math.round(w * 0.04));
     const topY = Math.max(10, Math.round(h * 0.06));
 
-    // Loop animation smoothly: grows in, holds, subtle breathing
-    const cycle = (t % 6.5) / 6.5;
-    const grow = easeOutCubic(clamp(cycle / 0.28));
-    const v2Grow = easeOutCubic(clamp((cycle - 0.10) / 0.32));
-
-    // Header: v1 vs v2 summary
-    const v1Score = lerp(0, 76.4, grow).toFixed(1);
-    const v2Score = lerp(0, 94.8, v2Grow).toFixed(1);
+    // 5 Benchmark categories
+    const cats = [
+      { name: 'Reasoning', v1: 0.78, v2: 0.96 },
+      { name: 'Tool Use', v1: 0.72, v2: 0.94 },
+      { name: 'Edge Case', v1: 0.64, v2: 0.92 },
+      { name: 'Safety', v1: 0.88, v2: 0.98 },
+      { name: 'JSON Spec', v1: 0.80, v2: 0.94 },
+    ];
+    // Only animate the bars. Scores are the final means, not animation progress.
+    const cycle = state.isCleanThumb ? 1 : (t % 6.5) / 6.5;
+    const mean = key => cats.reduce((sum, row) => sum + row[key], 0) * 100 / cats.length;
+    const v1Score = mean('v1'), v2Score = mean('v2');
 
     ctx.font = `700 ${compact ? 9 : 11}px ${FONT_MONO}`;
     ctx.textBaseline = 'middle';
@@ -999,7 +881,7 @@ export const DEMOS = {
     ctx.fillStyle = '#94a3b8';
     ctx.fill();
     ctx.fillStyle = '#475569';
-    ctx.fillText(`v1 ${v1Score}%`, pad + 12, hy + 0.5);
+    ctx.fillText(`v1 ${v1Score.toFixed(1)}%`, pad + 12, hy + 0.5);
 
     // v2 swatch
     const v2X = pad + (compact ? 74 : 96);
@@ -1007,11 +889,11 @@ export const DEMOS = {
     ctx.fillStyle = '#059669';
     ctx.fill();
     ctx.fillStyle = '#047857';
-    ctx.fillText(`v2 ${v2Score}%`, v2X + 12, hy + 0.5);
+    ctx.fillText(`v2 ${v2Score.toFixed(1)}%`, v2X + 12, hy + 0.5);
 
     // Delta pill on right
     if (!compact) {
-      const deltaTxt = '+18.4% ↑';
+      const deltaTxt = `+${(v2Score - v1Score).toFixed(1)} pp`;
       ctx.font = `700 9px ${FONT_MONO}`;
       const dw = ctx.measureText(deltaTxt).width + 12;
       drawPill(ctx, w - pad - dw, hy - 8, deltaTxt, {
@@ -1024,14 +906,7 @@ export const DEMOS = {
       });
     }
 
-    // 5 Benchmark categories
-    const cats = [
-      { name: 'Reasoning', v1: 0.78, v2: 0.96 },
-      { name: 'Tool Use', v1: 0.72, v2: 0.94 },
-      { name: 'Edge Case', v1: 0.64, v2: 0.92 },
-      { name: 'Safety', v1: 0.88, v2: 0.98 },
-      { name: 'JSON Spec', v1: 0.80, v2: 0.94 },
-    ];
+
 
     const listTop = hy + (compact ? 14 : 20);
     const listH = h - listTop - 34;
@@ -1098,11 +973,11 @@ export const DEMOS = {
       ctx.font = `700 ${compact ? 8 : 9}px ${FONT_MONO}`;
       ctx.fillStyle = '#047857';
       ctx.textAlign = 'right';
-      ctx.fillText(`${Math.round(c.v2 * 100 * r2)}%`, w - pad, ry + rowH * 0.5 + 0.5);
+      ctx.fillText(`${Math.round(c.v2 * 100)}%`, w - pad, ry + rowH * 0.5 + 0.5);
       ctx.textAlign = 'left';
     });
 
-    drawBadge(ctx, 'EVAL SUITE · 5 CATEGORIES · 90% PASS GATE', w, h, false);
+    if (!state.isCleanThumb) drawBadge(ctx, 'EVAL SUITE · 5 CATEGORIES · 90% PASS GATE', w, h, false);
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -1248,7 +1123,7 @@ export const DEMOS = {
     drawGate(gate1X, 'IN GATE', gate1Alert, false);
     drawGate(gate2X, 'OUT GATE', false, gate2Flash);
 
-    drawBadge(ctx, gate1Alert ? 'GUARDRAILS · INJECTION INTERCEPTED ✕' : 'GUARDRAILS · DUAL CODE GATES ACTIVE', w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, gate1Alert ? 'GUARDRAILS · INJECTION INTERCEPTED ✕' : 'GUARDRAILS · DUAL CODE GATES ACTIVE', w, h, true);
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -1518,7 +1393,7 @@ export const DEMOS = {
       ctx.restore();
     });
 
-    drawBadge(ctx, rerankP > 0.5 ? 'RERANKING · ★ GOLD #6 → #1 (0.97)' : 'VECTOR RECALL · TOP-8 CANDIDATES', w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, rerankP > 0.5 ? 'RERANKING · ★ GOLD #6 → #1 (0.97)' : 'VECTOR RECALL · TOP-8 CANDIDATES', w, h, true);
   },
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -1658,6 +1533,6 @@ export const DEMOS = {
     ctx.textAlign = 'left';
 
     const badge = phase === 0 ? 'FAIL-CLOSED · VERIFIED ✓ → ALLOW' : phase === 1 ? 'FAIL-CLOSED · MISSING → DENY ✕' : 'FAIL-CLOSED · TIMEOUT → BLOCKED ✕';
-    drawBadge(ctx, badge, w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, badge, w, h, true);
   },
 };

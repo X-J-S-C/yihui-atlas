@@ -23,7 +23,7 @@ fs.writeFileSync('assets/src/cover.svg', `<svg xmlns="http://www.w3.org/2000/svg
 <text x="116" y="472" font-family="Noto Sans SC,sans-serif" font-weight="600" font-size="20" letter-spacing="9" fill="${RED}">YIHUI ATLAS · 写给 AI 的画面词典</text>
 <text x="112" y="590" font-family="Noto Serif SC,serif" font-weight="800" font-size="52" fill="#1b1815">只可意会，</text>
 <text x="112" y="660" font-family="Noto Serif SC,serif" font-weight="800" font-size="52" fill="#1b1815">现在也能<tspan fill="${RED}">言传</tspan>。</text>
-<text x="114" y="760" font-family="Noto Sans SC,sans-serif" font-size="20" fill="#61594d">136 个专业词 · 124 张参考图 · 136 个 60fps 实时演示 · 纯离线</text>
+<text x="114" y="760" font-family="Noto Sans SC,sans-serif" font-size="20" fill="#61594d">跨领域专业术语 · 离线参考图 · 60fps 交互演示 · 纯离线</text>
 <line x1="790" y1="110" x2="790" y2="790" stroke="#1b1815" stroke-opacity=".25"/>
 ${cards}
 </svg>`);

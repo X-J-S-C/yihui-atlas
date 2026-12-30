@@ -6,16 +6,19 @@ import {
   clamp,
   lerp,
   smoothstep,
-  easeInOutCubic,
   easeOutCubic,
-  easeInCubic,
-  easeOutBack,
   roundRect,
   drawImageFit,
   drawBadge,
 } from './engine.js';
+import { sinIn, sinOut } from './vendor/d3-ease-sin.js';
+import { interpolateRings } from './vendor/flubber-rings.js';
+import interpolateDiscrete from './vendor/d3-discrete.js';
+import interpolateZoom from './vendor/d3-zoom-interpolator.js';
+import bezier from './vendor/bezier-easing.js';
+import { monotoneX } from './vendor/d3-monotone.js';
+import interpolateBasis from './vendor/d3-basis.js';
 
-const FONT_SANS = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 const FONT_MONO = '600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 // Deterministic pseudo-random helper for repeatable waveforms & spray particles
@@ -24,305 +27,580 @@ function hash01(n) {
   return s - Math.floor(s);
 }
 
-// ============================================================================
-// 1. BEAT SYNC — Premiere Mobile timeline + live beat-cut video monitor
-// ============================================================================
+// These studies use playback time OR the pointer, never both at once.
+function progress(state, time, period, cover) {
+  if (state.isCleanThumb) return cover;
+  return state.pointer.inside ? state.pointer.x : (time % period) / period;
+}
+
+function disc(ctx, x, y, radius, fill) {
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+// Bird on Pomegranate, CMA 2025.108: branch, wing, gaze, wider view.
+// Each four-beat shot has an independent zoom in the print's 840 × 682 coordinates.
+const beatShot = interpolateDiscrete([
+  interpolateZoom([218,208,410], [222,196,340]),
+  interpolateZoom([448,350,253], [426,362,218]),
+  interpolateZoom([382,457,304], [375,476,236]),
+  interpolateZoom([421,394,699], [420,382,840]),
+]);
+
 function drawBeatSync(ctx, w, h, t, state) {
-  const compact = w < 280;
-  const img = state.img;
+  if (!state.img) return;
+  const u = progress(state, t, 8, .504), beat = u*16;
+  const index = Math.min(15, Math.floor(beat));
+  const localBeat = (index % 4) + (beat - index);
+  const [cx,cy,width] = beatShot(u)(localBeat/4);
+  const bar = Math.min(38, Math.round(h*.17)), viewH = h - bar;
+  ctx.fillStyle = '#282b27'; ctx.fillRect(0,0,w,h);
+  drawImageFit(ctx, state.img, 0, 0, w, viewH, {
+    sx: (cx-width/2)/840, sy: (cy-width*.32)/682, sw: width/840, sh: width*.64/682,
+  });
+  const step = (w-74)/16, y = viewH + bar/2;
+  for (let i=0; i<16; i++) {
+    const strong = i%4===0, height = bar*(strong ? .52 : .25);
+    ctx.fillStyle = i===index ? '#fff3c5' : strong ? '#dc8760' : '#888978';
+    ctx.fillRect(10+i*step, y-height/2, strong ? 3 : 1.5, height);
+  }
+  disc(ctx, 11+beat*step, viewH+bar*.86, 1.8, '#fff3c5');
+  ctx.font = '600 11px ui-monospace, monospace'; ctx.fillStyle = '#f7edcf'; ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle'; ctx.fillText('120 BPM',w-10,y);
+}
 
-  // Deep Premiere Mobile editor charcoal
-  ctx.fillStyle = '#151517';
+// Weisensee et al. (2016), Scientific Reports, DOI:10.1038/srep30328 (CC BY 4.0).
+// 60 frames (10×6, 240×180 per cell) of a water droplet impacting a superhydrophobic surface.
+// Measured dimensionless width W/D0, height H/D0, and normalized droplet bounding boxes.
+const DROP_W = [1.01,1.01,1,1,1,1,1,0.98,1,1.09,1.34,1.53,1.63,1.73,1.79,1.84,1.87,1.87,1.85,1.82,1.79,1.73,1.67,1.56,1.46,1.37,1.31,1.21,1.15,1.07,1.03,0.98,0.97,0.92,0.89,0.84,0.83,0.81,0.79,0.81,0.78,0.73,0.73,0.72,0.69,0.67,0.69,0.7,0.7,0.69,0.69,0.7,0.73,0.75,0.75,0.78,0.81,0.81,0.83,0.84];
+const DROP_H = [0.98,1,1,1,1.01,1.01,1.07,0.97,0.84,0.73,0.62,0.51,0.42,0.34,0.3,0.2,0.19,0.2,0.22,0.23,0.27,0.28,0.3,0.33,0.34,0.39,0.64,0.86,1.06,1.23,1.4,1.56,1.7,1.84,1.96,2.04,2.04,2.04,2.04,2.04,2.04,2.04,2.04,2.04,2.04,2.04,1.95,1.88,1.84,1.77,1.71,1.65,1.59,1.54,1.46,1.4,1.34,1.28,1.2,1.18];
+const DROP_BOX = [[0.35,0.1,0.621,0.45],[0.35,0.139,0.621,0.494],[0.354,0.178,0.621,0.533],[0.354,0.222,0.621,0.578],[0.354,0.261,0.621,0.622],[0.354,0.3,0.621,0.661],[0.354,0.344,0.621,0.728],[0.358,0.383,0.621,0.728],[0.358,0.428,0.625,0.728],[0.346,0.467,0.638,0.728],[0.313,0.506,0.671,0.728],[0.288,0.544,0.696,0.728],[0.275,0.578,0.713,0.728],[0.263,0.606,0.725,0.728],[0.254,0.622,0.733,0.728],[0.25,0.656,0.742,0.728],[0.246,0.661,0.746,0.728],[0.246,0.656,0.746,0.728],[0.25,0.65,0.746,0.728],[0.254,0.644,0.742,0.728],[0.258,0.633,0.738,0.728],[0.267,0.628,0.729,0.728],[0.275,0.622,0.721,0.728],[0.288,0.611,0.704,0.728],[0.3,0.606,0.692,0.728],[0.313,0.589,0.679,0.728],[0.321,0.5,0.671,0.728],[0.333,0.422,0.658,0.728],[0.342,0.35,0.65,0.728],[0.35,0.289,0.638,0.728],[0.358,0.228,0.633,0.728],[0.367,0.172,0.629,0.728],[0.375,0.122,0.633,0.728],[0.383,0.072,0.629,0.728],[0.392,0.028,0.629,0.728],[0.404,0,0.629,0.728],[0.404,0,0.625,0.728],[0.404,0,0.621,0.728],[0.404,0,0.617,0.728],[0.396,0,0.613,0.728],[0.396,0,0.604,0.728],[0.4,0,0.596,0.728],[0.404,0,0.6,0.728],[0.408,0,0.6,0.728],[0.417,0,0.6,0.728],[0.425,0,0.604,0.728],[0.425,0,0.608,0.694],[0.425,0,0.613,0.672],[0.425,0,0.613,0.656],[0.425,0,0.608,0.633],[0.421,0,0.604,0.611],[0.417,0,0.604,0.589],[0.408,0,0.604,0.567],[0.404,0,0.604,0.55],[0.408,0,0.608,0.522],[0.408,0,0.617,0.5],[0.408,0,0.625,0.478],[0.413,0,0.629,0.456],[0.413,0,0.633,0.428],[0.408,0,0.633,0.422]];
+const SQUASH_DROP = bezier(0.30, 0.0, 0.24, 1.0);
+const SQUASH_REBOUND = bezier(0.42, 0.04, 0.24, 1.0);
+
+function squashFramePos(u) {
+  u = clamp(u, 0, 1);
+  if (u <= 0.42) return 18 * SQUASH_DROP(u / 0.42);
+  return 18 + 41 * SQUASH_REBOUND((u - 0.42) / 0.58);
+}
+
+function drawSquashAndStretch(ctx, w, h, t, state) {
+  const { img } = state;
+  ctx.fillStyle = '#15171a';
   ctx.fillRect(0, 0, w, h);
+  if (!img?.naturalWidth) return;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  if (iw !== 2400 || ih !== 1080) {
+    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'contain' });
+    return;
+  }
 
-  // 16 beats across the timeline at 120 BPM (0.5s per beat -> 8s loop, or pointer scrub)
-  const totalBeats = 16;
-  const cycleSec = 8.0;
-  const u = state.pointer.inside
-    ? clamp((state.pointer.x - 0.04) / 0.92, 0, 0.999)
-    : (t % cycleSec) / cycleSec;
+  const compact = w < 320;
+  const u = progress(state, t, 3.6, 0.34);
+  const fPos = squashFramePos(u);
+  const idx = Math.max(0, Math.min(59, Math.round(fPos)));
+  const wR = DROP_W[idx], hR = DROP_H[idx];
+  const isSquash = wR / hR > 1.35;
+  const isStretch = hR / wR > 1.35;
+  const accent = isSquash ? '#e27850' : isStretch ? '#6cc4a8' : '#d6cdb8';
 
-  const beatFloat = u * totalBeats;
-  const beatIdx = Math.floor(beatFloat); // 0..15
-  const beatFrac = beatFloat - beatIdx;  // 0..1 since last beat
-  const isMajor = beatIdx % 4 === 0;
-  const barIdx = Math.floor(beatIdx / 4); // 0..3 (4 distinct cuts on major beats)
+  const pad = compact ? 7 : 12;
+  const gap = compact ? 7 : 12;
+  const barH = compact ? 22 : 26;
+  const topH = h - barH - pad * 2;
+  const cellAspect = 240 / 180;
+  const stageW = Math.min(Math.round(w * 0.52), Math.round(topH * cellAspect));
+  const stageH = Math.min(topH, Math.round(stageW / cellAspect));
+  const stageX = pad;
+  const stageY = pad + Math.round((topH - stageH) / 2);
 
-  // Fast exponential beat punch decay
-  const hitDecay = Math.exp(-beatFrac * 8.5);
-  const majorHitDecay = isMajor ? Math.exp(-beatFrac * 6.5) : 0;
+  const drawCell = (f, dx, dy, dw, dh) => {
+    const col = f % 10, row = Math.floor(f / 10);
+    const inset = 0.004;
+    ctx.drawImage(
+      img,
+      (col + inset) * 240, (row + inset) * 180, (1 - 2 * inset) * 240, (1 - 2 * inset) * 180,
+      dx, dy, dw, dh
+    );
+  };
 
-  // Layout split: Top Monitor Preview (~46%) + Bottom Premiere Timeline (~54%)
-  const padX = compact ? 8 : 12;
-  const topY = compact ? 7 : 10;
-  const monitorH = Math.round(h * 0.43);
-  const monitorW = w - padX * 2;
-
-  // --- TOP: LIVE VIDEO MONITOR PREVIEW (Cuts crisply on every major beat) ---
   ctx.save();
-  roundRect(ctx, padX, topY, monitorW, monitorH, 8);
+  // 1. Main locked-camera droplet frame with subtle real-measured caliper ticks
+  roundRect(ctx, stageX, stageY, stageW, stageH, 4);
+  ctx.save();
   ctx.clip();
+  drawCell(idx, stageX, stageY, stageW, stageH);
 
-  // Four visual cuts derived from the real Premiere reference clips (clouds & beach)
-  const clipCrops = [
-    { sx: 0.075, sy: 0.195, sw: 0.27, sh: 0.21, tint: 'rgba(56, 140, 210, 0.14)', label: 'CLIP 01 · CLOUDS WIDE' },
-    { sx: 0.65, sy: 0.195, sw: 0.26, sh: 0.21, tint: 'rgba(235, 165, 65, 0.14)', label: 'CLIP 02 · SHORE STEP' },
-    { sx: 0.34, sy: 0.195, sw: 0.27, sh: 0.21, tint: 'rgba(90, 120, 220, 0.16)', label: 'CLIP 03 · RIDGE DRIFT' },
-    { sx: 0.72, sy: 0.195, sw: 0.20, sh: 0.21, tint: 'rgba(40, 190, 130, 0.14)', label: 'CLIP 04 · SURF CLOSE' },
+  const [bx0, by0, bx1, by1] = DROP_BOX[idx];
+  const lx = stageX + bx0 * stageW, rx = stageX + bx1 * stageW;
+  const ty = stageY + by0 * stageH, by = stageY + by1 * stageH;
+  // Horizontal width caliper along bottom edge (terracotta)
+  const wy = Math.min(stageY + stageH - 5, by + (compact ? 4 : 6));
+  ctx.strokeStyle = '#e27850';
+  ctx.lineWidth = compact ? 1.5 : 2;
+  ctx.beginPath();
+  ctx.moveTo(lx, wy - 3); ctx.lineTo(lx, wy + 2);
+  ctx.moveTo(lx, wy); ctx.lineTo(rx, wy);
+  ctx.moveTo(rx, wy - 3); ctx.lineTo(rx, wy + 2);
+  ctx.stroke();
+  // Vertical height caliper along left side of droplet (teal)
+  const hx = Math.max(stageX + 5, lx - (compact ? 5 : 8));
+  ctx.strokeStyle = '#6cc4a8';
+  ctx.beginPath();
+  ctx.moveTo(hx - 2, ty); ctx.lineTo(hx + 3, ty);
+  ctx.moveTo(hx, ty); ctx.lineTo(hx, by);
+  ctx.moveTo(hx - 2, by); ctx.lineTo(hx + 3, by);
+  ctx.stroke();
+  ctx.restore();
+
+  roundRect(ctx, stageX, stageY, stageW, stageH, 4);
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = compact ? 1.2 : 1.6;
+  ctx.stroke();
+
+  // 2. Right study panel: 2 real key-pose anchors (top) + d3-shape monotoneX dual curve (bottom)
+  const rightX = stageX + stageW + gap;
+  const rightW = w - rightX - pad;
+  const kGap = compact ? 5 : 8;
+  const kW = Math.floor((rightW - kGap) / 2);
+  const kH = Math.min(Math.round(kW / cellAspect), Math.round(topH * 0.44));
+  const kWFit = Math.round(kH * cellAspect);
+  const kStartX = rightX + Math.round((rightW - (kWFit * 2 + kGap)) / 2);
+  const anchors = [
+    { f: 16, label: '压扁 1.87×', active: isSquash, color: '#e27850' },
+    { f: 36, label: '拉长 2.04×', active: isStretch, color: '#6cc4a8' },
   ];
-  const curClip = clipCrops[barIdx % clipCrops.length];
-
-  // Crisp scale punch on every beat (stronger on downbeat cut)
-  const zoom = 1.0 + (isMajor ? 0.085 * majorHitDecay : 0.028 * hitDecay) + beatFrac * 0.015;
-  const cx = padX + monitorW / 2;
-  const cy = topY + monitorH / 2;
-
-  if (img && img.naturalWidth) {
+  for (let a = 0; a < 2; a++) {
+    const an = anchors[a];
+    const ax = kStartX + a * (kWFit + kGap);
+    const ay = stageY;
     ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(zoom, zoom);
-    ctx.translate(-cx, -cy);
-    drawImageFit(ctx, img, padX, topY, monitorW, monitorH, {
-      fit: 'cover',
-      sx: curClip.sx,
-      sy: curClip.sy,
-      sw: curClip.sw,
-      sh: curClip.sh,
-    });
+    roundRect(ctx, ax, ay, kWFit, kH, 3);
+    ctx.clip();
+    drawCell(an.f, ax, ay, kWFit, kH);
+    if (!an.active) {
+      ctx.fillStyle = 'rgba(15, 17, 20, 0.42)';
+      ctx.fillRect(ax, ay, kWFit, kH);
+    }
+    if (!compact) {
+      ctx.fillStyle = 'rgba(15, 17, 20, 0.74)';
+      ctx.fillRect(ax, ay + kH - 14, kWFit, 14);
+      ctx.fillStyle = an.active ? an.color : '#c7ccd1';
+      ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(an.label, ax + kWFit / 2, ay + kH - 7);
+    }
     ctx.restore();
-  } else {
-    const g = ctx.createLinearGradient(padX, topY, padX + monitorW, topY + monitorH);
-    g.addColorStop(0, barIdx % 2 === 0 ? '#274c6b' : '#6c5a43');
-    g.addColorStop(1, barIdx % 2 === 0 ? '#112233' : '#2d241b');
-    ctx.fillStyle = g;
-    ctx.fillRect(padX, topY, monitorW, monitorH);
-  }
-
-  // Subtle color grade + crisp beat-cut flash
-  ctx.fillStyle = curClip.tint;
-  ctx.fillRect(padX, topY, monitorW, monitorH);
-  if (majorHitDecay > 0.02) {
-    ctx.fillStyle = `rgba(255, 245, 190, ${0.32 * majorHitDecay})`;
-    ctx.fillRect(padX, topY, monitorW, monitorH);
-  }
-
-  // Expanding beat pulse ring inside preview on major hit
-  if (isMajor && beatFrac < 0.55) {
-    const p = beatFrac / 0.55;
-    const rad = lerp(8, Math.min(monitorW, monitorH) * 0.44, easeOutCubic(p));
-    ctx.beginPath();
-    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(255, 224, 71, ${(1 - p) * 0.78})`;
-    ctx.lineWidth = lerp(2.5, 0.8, p);
+    roundRect(ctx, ax, ay, kWFit, kH, 3);
+    ctx.strokeStyle = an.active ? an.color : 'rgba(220, 226, 232, 0.2)';
+    ctx.lineWidth = an.active ? 1.5 : 1;
     ctx.stroke();
   }
 
-  // Subtle top vignette & clip label
-  const topGrad = ctx.createLinearGradient(0, topY, 0, topY + 26);
-  topGrad.addColorStop(0, 'rgba(12, 12, 14, 0.65)');
-  topGrad.addColorStop(1, 'rgba(12, 12, 14, 0)');
-  ctx.fillStyle = topGrad;
-  ctx.fillRect(padX, topY, monitorW, 26);
+  // 3. Real measured anti-phase W/D0 & H/D0 curves drawn with d3-shape monotoneX
+  const plotY = stageY + kH + (compact ? 6 : 10);
+  const plotH = Math.max(30, stageY + stageH - plotY);
+  roundRect(ctx, rightX, plotY, rightW, plotH, 4);
+  ctx.fillStyle = '#1e2126';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(220, 226, 232, 0.14)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  const px0 = rightX + (compact ? 6 : 10);
+  const px1 = rightX + rightW - (compact ? 6 : 10);
+  const pyTop = plotY + (compact ? 6 : 14);
+  const pyBot = plotY + plotH - (compact ? 6 : 10);
+  const ratioToY = (r) => lerp(pyBot, pyTop, clamp((r - 0.1) / 2.1, 0, 1));
+  const oneY = ratioToY(1.0);
+
+  // Dashed 1.0x spherical baseline
+  ctx.strokeStyle = 'rgba(220, 226, 232, 0.34)';
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath();
+  ctx.moveTo(px0, oneY); ctx.lineTo(px1, oneY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Plot both measured curves vs playback progress u using d3-shape monotoneX(ctx)
+  const plotSeries = (arr, stroke) => {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = compact ? 1.4 : 1.8;
+    ctx.beginPath();
+    const curve = monotoneX(ctx);
+    curve.lineStart();
+    for (let s = 0; s <= 40; s++) {
+      const pu = s / 40;
+      const fp = squashFramePos(pu);
+      const i0 = Math.floor(fp), i1 = Math.min(59, i0 + 1);
+      const val = lerp(arr[i0], arr[i1], fp - i0);
+      curve.point(lerp(px0, px1, pu), ratioToY(val));
+    }
+    curve.lineEnd();
+    ctx.stroke();
+  };
+  plotSeries(DROP_W, '#e27850');
+  plotSeries(DROP_H, '#6cc4a8');
+
+  // Playhead & dual dots
+  const curX = lerp(px0, px1, u);
+  ctx.strokeStyle = 'rgba(245, 240, 228, 0.45)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(curX, plotY + 2); ctx.lineTo(curX, plotY + plotH - 2);
+  ctx.stroke();
+  disc(ctx, curX, ratioToY(wR), compact ? 2.4 : 3.2, '#e27850');
+  disc(ctx, curX, ratioToY(hR), compact ? 2.4 : 3.2, '#6cc4a8');
 
   if (!compact) {
-    ctx.font = FONT_MONO;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+    ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
     ctx.textBaseline = 'top';
-    ctx.fillText(curClip.label, padX + 8, topY + 6);
-
-    // Beat flash pill top-right
-    const hitLabel = isMajor && beatFrac < 0.35 ? '● CUT HIT' : 'SYNC LOCK';
-    const tw = ctx.measureText(hitLabel).width;
-    ctx.fillStyle = isMajor && beatFrac < 0.35 ? '#ffd83d' : 'rgba(255,255,255,0.52)';
-    ctx.fillText(hitLabel, padX + monitorW - tw - 8, topY + 6);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#e27850';
+    ctx.fillText('— 横向宽 W', px0 + 2, plotY + 3);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#6cc4a8';
+    ctx.fillText('— 纵向高 H', px1 - 2, plotY + 3);
   }
+
+  // 4. Bottom status strip
+  const barY = h - barH;
+  ctx.fillStyle = '#101215';
+  ctx.fillRect(0, barY, w, barH);
+  const labelW = compact ? 92 : 168;
+  const trackX = pad, trackW = Math.max(24, w - pad * 2 - labelW);
+  const trackY = barY + barH / 2;
+  ctx.fillStyle = '#2d323a';
+  ctx.fillRect(trackX, trackY - 2, trackW, 4);
+  ctx.fillStyle = accent;
+  ctx.fillRect(trackX, trackY - 2, trackW * u, 4);
+  disc(ctx, trackX + trackW * u, trackY, compact ? 3 : 3.6, '#f6efe0');
+
+  const tag = idx < 8 ? '下落' : isSquash ? '压扁' : isStretch ? '拉长' : '复圆';
+  const txt = compact
+    ? `W${wR.toFixed(2)} H${hR.toFixed(2)}`
+    : `宽 ${wR.toFixed(2)}× · 高 ${hR.toFixed(2)}× · ${tag}`;
+  ctx.font = compact ? '600 9px ui-monospace, monospace' : '600 10.5px ui-monospace, monospace';
+  ctx.fillStyle = accent;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(txt, w - pad, trackY + 0.5);
   ctx.restore();
+}
 
-  // Monitor border (glows gold on cut hit)
-  roundRect(ctx, padX, topY, monitorW, monitorH, 8);
-  ctx.strokeStyle = majorHitDecay > 0.08
-    ? `rgba(255, 218, 68, ${0.45 + 0.55 * majorHitDecay})`
-    : 'rgba(255, 255, 255, 0.14)';
-  ctx.lineWidth = majorHitDecay > 0.08 ? 1.6 : 1;
-  ctx.stroke();
+// Cézanne, Three Pears: foreground and right fruit, in the 840 × 640 source.
+const pearContour = interpolateRings([
+  [221,533],[231,504],[253,469],[280,429],[315,397],[350,367],
+  [387,347],[427,345],[462,364],[489,401],[503,442],[495,484],
+  [477,518],[450,547],[410,558],[369,555],[326,564],[282,585],[241,571],
+], [
+  [579,96],[617,99],[652,123],[676,162],[686,204],[694,246],
+  [704,291],[705,335],[693,375],[673,407],[640,434],[597,439],
+  [558,419],[523,388],[490,356],[474,312],[481,266],[508,219],[536,162],
+]);
 
-  // --- BOTTOM: PREMIERE MOBILE TIMELINE ---
-  const tlTop = topY + monitorH + (compact ? 6 : 9);
-  const tlBottom = h - (compact ? 32 : 36);
-  const tlH = Math.max(46, tlBottom - tlTop);
-  const trackX = padX;
-  const trackW = monitorW;
+function drawMorphing(ctx, w, h, t, state) {
+  if (!state.img) return;
+  const u = state.pointer.inside ? state.pointer.x : .5 - .5*Math.cos(t * 2*Math.PI/5);
+  const ring = pearContour(u);
+  const scale = Math.min(w/840, h/524);
+  ctx.save();
+  ctx.fillStyle = '#28241c'; ctx.fillRect(0,0,w,h);
+  ctx.translate(w/2 - 420*scale, h/2 - 340*scale);
+  ctx.scale(scale, scale);
+  ctx.drawImage(state.img, 0, 0, 840, 640);
+  // The artwork stays still. Only the aperture changes shape.
+  ctx.beginPath();
+  const [a,b] = ring.at(-1);
+  ctx.moveTo((a+ring[0][0])/2, (b+ring[0][1])/2);
+  for (const [i,[x,y]] of ring.entries()) {
+    const [nx,ny] = ring[(i+1)%ring.length];
+    ctx.quadraticCurveTo(x,y,(x+nx)/2,(y+ny)/2);
+  }
+  ctx.closePath(); ctx.lineWidth = 1.6/scale; ctx.strokeStyle = '#fff0c5'; ctx.stroke();
+  ctx.rect(0,0,840,640);
+  ctx.fillStyle = 'rgba(24,20,12,.58)'; ctx.fill('evenodd');
+  ctx.restore();
+}
 
-  const videoTrackH = Math.round(tlH * 0.44);
-  const gapH = compact ? 4 : 5;
-  const audioTrackY = tlTop + videoTrackH + gapH;
-  const audioTrackH = tlH - videoTrackH - gapH;
+// The 120 samples include both endpoints of the 32–52 s bloom.
+function drawSpeedRamp(ctx, w, h, t, state) {
+  const { img } = state;
+  if (!img) return;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if (iw !== 3600 || ih !== 1880) return drawImageFit(ctx, img, 0, 0, w, h);
 
-  // 1) Video Clip Track (4 segments cut cleanly at beats 0, 4, 8, 12)
-  const segW = trackW / 4;
-  for (let i = 0; i < 4; i++) {
-    const sx = trackX + i * segW + (i > 0 ? 1.5 : 0);
-    const sw = segW - (i > 0 ? 1.5 : 0) - (i < 3 ? 1.5 : 0);
-    const active = i === barIdx;
+  const period = 4, linear = .25;
+  const u = progress(state, t, period, .5);
+  const eased = u < .5 ? sinOut(2*u)/2 : (1 + sinIn(2*u - 1))/2;
+  const frame = Math.round(119 * lerp(eased, u, linear));
+  ctx.save();
+  // Keep interpolation taps inside the chosen cell when scaling up.
+  const inset = .005;
+  drawImageFit(ctx, img, 0, 0, w, h, {
+    sx: (frame % 12 + inset)/12, sy: (Math.floor(frame/12) + inset)/10,
+    sw: (1 - 2*inset)/12, sh: (1 - 2*inset)/10,
+  });
 
-    ctx.save();
-    roundRect(ctx, sx, tlTop, sw, videoTrackH, 4);
-    ctx.clip();
+  // Both halves have slope π/2 · |cos(πu)| before the linear blend.
+  const speed = p => 20/period * lerp(Math.PI/2 * Math.abs(Math.cos(Math.PI*p)), 1, linear);
+  const band = Math.min(34, h*.18), peak = speed(0);
+  const x = p => w*.04 + (w*.92 - 42)*p;
+  const y = p => h - band*(.18 + .62*speed(p)/peak);
+  ctx.fillStyle = 'rgba(8,15,20,.68)'; ctx.fillRect(0, h-band, w, band);
+  ctx.strokeStyle = '#c0e7d9'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let i = 0; i <= 96; i++) ctx.lineTo(x(i/96), y(i/96));
+  ctx.stroke(); ctx.fillStyle = '#ffc486'; ctx.fillRect(x(u), h-band*.9, 1, band*.8);
+  disc(ctx, x(u), y(u), 2.5, '#ffc486');
+  ctx.font = FONT_MONO; ctx.fillStyle = '#fff1d9'; ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle'; ctx.fillText(speed(u).toFixed(2)+'×', w*.96, h-band/2);
+  ctx.restore();
+}
 
-    // Top 58%: real cropped video thumbnails; Bottom 42%: Premiere blue audio waveform
-    const thumbH = Math.round(videoTrackH * 0.58);
-    if (img && img.naturalWidth) {
-      const c = clipCrops[i];
-      drawImageFit(ctx, img, sx, tlTop, sw, thumbH, {
-        fit: 'cover',
-        sx: c.sx,
-        sy: c.sy,
-        sw: c.sw,
-        sh: c.sh,
-      });
-    } else {
-      ctx.fillStyle = i % 2 === 0 ? '#3c5a78' : '#73614c';
-      ctx.fillRect(sx, tlTop, sw, thumbH);
-    }
+// Muybridge, Animal Locomotion, Plate 44 (1887): Man walking and taking off a hat (Public Domain).
+// 12 ground-aligned lateral frames (6×2, 240×400 per cell). Locked camera framing.
+// Primary action: steady double-stride walking cadence (measured ankle span across F01..F12).
+// Secondary action: deliberate hat-tipping greeting arc (measured white boater hat coords F01..F12).
+const PLATE44_STRIDE = [0.40, 0.21, 0.12, 0.44, 0.62, 0.64, 0.54, 0.36, 0.20, 0.16, 0.39, 0.62];
+const PLATE44_FOOT_L = [0.17, 0.34, 0.42, 0.30, 0.18, 0.16, 0.14, 0.16, 0.27, 0.31, 0.26, 0.18];
+const PLATE44_FOOT_R = [0.57, 0.55, 0.54, 0.74, 0.80, 0.80, 0.68, 0.52, 0.47, 0.47, 0.65, 0.80];
+const PLATE44_HAT_X = [0.44, 0.45, 0.45, 0.46, 0.47, 0.52, 0.62, 0.68, 0.73, 0.72, 0.74, 0.76];
+const PLATE44_HAT_Y = [0.08, 0.08, 0.08, 0.07, 0.06, 0.05, 0.04, 0.11, 0.16, 0.22, 0.25, 0.25];
+const PLATE44_HAT_DISP = [0.00, 0.01, 0.01, 0.02, 0.04, 0.09, 0.18, 0.24, 0.30, 0.31, 0.34, 0.36];
 
-    // Blue embedded clip audio bar
-    ctx.fillStyle = '#093e5b';
-    ctx.fillRect(sx, tlTop + thumbH, sw, videoTrackH - thumbH);
-    ctx.fillStyle = '#1b76a8';
-    const bars = Math.max(6, Math.floor(sw / 3.5));
-    for (let b = 0; b < bars; b++) {
-      const bh = (0.28 + 0.65 * hash01(i * 37 + b * 3.1)) * (videoTrackH - thumbH - 2);
-      ctx.fillRect(sx + b * (sw / bars), tlTop + videoTrackH - bh, Math.max(1.2, sw / bars - 1), bh);
-    }
+const hatXBasis = interpolateBasis(PLATE44_HAT_X);
+const hatYBasis = interpolateBasis(PLATE44_HAT_Y);
+const footLBasis = interpolateBasis(PLATE44_FOOT_L);
+const footRBasis = interpolateBasis(PLATE44_FOOT_R);
 
-    if (active) {
-      ctx.fillStyle = `rgba(255, 224, 71, ${0.14 + 0.16 * majorHitDecay})`;
-      ctx.fillRect(sx, tlTop, sw, videoTrackH);
-    }
-    ctx.restore();
+function secondaryFramePos(u) {
+  u = clamp(u, 0, 1);
+  // Subtle d3-ease sin pacing blended with steady linear walk cadence
+  const eased = u < 0.5 ? sinOut(2 * u) / 2 : (1 + sinIn(2 * u - 1)) / 2;
+  return 11 * lerp(eased, u, 0.72);
+}
 
-    roundRect(ctx, sx, tlTop, sw, videoTrackH, 4);
-    ctx.strokeStyle = active ? 'rgba(255, 218, 68, 0.72)' : 'rgba(92, 168, 220, 0.32)';
-    ctx.lineWidth = active ? 1.3 : 1;
-    ctx.stroke();
-
-    // Rounded pill cut handle at major cut points (matching Premiere ref)
-    if (i > 0) {
-      const cutX = trackX + i * segW;
-      const isActiveCut = barIdx === i && beatFrac < 0.35;
-      roundRect(ctx, cutX - 2.5, tlTop + videoTrackH * 0.18, 5, videoTrackH * 0.64, 2.5);
-      ctx.fillStyle = isActiveCut ? 'rgba(255, 224, 71, 0.92)' : 'rgba(220, 228, 236, 0.55)';
-      ctx.fill();
-    }
+function drawSecondaryAction(ctx, w, h, t, state) {
+  const { img } = state;
+  ctx.fillStyle = '#1d1a16';
+  ctx.fillRect(0, 0, w, h);
+  if (!img?.naturalWidth) return;
+  const iw = img.naturalWidth, ih = img.naturalHeight;
+  if (iw !== 1440 || ih !== 800) {
+    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'contain' });
+    return;
   }
 
-  // 2) Highlighted Orange-Bordered GREEN Music Track (matching Premiere ref)
+  const compact = w < 320;
+  const u = progress(state, t, 2.4, 0.5);
+  const fPos = secondaryFramePos(u);
+  const idx = Math.max(0, Math.min(11, Math.round(fPos)));
+  const hatActive = idx >= 4;
+  const accent = hatActive ? '#e3854f' : '#7ebca0';
+
+  const pad = compact ? 7 : 12;
+  const gap = compact ? 7 : 12;
+  const barH = compact ? 22 : 26;
+  const topH = h - barH - pad * 2;
+  const cellAspect = 240 / 400; // exact 0.60
+  const stageH = topH;
+  const stageW = Math.min(Math.round(stageH * cellAspect), Math.round(w * 0.36));
+  const stageHFit = Math.round(stageW / cellAspect);
+  const stageX = pad;
+  const stageY = pad + Math.round((topH - stageHFit) / 2);
+
+  const drawCell = (f, dx, dy, dw, dh) => {
+    const col = f % 6, row = Math.floor(f / 6);
+    const inset = 0.004;
+    ctx.drawImage(
+      img,
+      (col + inset) * 240, (row + inset) * 400, (1 - 2 * inset) * 240, (1 - 2 * inset) * 400,
+      dx, dy, dw, dh
+    );
+  };
+
   ctx.save();
-  roundRect(ctx, trackX, audioTrackY, trackW, audioTrackH, 4);
-  ctx.fillStyle = '#063a28';
-  ctx.fillRect(trackX, audioTrackY, trackW, audioTrackH);
+  // 1. Locked-camera main stage showing the walking figure + hat-lift arc
+  roundRect(ctx, stageX, stageY, stageW, stageHFit, 4);
+  ctx.save();
   ctx.clip();
+  drawCell(idx, stageX, stageY, stageW, stageHFit);
 
-  // Green music waveform fill + bright peak contour
-  const wfSamples = Math.max(40, Math.floor(trackW / 2.8));
-  const wfBaseY = audioTrackY + audioTrackH;
+  // Subtle foot-stride span bar along the bottom rail (Primary Action: sage-teal)
+  const fNorm = fPos / 11;
+  const flX = stageX + footLBasis(fNorm) * stageW;
+  const frX = stageX + footRBasis(fNorm) * stageW;
+  const railY = stageY + 0.935 * stageHFit;
+  ctx.strokeStyle = 'rgba(126, 188, 160, 0.9)';
+  ctx.lineWidth = compact ? 1.6 : 2.2;
   ctx.beginPath();
-  ctx.moveTo(trackX, wfBaseY);
-  for (let s = 0; s <= wfSamples; s++) {
-    const fx = s / wfSamples;
-    const x = trackX + fx * trackW;
-    // Boost waveform amplitude near every beat marker
-    const nearBeat = Math.abs((fx * totalBeats) - Math.round(fx * totalBeats));
-    const beatBoost = Math.exp(-nearBeat * nearBeat * 38);
-    const isMajNear = Math.round(fx * totalBeats) % 4 === 0;
-    const amp = (0.30 + 0.28 * hash01(s * 7.3) + (isMajNear ? 0.36 : 0.20) * beatBoost) * (audioTrackH * 0.78);
-    ctx.lineTo(x, wfBaseY - amp);
-  }
-  ctx.lineTo(trackX + trackW, wfBaseY);
-  ctx.closePath();
-  ctx.fillStyle = '#0b6e44';
-  ctx.fill();
-
-  // Bright top waveform contour
-  ctx.beginPath();
-  for (let s = 0; s <= wfSamples; s++) {
-    const fx = s / wfSamples;
-    const x = trackX + fx * trackW;
-    const nearBeat = Math.abs((fx * totalBeats) - Math.round(fx * totalBeats));
-    const beatBoost = Math.exp(-nearBeat * nearBeat * 38);
-    const isMajNear = Math.round(fx * totalBeats) % 4 === 0;
-    const amp = (0.30 + 0.28 * hash01(s * 7.3) + (isMajNear ? 0.36 : 0.20) * beatBoost) * (audioTrackH * 0.78);
-    if (s === 0) ctx.moveTo(x, wfBaseY - amp);
-    else ctx.lineTo(x, wfBaseY - amp);
-  }
-  ctx.strokeStyle = '#38d386';
-  ctx.lineWidth = 1.1;
+  ctx.moveTo(flX, railY - 2); ctx.lineTo(flX, railY + 2);
+  ctx.moveTo(flX, railY); ctx.lineTo(frX, railY);
+  ctx.moveTo(frX, railY - 2); ctx.lineTo(frX, railY + 2);
   ctx.stroke();
+
+  // Whisper-thin 2D B-spline hat trajectory arc (Secondary Action: warm amber)
+  ctx.strokeStyle = 'rgba(227, 133, 79, 0.72)';
+  ctx.lineWidth = compact ? 1.1 : 1.5;
+  ctx.setLineDash([2.5, 2.5]);
+  ctx.beginPath();
+  for (let s = 0; s <= 36; s++) {
+    const p = s / 36;
+    const hx = stageX + hatXBasis(p) * stageW;
+    const hy = stageY + hatYBasis(p) * stageHFit;
+    if (s === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // Live dot tracking the hat along its secondary arc
+  disc(ctx, stageX + hatXBasis(fNorm) * stageW, stageY + hatYBasis(fNorm) * stageHFit, compact ? 2.4 : 3.2, '#e3854f');
   ctx.restore();
 
-  // Signature Premiere orange highlight border around the green beat track
-  roundRect(ctx, trackX, audioTrackY, trackW, audioTrackH, 4);
-  ctx.strokeStyle = '#eb8f1e';
-  ctx.lineWidth = compact ? 1.8 : 2.2;
+  roundRect(ctx, stageX, stageY, stageW, stageHFit, 4);
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = compact ? 1.2 : 1.6;
   ctx.stroke();
 
-  // 3) Bright YELLOW Beat Markers on the green track
-  const markerY = audioTrackY + audioTrackH * 0.44;
-  for (let b = 0; b < totalBeats; b++) {
-    const mx = trackX + ((b + 0.02) / totalBeats) * trackW;
-    const maj = b % 4 === 0;
-    const dist = Math.abs(beatFloat - b);
-    const activePulse = dist < 0.45 ? Math.exp(-dist * 7) : 0;
-
-    // Pulse ring when playhead hits this marker
-    if (activePulse > 0.05) {
-      const pr = lerp(maj ? 5 : 3, maj ? 14 : 9, 1 - activePulse);
-      ctx.beginPath();
-      ctx.arc(mx, markerY, pr, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 232, 82, ${activePulse * 0.85})`;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-
-    // Crisp yellow diamond on downbeats, yellow circle on upbeats
-    const r = (maj ? (compact ? 3.5 : 4.4) : (compact ? 2.2 : 2.7)) * (1 + 0.35 * activePulse);
+  // 2. Right study panel: 3 real key-moment anchors (top) + dual-layer monotoneX chart (bottom)
+  const rightX = stageX + stageW + gap;
+  const rightW = w - rightX - pad;
+  const kGap = compact ? 4 : 7;
+  const kWMax = Math.floor((rightW - kGap * 2) / 3);
+  const kH = Math.min(Math.round(kWMax / cellAspect), Math.round(topH * 0.50));
+  const kWFit = Math.round(kH * cellAspect);
+  const kStartX = rightX + Math.round((rightW - (kWFit * 3 + kGap * 2)) / 2);
+  const keyDefs = [
+    { f: 1, label: '02 稳步', match: idx <= 3, color: '#7ebca0' },
+    { f: 6, label: '07 掀帽', match: idx >= 4 && idx <= 8, color: '#e3854f' },
+    { f: 10, label: '11 致意', match: idx >= 9, color: '#e3854f' },
+  ];
+  for (let k = 0; k < 3; k++) {
+    const kd = keyDefs[k];
+    const kx = kStartX + k * (kWFit + kGap);
+    const ky = stageY;
     ctx.save();
-    ctx.translate(mx, markerY);
-    if (maj) {
-      ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = activePulse > 0.2 ? '#fff6a6' : '#ffe03b';
-      ctx.fillRect(-r * 0.78, -r * 0.78, r * 1.56, r * 1.56);
-    } else {
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fillStyle = activePulse > 0.2 ? '#fff59d' : '#f5d436';
-      ctx.fill();
+    roundRect(ctx, kx, ky, kWFit, kH, 3);
+    ctx.clip();
+    drawCell(kd.f, kx, ky, kWFit, kH);
+    if (!kd.match) {
+      ctx.fillStyle = 'rgba(20, 17, 13, 0.44)';
+      ctx.fillRect(kx, ky, kWFit, kH);
+    }
+    if (!compact) {
+      ctx.fillStyle = 'rgba(20, 17, 13, 0.74)';
+      ctx.fillRect(kx, ky + kH - 14, kWFit, 14);
+      ctx.fillStyle = kd.match ? kd.color : '#cfc5b4';
+      ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(kd.label, kx + kWFit / 2, ky + kH - 7);
     }
     ctx.restore();
+    roundRect(ctx, kx, ky, kWFit, kH, 3);
+    ctx.strokeStyle = kd.match ? kd.color : 'rgba(240, 232, 214, 0.18)';
+    ctx.lineWidth = kd.match ? 1.5 : 1;
+    ctx.stroke();
   }
 
-  // 4) Crisp White Vertical Playhead scanning across both tracks
-  const phX = trackX + u * trackW;
-  ctx.save();
-  ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = compact ? 1.8 : 2.2;
-  ctx.beginPath();
-  ctx.moveTo(phX, tlTop - 4);
-  ctx.lineTo(phX, audioTrackY + audioTrackH + 3);
+  // 3. Synchronized dual-layer curves (Primary: walking stride; Secondary: hat displacement) via d3-shape monotoneX
+  const plotY = stageY + kH + (compact ? 6 : 10);
+  const plotH = Math.max(30, stageY + stageHFit - plotY);
+  roundRect(ctx, rightX, plotY, rightW, plotH, 4);
+  ctx.fillStyle = '#25211c';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(240, 232, 214, 0.12)';
+  ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Playhead cap triangle
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.moveTo(phX - 4.5, tlTop - 6);
-  ctx.lineTo(phX + 4.5, tlTop - 6);
-  ctx.lineTo(phX, tlTop - 1);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  const px0 = rightX + (compact ? 6 : 10);
+  const px1 = rightX + rightW - (compact ? 6 : 10);
+  const pyTop = plotY + (compact ? 6 : 14);
+  const pyBot = plotY + plotH - (compact ? 6 : 10);
+  const strideY = (v) => lerp(pyBot, pyTop, clamp(v / 0.72, 0, 1));
+  const hatY = (v) => lerp(pyBot, pyTop, clamp(v / 0.40, 0, 1));
 
-  const beatStr = String(beatIdx + 1).padStart(2, '0');
-  drawBadge(ctx, `120 BPM · BEAT ${beatStr}/16${isMajor ? ' · CUT' : ''}`, w, h, true);
+  // Plot Primary (walking stride) and Secondary (hat lift) using d3-shape monotoneX(ctx)
+  const plotArr = (arr, mapY, stroke, fillAlpha) => {
+    const pts = [];
+    for (let s = 0; s <= 36; s++) {
+      const pu = s / 36;
+      const fp = secondaryFramePos(pu);
+      const i0 = Math.floor(fp), i1 = Math.min(11, i0 + 1);
+      const val = lerp(arr[i0], arr[i1], fp - i0);
+      pts.push([lerp(px0, px1, pu), mapY(val)]);
+    }
+    if (fillAlpha) {
+      ctx.beginPath();
+      ctx.moveTo(px0, pyBot);
+      for (const [x, y] of pts) ctx.lineTo(x, y);
+      ctx.lineTo(px1, pyBot);
+      ctx.closePath();
+      ctx.fillStyle = fillAlpha;
+      ctx.fill();
+    }
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = compact ? 1.4 : 1.8;
+    ctx.beginPath();
+    const curve = monotoneX(ctx);
+    curve.lineStart();
+    for (const [x, y] of pts) curve.point(x, y);
+    curve.lineEnd();
+    ctx.stroke();
+  };
+  plotArr(PLATE44_STRIDE, strideY, '#7ebca0', null);
+  plotArr(PLATE44_HAT_DISP, hatY, '#e3854f', 'rgba(227, 133, 79, 0.20)');
+
+  // Playhead & dual dots
+  const curX = lerp(px0, px1, u);
+  const i0 = Math.floor(fPos), i1 = Math.min(11, i0 + 1), fr = fPos - i0;
+  const curStride = lerp(PLATE44_STRIDE[i0], PLATE44_STRIDE[i1], fr);
+  const curHat = lerp(PLATE44_HAT_DISP[i0], PLATE44_HAT_DISP[i1], fr);
+  ctx.strokeStyle = 'rgba(247, 238, 215, 0.42)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(curX, plotY + 2); ctx.lineTo(curX, plotY + plotH - 2);
+  ctx.stroke();
+  disc(ctx, curX, strideY(curStride), compact ? 2.4 : 3.2, '#7ebca0');
+  disc(ctx, curX, hatY(curHat), compact ? 2.4 : 3.2, '#e3854f');
+
+  if (!compact) {
+    ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7ebca0';
+    ctx.fillText('— 主：步行步幅', px0 + 2, plotY + 3);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#e3854f';
+    ctx.fillText('— 次：脱帽行程', px1 - 2, plotY + 3);
+  }
+
+  // 4. Bottom 12-frame phase strip
+  const barY = h - barH;
+  ctx.fillStyle = '#15120f';
+  ctx.fillRect(0, barY, w, barH);
+  const labelW = compact ? 52 : 118;
+  const trackX = pad, trackW = Math.max(24, w - pad * 2 - labelW);
+  const segGap = compact ? 2 : 3;
+  const segW = (trackW - segGap * 11) / 12;
+  const segH = compact ? 6 : 8;
+  const segY = barY + (barH - segH) / 2;
+  for (let i = 0; i < 12; i++) {
+    const sx = trackX + i * (segW + segGap);
+    const isAct = i === idx;
+    ctx.fillStyle = isAct ? '#fff3d4' : i < 4 ? '#4d7a66' : '#9c5933';
+    ctx.fillRect(sx, isAct ? segY - 1.5 : segY, segW, isAct ? segH + 3 : segH);
+  }
+  const fStr = 'F' + String(idx + 1).padStart(2, '0') + '/12';
+  const label = compact ? fStr : fStr + (hatActive ? ' 步+脱帽' : ' 稳步');
+  ctx.font = compact ? '600 9.5px ui-monospace, monospace' : '600 10.5px ui-monospace, monospace';
+  ctx.fillStyle = accent;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, w - pad, barY + barH / 2 + 0.5);
+  ctx.restore();
 }
 
 // ============================================================================
@@ -495,218 +773,7 @@ function drawFollowThrough(ctx, w, h, t, state) {
   drawBadge(ctx, `FRAME ${fStr}/11 · MUYBRIDGE 1878`, w, h, false);
 }
 
-// ============================================================================
-// 3. SQUASH & STRETCH — Side-by-side A (Rigid) vs B (Squash & Stretch)
-// ============================================================================
-function drawGlossyBlueBall(ctx, cx, cy, r, sx, sy, angle, alpha = 1) {
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.translate(cx, cy);
-  ctx.rotate(angle);
-  ctx.scale(sx, sy);
 
-  // 3D-lit cobalt blue sphere matching squash-and-stretch.webp
-  const grad = ctx.createRadialGradient(-r * 0.28, -r * 0.32, r * 0.06, 0, 0, r * 1.05);
-  grad.addColorStop(0.0, '#f0f4ff');
-  grad.addColorStop(0.24, '#7d98ff');
-  grad.addColorStop(0.62, '#1f36ff');
-  grad.addColorStop(0.92, '#0c18b8');
-  grad.addColorStop(1.0, '#070d75');
-
-  ctx.beginPath();
-  ctx.arc(0, 0, r, 0, Math.PI * 2);
-  ctx.fillStyle = grad;
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(10, 16, 100, 0.72)';
-  ctx.lineWidth = 1.1 / Math.sqrt(sx * sy);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function evalBouncePose(phase, baseX, spanX, floorY, bounceH, r, isSquash) {
-  // phase in [0, 1]: falls from left (0) -> impacts floor at (0.5) -> rises to right (1)
-  const u = (phase - 0.5) * 2; // -1 .. +1
-  const x = baseX + u * (spanX * 0.5);
-  // Parabolic height: 0 at u=0, bounceH at u=±1
-  const hNorm = u * u; // 0 at impact, 1 at ends
-  // Vertical velocity derivative ~ 2u
-  const vy = 2 * u;
-  const vx = 1.0;
-
-  let sx = 1;
-  let sy = 1;
-  let angle = 0;
-
-  if (isSquash) {
-    // Impact squash envelope right around u = 0
-    const impact = Math.exp(-u * u * 52);
-    // Velocity stretch envelope just before & after impact
-    const speedMag = Math.abs(u) * (1 - impact);
-    const stretchAmt = 0.34 * smoothstep(0.08, 0.55, speedMag) * (1 - smoothstep(0.72, 1.0, Math.abs(u)));
-
-    if (impact > 0.22) {
-      // Floor contact squash: wide horizontally, flat vertically, exact area = 1
-      sx = 1 + 0.38 * impact;
-      sy = 1 / sx;
-      angle = 0;
-    } else {
-      // Elongate along velocity tangent vector (vx, vy in screen coords where +y is down)
-      // Since y = floorY - r - hNorm * bounceH, dy/du = -2*u*bounceH
-      const screenVx = spanX * 0.5;
-      const screenVy = -2 * u * bounceH;
-      angle = Math.atan2(screenVy, screenVx);
-      // Elongate along local X (the velocity axis), compress local Y -> sx * sy = 1
-      sx = 1 + stretchAmt;
-      sy = 1 / sx;
-    }
-  }
-
-  // Keep ball flush with floor at impact (no floor penetration!)
-  const verticalRadius = Math.abs(angle) < 0.01 ? r * sy : r * Math.hypot(sx * Math.sin(angle), sy * Math.cos(angle));
-  const y = floorY - verticalRadius - hNorm * bounceH;
-
-  return { x, y, sx, sy, angle, hNorm, impact: Math.exp(-u * u * 52) };
-}
-
-function drawSquashAndStretch(ctx, w, h, t, state) {
-  const compact = w < 280;
-
-  // Clean off-white paper background matching squash-and-stretch.webp
-  ctx.fillStyle = '#f8f7f2';
-  ctx.fillRect(0, 0, w, h);
-
-  // Ultra-subtle drafting grid
-  ctx.strokeStyle = 'rgba(28, 26, 23, 0.045)';
-  ctx.lineWidth = 1;
-  const step = compact ? 18 : 24;
-  ctx.beginPath();
-  for (let gx = step; gx < w; gx += step) {
-    ctx.moveTo(gx + 0.5, 0);
-    ctx.lineTo(gx + 0.5, h);
-  }
-  for (let gy = step; gy < h; gy += step) {
-    ctx.moveTo(0, gy + 0.5);
-    ctx.lineTo(w, gy + 0.5);
-  }
-  ctx.stroke();
-
-  // Synchronized bounce phase 0..1 (loops smoothly with brief hold, or scrubbed by pointer X)
-  const period = 1.65;
-  const rawPhase = state.pointer.inside
-    ? clamp((state.pointer.x - 0.05) / 0.9, 0.02, 0.98)
-    : ((t % period) / period);
-
-  const floorY = Math.round(h * 0.67);
-  const r = clamp(Math.min(w, h) * 0.072, 9, 17);
-  const bounceH = Math.round(h * 0.36);
-  const spanX = w * 0.34;
-  const leftCX = w * 0.27;
-  const rightCX = w * 0.73;
-
-  // Horizontal crisp black floor line (matching reference)
-  const floorPad = w * 0.07;
-  ctx.strokeStyle = '#1b1a18';
-  ctx.lineWidth = compact ? 1.6 : 2;
-  ctx.beginPath();
-  ctx.moveTo(floorPad, floorY);
-  ctx.lineTo(w - floorPad, floorY);
-  ctx.stroke();
-
-  // Subtle center vertical divider
-  ctx.save();
-  ctx.setLineDash([3, 4]);
-  ctx.strokeStyle = 'rgba(28, 26, 23, 0.14)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(w * 0.5, h * 0.12);
-  ctx.lineTo(w * 0.5, floorY + 28);
-  ctx.stroke();
-  ctx.restore();
-
-  const sides = [
-    { cx: leftCX, isSquash: false, label: 'A', sub: 'RIGID' },
-    { cx: rightCX, isSquash: true, label: 'B', sub: 'SQUASH & STRETCH' },
-  ];
-
-  let bPose = null;
-
-  for (const s of sides) {
-    // 1) Dashed parabolic trajectory arc
-    ctx.save();
-    ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = s.isSquash ? 'rgba(31, 54, 255, 0.28)' : 'rgba(28, 26, 23, 0.18)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    for (let i = 0; i <= 28; i++) {
-      const p = i / 28;
-      const u = (p - 0.5) * 2;
-      const px = s.cx + u * (spanX * 0.5);
-      const py = floorY - r - u * u * bounceH;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // 2) Faint onion-skin ghost echoes matching the textbook diagram
-    const ghostPhases = [0.10, 0.28, 0.50, 0.72, 0.90];
-    for (const gp of ghostPhases) {
-      const gpose = evalBouncePose(gp, s.cx, spanX, floorY, bounceH, r, s.isSquash);
-      drawGlossyBlueBall(ctx, gpose.x, gpose.y, r, gpose.sx, gpose.sy, gpose.angle, 0.13);
-    }
-
-    // 3) Live ball pose
-    const pose = evalBouncePose(rawPhase, s.cx, spanX, floorY, bounceH, r, s.isSquash);
-    if (s.isSquash) bPose = pose;
-
-    // 4) Floor contact shadow (widens & darkens on impact)
-    const shScale = lerp(1.15, 0.42, pose.hNorm) * (s.isSquash ? lerp(1, 1.28, pose.impact) : 1);
-    const shAlpha = lerp(0.32, 0.06, pose.hNorm);
-    ctx.save();
-    ctx.fillStyle = `rgba(18, 22, 48, ${shAlpha})`;
-    ctx.beginPath();
-    ctx.ellipse(pose.x, floorY + 1.5, r * shScale, Math.max(2, r * 0.22 * shScale), 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Impact micro-ticks on B floor hit
-    if (s.isSquash && pose.impact > 0.25) {
-      ctx.save();
-      ctx.strokeStyle = `rgba(31, 54, 255, ${pose.impact * 0.65})`;
-      ctx.lineWidth = 1.4;
-      const spread = r * (1.25 + (1 - pose.impact) * 0.9);
-      for (const dir of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(s.cx + dir * spread, floorY - 2);
-        ctx.lineTo(s.cx + dir * (spread + 6), floorY - 6);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // 5) Draw live 3D-lit glossy blue sphere
-    drawGlossyBlueBall(ctx, pose.x, pose.y, r, pose.sx, pose.sy, pose.angle, 1);
-
-    // 6) Labels A & B underneath floor line (matching reference)
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.font = compact ? '700 13px -apple-system, sans-serif' : '700 16px -apple-system, sans-serif';
-    ctx.fillStyle = '#1b1a18';
-    ctx.fillText(s.label, s.cx, floorY + (compact ? 7 : 10));
-
-    if (!compact) {
-      ctx.font = FONT_MONO;
-      ctx.fillStyle = s.isSquash ? '#1f36ff' : 'rgba(28, 26, 23, 0.55)';
-      ctx.fillText(s.sub, s.cx, floorY + 29);
-    }
-    ctx.restore();
-  }
-
-  const sxStr = bPose ? bPose.sx.toFixed(2) : '1.00';
-  const syStr = bPose ? bPose.sy.toFixed(2) : '1.00';
-  drawBadge(ctx, `B: ${sxStr}×${syStr} · AREA = 1.00`, w, h, false);
-}
 
 // ============================================================================
 // 4. KINETIC BLUR — Real train station photo + multi-sample directional blur
@@ -858,638 +925,7 @@ function drawKineticBlur(ctx, w, h, t, state) {
   drawBadge(ctx, `SHUTTER ${shutterDeg}° · BLUR ${blurPct}%`, w, h, true);
 }
 
-// ============================================================================
-// 5. MORPHING — Cubic Bézier P0–P3 live morph + De Casteljau construction
-// ============================================================================
-const BEZIER_SHAPES = [
-  {
-    name: 'ARCH',
-    // Matches morphing.webp 1-to-1!
-    pts: [
-      [0.14, 0.76], // P0
-      [0.23, 0.17], // P1
-      [0.83, 0.29], // P2
-      [0.78, 0.76], // P3
-    ],
-  },
-  {
-    name: 'S-WAVE',
-    pts: [
-      [0.14, 0.68],
-      [0.34, 0.14],
-      [0.64, 0.84],
-      [0.84, 0.26],
-    ],
-  },
-  {
-    name: 'LOOP',
-    pts: [
-      [0.18, 0.74],
-      [0.88, 0.14],
-      [0.12, 0.14],
-      [0.82, 0.74],
-    ],
-  },
-  {
-    name: 'CREST',
-    pts: [
-      [0.14, 0.74],
-      [0.58, 0.12],
-      [0.36, 0.44],
-      [0.84, 0.66],
-    ],
-  },
-];
 
-function evalCubic(p0, p1, p2, p3, u) {
-  const m = 1 - u;
-  const q0 = [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u)];
-  const q1 = [lerp(p1[0], p2[0], u), lerp(p1[1], p2[1], u)];
-  const q2 = [lerp(p2[0], p3[0], u), lerp(p2[1], p3[1], u)];
-  const r0 = [lerp(q0[0], q1[0], u), lerp(q0[1], q1[1], u)];
-  const r1 = [lerp(q1[0], q2[0], u), lerp(q1[1], q2[1], u)];
-  const b = [
-    m * m * m * p0[0] + 3 * m * m * u * p1[0] + 3 * m * u * u * p2[0] + u * u * u * p3[0],
-    m * m * m * p0[1] + 3 * m * m * u * p1[1] + 3 * m * u * u * p2[1] + u * u * u * p3[1],
-  ];
-  return { q0, q1, q2, r0, r1, b };
-}
-
-function drawCrossMarker(ctx, x, y, size, color) {
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(x - size, y - size);
-  ctx.lineTo(x + size, y + size);
-  ctx.moveTo(x + size, y - size);
-  ctx.lineTo(x - size, y + size);
-  ctx.stroke();
-}
-
-function drawMorphing(ctx, w, h, t, state) {
-  const compact = w < 280;
-
-  // Warm textbook paper matching morphing.webp
-  ctx.fillStyle = '#f8f7f2';
-  ctx.fillRect(0, 0, w, h);
-
-  // Subtle architectural dot grid
-  ctx.fillStyle = 'rgba(28, 26, 23, 0.08)';
-  const gStep = compact ? 18 : 22;
-  for (let gx = gStep; gx < w; gx += gStep) {
-    for (let gy = gStep; gy < h; gy += gStep) {
-      ctx.fillRect(gx, gy, 1, 1);
-    }
-  }
-
-  // Morph between 4 distinct silhouettes (3.0s per morph with brief crisp hold)
-  const segDur = 3.0;
-  const totalShapes = BEZIER_SHAPES.length;
-  const morphClock = (t / segDur) % totalShapes;
-  const idxA = Math.floor(morphClock);
-  const idxB = (idxA + 1) % totalShapes;
-  const segFrac = morphClock - idxA;
-  // Hold 25%, morph 75%
-  const morphU = easeInOutCubic(clamp((segFrac - 0.22) / 0.78, 0, 1));
-
-  const shapeA = BEZIER_SHAPES[idxA];
-  const shapeB = BEZIER_SHAPES[idxB];
-
-  // Safe inner viewport (leaving bottom margin for badge/tabs)
-  const padX = w * 0.04;
-  const padTop = h * 0.04;
-  const padBot = h * 0.14;
-  const vw = w - padX * 2;
-  const vh = h - padTop - padBot;
-
-  const toScreen = (pt) => [padX + pt[0] * vw, padTop + pt[1] * vh];
-  const P = [0, 1, 2, 3].map((i) => {
-    const a = toScreen(shapeA.pts[i]);
-    const b = toScreen(shapeB.pts[i]);
-    return [lerp(a[0], b[0], morphU), lerp(a[1], b[1], morphU)];
-  });
-
-  // De Casteljau parameter u (0..1 ping-pong, or scrubbed by pointer X)
-  const dcU = state.pointer.inside
-    ? clamp((state.pointer.x - 0.06) / 0.88, 0.02, 0.98)
-    : 0.5 - 0.5 * Math.cos(t * 1.45);
-  const dc = evalCubic(P[0], P[1], P[2], P[3], dcU);
-
-  // 1) Faint ghost of target silhouette when morphing
-  if (morphU > 0.02 && morphU < 0.98) {
-    const T = shapeB.pts.map(toScreen);
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(T[0][0], T[0][1]);
-    ctx.bezierCurveTo(T[1][0], T[1][1], T[2][0], T[2][1], T[3][0], T[3][1]);
-    ctx.strokeStyle = 'rgba(28, 26, 23, 0.11)';
-    ctx.lineWidth = 1.4;
-    ctx.setLineDash([4, 4]);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 2) Dashed P0-P1-P2-P3 control polygon (matching morphing.webp!)
-  ctx.save();
-  ctx.setLineDash([6, 5]);
-  ctx.strokeStyle = 'rgba(28, 26, 23, 0.52)';
-  ctx.lineWidth = 1.25;
-  ctx.beginPath();
-  ctx.moveTo(P[0][0], P[0][1]);
-  ctx.lineTo(P[1][0], P[1][1]);
-  ctx.lineTo(P[2][0], P[2][1]);
-  ctx.lineTo(P[3][0], P[3][1]);
-  ctx.stroke();
-  ctx.restore();
-
-  // 3) De Casteljau Level 1 (teal) & Level 2 (amber) construction lines
-  ctx.save();
-  ctx.strokeStyle = 'rgba(38, 128, 162, 0.42)';
-  ctx.lineWidth = 1.1;
-  ctx.beginPath();
-  ctx.moveTo(dc.q0[0], dc.q0[1]);
-  ctx.lineTo(dc.q1[0], dc.q1[1]);
-  ctx.lineTo(dc.q2[0], dc.q2[1]);
-  ctx.stroke();
-
-  ctx.strokeStyle = 'rgba(217, 119, 6, 0.72)';
-  ctx.lineWidth = 1.3;
-  ctx.beginPath();
-  ctx.moveTo(dc.r0[0], dc.r0[1]);
-  ctx.lineTo(dc.r1[0], dc.r1[1]);
-  ctx.stroke();
-
-  for (const q of [dc.q0, dc.q1, dc.q2]) {
-    ctx.beginPath();
-    ctx.arc(q[0], q[1], 2.4, 0, Math.PI * 2);
-    ctx.fillStyle = '#2680a2';
-    ctx.fill();
-  }
-  for (const rPt of [dc.r0, dc.r1]) {
-    ctx.beginPath();
-    ctx.arc(rPt[0], rPt[1], 2.7, 0, Math.PI * 2);
-    ctx.fillStyle = '#d97706';
-    ctx.fill();
-  }
-  ctx.restore();
-
-  // 4) Full cubic Bézier curve (crisp ink) + traced 0..u segment (editorial vermilion)
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(P[0][0], P[0][1]);
-  ctx.bezierCurveTo(P[1][0], P[1][1], P[2][0], P[2][1], P[3][0], P[3][1]);
-  ctx.strokeStyle = 'rgba(22, 21, 19, 0.88)';
-  ctx.lineWidth = compact ? 1.8 : 2.2;
-  ctx.stroke();
-
-  // Highlighted traced portion 0..dcU
-  ctx.beginPath();
-  const steps = 40;
-  for (let i = 0; i <= steps; i++) {
-    const su = (i / steps) * dcU;
-    const pt = evalCubic(P[0], P[1], P[2], P[3], su).b;
-    if (i === 0) ctx.moveTo(pt[0], pt[1]);
-    else ctx.lineTo(pt[0], pt[1]);
-  }
-  ctx.strokeStyle = '#c93c28';
-  ctx.lineWidth = compact ? 2.4 : 3.0;
-  ctx.lineCap = 'round';
-  ctx.stroke();
-
-  // Live tracing point B(t)
-  ctx.beginPath();
-  ctx.arc(dc.b[0], dc.b[1], compact ? 4 : 5, 0, Math.PI * 2);
-  ctx.fillStyle = '#c93c28';
-  ctx.fill();
-  ctx.strokeStyle = '#f8f7f2';
-  ctx.lineWidth = 1.6;
-  ctx.stroke();
-  ctx.restore();
-
-  // 5) Crisp × anchor markers + P0, P1, P2, P3 labels matching morphing.webp
-  const subLabels = ['P₀', 'P₁', 'P₂', 'P₃'];
-  const labelOffsets = [
-    [-16, 12],
-    [-16, -12],
-    [14, -10],
-    [14, 12],
-  ];
-  ctx.save();
-  ctx.font = compact ? '600 11px -apple-system, sans-serif' : '600 13px -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (let i = 0; i < 4; i++) {
-    drawCrossMarker(ctx, P[i][0], P[i][1], compact ? 3.8 : 4.6, '#1a1917');
-    const lx = clamp(P[i][0] + labelOffsets[i][0], 14, w - 14);
-    const ly = clamp(P[i][1] + labelOffsets[i][1], 14, h - 38);
-    ctx.fillStyle = '#1a1917';
-    ctx.fillText(subLabels[i], lx, ly);
-  }
-  ctx.restore();
-
-  const phaseTxt = morphU > 0.08 && morphU < 0.92
-    ? `${shapeA.name} → ${shapeB.name}`
-    : shapeA.name;
-  drawBadge(ctx, `t=${dcU.toFixed(2)} · ${phaseTxt}`, w, h, false);
-}
-
-// ============================================================================
-// 6. SPEED RAMP — Breaching whale photo + real time-remapped curve & slow-mo
-// ============================================================================
-function evalSpeedMultiplier(u) {
-  // 4.0x FAST entry -> smooth ramp down -> 0.30x SLOW-MO apex -> smooth ramp up -> 3.5x EXIT
-  const drop = smoothstep(0.16, 0.36, u);
-  const rise = smoothstep(0.64, 0.84, u);
-  const entryVal = lerp(4.0, 0.30, drop);
-  return lerp(entryVal, 3.5, rise);
-}
-
-// Integrate speed curve numerically so camera & spray genuinely slow to 0.3x at apex
-function evalRemappedTime(u) {
-  const N = 48;
-  const steps = Math.max(1, Math.round(u * N));
-  let sum = 0;
-  const du = u / steps;
-  for (let i = 0; i < steps; i++) {
-    sum += evalSpeedMultiplier((i + 0.5) * du) * du;
-  }
-  // Normalize by total integral (~1.88)
-  return clamp(sum / 1.88, 0, 1);
-}
-
-function drawSpeedRamp(ctx, w, h, t, state) {
-  const compact = w < 280;
-  const img = state.img;
-
-  ctx.fillStyle = '#161b20';
-  ctx.fillRect(0, 0, w, h);
-
-  // Timeline progress u in [0, 1] (5.2s cycle, or scrubbed by pointer X)
-  const u = state.pointer.inside
-    ? clamp((state.pointer.x - 0.04) / 0.92, 0, 1)
-    : (t % 5.2) / 5.2;
-
-  const speed = evalSpeedMultiplier(u);
-  const remapped = evalRemappedTime(u); // 0..1 remapped motion progress
-  const isSlowMo = speed < 0.75;
-
-  // 1) Time-remapped Whale Breach photo with smooth push-in & subtle heave
-  if (img && img.naturalWidth) {
-    // Camera glides quickly on fast ramp, floats gently in slow-mo, whips out on exit
-    const zoom = lerp(1.02, 1.18, remapped);
-    const panX = lerp(w * 0.04, -w * 0.04, remapped);
-    const panY = -Math.sin(remapped * Math.PI) * (h * 0.03);
-
-    ctx.save();
-    ctx.translate(w * 0.5 + panX, h * 0.48 + panY);
-    ctx.scale(zoom, zoom);
-    ctx.translate(-w * 0.5, -h * 0.48);
-    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover' });
-
-    // Directional speed-blur ghost during high-speed entry/exit (> 2.2x)
-    if (speed > 2.0) {
-      const blurAmt = clamp((speed - 2.0) / 2.0, 0, 1);
-      ctx.globalAlpha = 0.22 * blurAmt;
-      drawImageFit(ctx, img, -w * 0.025 * blurAmt, 0, w, h, { fit: 'cover' });
-      ctx.globalAlpha = 0.14 * blurAmt;
-      drawImageFit(ctx, img, w * 0.025 * blurAmt, 0, w, h, { fit: 'cover' });
-    }
-    ctx.restore();
-  }
-
-  // 2) Suspended/arcing sea-spray droplets around whale breach driven by remapped time!
-  ctx.save();
-  const dropCount = compact ? 18 : 28;
-  for (let i = 0; i < dropCount; i++) {
-    const seed = i * 13.7;
-    const ox = w * lerp(0.22, 0.72, hash01(seed));
-    const oy = h * lerp(0.50, 0.64, hash01(seed + 1.1));
-    const vx = (hash01(seed + 2.2) - 0.5) * w * 0.16;
-    const vy = -h * lerp(0.10, 0.28, hash01(seed + 3.3));
-    const life = (remapped * 1.4 + hash01(seed + 4.4)) % 1;
-    const px = ox + vx * life;
-    const py = oy + vy * life + 0.5 * h * 0.32 * life * life;
-    const alpha = Math.sin(life * Math.PI) * (isSlowMo ? 0.85 : 0.45);
-    const rad = lerp(1.0, 2.3, hash01(seed + 5.5));
-
-    ctx.fillStyle = `rgba(242, 248, 255, ${alpha})`;
-    if (speed > 1.8) {
-      // Elongated motion-streaked spray during fast ramp
-      ctx.strokeStyle = `rgba(242, 248, 255, ${alpha * 0.8})`;
-      ctx.lineWidth = rad * 0.9;
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(px - vx * 0.06 * speed, py - (vy + h * 0.32 * life) * 0.04 * speed);
-      ctx.stroke();
-    } else {
-      // Crisp frozen glistening droplets in slow-mo!
-      ctx.beginPath();
-      ctx.arc(px, py, rad, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-  ctx.restore();
-
-  // Subtle dark gradient at bottom for crisp graph legibility
-  const botGrad = ctx.createLinearGradient(0, h * 0.52, 0, h);
-  botGrad.addColorStop(0, 'rgba(12, 16, 20, 0)');
-  botGrad.addColorStop(0.55, 'rgba(12, 16, 20, 0.68)');
-  botGrad.addColorStop(1, 'rgba(10, 14, 18, 0.92)');
-  ctx.fillStyle = botGrad;
-  ctx.fillRect(0, h * 0.52, w, h * 0.48);
-
-  // 3) Speed-Ramp Velocity Curve HUD (docked neatly above bottom badge & tabs)
-  const gx = compact ? 10 : 14;
-  const gw = w - gx * 2;
-  const gh = compact ? 36 : 46;
-  const gy = h - gh - (compact ? 34 : 38);
-
-  ctx.save();
-  roundRect(ctx, gx, gy, gw, gh, 6);
-  ctx.fillStyle = 'rgba(15, 20, 26, 0.72)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  const innerPadX = 8;
-  const innerPadY = 6;
-  const plotX = gx + innerPadX;
-  const plotW = gw - innerPadX * 2;
-  const plotTop = gy + innerPadY;
-  const plotH = gh - innerPadY * 2;
-
-  const speedToY = (sp) => plotTop + plotH * (1 - clamp(sp / 4.4, 0, 1));
-
-  // 1.0x Normal Speed dashed reference line
-  const y1x = speedToY(1.0);
-  ctx.setLineDash([3, 3]);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(plotX, y1x);
-  ctx.lineTo(plotX + plotW, y1x);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Filled area under speed curve
-  const samples = 56;
-  ctx.beginPath();
-  ctx.moveTo(plotX, plotTop + plotH);
-  for (let i = 0; i <= samples; i++) {
-    const su = i / samples;
-    ctx.lineTo(plotX + su * plotW, speedToY(evalSpeedMultiplier(su)));
-  }
-  ctx.lineTo(plotX + plotW, plotTop + plotH);
-  ctx.closePath();
-  const fillG = ctx.createLinearGradient(plotX, 0, plotX + plotW, 0);
-  fillG.addColorStop(0.0, 'rgba(245, 166, 35, 0.34)');
-  fillG.addColorStop(0.32, 'rgba(64, 196, 255, 0.28)');
-  fillG.addColorStop(0.68, 'rgba(64, 196, 255, 0.28)');
-  fillG.addColorStop(1.0, 'rgba(245, 166, 35, 0.34)');
-  ctx.fillStyle = fillG;
-  ctx.fill();
-
-  // Glowing speed curve stroke
-  ctx.beginPath();
-  for (let i = 0; i <= samples; i++) {
-    const su = i / samples;
-    const sx = plotX + su * plotW;
-    const sy = speedToY(evalSpeedMultiplier(su));
-    if (i === 0) ctx.moveTo(sx, sy);
-    else ctx.lineTo(sx, sy);
-  }
-  const strokeG = ctx.createLinearGradient(plotX, 0, plotX + plotW, 0);
-  strokeG.addColorStop(0.0, '#f5b038');
-  strokeG.addColorStop(0.34, '#4fd1ff');
-  strokeG.addColorStop(0.66, '#4fd1ff');
-  strokeG.addColorStop(1.0, '#f5b038');
-  ctx.strokeStyle = strokeG;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // Ramp keyframe diamonds
-  for (const ku of [0.16, 0.36, 0.64, 0.84]) {
-    const kx = plotX + ku * plotW;
-    const ky = speedToY(evalSpeedMultiplier(ku));
-    ctx.save();
-    ctx.translate(kx, ky);
-    ctx.rotate(Math.PI / 4);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(-2.2, -2.2, 4.4, 4.4);
-    ctx.restore();
-  }
-
-  // Zone micro-labels inside graph (non-compact)
-  if (!compact) {
-    ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.textBaseline = 'top';
-    ctx.fillStyle = 'rgba(255, 205, 110, 0.88)';
-    ctx.fillText('4.0× FAST', plotX + 2, plotTop + 1);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(130, 224, 255, 0.94)';
-    ctx.fillText('0.3× SLOW-MO', plotX + plotW * 0.5, plotTop + 3);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = 'rgba(255, 205, 110, 0.88)';
-    ctx.fillText('3.5× EXIT', plotX + plotW - 2, plotTop + 1);
-    ctx.textAlign = 'left';
-  }
-
-  // Live playhead & glowing node riding the speed curve
-  const phX = plotX + u * plotW;
-  const phY = speedToY(speed);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(phX, gy + 2);
-  ctx.lineTo(phX, gy + gh - 2);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(phX, phY, 4.2, 0, Math.PI * 2);
-  ctx.fillStyle = isSlowMo ? '#4fd1ff' : '#ffb838';
-  ctx.fill();
-  ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
-  ctx.restore();
-
-  const zoneTag = isSlowMo ? 'SLOW-MO APEX' : u < 0.5 ? 'FAST ENTRY' : 'FAST EXIT';
-  drawBadge(ctx, `SPEED ${speed.toFixed(2)}× · ${zoneTag}`, w, h, true);
-}
-
-// ============================================================================
-// 7. SECONDARY ACTION — Real water ripple photo + primary drop -> ripple cascade
-// ============================================================================
-function drawSecondaryAction(ctx, w, h, t, state) {
-  const compact = w < 280;
-  const img = state.img;
-
-  ctx.fillStyle = '#0d151d';
-  ctx.fillRect(0, 0, w, h);
-
-  // Exact impact center matching secondary-action.webp's concentric rings
-  const cx = w * 0.405;
-  const cy = h * 0.545;
-  const aspectY = 0.77; // Elliptical water perspective in the photo
-
-  // 3.0s cycle (primary drop lands at t=0.22s; secondary ripples cascade after!)
-  const cycle = 3.0;
-  const lt = state.pointer.inside
-    ? clamp(state.pointer.x, 0, 0.999) * cycle
-    : t % cycle;
-  const impactT = 0.24;
-
-  // 1) Base real macro water photograph with subtle organic surface shimmer
-  if (img && img.naturalWidth) {
-    const breath = 1.0 + 0.012 * Math.sin(t * 2.1);
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(breath, breath);
-    ctx.translate(-cx, -cy);
-    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover' });
-    ctx.restore();
-  } else {
-    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(w, h) * 0.7);
-    g.addColorStop(0, '#a6b8c4');
-    g.addColorStop(1, '#1a2733');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-  }
-
-  // 2) SECONDARY ACTION: Cascading concentric refractive & specular ripple waves
-  const waveDelays = [0.0, 0.24, 0.50, 0.80, 1.14];
-  const waveDur = 1.95;
-  const maxRad = Math.hypot(w, h) * 0.62;
-
-  for (let i = 0; i < waveDelays.length; i++) {
-    const age = lt - (impactT + waveDelays[i]);
-    if (age <= 0 || age >= waveDur) continue;
-    const p = age / waveDur;
-    const eased = easeOutCubic(p);
-    const rx = lerp(6, maxRad, eased);
-    const ry = rx * aspectY;
-    const fade = Math.sin(clamp(p * 1.15, 0, 1) * Math.PI) * (1 - p * 0.65) * (1 - i * 0.11);
-
-    // Optical refractive band: draw slightly scaled real photo inside the ring!
-    if (img && img.naturalWidth && fade > 0.08) {
-      const bandW = lerp(11, 4, p);
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx + bandW, (rx + bandW) * aspectY, 0, 0, Math.PI * 2);
-      ctx.ellipse(cx, cy, Math.max(1, rx - bandW), Math.max(1, (rx - bandW) * aspectY), 0, 0, Math.PI * 2, true);
-      ctx.clip('evenodd');
-      ctx.globalAlpha = 0.38 * fade;
-      const dispScale = 1.032;
-      ctx.translate(cx, cy);
-      ctx.scale(dispScale, dispScale);
-      ctx.translate(-cx, -cy);
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover' });
-      ctx.restore();
-    }
-
-    // Shadow trough (outer) + bright silver-white specular crest (inner)
-    ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, rx + 2.5, (rx + 2.5) * aspectY, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(12, 24, 38, ${0.42 * fade})`;
-    ctx.lineWidth = lerp(4.2, 1.4, p);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(235, 248, 255, ${0.78 * fade})`;
-    ctx.lineWidth = lerp(2.4, 0.9, p);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 3) PRIMARY ACTION: Falling water drop + impact crown & rebound jet
-  if (lt < impactT) {
-    const dp = easeInCubic(lt / impactT);
-    const dropY = lerp(-12, cy, dp);
-    const dropR = compact ? 3.5 : 4.6;
-    ctx.save();
-    // Elongated falling teardrop
-    const grad = ctx.createRadialGradient(cx - 1, dropY - 2, 0.5, cx, dropY, dropR * 1.6);
-    grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.6, '#b8ddf2');
-    grad.addColorStop(1, 'rgba(140, 195, 230, 0.2)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.ellipse(cx, dropY, dropR * 0.72, dropR * (1.25 + dp * 0.55), 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  } else if (lt < impactT + 0.42) {
-    const ip = (lt - impactT) / 0.42;
-    const crownFade = 1 - ip;
-    // Bright primary impact flash at center
-    ctx.save();
-    const flashR = lerp(5, 22, easeOutCubic(ip));
-    const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, flashR);
-    fg.addColorStop(0, `rgba(255, 255, 255, ${0.9 * crownFade})`);
-    fg.addColorStop(0.5, `rgba(195, 235, 255, ${0.45 * crownFade})`);
-    fg.addColorStop(1, 'rgba(195, 235, 255, 0)');
-    ctx.fillStyle = fg;
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, flashR, flashR * aspectY, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Rebound micro-droplet popping up from center
-    const jetY = cy - Math.sin(ip * Math.PI) * (compact ? 18 : 26);
-    ctx.beginPath();
-    ctx.arc(cx, jetY, (compact ? 2.2 : 3.0) * (1 - ip * 0.4), 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255, 255, 255, ${crownFade * 0.92})`;
-    ctx.fill();
-    ctx.restore();
-  }
-
-  // 4) Minimal Primary vs Secondary Timing Strip (top-left)
-  const barX = compact ? 10 : 12;
-  const barY = compact ? 10 : 12;
-  const barW = compact ? 116 : 158;
-  const barH = compact ? 28 : 34;
-
-  ctx.save();
-  roundRect(ctx, barX, barY, barW, barH, 6);
-  ctx.fillStyle = 'rgba(12, 18, 26, 0.72)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  const innerX = barX + 8;
-  const innerW = barW - 16;
-  const progX = innerX + (lt / cycle) * innerW;
-
-  // Row 1: Primary Impact pulse
-  const r1y = barY + (compact ? 9 : 11);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-  ctx.fillRect(innerX, r1y, innerW, 3);
-  ctx.fillStyle = '#ffcf5c';
-  ctx.fillRect(innerX, r1y, innerW * (impactT / cycle) * 1.4, 3);
-
-  // Row 2: Secondary Delayed Ripple Cascade
-  const r2y = barY + (compact ? 18 : 22);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-  ctx.fillRect(innerX, r2y, innerW, 3);
-  for (let i = 0; i < 4; i++) {
-    const sx = innerX + ((impactT + waveDelays[i]) / cycle) * innerW;
-    const sw = Math.min(innerX + innerW - sx, innerW * 0.32);
-    if (sw > 1) {
-      ctx.fillStyle = `rgba(110, 218, 255, ${0.75 - i * 0.14})`;
-      ctx.fillRect(sx, r2y, sw, 3);
-    }
-  }
-
-  // Playhead tick on timing strip
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(progX - 0.75, barY + 5, 1.5, barH - 10);
-  ctx.restore();
-
-  const activeStage = lt < impactT + 0.12 ? 'PRIMARY · DROP IMPACT' : 'SECONDARY · RIPPLE CASCADE';
-  drawBadge(ctx, activeStage, w, h, true);
-}
 
 // ============================================================================
 // EXPORT MAP

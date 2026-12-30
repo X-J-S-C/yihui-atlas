@@ -3,6 +3,7 @@ import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
+import { CATEGORIES, CATEGORY_GROUPS } from './shared/categories.js';
 
 const APP_URI = 'ui://yihui-atlas/app.html';
 const RESOURCE_MIME_TYPE = 'text/html;profile=mcp-app';
@@ -17,21 +18,11 @@ const PLUGIN_ROOT = path.resolve(SCRIPT_DIR, '..');
 const DATA_DIR = parseArg('--data_dir=') || path.join(PLUGIN_ROOT, 'data');
 const STATE_PATH = path.join(DATA_DIR, 'state.json');
 const BUNDLED_TERMS_PATH = path.join(PLUGIN_ROOT, 'data', 'terms.json');
+const BUNDLED_REFS_DIR = path.resolve(PLUGIN_ROOT, 'data', 'refs');
+const BUNDLED_FRAMES_DIR = path.resolve(PLUGIN_ROOT, 'data', 'frames');
 const APP_HTML_PATH = process.env.YIHUI_ATLAS_HTML || path.join(SCRIPT_DIR, 'app.html');
-
-const CATEGORIES = [
-  { id: 'motion', label: '01 动效节奏', en: 'Motion' },
-  { id: 'camera', label: '02 镜头与剪辑', en: 'Camera & Editing' },
-  { id: 'lighting', label: '03 光线', en: 'Lighting' },
-  { id: 'composition', label: '04 构图与景深', en: 'Composition' },
-  { id: 'typography', label: '05 排版与风格', en: 'Typography & Style' },
-  { id: 'code', label: '06 写代码', en: 'Code' },
-  { id: 'product', label: '07 做产品', en: 'Product' },
-  { id: 'ai', label: '08 跟 AI 协作', en: 'Working with AI' },
-  { id: 'audio', label: '09 声音与配乐', en: 'Sound & Music' },
-  { id: 'architecture', label: '10 建筑与空间', en: 'Architecture & Space' },
-  { id: 'custom', label: '11 我的私有词', en: 'Custom' },
-];
+const SAFE_SLUG_RE = /^[a-z0-9-]+$/i;
+const CATEGORY_ID_LIST = CATEGORIES.map((c) => c.id).join(', ');
 
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -122,6 +113,7 @@ function buildPayload(initialFilter = {}) {
   const terms = getAllTerms(state);
   return {
     categories: CATEGORIES,
+    categoryGroups: CATEGORY_GROUPS,
     terms,
     favorites: state.favorites,
     initialFilter,
@@ -130,7 +122,7 @@ function buildPayload(initialFilter = {}) {
 
 const server = new McpServer({
   name: 'yihui-atlas',
-  version: '3.1.1',
+  version: '3.2.0',
 });
 
 // UI Resource
@@ -170,7 +162,7 @@ server.registerTool(
       'Open the interactive Yihui Atlas UI (visual motion/camera/lighting/composition/code/AI terminology picker with live demos, favorites, and prompt composer). All arguments are optional.',
     inputSchema: {
       query: z.string().optional().describe('Optional search query to pre-filter terms'),
-      category: z.string().optional().describe('Optional category id: motion, camera, lighting, composition, typography, code, product, ai, audio, architecture, custom'),
+      category: z.string().optional().describe(`Optional category id: ${CATEGORY_ID_LIST}`),
       slug: z.string().optional().describe('Optional term slug to open directly in detail drawer'),
     },
     _meta: {
@@ -210,7 +202,7 @@ server.registerTool(
   {
     title: '匹配专业术语',
     description:
-      'Search local Yihui Atlas terms (motion, camera, lighting, composition, typography, code, product, ai, audio, architecture) by plain-language description or keyword, returning precise terminology and prompt templates.',
+      `Search local Yihui Atlas terms (${CATEGORY_ID_LIST}) by plain-language description or keyword, returning precise terminology and prompt templates.`,
     inputSchema: {
       query: z.string().describe('Plain-language description or keyword to match'),
       category: z.string().optional().describe('Optional category filter'),
@@ -253,6 +245,43 @@ server.registerTool(
     return {
       content: [{ type: 'text', text: `Loaded ${payload.terms.length} terms.` }],
       structuredContent: payload,
+    };
+  }
+);
+
+server.registerTool(
+  'glossary_get_ref_images',
+  {
+    title: 'Get Reference Images',
+    description: 'Internal app tool to lazy-load bundled offline WebP reference images or sequence frame sheets by slug.',
+    inputSchema: {
+      slugs: z.array(z.string()).min(1).max(40),
+      kind: z.enum(['ref', 'frame']).optional().default('ref'),
+    },
+    _meta: { ui: { visibility: ['app'] } },
+  },
+  async ({ slugs, kind = 'ref' }) => {
+    const images = {};
+    const seen = new Set();
+    const baseDir = kind === 'frame' ? BUNDLED_FRAMES_DIR : BUNDLED_REFS_DIR;
+    const dirPrefix = baseDir.endsWith(path.sep) ? baseDir : baseDir + path.sep;
+    for (const raw of slugs) {
+      if (typeof raw !== 'string') continue;
+      if (seen.has(raw) || !SAFE_SLUG_RE.test(raw)) continue;
+      seen.add(raw);
+      const filePath = path.resolve(baseDir, `${raw}.webp`);
+      if (!filePath.startsWith(dirPrefix)) continue;
+      try {
+        if (!fs.existsSync(filePath)) continue;
+        const b64 = fs.readFileSync(filePath).toString('base64');
+        images[raw] = `data:image/webp;base64,${b64}`;
+      } catch {
+        // skip unreadable image file
+      }
+    }
+    return {
+      content: [{ type: 'text', text: `Loaded ${Object.keys(images).length} ${kind} images.` }],
+      structuredContent: { images, kind },
     };
   }
 );

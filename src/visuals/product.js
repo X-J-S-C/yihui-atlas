@@ -634,207 +634,86 @@ export const DEMOS = {
     drawBadge(ctx, `WIREFRAME · LO-FI → HI-FI ${pct}%`, w, h, true);
   },
 
-  // 3. MVP — Buffer's iconic 2-page early MVP demand test (Landing → Email Capture, skipping Pricing!)
+  // 3. MVP — U.S. GAO 3-stage iterative MVP loop (Design & Simulation → Validation → Production & MVP Delivery)
   'mvp': (ctx, w, h, t, state) => {
     drawPaperBg(ctx, w, h, '#f6f3ec');
     const compact = w < 300;
-    const cycle = (t + state.clickCount * 2.5) % 7.2;
+    const stages = [
+      { label: '1. 设计仿真', badge: 'MVP · 1/3 DESIGN & SIM', cx: 0.24, cy: 0.50, r: 0.22, color: '#2563eb' },
+      { label: '2. 验证反馈', badge: 'MVP · 2/3 VALIDATION', cx: 0.57, cy: 0.52, r: 0.16, color: '#b45309' },
+      { label: '3. MVP 交付', badge: 'MVP · 3/3 DELIVER & LOOP', cx: 0.81, cy: 0.53, r: 0.13, color: '#16a34a' },
+    ];
+    const phaseIdx = state.pointer.inside
+      ? Math.min(2, Math.floor(clamp(state.pointer.x, 0, 0.999) * 3))
+      : Math.floor(((t + (state.clickCount || 0) * 1.5) / 1.4) % 3);
+    const active = stages[phaseIdx];
 
-    // Top MVP step strip: [1. Landing] ──▶ (Pricing skipped) ──▶ [2. Email Capture]
-    const stripY = compact ? 10 : 14;
-    const stripH = compact ? 18 : 22;
-    const midX = w / 2;
-
-    const onPage2 = cycle >= 2.3;
-    const drawPill = (x, y, text, active, dashed = false) => {
+    // Top 3-step MVP pill strip
+    const stripY = compact ? 8 : 10;
+    const stripH = compact ? 16 : 20;
+    const pillXs = [w * 0.20, w * 0.50, w * 0.80];
+    stages.forEach((st, i) => {
+      const isAct = i === phaseIdx;
       ctx.font = `600 ${compact ? 8 : 9.5}px ${FONT_SANS}`;
-      const tw = ctx.measureText(text).width;
+      const tw = ctx.measureText(st.label).width;
       const pw = tw + (compact ? 10 : 14);
-      roundRect(ctx, x - pw / 2, y, pw, stripH, stripH / 2);
-      if (dashed) {
-        ctx.fillStyle = 'rgba(28, 26, 23, 0.03)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(28, 26, 23, 0.22)';
-        ctx.setLineDash([3, 2]);
+      const px = pillXs[i];
+      roundRect(ctx, px - pw / 2, stripY, pw, stripH, stripH / 2);
+      ctx.fillStyle = isAct ? st.color : '#ffffff';
+      ctx.fill();
+      if (!isAct) {
+        ctx.strokeStyle = 'rgba(28, 26, 23, 0.16)';
         ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = '#9ca3af';
-      } else if (active) {
-        ctx.fillStyle = '#16a34a';
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-      } else {
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(28, 26, 23, 0.14)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.fillStyle = '#57534e';
       }
+      ctx.fillStyle = isAct ? '#ffffff' : '#57534e';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(text, x, y + stripH / 2 + 0.5);
+      ctx.fillText(st.label, px, stripY + stripH / 2 + 0.5);
       ctx.textAlign = 'left';
-    };
+    });
 
-    if (!compact) {
-      drawPill(w * 0.20, stripY, '1. 介绍页', !onPage2);
-      drawPill(w * 0.50, stripY, '价目页 (首版跳过)', false, true);
-      drawPill(w * 0.80, stripY, '2. 留邮箱页', onPage2);
-      // Curved bypass arc over skipped pricing page
-      ctx.save();
-      ctx.strokeStyle = onPage2 ? '#16a34a' : 'rgba(22, 163, 74, 0.45)';
-      ctx.lineWidth = 1.4;
-      ctx.setLineDash([3, 2]);
-      ctx.beginPath();
-      ctx.moveTo(w * 0.29, stripY + stripH / 2);
-      ctx.quadraticCurveTo(midX, stripY - 7, w * 0.70, stripY + stripH / 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
-    } else {
-      drawPill(w * 0.28, stripY, '1. 介绍页', !onPage2);
-      drawPill(w * 0.72, stripY, '2. 邮箱页', onPage2);
-      drawArrow(ctx, w * 0.43, stripY + stripH / 2, w * 0.56, stripY + stripH / 2, '#16a34a', 1.4, 5);
-    }
+    // Main white card framing the full U.S. GAO 3-cycle MVP diagram cleanly (zero cropping)
+    const padX = compact ? 8 : 14;
+    const cardY = stripY + stripH + (compact ? 6 : 8);
+    const cardH = h - cardY - (compact ? 26 : 30);
+    const cardW = w - padX * 2;
+    drawCard(ctx, padX, cardY, cardW, cardH, 8);
 
-    // Two Buffer pages side-by-side in crisp cards (matching reference image 1-to-1!)
-    const cardsY = stripY + stripH + (compact ? 8 : 12);
-    const cardsH = h - cardsY - (compact ? 32 : 36);
-    const gap = compact ? 10 : 16;
-    const sidePad = compact ? 10 : 18;
-    const cardW = (w - sidePad * 2 - gap) / 2;
-    const c1X = sidePad;
-    const c2X = sidePad + cardW + gap;
-
-    // Card 1: Buffer Landing Page (top half of state.img)
-    drawCard(ctx, c1X, cardsY, cardW, cardsH, 8);
     ctx.save();
-    roundRect(ctx, c1X + 2, cardsY + 2, cardW - 4, cardsH - 4, 6);
+    roundRect(ctx, padX + 2, cardY + 2, cardW - 4, cardH - 4, 6);
     ctx.clip();
-    if (state.img) {
-      drawImageFit(ctx, state.img, c1X + 4, cardsY + 4, cardW - 8, cardsH - 8, {
-        sx: 0.06,
-        sy: 0.01,
-        sw: 0.88,
-        sh: 0.45,
-        fit: 'contain',
-      });
-    } else {
-      // Crisp vector fallback
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(c1X, cardsY, cardW, cardsH);
-      ctx.fillStyle = '#1c1a17';
-      ctx.font = `700 10px ${FONT_SANS}`;
-      ctx.fillText('1. Choose times', c1X + 10, cardsY + 24);
-      ctx.fillText('2. Add tweets', c1X + 10, cardsY + 46);
-      ctx.fillText('3. Relax', c1X + 10, cardsY + 68);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(padX, cardY, cardW, cardH);
+
+    let imgX = padX + 4, imgY = cardY + 4, imgW = cardW - 8, imgH = cardH - 8;
+    if (state.img && state.img.naturalWidth > 0) {
+      const sc = Math.min(imgW / state.img.naturalWidth, imgH / state.img.naturalHeight);
+      const dw = state.img.naturalWidth * sc;
+      const dh = state.img.naturalHeight * sc;
+      imgX = padX + (cardW - dw) / 2;
+      imgY = cardY + (cardH - dh) / 2;
+      imgW = dw;
+      imgH = dh;
+      ctx.drawImage(state.img, imgX, imgY, imgW, imgH);
     }
+
+    // Animated spotlight ring synced to the active GAO iterative circle
+    const pulse = 0.5 + 0.5 * Math.sin(t * 5.0);
+    const rx = imgX + imgW * active.cx;
+    const ry = imgY + imgH * active.cy;
+    const rad = Math.min(imgW, imgH) * active.r * (1.28 + 0.05 * pulse);
+    ctx.beginPath();
+    ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+    ctx.strokeStyle = active.color;
+    ctx.lineWidth = compact ? 1.8 : 2.2;
+    ctx.setLineDash([5, 3]);
+    ctx.lineDashOffset = -t * 18;
+    ctx.stroke();
+    ctx.setLineDash([]);
     ctx.restore();
 
-    // Active border on Card 1
-    if (!onPage2) {
-      roundRect(ctx, c1X, cardsY, cardW, cardsH, 8);
-      ctx.strokeStyle = 'rgba(22, 163, 74, 0.55)';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-    }
-
-    // Highlight ring on green "Plans and Pricing" button inside Card 1
-    const btnX = c1X + cardW * 0.77;
-    const btnY = cardsY + cardsH * 0.49;
-    const clicking = cycle >= 1.65 && cycle < 2.15;
-    const pulse = 0.5 + 0.5 * Math.sin(t * 4.5);
-    if (!onPage2) {
-      roundRect(ctx, btnX - cardW * 0.17, btnY - cardsH * 0.09, cardW * 0.34, cardsH * 0.17, 4);
-      ctx.strokeStyle = clicking ? '#15803d' : `rgba(22, 163, 74, ${0.4 + 0.5 * pulse})`;
-      ctx.lineWidth = clicking ? 2.2 : 1.5;
-      ctx.stroke();
-    }
-
-    // Card 2: Buffer Email Capture Page (bottom half of state.img)
-    drawCard(ctx, c2X, cardsY, cardW, cardsH, 8);
-    ctx.save();
-    roundRect(ctx, c2X + 2, cardsY + 2, cardW - 4, cardsH - 4, 6);
-    ctx.clip();
-    if (state.img) {
-      drawImageFit(ctx, state.img, c2X + 4, cardsY + 4, cardW - 8, cardsH - 8, {
-        sx: 0.06,
-        sy: 0.51,
-        sw: 0.88,
-        sh: 0.46,
-        fit: 'contain',
-      });
-    } else {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(c2X, cardsY, cardW, cardsH);
-      ctx.fillStyle = '#1c1a17';
-      ctx.font = `700 10px ${FONT_SANS}`;
-      ctx.fillText("You caught us!", c2X + 10, cardsY + 28);
-    }
-    if (!onPage2) {
-      ctx.fillStyle = 'rgba(246, 243, 236, 0.48)';
-      ctx.fillRect(c2X, cardsY, cardW, cardsH);
-    }
-    ctx.restore();
-
-    if (onPage2) {
-      roundRect(ctx, c2X, cardsY, cardW, cardsH, 8);
-      ctx.strokeStyle = 'rgba(22, 163, 74, 0.65)';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-    }
-
-    // Animated signal packet shooting from "Plans and Pricing" → Page 2
-    if (cycle >= 1.9 && cycle < 2.65) {
-      const sp = easeInOutCubic((cycle - 1.9) / 0.75);
-      const px = lerp(btnX, c2X + cardW * 0.5, sp);
-      const py = lerp(btnY, cardsY + cardsH * 0.5, sp) - Math.sin(sp * Math.PI) * 26;
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(px, py, 5, 0, Math.PI * 2);
-      ctx.fillStyle = '#16a34a';
-      ctx.shadowColor = 'rgba(22, 163, 74, 0.65)';
-      ctx.shadowBlur = 10;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Animated cursor on Page 1
-    if (cycle < 2.2) {
-      const mp = easeInOutCubic(clamp(cycle / 1.4));
-      drawCursor(ctx, lerp(c1X + cardW * 0.25, btnX, mp), lerp(cardsY + cardsH * 0.8, btnY, mp), clicking, compact ? 0.8 : 0.95);
-    }
-
-    // Validated Demand confirmation pill popping on Page 2
-    if (cycle >= 3.3 && cycle < 6.8) {
-      const pop = springEval(cycle - 3.3, 220, 14);
-      const fade = cycle > 6.3 ? 1 - (cycle - 6.3) / 0.5 : 1;
-      const leads = 12 + Math.floor(t / 7.2) + state.clickCount;
-      const label = `✓ 已留邮箱 · 有效需求 #${leads}`;
-      ctx.save();
-      ctx.globalAlpha = clamp(fade);
-      ctx.font = `600 ${compact ? 8.5 : 10}px ${FONT_SANS}`;
-      const lw = ctx.measureText(label).width + 16;
-      const lh = compact ? 18 : 22;
-      const lx = c2X + cardW / 2;
-      const ly = cardsY + cardsH * 0.78 - (1 - pop) * 10;
-      ctx.translate(lx, ly);
-      ctx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop);
-      roundRect(ctx, -lw / 2, -lh / 2, lw, lh, lh / 2);
-      ctx.fillStyle = '#15803d';
-      ctx.shadowColor = 'rgba(21, 128, 61, 0.3)';
-      ctx.shadowBlur = 10;
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, 0, 0.5);
-      ctx.restore();
-    }
-
-    drawBadge(ctx, onPage2 ? 'MVP · EMAIL VALIDATION' : 'MVP · 2-PAGE BUFFER TEST', w, h, false);
+    drawBadge(ctx, active.badge, w, h, false);
   },
 
   // 4. USER STORY — Exact Atlassian Chinese stories with sequential WHO / WHAT / WHY clause spotlight

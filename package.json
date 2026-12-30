@@ -1,11 +1,18 @@
 {
   "name": "yihui-atlas-mcp-app",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "yihui": "./cli/bin/yihui.mjs"
+  },
   "scripts": {
     "build": "node build.mjs",
-    "pack": "node tools/pack_release.mjs"
+    "build:hana": "node build.mjs --hana-only",
+    "pack": "node tools/pack_release.mjs",
+    "yihui": "node ./cli/bin/yihui.mjs",
+    "test:cli": "node ./cli/tests/run-tests.mjs --bundle-dir .",
+    "test:skill": "node ./skills/yihui-atlas/scripts/validate_skill_package.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "^2.0.4",
@@ -16,4 +23,3 @@
     "esbuild": "^0.25.0"
   }
 }
-

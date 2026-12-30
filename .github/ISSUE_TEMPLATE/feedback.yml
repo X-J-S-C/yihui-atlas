@@ -7,14 +7,14 @@ body:
     id: client
     attributes:
       label: 使用端
-      placeholder: 反重力 (Antigravity) / 小花 (Hana) / Claude 桌面端
+      placeholder: 反重力 (Antigravity) / 小花 (Hana) / Alma 本地 Web / CLI
     validations:
       required: false
   - type: input
     id: version
     attributes:
       label: 版本号
-      placeholder: v3.1.1
+      placeholder: v3.2.0
     validations:
       required: false
   - type: input

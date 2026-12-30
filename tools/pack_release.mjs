@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -30,6 +31,18 @@ function copyFileTo(srcAbs, destAbs) {
 function copyDirTo(srcAbs, destAbs) {
   if (!fs.existsSync(srcAbs)) return;
   fs.cpSync(srcAbs, destAbs, { recursive: true });
+}
+
+function copyWebpRefsTo(srcDirAbs, destDirAbs) {
+  if (!fs.existsSync(srcDirAbs)) return 0;
+  fs.mkdirSync(destDirAbs, { recursive: true });
+  let count = 0;
+  for (const file of fs.readdirSync(srcDirAbs).sort()) {
+    if (!file.endsWith(".webp")) continue;
+    fs.copyFileSync(path.join(srcDirAbs, file), path.join(destDirAbs, file));
+    count++;
+  }
+  return count;
 }
 
 function collectFiles(dir, baseDir = dir, out = []) {
@@ -149,10 +162,31 @@ function main() {
     throw new Error("package.json is missing version");
   }
 
+  const pluginManifest = readJson(path.join(ROOT, "plugin.json"));
+  const hanaManifestCheck = readJson(path.join(ROOT, "hana-app", "manifest.json"));
+  if (pluginManifest.version !== version) {
+    throw new Error(`Version mismatch: package.json=${version} vs plugin.json=${pluginManifest.version}`);
+  }
+  if (hanaManifestCheck.version !== version) {
+    throw new Error(`Version mismatch: package.json=${version} vs hana-app/manifest.json=${hanaManifestCheck.version}`);
+  }
+  const cliPkgPath = path.join(ROOT, "cli", "package.json");
+  if (fs.existsSync(cliPkgPath)) {
+    const cliPkg = readJson(cliPkgPath);
+    if (cliPkg.version !== version) {
+      throw new Error(`Version mismatch: package.json=${version} vs cli/package.json=${cliPkg.version}`);
+    }
+  }
+
   assertExists("dist/app.html");
   assertExists("dist/server.cjs");
   assertExists("hana-app/ui/panel.html");
+  assertExists("hana-app/shared/categories.js");
+  assertExists("alma-web/index.html");
+  assertExists("alma-web/server.mjs");
 
+  const refsDir = path.join(ROOT, "data", "refs");
+  const framesDir = path.join(ROOT, "data", "frames");
   const releaseDir = path.join(ROOT, "release");
   fs.mkdirSync(releaseDir, { recursive: true });
 
@@ -169,114 +203,128 @@ function main() {
       "dist/server.cjs",
       "data/terms.json",
       "README.md",
+      "THIRD_PARTY_NOTICES.md",
     ]) {
       const src = path.join(ROOT, rel);
       if (fs.existsSync(src)) {
         copyFileTo(src, path.join(agTop, rel));
       }
     }
+    const agRefCount = copyWebpRefsTo(refsDir, path.join(agTop, "data", "refs"));
+    const agFrameCount = copyWebpRefsTo(framesDir, path.join(agTop, "data", "frames"));
+    if (fs.existsSync(path.join(ROOT, "skills", "yihui-atlas"))) {
+      copyDirTo(path.join(ROOT, "skills", "yihui-atlas"), path.join(agTop, "skills", "yihui-atlas"));
+    }
     const agZip = path.join(releaseDir, `yihui-atlas-antigravity-v${version}.zip`);
     createZip(agStage, agZip);
 
-    // 2. Hana App v2 zip + entry.json
-    const hanaStage = path.join(tmpRoot, "hana-app");
+    // 2. Hana App v2 zip + entry.json (prefers official extension-pack.mjs when HANA_APP_TOOLS_ROOT is set)
+    const hanaStage = path.join(tmpRoot, "hana-stage", "yihui-atlas");
     const hanaRoot = path.join(ROOT, "hana-app");
-    for (const file of ["index.js", "manifest.json", "README.md"]) {
+    for (const file of ["index.js", "manifest.json", "README.md", "THIRD_PARTY_NOTICES.md"]) {
       const src = path.join(hanaRoot, file);
       if (fs.existsSync(src)) {
         copyFileTo(src, path.join(hanaStage, file));
       }
     }
-    for (const dir of ["assets", "data", "sdk", "ui"]) {
+    for (const dir of ["assets", "data", "sdk", "shared", "skills", "ui"]) {
       copyDirTo(path.join(hanaRoot, dir), path.join(hanaStage, dir));
     }
     const hanaZipName = `app-yihui-atlas-${version}.zip`;
     const hanaZip = path.join(releaseDir, hanaZipName);
-    createZip(hanaStage, hanaZip);
-    const { sha256, size } = sha256AndSize(hanaZip);
-
-    const hanaManifest = readJson(path.join(hanaRoot, "manifest.json"));
-    const entryJson = {
-      kind: "app",
-      id: hanaManifest.id || "yihui-atlas",
-      name: hanaManifest.name || "意会图鉴",
-      publisher: "X-J-S-C",
-      description: hanaManifest.description || "",
-      version,
-      permissions: (hanaManifest.capabilities || []).map((capability) => ({ capability })),
-      compatibility: {
-        minAppVersion: hanaManifest.minAppVersion || "1.0.11",
-      },
-      icon: loadIconDataUri(),
-      archive: {
-        url: `{{BASE_URL}}/${hanaZipName}`,
-        sha256,
-        size,
-        format: "zip",
-      },
-    };
     const hanaEntryPath = path.join(releaseDir, `app-yihui-atlas-${version}.entry.json`);
-    fs.writeFileSync(hanaEntryPath, `${JSON.stringify(entryJson, null, 2)}\n`, "utf8");
-
-    // 3. Claude Desktop .mcpb (MCP Bundle)
-    const mcpbStage = path.join(tmpRoot, "claude-desktop");
-    for (const rel of ["dist/server.cjs", "dist/app.html", "data/terms.json", "README.md"]) {
-      copyFileTo(path.join(ROOT, rel), path.join(mcpbStage, rel));
+    const toolsRoot = (process.env.HANA_APP_TOOLS_ROOT || "").trim();
+    const officialPackScript = toolsRoot ? path.join(toolsRoot, "scripts", "extension-pack.mjs") : "";
+    if (officialPackScript && fs.existsSync(officialPackScript)) {
+      const hanaServerExe = path.join(toolsRoot, process.platform === "win32" ? "hana-server.exe" : "hana-server");
+      const runner = fs.existsSync(hanaServerExe) ? hanaServerExe : process.execPath;
+      execFileSync(runner, [officialPackScript, "--kind", "app", "--dir", hanaStage, "--publisher", "X-J-S-C", "--out", releaseDir], {
+        cwd: toolsRoot,
+        stdio: "inherit",
+      });
+    } else {
+      createZip(hanaStage, hanaZip);
+      const { sha256, size } = sha256AndSize(hanaZip);
+      const hanaManifest = readJson(path.join(hanaRoot, "manifest.json"));
+      const entryJson = {
+        kind: "app",
+        id: hanaManifest.id || "yihui-atlas",
+        name: hanaManifest.name || "意会图鉴",
+        publisher: "X-J-S-C",
+        description: hanaManifest.description || "",
+        version,
+        permissions: (hanaManifest.capabilities || []).map((capability) => ({ capability })),
+        compatibility: {
+          minAppVersion: hanaManifest.minAppVersion || "1.0.11",
+        },
+        icon: loadIconDataUri(),
+        archive: {
+          url: `{{BASE_URL}}/${hanaZipName}`,
+          sha256,
+          size,
+          format: "zip",
+        },
+      };
+      fs.writeFileSync(hanaEntryPath, `${JSON.stringify(entryJson, null, 2)}\n`, "utf8");
     }
-    const iconSrc = path.join(ROOT, "assets", "icon-512.png");
-    const hasIcon = fs.existsSync(iconSrc);
-    if (hasIcon) {
-      copyFileTo(iconSrc, path.join(mcpbStage, "icon.png"));
-    }
 
-    const mcpbManifest = {
-      manifest_version: "0.3",
-      name: "yihui-atlas",
-      display_name: "意会图鉴 · Yihui Atlas",
-      version,
-      description:
-        "160 个跨领域视觉、动效、镜头、光线、构图、排版、声音、建筑空间、代码、产品与 AI 协作专业术语图鉴（纯离线、零外网）。",
-      author: {
-        name: "X-J-S-C",
-        url: "https://github.com/X-J-S-C/yihui-atlas",
-      },
-      repository: {
-        type: "git",
-        url: "https://github.com/X-J-S-C/yihui-atlas",
-      },
-      ...(hasIcon ? { icon: "icon.png" } : {}),
-      server: {
-        type: "node",
-        entry_point: "dist/server.cjs",
-        mcp_config: {
-          command: "node",
-          args: ["${__dirname}/dist/server.cjs", "--data_dir=${__dirname}/data"],
-        },
-      },
-      tools: [
-        {
-          name: "open_yihui_atlas",
-          description: "打开意会图鉴交互式 MCP App 视图（60fps 实时演示与术语检索）",
-        },
-        {
-          name: "match_yihui_terms",
-          description: "按大白话或关键词检索本地 160 个专业术语，返回大白话、专业定义与参考表达",
-        },
-      ],
-    };
-    fs.writeFileSync(
-      path.join(mcpbStage, "manifest.json"),
-      `${JSON.stringify(mcpbManifest, null, 2)}\n`,
-      "utf8"
-    );
-    const mcpbPath = path.join(releaseDir, `yihui-atlas-claude-desktop-v${version}.mcpb`);
-    createZip(mcpbStage, mcpbPath);
+    // 3. Alma offline loopback-only web target zip (replaces Claude Desktop .mcpb)
+    const almaStage = path.join(tmpRoot, "alma-web");
+    const almaTop = path.join(almaStage, "yihui-atlas-alma-web");
+    const almaRoot = path.join(ROOT, "alma-web");
+    for (const file of ["index.html", "server.mjs"]) {
+      copyFileTo(path.join(almaRoot, file), path.join(almaTop, file));
+    }
+    copyDirTo(path.join(almaRoot, "assets"), path.join(almaTop, "assets"));
+    copyFileTo(path.join(almaRoot, "data", "terms.json"), path.join(almaTop, "data", "terms.json"));
+    if (fs.existsSync(path.join(ROOT, "README.md"))) {
+      copyFileTo(path.join(ROOT, "README.md"), path.join(almaTop, "README.md"));
+    }
+    if (fs.existsSync(path.join(ROOT, "THIRD_PARTY_NOTICES.md"))) {
+      copyFileTo(path.join(ROOT, "THIRD_PARTY_NOTICES.md"), path.join(almaTop, "THIRD_PARTY_NOTICES.md"));
+    }
+    if (fs.existsSync(path.join(ROOT, "skills", "yihui-atlas"))) {
+      copyDirTo(path.join(ROOT, "skills", "yihui-atlas"), path.join(almaTop, "skills", "yihui-atlas"));
+    }
+    if (fs.existsSync(path.join(ROOT, "adapters", "alma"))) {
+      copyDirTo(path.join(ROOT, "adapters", "alma"), path.join(almaTop, "adapters", "alma"));
+    }
+    const almaZip = path.join(releaseDir, `yihui-atlas-alma-web-v${version}.zip`);
+    createZip(almaStage, almaZip);
+
+    // 4. Unified local package (all 3 hosts + portable offline yihui CLI + single-source skill + adapters + docs)
+    const unifiedStage = path.join(tmpRoot, "unified");
+    const unifiedTop = path.join(unifiedStage, `yihui-atlas-unified-v${version}`);
+    copyFileTo(agZip, path.join(unifiedTop, "hosts", path.basename(agZip)));
+    copyFileTo(hanaZip, path.join(unifiedTop, "hosts", path.basename(hanaZip)));
+    copyFileTo(hanaEntryPath, path.join(unifiedTop, "hosts", path.basename(hanaEntryPath)));
+    copyFileTo(almaZip, path.join(unifiedTop, "hosts", path.basename(almaZip)));
+    // Include runtime MCP server + single-source catalog so portable CLI & skill inside unified package run out of the box
+    for (const rel of ["dist/server.cjs", "data/terms.json", "package.json", "plugin.json", "mcp_config.json", "README.md", "THIRD_PARTY_NOTICES.md"]) {
+      const src = path.join(ROOT, rel);
+      if (fs.existsSync(src)) copyFileTo(src, path.join(unifiedTop, rel));
+    }
+    if (fs.existsSync(path.join(ROOT, "cli"))) {
+      copyDirTo(path.join(ROOT, "cli"), path.join(unifiedTop, "cli"));
+    }
+    if (fs.existsSync(path.join(ROOT, "skills", "yihui-atlas"))) {
+      copyDirTo(path.join(ROOT, "skills", "yihui-atlas"), path.join(unifiedTop, "skills", "yihui-atlas"));
+    }
+    if (fs.existsSync(path.join(ROOT, "adapters"))) {
+      copyDirTo(path.join(ROOT, "adapters"), path.join(unifiedTop, "adapters"));
+    }
+    if (fs.existsSync(path.join(ROOT, ".agents", "skills.json"))) {
+      copyFileTo(path.join(ROOT, ".agents", "skills.json"), path.join(unifiedTop, ".agents", "skills.json"));
+    }
+    const unifiedZip = path.join(releaseDir, `yihui-atlas-unified-v${version}.zip`);
+    createZip(unifiedStage, unifiedZip);
 
     console.log("Packed release artifacts:");
-    console.log(`- ${path.relative(ROOT, agZip)}`);
+    console.log(`- ${path.relative(ROOT, agZip)} (${agRefCount} data/refs/*.webp, ${agFrameCount} data/frames/*.webp)`);
     console.log(`- ${path.relative(ROOT, hanaZip)}`);
     console.log(`- ${path.relative(ROOT, hanaEntryPath)}`);
-    console.log(`- ${path.relative(ROOT, mcpbPath)}`);
+    console.log(`- ${path.relative(ROOT, almaZip)} (offline loopback-only Alma web route)`);
+    console.log(`- ${path.relative(ROOT, unifiedZip)} (unified local package: 3 hosts + CLI + skill + adapters)`);
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }

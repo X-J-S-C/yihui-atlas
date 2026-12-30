@@ -898,7 +898,7 @@ export const DEMOS = {
     }
 
     const badgeTxt = activeFrame === 0 ? 'FRAME #0 · card.cjs:2:21 (ROOT)' : `FRAME #${activeFrame} · ${frames[activeFrame].fn}()`;
-    drawBadge(ctx, badgeTxt, w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, badgeTxt, w, h, true);
   },
 
   // 6. State — Exact ref: 翻一页 (页码 3 字号 16) -> 放大字 (页码 3 字号 20), showing preserved state!
@@ -1017,7 +1017,7 @@ export const DEMOS = {
       ctx.restore();
     });
 
-    drawBadge(ctx, isEnlarged ? '字号 16->20 · 页码仍为 3' : '翻一页 · 页码 3 · 字号 16', w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, isEnlarged ? '字号 16->20 · 页码仍为 3' : '翻一页 · 页码 3 · 字号 16', w, h, true);
   },
 
   // 7. Minimal Repro — Stripping unrelated files down to the 3-line bug core: 输入 秒数 = 0 -> 实际 缺少起点
@@ -1147,7 +1147,7 @@ export const DEMOS = {
     ctx.restore();
 
     const linesLeft = Math.round(lerp(480, 4, stripP));
-    drawBadge(ctx, stripP < 0.9 ? `STRIPPING · ${linesLeft} LINES` : '4 LINES · REPRO CONFIRMED', w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, stripP < 0.9 ? `STRIPPING · ${linesLeft} LINES` : '4 LINES · REPRO CONFIRMED', w, h, true);
   },
 
   // 8. Edge Case — Exact ref: 240 分钟 允许预订 vs 241 分钟 超出上限 with live boundary sweep
@@ -1264,7 +1264,7 @@ export const DEMOS = {
       ctx.restore();
     });
 
-    drawBadge(
+    if (!state.isCleanThumb) drawBadge(
       ctx,
       isEdge ? `BOUNDARY · ${mins}m (${isOver ? '+1 OVER' : 'AT LIMIT'})` : `TEST INPUT · ${mins} 分钟`,
       w,
@@ -1372,7 +1372,7 @@ export const DEMOS = {
       ctx.textAlign = 'left';
     });
 
-    drawBadge(ctx, useMock ? 'FIXTURE · 有货(18) + 零库存(0)' : 'LIVE SCHEMA · IDENTICAL UI', w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, useMock ? 'FIXTURE · 有货(18) + 零库存(0)' : 'LIVE SCHEMA · IDENTICAL UI', w, h, true);
   },
 
   // 10. Regression — Exact ref: 改前 PASS (mint) vs 改后 FAIL (coral) with CI commit timeline & shipping diff
@@ -1505,6 +1505,6 @@ export const DEMOS = {
       ctx.restore();
     });
 
-    drawBadge(ctx, isAfter ? 'REGRESSION · 运费 ¥0 -> ¥12' : 'v1.0 BASELINE · ALL PASS', w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, isAfter ? 'REGRESSION · 运费 ¥0 -> ¥12' : 'v1.0 BASELINE · ALL PASS', w, h, true);
   },
 };

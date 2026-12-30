@@ -7,7 +7,6 @@ import {
   lerp,
   smoothstep,
   easeInOutCubic,
-  easeOutCubic,
   roundRect,
   drawImageFit,
   drawBadge,
@@ -17,7 +16,6 @@ import {
 
 const DARK_BG = '#121110';
 const AMBER = '#e5a94c';
-const AMBER_SOFT = 'rgba(229, 169, 76, 0.28)';
 const CRIMSON = '#e05a47';
 const PAPER = '#f6f3ec';
 
@@ -374,321 +372,166 @@ function drawOrbitShot(ctx, w, h, t, state) {
   drawBadge(ctx, `ORBIT · ${Math.round(angleDeg)}° · SUBJECT LOCK`, w, h, true);
 }
 
-// ── 3. PARALLAX (视差) ──────────────────────────────────────────────────────
-// Ref: 1906 San Francisco Market Street tram (2 frames: 00:19 and 00:29)
-const PARALLAX_FRAMES = [
-  { sx: 0.002, sy: 0.175, sw: 0.494, sh: 0.590 }, // 00:19
-  { sx: 0.504, sy: 0.175, sw: 0.494, sh: 0.590 }, // 00:29
-];
-
+// A lateral move through four depth planes. Horizontal displacement is proportional to 1/z.
 function drawParallax(ctx, w, h, t, state) {
-  if (!state.img || !state.img.naturalWidth) {
-    return drawLoadingSlate(ctx, w, h, 'PARALLAX');
+  const u = state.pointer.inside ? state.pointer.x : pingPongDwell(t, 8, .04);
+  const offset = (0.5 - u) * w;
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#dbc4a5'); sky.addColorStop(.53, '#f8e9cb'); sky.addColorStop(1, '#91a29b');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#cc6444';
+  ctx.beginPath(); ctx.arc(w * .66, h * .34, h * .103, 0, Math.PI * 2); ctx.fill();
+  function ridge(z, level, amplitude, color) {
+    ctx.beginPath(); ctx.moveTo(0, h);
+    for (let x = 0; x <= w + 2; x += 2) {
+      const s = (x - offset / z) / w * 8 + z;
+      const y = Math.sin(s) + .49 * Math.cos(s * 2.18) + .15 * Math.sin(s * 6.4) + .035 * Math.sin(s * 22);
+      ctx.lineTo(x, h * (level + y * amplitude));
+    }
+    ctx.lineTo(w, h); ctx.fillStyle = color; ctx.fill();
   }
-  const compact = state.isCard || w < 275;
-  const period = 6.2;
-  const u = state.pointer.inside ? clamp(state.pointer.x) : pingPongDwell(t, period, 0.12);
-
-  ctx.fillStyle = '#181613';
-  ctx.fillRect(0, 0, w, h);
-
-  // Subtle forward push anchored near the distant Market St. vanishing tower
-  const pushScale0 = lerp(1.0, 1.07, u);
-  const pushScale1 = lerp(0.97, 1.04, u);
-  drawCropCover(ctx, state.img, PARALLAX_FRAMES[0], w, h, {
-    scale: pushScale0,
-    alpha: 1,
-    alignX: 0.5,
-    alignY: 0.5,
-  });
-  drawCropCover(ctx, state.img, PARALLAX_FRAMES[1], w, h, {
-    scale: pushScale1,
-    alpha: smoothstep(0.08, 0.92, u),
-    alignX: 0.5,
-    alignY: 0.5,
-  });
-
-  drawVignette(ctx, w, h, 0.34);
-
-  // Vanishing point anchor (distant ferry tower almost stationary: FAR 0.2x)
-  const vpX = w * 0.50;
-  const vpY = h * 0.37;
-  ctx.save();
-  ctx.strokeStyle = 'rgba(246, 243, 236, 0.75)';
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.arc(vpX, vpY, compact ? 6 : 8, 0, Math.PI * 2);
-  ctx.moveTo(vpX - 11, vpY); ctx.lineTo(vpX - 4, vpY);
-  ctx.moveTo(vpX + 4, vpY); ctx.lineTo(vpX + 11, vpY);
-  ctx.moveTo(vpX, vpY - 11); ctx.lineTo(vpX, vpY - 4);
-  ctx.moveTo(vpX, vpY + 4); ctx.lineTo(vpX, vpY + 11);
-  ctx.stroke();
-
-  if (!compact) {
-    ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    ctx.fillStyle = 'rgba(16, 15, 13, 0.72)';
-    roundRect(ctx, vpX + 12, vpY - 9, 58, 17, 4);
-    ctx.fill();
-    ctx.fillStyle = PAPER;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('FAR 0.2×', vpX + 17, vpY);
-  }
-
-  // Overhead cross-wire velocity indicator (in 00:19 wire is mid-facade ~y=0.25, in 00:29 wire rises to rooftop ~y=0.05)
-  const wireY = lerp(h * 0.26, h * 0.06, u);
-  ctx.strokeStyle = AMBER;
-  ctx.lineWidth = 1.6;
-  ctx.setLineDash([5, 4]);
-  ctx.beginPath();
-  ctx.moveTo(w * 0.10, wireY + 3);
-  ctx.lineTo(w * 0.90, wireY - 3);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Upward velocity chevron on overhead wire
-  const arrowX = w * 0.78;
-  ctx.strokeStyle = AMBER;
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(arrowX, wireY + 14);
-  ctx.lineTo(arrowX, wireY + 2);
-  ctx.moveTo(arrowX - 4, wireY + 6);
-  ctx.lineTo(arrowX, wireY + 1);
-  ctx.lineTo(arrowX + 4, wireY + 6);
-  ctx.stroke();
-
-  if (!compact) {
-    roundRect(ctx, arrowX + 7, wireY + 1, 64, 17, 4);
-    ctx.fillStyle = 'rgba(16, 15, 13, 0.76)';
-    ctx.fill();
-    ctx.strokeStyle = AMBER_SOFT;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = AMBER;
-    ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('NEAR 1.6×', arrowX + 12, wireY + 9.5);
-  }
+  ridge(20, .49, .066, '#c4b99f');
+  ridge(8, .59, .075, '#81958b');
+  ridge(3, .71, .071, '#426563');
+  // A lakeside pavilion anchors the middle distance.
+  ctx.save(); ctx.translate(w * .43 + offset / 3, h * .71);
+  ctx.scale(h / 200, h / 200); ctx.fillStyle = '#254948';
+  for (const x of [-12, -5, 4, 11]) ctx.fillRect(x, -26, 1.8, 31);
+  ctx.fillRect(-14, -4, 28, 8);
+  ctx.beginPath(); ctx.moveTo(-23, -26); ctx.quadraticCurveTo(-9, -24, 0, -40);
+  ctx.quadraticCurveTo(9, -24, 23, -26); ctx.lineTo(15, -22); ctx.lineTo(-15, -22); ctx.fill();
   ctx.restore();
-
-  const secStr = `00:${Math.round(lerp(19, 29, u))}`;
-  drawTopPill(ctx, compact ? 8 : 12, compact ? 8 : 12, `1906 SF TRAM · ${secStr}`, {
-    dotColor: AMBER,
-    fontSize: compact ? 9 : 10,
-  });
-
-  drawBadge(ctx, 'PARALLAX · FAR 0.2× vs NEAR 1.6×', w, h, true);
+  const lake = ctx.createLinearGradient(0, h * .72, 0, h);
+  lake.addColorStop(0, '#b3c0aa'); lake.addColorStop(1, '#557e76');
+  ctx.fillStyle = lake; ctx.fillRect(0, .72*h, w, .28*h);
+  ctx.fillStyle = '#fff1ce80';
+  for (let i = 0; i < 28; i++) {
+    const y = i / 28;
+    ctx.fillRect(.66*w + Math.sin(7*i + t)*h*.04, h*(.727 + .25*y), h*(.07 + .05*Math.sin(i*4)), .8);
+  }
+  // Dark foreground balustrade passes much faster than the mountains.
+  ctx.fillStyle = '#172f2f';
+  ctx.fillRect(0, h*.898, w, h*.026);
+  for (let i = -2; i <= 2; i++) {
+    const x = (.22 + i*.54)*w + offset;
+    ctx.fillRect(x, h*.83, h*.05, h*.17);
+    ctx.fillRect(x-h*.012, h*.82, h*.074, h*.022);
+  }
 }
 
-// ── 4. DOLLY ZOOM (希区柯克变焦 / Vertigo Effect) ───────────────────────────
-// Ref: 3 real focal-length photos (28mm, 50mm, 100mm) of the yellow sculpture
-const DOLLY_ZOOM_FRAMES = [
-  { sx: 0.002, sy: 0.298, sw: 0.326, sh: 0.340 }, // 28mm
-  { sx: 0.336, sy: 0.298, sw: 0.326, sh: 0.340 }, // 50mm
-  { sx: 0.672, sy: 0.298, sw: 0.326, sh: 0.340 }, // 100mm
-];
-
+// Distance and focal length scale together. The subject stays fixed while successive arches grow.
 function drawDollyZoom(ctx, w, h, t, state) {
-  if (!state.img || !state.img.naturalWidth) {
-    return drawLoadingSlate(ctx, w, h, 'DOLLY ZOOM');
+  const u = state.pointer.inside ? state.pointer.x : pingPongDwell(t, 7, .06);
+  const distance = lerp(2, 9, u), focal = distance * h * .55;
+  const cx = w / 2, cy = h * .48;
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#6d9eaa'); sky.addColorStop(.54, '#ffedc5'); sky.addColorStop(1, '#665849');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+  for (let i = 10; i >= 0; i--) {
+    const scale = focal / (distance + 2 + i * 2.4);
+    const radius = scale * 1.36, top = cy - scale * .34, floor = cy + scale * 1.16;
+    const shade = ctx.createLinearGradient(0, top-radius, 0, floor);
+    shade.addColorStop(0, 'hsl(21, 38%, ' + (20+i*5) + '%)');
+    shade.addColorStop(1, 'hsl(28, 58%, ' + (43+i*4) + '%)');
+    ctx.fillStyle = shade;
+    ctx.beginPath(); ctx.rect(0, 0, w, h);
+    ctx.moveTo(cx-radius, floor); ctx.arc(cx, top, radius, Math.PI, 2*Math.PI);
+    ctx.lineTo(cx+radius, floor); ctx.closePath(); ctx.fill('evenodd');
+    ctx.strokeStyle = '#ffda9b'; ctx.lineWidth = Math.max(.65, scale*.026);
+    ctx.beginPath(); ctx.moveTo(cx-radius, floor); ctx.arc(cx, top, radius, Math.PI, 2*Math.PI); ctx.lineTo(cx+radius, floor); ctx.stroke();
+    ctx.fillStyle = '#f6c38855'; ctx.fillRect(0, floor, w, scale*.034);
   }
-  const compact = state.isCard || w < 275;
-  const period = 6.8;
-  const u = state.pointer.inside ? clamp(state.pointer.x) : pingPongDwell(t, period, 0.12);
-
-  // Focal length curve: 28 -> 50 -> 100mm
-  const focalMm = u < 0.5
-    ? lerp(28, 50, u * 2)
-    : lerp(50, 100, (u - 0.5) * 2);
-
-  ctx.fillStyle = DARK_BG;
-  ctx.fillRect(0, 0, w, h);
-
-  // Crossfade 28mm -> 50mm -> 100mm while keeping yellow sculpture locked in frame
-  drawMultiFrameSequence(ctx, state.img, DOLLY_ZOOM_FRAMES, u, w, h, (idx, localT, isNext) => {
-    // Micro breathing keeps the vertigo push/pull fluid between the 3 discrete focal lengths
-    const micro = isNext ? lerp(0.985, 1.0, localT) : lerp(1.0, 1.015, localT);
-    return { scale: micro, alignX: 0.5, alignY: 0.5 };
-  });
-
-  drawVignette(ctx, w, h, 0.32);
-
-  // Golden height-lock bracket showing the yellow sculpture stays constant height
-  ctx.save();
-  const topY = h * 0.14;
-  const botY = h * 0.88;
-  const brX = w * 0.14;
-  const brW = w * 0.72;
-  ctx.strokeStyle = 'rgba(247, 210, 82, 0.72)';
-  ctx.lineWidth = 1.4;
-  // Top lock bar ticks
-  ctx.beginPath();
-  ctx.moveTo(brX, topY + 6); ctx.lineTo(brX, topY); ctx.lineTo(brX + 26, topY);
-  ctx.moveTo(brX + brW - 26, topY); ctx.lineTo(brX + brW, topY); ctx.lineTo(brX + brW, topY + 6);
-  // Bottom lock bar ticks
-  ctx.moveTo(brX, botY - 6); ctx.lineTo(brX, botY); ctx.lineTo(brX + 26, botY);
-  ctx.moveTo(brX + brW - 26, botY); ctx.lineTo(brX + brW, botY); ctx.lineTo(brX + brW, botY - 6);
-  ctx.stroke();
-  ctx.restore();
-
-  // Top-left opposing Focal vs Dolly HUD (teaches the physics immediately!)
-  drawTopPill(ctx, compact ? 8 : 12, compact ? 8 : 12, `${Math.round(focalMm)} mm`, {
-    dotColor: '#f7d252',
-    fontSize: compact ? 9 : 10,
-  });
-
-  if (!compact) {
-    const gx = w - 118, gy = 12, gw = 106, gh = 34;
-    ctx.save();
-    roundRect(ctx, gx, gy, gw, gh, 6);
-    ctx.fillStyle = 'rgba(16, 15, 13, 0.76)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-
-    // Row 1: ZOOM (left -> right)
-    ctx.fillStyle = 'rgba(246,243,236,0.75)';
-    ctx.fillText('ZOOM', gx + 7, gy + 11);
-    const barX = gx + 42, barW = 56;
-    ctx.fillStyle = 'rgba(255,255,255,0.18)';
-    roundRect(ctx, barX, gy + 9, barW, 3.5, 2); ctx.fill();
-    ctx.fillStyle = '#f7d252';
-    ctx.beginPath(); ctx.arc(barX + barW * u, gy + 10.75, 3.2, 0, Math.PI * 2); ctx.fill();
-
-    // Row 2: DOLLY (opposite direction: right -> left)
-    ctx.fillStyle = 'rgba(246,243,236,0.75)';
-    ctx.fillText('DOLLY', gx + 7, gy + 24);
-    ctx.fillStyle = 'rgba(255,255,255,0.18)';
-    roundRect(ctx, barX, gy + 22, barW, 3.5, 2); ctx.fill();
-    ctx.fillStyle = '#5ec2b7';
-    ctx.beginPath(); ctx.arc(barX + barW * (1 - u), gy + 23.75, 3.2, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  }
-
-  const bgPct = Math.round(lerp(100, 260, u));
-  drawBadge(ctx, `DOLLY ZOOM · ${Math.round(focalMm)}mm · BG ${bgPct}%`, w, h, true);
+  const r = .26 * focal / distance;
+  const ball = ctx.createRadialGradient(cx-r*.42, cy-r*.5, r*.04, cx, cy, r);
+  ball.addColorStop(0,'#ff9972'); ball.addColorStop(.55,'#d23b28'); ball.addColorStop(1,'#701928');
+  ctx.fillStyle = ball; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+  if (!state.isCard && !state.isCleanThumb) drawBadge(ctx, distance.toFixed(1)+' m   ·   '+Math.round(distance*14)+' mm',w,h,true);
 }
 
 // ── 5. TRACKING SHOT (跟拍镜头) ─────────────────────────────────────────────
-// Ref: Single photo of camera operator on Onewheel tracking runner on steel arch bridge
+// Real 1900 Lumière / Gabriel Veyre continuous rickshaw tracking shot (12-frame 4x3 frameSheet)
 function drawTrackingShot(ctx, w, h, t, state) {
   if (!state.img || !state.img.naturalWidth) {
     return drawLoadingSlate(ctx, w, h, 'TRACKING SHOT');
   }
   const compact = state.isCard || w < 275;
-
+  const img = state.img;
   ctx.fillStyle = DARK_BG;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle gimbal-stabilized glide (gentle rhythmic stride + pointer steer)
-  const stride = Math.sin(t * 5.2) * 1.6;
-  const glideX = state.pointer.inside
-    ? (state.pointer.x - 0.5) * -14
-    : Math.sin(t * 0.9) * 5;
-  const glideY = state.pointer.inside
-    ? (state.pointer.y - 0.5) * -8
-    : stride;
+  // Detect 4x3 12-frame sheet (1440x810, aspect ~1.78) vs 2x2 cover fallback (1280x960, aspect ~1.33)
+  const isSheet12 = (img.naturalWidth / Math.max(1, img.naturalHeight)) > 1.55;
+  const cols = isSheet12 ? 4 : 2;
+  const rows = isSheet12 ? 3 : 2;
+  const total = cols * rows;
 
-  drawCropCover(ctx, state.img, { sx: 0, sy: 0, sw: 1, sh: 1 }, w, h, {
-    scale: 1.07,
-    panX: glideX,
-    panY: glideY,
-    alignX: 0.48,
-    alignY: 0.55,
+  const prog = state.pointer.inside ? clamp(state.pointer.x, 0, 0.999) : ((t / 4.8) % 1);
+  const fFloat = prog * total;
+  const fIdx = Math.min(total - 1, Math.floor(fFloat));
+  const fNext = (fIdx + 1) % total;
+  const blend = smoothstep(0.65, 1.0, fFloat - Math.floor(fFloat));
+
+  const cellCrop = (idx) => ({
+    sx: (idx % cols) / cols,
+    sy: Math.floor(idx / cols) / rows,
+    sw: 1 / cols,
+    sh: 1 / rows,
   });
 
-  drawVignette(ctx, w, h, 0.34);
-
-  // Moving speed-streaks along the bridge arch & road edge to convey forward velocity
+  // Render crisp full-frame moving tracking shot sequence from the 1900 film
+  const stageH = compact ? h : h - 34;
   ctx.save();
-  ctx.strokeStyle = 'rgba(246, 243, 236, 0.28)';
-  ctx.lineWidth = 1.2;
-  for (let i = 0; i < 6; i++) {
-    const p = ((t * 0.65 + i * 0.17) % 1);
-    const sx = lerp(w * 0.88, w * 0.08, p);
-    const sy = lerp(h * 0.24, h * 0.11, p) + (i % 3) * 10;
-    const len = lerp(22, 8, p);
-    ctx.globalAlpha = Math.sin(p * Math.PI) * 0.5;
+  ctx.beginPath();
+  ctx.rect(0, 0, w, stageH);
+  ctx.clip();
+  drawCropCover(ctx, img, cellCrop(fIdx), w, stageH, { scale: 1.02, alignX: 0.5, alignY: 0.45 });
+  if (blend > 0.02 && fNext > fIdx) {
+    drawCropCover(ctx, img, cellCrop(fNext), w, stageH, { scale: 1.02, alpha: blend * 0.55, alignX: 0.5, alignY: 0.45 });
+  }
+  drawVignette(ctx, w, stageH, 0.30);
+
+  // Subtle side optical-flow chevrons indicating continuous moving camera travel
+  ctx.strokeStyle = 'rgba(245, 184, 65, 0.48)';
+  ctx.lineWidth = 1.4;
+  for (let i = 0; i < 3; i++) {
+    const p = (t * 0.9 + i * 0.33) % 1;
+    const xL = lerp(w * 0.16, w * 0.04, p);
+    const xR = lerp(w * 0.84, w * 0.96, p);
+    const cy = stageH * 0.52;
+    ctx.globalAlpha = Math.sin(p * Math.PI) * 0.72;
     ctx.beginPath();
-    ctx.moveTo(sx, sy);
-    ctx.lineTo(sx - len, sy - len * 0.16);
+    ctx.moveTo(xL + 6, cy - 8); ctx.lineTo(xL, cy); ctx.lineTo(xL + 6, cy + 8);
+    ctx.moveTo(xR - 6, cy - 8); ctx.lineTo(xR, cy); ctx.lineTo(xR - 6, cy + 8);
     ctx.stroke();
   }
   ctx.restore();
 
-  // Anchors on the real photo: camera rig (left) & runner (right)
-  const camX = w * 0.385 + glideX * 0.9;
-  const camY = h * 0.655 + glideY * 0.9;
-  const runX = w * 0.585 + glideX * 0.9;
-  const runY = h * 0.515 + glideY * 0.9;
-
-  ctx.save();
-  // Constant-distance coupling line between camera lens & runner
-  ctx.strokeStyle = AMBER;
-  ctx.lineWidth = 1.6;
-  ctx.setLineDash([4, 4]);
-  ctx.lineDashOffset = -t * 28;
-  ctx.beginPath();
-  ctx.moveTo(camX, camY);
-  ctx.lineTo(runX, runY);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Camera lens node
-  ctx.beginPath();
-  ctx.arc(camX, camY, 4.2, 0, Math.PI * 2);
-  ctx.fillStyle = AMBER;
-  ctx.fill();
-  ctx.strokeStyle = DARK_BG;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Runner locked tracking box
-  const rbw = compact ? 28 : 42;
-  const rbh = compact ? 52 : 76;
-  const rx0 = runX - rbw / 2;
-  const ry0 = runY - rbh * 0.45;
-  const cl = compact ? 6 : 9;
-  ctx.strokeStyle = AMBER;
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(rx0, ry0 + cl); ctx.lineTo(rx0, ry0); ctx.lineTo(rx0 + cl, ry0);
-  ctx.moveTo(rx0 + rbw - cl, ry0); ctx.lineTo(rx0 + rbw, ry0); ctx.lineTo(rx0 + rbw, ry0 + cl);
-  ctx.moveTo(rx0, ry0 + rbh - cl); ctx.lineTo(rx0, ry0 + rbh); ctx.lineTo(rx0 + cl, ry0 + rbh);
-  ctx.moveTo(rx0 + rbw - cl, ry0 + rbh); ctx.lineTo(rx0 + rbw, ry0 + rbh); ctx.lineTo(rx0 + rbw, ry0 + rbh - cl);
-  ctx.stroke();
-
-  // Distance lock pill along the beam
+  // Bottom 12-frame continuous tracking timeline strip positioned cleanly to the right of drawBadge
   if (!compact) {
-    const mx = (camX + runX) / 2;
-    const my = (camY + runY) / 2 - 14;
-    roundRect(ctx, mx - 32, my - 9, 64, 17, 4);
-    ctx.fillStyle = 'rgba(16, 15, 13, 0.8)';
-    ctx.fill();
-    ctx.strokeStyle = AMBER;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = AMBER;
-    ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Δd 2.4m', mx, my);
+    ctx.fillStyle = '#0e0f12';
+    ctx.fillRect(0, stageH, w, h - stageH);
+    const padL = Math.min(w * 0.48, 162);
+    const padR = 12;
+    const barY = stageH + 12;
+    const barW = Math.max(40, w - padL - padR);
+    const gap = 3;
+    const cellW = (barW - gap * (total - 1)) / total;
+    for (let i = 0; i < total; i++) {
+      const cx = padL + i * (cellW + gap);
+      const active = i === fIdx;
+      roundRect(ctx, cx, barY, cellW, 10, 2);
+      ctx.fillStyle = active ? AMBER : (i < fIdx ? 'rgba(245, 184, 65, 0.35)' : 'rgba(255, 255, 255, 0.14)');
+      ctx.fill();
+    }
   }
-  ctx.restore();
 
-  drawTopPill(ctx, compact ? 8 : 12, compact ? 8 : 12, 'SYNC TRACK · 14.2 km/h', {
+  const tcSec = Math.round(3 + (fIdx / Math.max(1, total - 1)) * 36);
+  drawTopPill(ctx, compact ? 8 : 12, compact ? 8 : 12, `TRACKING · 1900 · 00:${String(tcSec).padStart(2, '0')}`, {
     dotColor: '#4cd98a',
     fontSize: compact ? 9 : 10,
   });
 
-  drawBadge(ctx, 'TRACKING · Δd 2.4m LOCKED', w, h, true);
+  drawBadge(ctx, `TRACKING SHOT · F${String(fIdx + 1).padStart(2, '0')}/${total}`, w, h, true);
 }
 
 // ── 6. RACK FOCUS (移焦) ────────────────────────────────────────────────────

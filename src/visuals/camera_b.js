@@ -13,6 +13,11 @@ import {
   drawImageFit,
   drawBadge,
 } from './engine.js';
+import { shouldShowHud } from './photo_fx.js';
+import bezierEasing from './vendor/bezier-easing.js';
+import interpolateBasis from './vendor/d3-basis.js';
+import interpolateDiscrete from './vendor/d3-discrete.js';
+import { sinOut } from './vendor/d3-ease-sin.js';
 
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -342,146 +347,262 @@ function drawJCutLCut(ctx, w, h, t, state) {
 }
 
 // ============================================================================
-// 2. WHIP PAN
-// Real Tokyo night taxi panning photo with multi-sample horizontal motion blur
+// 2. WHIP PAN — Blender Institute "Caminandes 3: Llamigos" (2016, CC BY 4.0)
+// Open-source 3D animated film 12-frame sequence (31.84s–32.51s, native 3D
+// rendered horizontal motion blur; animated open movie, not live-action camera):
+// penguin Oti on snowy railway tracks -> horizontal directional blur streaks ->
+// rapid whip arrival & crisp lock onto giant oncoming steam locomotive.
+// Metrics below are pixel-measured on the 12 extracted 1080p frames (mean |dI/dy| / |dI/dx|);
+// no unverified angular velocity (°/s) is assumed or displayed.
+// OSS Reuse: bezier-easing v2.1.0 (MIT), d3-interpolate v3.0.1 basis &
+// discrete (ISC), d3-ease v3.0.1 sin (BSD-3-Clause).
 // ============================================================================
+const WHIP_PACE_FWD = bezierEasing(0.56, 0.02, 0.22, 1.0);
+const WHIP_PACE_REV = bezierEasing(0.45, 0.0, 0.25, 1.0);
+// Pixel-measured H/V directional gradient ratio & normalized streak index across F01..F12
+const WHIP_TIMES_12 = [31.84, 31.96, 32.01, 32.05, 32.09, 32.13, 32.18, 32.22, 32.26, 32.30, 32.38, 32.51];
+const WHIP_HV_12 = [2.16, 2.37, 4.57, 7.56, 7.56, 14.17, 5.01, 3.38, 2.41, 1.22, 1.21, 1.20];
+const WHIP_STREAK_CURVE = interpolateBasis([0.073, 0.090, 0.259, 0.490, 0.490, 1.000, 0.293, 0.168, 0.093, 0.001, 0.001, 0.000]);
+const WHIP_STEP_12 = interpolateDiscrete([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+const WHIP_STEP_4 = interpolateDiscrete([0, 1, 2, 3]);
+const WHIP_COVER_MAP = [0, 5, 7, 11];
+
 function drawWhipPan(ctx, w, h, t, state) {
   const img = state.img;
-  const compact = w < 300;
+  const showHud = shouldShowHud(state, w);
+  const compact = !showHud || w < 300;
   ctx.fillStyle = '#0e1014';
   ctx.fillRect(0, 0, w, h);
 
-  // 3.4s cycle: Hold A -> Explosive Whip R -> Snap Settle B -> Hold B -> Whip L -> Settle A
-  const cycle = 3.4;
-  const u = state.pointer.inside ? state.pointer.x : (t % cycle) / cycle;
-
-  // Compute pan position (0 = Shot A left crop, 1 = Shot B right crop) & velocity (0..1)
-  let panPos = 0;
-  let vel = 0;
-  let settleOffset = 0;
-  let dir = 1;
-
-  if (u < 0.28) {
-    panPos = 0;
-    // Gentle handheld float
-    settleOffset = Math.sin(t * 2.1) * 0.004;
-  } else if (u < 0.44) {
-    // Whip forward: quintic S-curve for explosive peak velocity
-    const p = (u - 0.28) / 0.16;
-    panPos = p < 0.5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2;
-    vel = Math.sin(p * Math.PI);
-    vel = Math.pow(vel, 0.75);
-    dir = 1;
-  } else if (u < 0.76) {
-    // Snap-stop spring settle on Shot B
-    const p = (u - 0.44) / 0.32;
-    const sp = springEval(p * 1.1, 260, 14);
-    panPos = 1;
-    settleOffset = (1 - sp) * 0.045;
-  } else if (u < 0.92) {
-    // Whip back
-    const p = (u - 0.76) / 0.16;
-    const eased = p < 0.5 ? 16 * Math.pow(p, 5) : 1 - Math.pow(-2 * p + 2, 5) / 2;
-    panPos = 1 - eased;
-    vel = Math.pow(Math.sin(p * Math.PI), 0.75);
-    dir = -1;
-  } else {
-    const p = (u - 0.92) / 0.08;
-    const sp = springEval(p * 1.2, 260, 14);
-    panPos = 0;
-    settleOffset = -(1 - sp) * 0.035;
+  if (!img || !(img.naturalWidth > 0)) {
+    ctx.fillStyle = 'rgba(246, 243, 236, 0.45)';
+    ctx.font = `600 11px ${MONO}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('WHIP PAN · LOADING FRAMES', w * 0.5, h * 0.5);
+    return;
   }
 
-  // Two distinct framed compositions within the taxi scene
-  const cropW = 0.74;
-  const cropX = clamp(lerp(0.02, 0.24, panPos) + settleOffset, 0, 1 - cropW);
-  const cropY = lerp(0.06, 0.10, panPos);
-  const cropH = 0.86;
+  // Detect 4x3 12-frame sprite sheet (1600x675, ratio ~2.37) vs 2x2 cover fallback (1280x720, ratio ~1.78)
+  const ratio = img.naturalWidth / Math.max(1, img.naturalHeight);
+  const isSheet = ratio > 2.10;
+  const cols = isSheet ? 4 : 2;
+  const rows = isSheet ? 3 : 2;
+  const total = cols * rows;
 
-  if (img) {
-    if (vel > 0.04) {
-      // Multi-sample horizontal directional motion blur (11 samples)
-      const samples = 11;
-      const spread = vel * 0.17 * dir;
-      ctx.save();
-      for (let i = 0; i < samples; i++) {
-        const frac = (i / (samples - 1)) - 0.5;
-        const sx = clamp(cropX + frac * spread, 0, 1 - cropW);
-        const weight = 1 - Math.abs(frac) * 1.15;
-        ctx.globalAlpha = (weight / samples) * 2.1;
-        drawImageFit(ctx, img, 0, 0, w, h, { sx, sy: cropY, sw: cropW, sh: cropH, fit: 'cover' });
-      }
-      ctx.restore();
+  // 3.6s loop calibrated so:
+  //   t = 0.4s -> Shot A (sharp penguin Oti on tracks, F01/12)
+  //   t = 1.5s -> Peak horizontal whip-pan blur streaks (F06/12)
+  //   t = 2.8s -> Shot B (crisp locked steam locomotive, F12/12)
+  const period = 3.6;
+  const cyc = ((t % period) + period) % period / period;
+  let seqU = 0; // 0 = Shot A (F01), 1 = Shot B (F12)
+  let reverseWhip = false;
 
-      // Additive neon urban light streaks matching the Tokyo taxi scene (cyan TSUTAYA, warm headlights, red tail)
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      const streakAlpha = vel * 0.58;
-      const streaks = [
-        { y: 0.24, h: 12, color: `rgba(255, 195, 110, ${streakAlpha * 0.85})` },
-        { y: 0.49, h: 16, color: `rgba(110, 215, 255, ${streakAlpha})` },
-        { y: 0.61, h: 8, color: `rgba(255, 72, 66, ${streakAlpha * 0.9})` },
-        { y: 0.72, h: 14, color: `rgba(255, 224, 140, ${streakAlpha * 0.85})` },
-      ];
-      for (const s of streaks) {
-        const gy = h * s.y;
-        const grad = ctx.createLinearGradient(0, gy, w, gy);
-        grad.addColorStop(0, 'rgba(0,0,0,0)');
-        grad.addColorStop(0.25, s.color);
-        grad.addColorStop(0.75, s.color);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, gy - s.h * 0.5, w, s.h);
+  if (state.pointer?.inside) {
+    seqU = clamp(state.pointer.x, 0, 0.999);
+  } else if (cyc < 0.28) {
+    // Shot A crisp hold with subtle pre-whip anticipation into F02
+    seqU = (cyc / 0.28) * 0.08;
+  } else if (cyc < 0.62) {
+    // Rapid horizontal whip pan A -> B across real blur frames (peaks right at t = 1.5s)
+    const p = (cyc - 0.28) / 0.34;
+    seqU = 0.08 + WHIP_PACE_FWD(p) * 0.84;
+  } else if (cyc < 0.88) {
+    // Crisp locked settle & hold on Shot B (giant locomotive)
+    const p = (cyc - 0.62) / 0.26;
+    seqU = 0.92 + sinOut(p) * 0.08;
+  } else {
+    // Fast return whip back to Shot A
+    const p = (cyc - 0.88) / 0.12;
+    seqU = 1.0 - WHIP_PACE_REV(p);
+    reverseWhip = true;
+  }
+
+  const fIdx = isSheet ? WHIP_STEP_12(clamp(seqU, 0, 0.9999)) : WHIP_STEP_4(clamp(seqU, 0, 0.9999));
+  const realIdx = isSheet ? fIdx : WHIP_COVER_MAP[fIdx];
+  const streak = clamp(WHIP_STREAK_CURVE(clamp(seqU, 0, 1)), 0, 1);
+  const hvVal = WHIP_HV_12[realIdx] ?? 1.2;
+  const srcSec = WHIP_TIMES_12[realIdx] ?? 31.84;
+  const inBlur = hvVal >= 3.0;
+
+  const stripH = showHud ? 34 : 0;
+  const stageH = h - stripH;
+
+  // Draw the original animated-film frame + cinema vignette cleanly from the sprite sheet.
+  // Cache each rendered discrete frame+vignette at exact physical pixel size on state.custom
+  // to avoid redundant CPU Lanczos rescaling & radial-gradient rasterization in software mode.
+  const c = fIdx % cols;
+  const r = Math.floor(fIdx / cols);
+  const m = typeof ctx.getTransform === 'function' ? ctx.getTransform() : { a: 1, d: 1 };
+  const scaleX = Math.max(1, Math.abs(m.a) || 1);
+  const scaleY = Math.max(1, Math.abs(m.d) || 1);
+  const physW = Math.max(1, Math.round(w * scaleX));
+  const physH = Math.max(1, Math.round(stageH * scaleY));
+
+  let blittedCached = false;
+  if (state?.custom && typeof document !== 'undefined' && typeof document.createElement === 'function') {
+    const cache = (state.custom._whipFrameCache ||= new Map());
+    const key = `${fIdx}|${cols}x${rows}|${physW}x${physH}`;
+    let off = cache.get(key);
+    if (!off) {
+      off = document.createElement('canvas');
+      off.width = physW;
+      off.height = physH;
+      const octx = off.getContext('2d');
+      if (octx) {
+        octx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+        octx.imageSmoothingEnabled = true;
+        octx.imageSmoothingQuality = 'high';
+        drawImageFit(octx, img, 0, 0, w, stageH, {
+          sx: c / cols,
+          sy: r / rows,
+          sw: 1 / cols,
+          sh: 1 / rows,
+          fit: 'cover',
+        });
+        const vig = octx.createRadialGradient(w * 0.5, stageH * 0.5, Math.min(w, stageH) * 0.32, w * 0.5, stageH * 0.5, Math.max(w, stageH) * 0.74);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(8,10,14,0.34)');
+        octx.fillStyle = vig;
+        octx.fillRect(0, 0, w, stageH);
+        if (cache.size >= 12) cache.delete(cache.keys().next().value);
+        cache.set(key, off);
+      } else {
+        off = null;
       }
-      ctx.restore();
-    } else {
-      // Crisp locked shot
-      drawImageFit(ctx, img, 0, 0, w, h, { sx: cropX, sy: cropY, sw: cropW, sh: cropH, fit: 'cover' });
+    }
+    if (off) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, stageH);
+      ctx.clip();
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, physW, physH, 0, 0, w, stageH);
+      blittedCached = true;
     }
   }
 
-  // Subtle anamorphic edge vignette
-  const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.25, w * 0.5, h * 0.5, w * 0.72);
-  vig.addColorStop(0, 'rgba(0,0,0,0)');
-  vig.addColorStop(1, 'rgba(8,10,14,0.48)');
-  ctx.fillStyle = vig;
-  ctx.fillRect(0, 0, w, h);
+  if (!blittedCached) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, stageH);
+    ctx.clip();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    drawImageFit(ctx, img, 0, 0, w, stageH, {
+      sx: c / cols,
+      sy: r / rows,
+      sw: 1 / cols,
+      sh: 1 / rows,
+      fit: 'cover',
+    });
 
-  // Subtle viewfinder brackets
-  drawViewfinderBrackets(ctx, 10, 10, w - 20, h - 20, compact ? 8 : 11, vel > 0.25 ? 'rgba(56, 189, 248, 0.75)' : 'rgba(255, 255, 255, 0.35)');
+    // Subtle cinema vignette
+    const vig = ctx.createRadialGradient(w * 0.5, stageH * 0.5, Math.min(w, stageH) * 0.32, w * 0.5, stageH * 0.5, Math.max(w, stageH) * 0.74);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(8,10,14,0.34)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, w, stageH);
+  }
 
-  // Top-left live Pan Velocity Meter
-  const meterX = 16;
-  const meterY = 16;
-  const meterW = compact ? 74 : 108;
-  ctx.save();
-  roundRect(ctx, meterX, meterY, meterW, 20, 4);
-  ctx.fillStyle = 'rgba(14, 16, 20, 0.72)';
-  ctx.fill();
-  ctx.font = `600 9px ${MONO}`;
-  ctx.fillStyle = vel > 0.2 ? '#38bdf8' : 'rgba(241, 245, 249, 0.78)';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(vel > 0.2 ? 'WHIP >>' : 'LOCKED', meterX + 6, meterY + 10.5);
-
-  const barX = meterX + (compact ? 44 : 52);
-  const barW = meterW - (compact ? 50 : 58);
-  ctx.fillStyle = 'rgba(255,255,255,0.14)';
-  roundRect(ctx, barX, meterY + 7, barW, 6, 3);
-  ctx.fill();
-  ctx.fillStyle = vel > 0.2 ? '#38bdf8' : '#22c55e';
-  roundRect(ctx, barX, meterY + 7, Math.max(4, barW * (0.12 + vel * 0.88)), 6, 3);
-  ctx.fill();
+  // Subtle viewfinder corner brackets that light cyan during high horizontal-blur frames
+  if (showHud) {
+    drawViewfinderBrackets(
+      ctx,
+      10,
+      10,
+      w - 20,
+      stageH - 20,
+      compact ? 8 : 11,
+      inBlur ? 'rgba(56, 189, 248, 0.85)' : 'rgba(255, 255, 255, 0.38)'
+    );
+  }
   ctx.restore();
 
-  const label = vel > 0.25
-    ? 'WHIP PAN · 180° BLUR'
-    : (panPos > 0.5 ? 'SHOT B · SNAP STOP' : 'SHOT A · HOLD');
-  drawBadge(ctx, label, w, h, true);
+  if (!showHud) return;
+
+  // Top-left stage + real film timestamp & measured H/V blur ratio pill (detail view only; no unverified °/s)
+  const stageLabel = inBlur
+    ? (reverseWhip ? `◀ WHIP RETURN · ${srcSec.toFixed(2)}s · H/V ${hvVal.toFixed(1)}×` : `⚡ WHIP BLUR · ${srcSec.toFixed(2)}s · H/V ${hvVal.toFixed(1)}×`)
+    : (seqU < 0.5 ? `SHOT A · ${srcSec.toFixed(2)}s · TRACKS` : `SHOT B · ${srcSec.toFixed(2)}s · LOCOMOTIVE`);
+  const pillColor = inBlur ? '#38bdf8' : (seqU < 0.5 ? '#e8a848' : '#4cd98a');
+
+  ctx.save();
+  ctx.font = `600 10px ${MONO}`;
+  const tw = ctx.measureText(stageLabel).width;
+  const px = 12, py = 10, ph = 20, pw = tw + 24;
+  roundRect(ctx, px, py, pw, ph, 5);
+  ctx.fillStyle = 'rgba(14, 16, 20, 0.78)';
+  ctx.fill();
+  ctx.strokeStyle = inBlur ? 'rgba(56, 189, 248, 0.55)' : 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(px + 9, py + ph * 0.5, 3, 0, Math.PI * 2);
+  ctx.fillStyle = pillColor;
+  ctx.fill();
+  ctx.fillStyle = 'rgba(246, 243, 236, 0.94)';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(stageLabel, px + 17, py + ph * 0.5 + 0.5);
+
+  // Top-right compact d3-basis measured H/V blur-ratio sparkline
+  if (w >= 340) {
+    const sw = 82, sh = 24;
+    const sx = w - sw - 12, sy = 10;
+    roundRect(ctx, sx, sy, sw, sh, 5);
+    ctx.fillStyle = 'rgba(14, 16, 20, 0.76)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const u = i / 24;
+      const vx = sx + 6 + u * (sw - 12);
+      const vy = sy + sh - 4 - WHIP_STREAK_CURVE(u) * (sh - 9);
+      if (i === 0) ctx.moveTo(vx, vy);
+      else ctx.lineTo(vx, vy);
+    }
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    const curX = sx + 6 + clamp(seqU, 0, 1) * (sw - 12);
+    const curY = sy + sh - 4 - streak * (sh - 9);
+    ctx.beginPath();
+    ctx.arc(curX, curY, 2.8, 0, Math.PI * 2);
+    ctx.fillStyle = pillColor;
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Bottom filmstrip timeline bar (leaves bottom-left free for drawBadge)
+  ctx.fillStyle = '#0d0e11';
+  ctx.fillRect(0, stageH, w, stripH);
+  const padL = Math.min(w * 0.48, 166);
+  const padR = 12;
+  const barY = stageH + Math.round((stripH - 9) * 0.5);
+  const barW = Math.max(44, w - padL - padR);
+  const gap = 3;
+  const cw = (barW - gap * (total - 1)) / total;
+  for (let i = 0; i < total; i++) {
+    const x = padL + i * (cw + gap);
+    const ci = isSheet ? i : WHIP_COVER_MAP[i];
+    const isBlurCell = (WHIP_HV_12[ci] ?? 1.2) >= 3.0;
+    roundRect(ctx, x, barY, Math.max(2, cw), 9, 2);
+    ctx.fillStyle = i === fIdx
+      ? (isBlurCell ? '#38bdf8' : '#e8a848')
+      : (isBlurCell ? 'rgba(56, 189, 248, 0.34)' : 'rgba(255, 255, 255, 0.14)');
+    ctx.fill();
+  }
+
+  drawBadge(ctx, `WHIP PAN · 3D ANIM · F${String(fIdx + 1).padStart(2, '0')}/${total}`, w, h, true);
 }
 
 // ============================================================================
-// 3. JUMP CUT
-// Real vintage B&W film editor holding 35mm strip + stepped NLE excised gaps
+// 3. JUMP CUT — Georges Méliès 1896 "Escamotage d'une dame" (8-frame locked-tripod splice sheet)
+// Real historical stop-trick / jump-cut archive + stepped NLE excised timeline gaps
 // ============================================================================
 function drawJumpCut(ctx, w, h, t, state) {
   const img = state.img;
@@ -489,17 +610,29 @@ function drawJumpCut(ctx, w, h, t, state) {
   ctx.fillStyle = '#111214';
   ctx.fillRect(0, 0, w, h);
 
-  // 4 discrete jump-cut beats (0-frame hard jump between states!)
-  const beats = [
-    { tc: '00:02:04', cutLabel: 'SHOT 1', sx: 0.04, sy: 0.08, sw: 0.92, sh: 0.56, delta: '+0s' },
-    { tc: '00:09:18', cutLabel: 'JUMP +7s', sx: 0.14, sy: 0.12, sw: 0.76, sh: 0.46, delta: '-7s CUT' },
-    { tc: '00:17:06', cutLabel: 'JUMP +8s', sx: 0.22, sy: 0.14, sw: 0.64, sh: 0.39, delta: '-8s CUT' },
-    { tc: '00:24:21', cutLabel: 'JUMP +7s', sx: 0.09, sy: 0.10, sw: 0.82, sh: 0.50, delta: '-7s CUT' },
-  ];
+  // Detect 4x2 frameSheet (1120x424, ratio ~2.64) vs 2x2 cover fallback (840x638, ratio ~1.32)
+  const isSheet = Boolean(img && img.naturalWidth && img.naturalHeight && (img.naturalWidth / img.naturalHeight) > 2.0);
+  const beats = isSheet
+    ? [
+        { tc: '00:25:00', col: 0, row: 0, cols: 4, rows: 2, delta: 'LOCKED CAM', cut: false },
+        { tc: '00:29:00', col: 1, row: 0, cols: 4, rows: 2, delta: '+4s', cut: false },
+        { tc: '00:34:00', col: 2, row: 0, cols: 4, rows: 2, delta: '+5s DRAPE', cut: false },
+        { tc: '00:40:00', col: 3, row: 0, cols: 4, rows: 2, delta: 'JUMP · VANISH!', cut: true },
+        { tc: '00:43:00', col: 0, row: 1, cols: 4, rows: 2, delta: '+3s EMPTY', cut: false },
+        { tc: '00:46:00', col: 1, row: 1, cols: 4, rows: 2, delta: '+3s GESTURE', cut: false },
+        { tc: '00:49:00', col: 2, row: 1, cols: 4, rows: 2, delta: 'JUMP · SKELETON!', cut: true },
+        { tc: '00:52:00', col: 3, row: 1, cols: 4, rows: 2, delta: '+3s BOW', cut: false },
+      ]
+    : [
+        { tc: '00:25:00', col: 0, row: 0, cols: 2, rows: 2, delta: 'LOCKED CAM', cut: false },
+        { tc: '00:34:00', col: 1, row: 0, cols: 2, rows: 2, delta: '+9s CUT', cut: true },
+        { tc: '00:43:00', col: 0, row: 1, cols: 2, rows: 2, delta: 'JUMP · VANISH!', cut: true },
+        { tc: '00:52:00', col: 1, row: 1, cols: 2, rows: 2, delta: 'JUMP · SKELETON!', cut: true },
+      ];
 
-  const beatDur = 0.85;
+  const beatDur = isSheet ? 0.55 : 0.85;
   const totalDur = beatDur * beats.length;
-  const u = state.pointer.inside ? state.pointer.x : (t % totalDur) / totalDur;
+  const u = state.pointer.inside ? clamp(state.pointer.x, 0, 0.999) : (t % totalDur) / totalDur;
   const beatIdx = Math.min(beats.length - 1, Math.floor(u * beats.length));
   const beatLocal = (u * beats.length) % 1;
   const active = beats[beatIdx];
@@ -511,58 +644,53 @@ function drawJumpCut(ctx, w, h, t, state) {
   const frameW = w - pad * 2;
   const frameH = h - tlH - pad * 2 - 26;
 
-  // --- MAIN FILM FRAME ---
+  // --- MAIN LOCKED-CAMERA ARCHIVE FRAME ---
   ctx.save();
   roundRect(ctx, frameX, frameY, frameW, frameH, 5);
   ctx.clip();
   ctx.fillStyle = '#09090b';
   ctx.fillRect(frameX, frameY, frameW, frameH);
 
-  if (img) {
-    // Hard stepped framing jump (no smooth interpolation — true jump cut!)
-    drawImageFit(ctx, img, frameX, frameY, frameW, frameH, {
-      sx: active.sx,
-      sy: active.sy,
-      sw: active.sw,
-      sh: active.sh,
-      fit: 'cover',
-    });
+  if (img && img.naturalWidth) {
+    const sx = active.col / active.cols;
+    const sy = active.row / active.rows;
+    const sw = 1 / active.cols;
+    const sh = 1 / active.rows;
+    drawImageFit(ctx, img, frameX, frameY, frameW, frameH, { sx, sy, sw, sh, fit: 'cover' });
   }
 
-  // Subtle 2-frame splice flash right on the hard cut edge
-  if (beatLocal < 0.08 && !state.pointer.inside) {
-    const flash = (1 - beatLocal / 0.08) * 0.28;
-    ctx.fillStyle = `rgba(255, 255, 255, ${flash})`;
+  // Crisp 2-frame splice flash right on hard stop-trick jump cuts
+  if (active.cut && beatLocal < 0.14 && !state.pointer.inside) {
+    const flash = (1 - beatLocal / 0.14) * 0.34;
+    ctx.fillStyle = `rgba(255, 255, 255, ${flash.toFixed(3)})`;
     ctx.fillRect(frameX, frameY, frameW, frameH);
   }
 
   // Top-left live jumping timecode pill
-  ctx.fillStyle = 'rgba(12, 13, 16, 0.78)';
+  ctx.fillStyle = 'rgba(12, 13, 16, 0.82)';
   roundRect(ctx, frameX + 7, frameY + 7, compact ? 74 : 96, 18, 4);
   ctx.fill();
   ctx.font = `700 ${compact ? 9 : 10}px ${MONO}`;
-  ctx.fillStyle = beatLocal < 0.14 ? '#f97316' : '#f8fafc';
+  ctx.fillStyle = active.cut ? '#f97316' : '#f8fafc';
   ctx.textBaseline = 'middle';
   ctx.fillText(`TC ${active.tc}`, frameX + 12, frameY + 16.5);
 
-  // Top-right cut jump badge
-  if (beatIdx > 0) {
-    const tagW = compact ? 54 : 66;
-    ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
-    roundRect(ctx, frameX + frameW - tagW - 7, frameY + 7, tagW, 18, 4);
-    ctx.fill();
-    ctx.font = `700 ${compact ? 8 : 9}px ${MONO}`;
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.fillText(active.delta, frameX + frameW - tagW / 2 - 7, frameY + 16.5);
-    ctx.textAlign = 'left';
-  }
+  // Top-right jump splice badge
+  const tagW = compact ? 70 : 96;
+  ctx.fillStyle = active.cut ? 'rgba(220, 38, 38, 0.88)' : 'rgba(18, 20, 24, 0.78)';
+  roundRect(ctx, frameX + frameW - tagW - 7, frameY + 7, tagW, 18, 4);
+  ctx.fill();
+  ctx.font = `700 ${compact ? 7.5 : 8.5}px ${MONO}`;
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.fillText(active.delta, frameX + frameW - tagW / 2 - 7, frameY + 16.5);
+  ctx.textAlign = 'left';
   ctx.restore();
 
   // Crisp frame border
   ctx.save();
   roundRect(ctx, frameX, frameY, frameW, frameH, 5);
-  ctx.strokeStyle = beatLocal < 0.1 ? 'rgba(249, 115, 22, 0.75)' : 'rgba(255, 255, 255, 0.14)';
+  ctx.strokeStyle = active.cut ? 'rgba(249, 115, 22, 0.82)' : 'rgba(255, 255, 255, 0.14)';
   ctx.lineWidth = 1.2;
   ctx.stroke();
   ctx.restore();
@@ -586,43 +714,44 @@ function drawJumpCut(ctx, w, h, t, state) {
   const trackW = tlW - innerPad * 2;
   const trackH = tlH - innerPad * 2;
 
-  // 4 kept clips separated by 3 red-hatched excised gaps
-  const gapW = compact ? 10 : 16;
-  const clipW = (trackW - gapW * 3) / 4;
+  // Dynamic NLE clip blocks matching beats.length (8 archive frames or 4 cover frames) with excised red cut markers
+  const count = beats.length;
+  const gapW = compact ? (count > 4 ? 4 : 10) : (count > 4 ? 7 : 16);
+  const clipW = (trackW - gapW * (count - 1)) / count;
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < count; i++) {
     const cx = trackX + i * (clipW + gapW);
     const isCurrent = i === beatIdx;
 
-    // Kept clip block
     roundRect(ctx, cx, trackY, clipW, trackH, 3);
-    ctx.fillStyle = isCurrent ? '#3b82f6' : '#273244';
+    ctx.fillStyle = isCurrent ? (beats[i].cut ? '#dc2626' : '#3b82f6') : '#273244';
     ctx.fill();
-    ctx.strokeStyle = isCurrent ? '#93c5fd' : 'rgba(255,255,255,0.12)';
+    ctx.strokeStyle = isCurrent ? '#ffffff' : 'rgba(255,255,255,0.12)';
     ctx.lineWidth = isCurrent ? 1.4 : 1;
     ctx.stroke();
 
-    ctx.font = `600 ${compact ? 8 : 9}px ${MONO}`;
+    ctx.font = `600 ${compact ? 7.5 : 8.5}px ${MONO}`;
     ctx.fillStyle = isCurrent ? '#ffffff' : 'rgba(203,213,225,0.68)';
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
-    ctx.fillText(`C${i + 1}`, cx + clipW / 2, trackY + trackH / 2);
+    ctx.fillText(`F${i + 1}`, cx + clipW / 2, trackY + trackH / 2);
 
-    // Excised gap marker between clips
-    if (i < 3) {
-      const gx = cx + clipW + 1.5;
-      const gw = gapW - 3;
-      ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+    if (i < count - 1) {
+      const nextIsCut = beats[i + 1].cut;
+      const gx = cx + clipW + 1;
+      const gw = Math.max(2, gapW - 2);
+      ctx.fillStyle = nextIsCut ? 'rgba(239, 68, 68, 0.34)' : 'rgba(148, 163, 184, 0.14)';
       ctx.fillRect(gx, trackY + 2, gw, trackH - 4);
-      // Diagonal cut X
-      ctx.strokeStyle = 'rgba(248, 113, 113, 0.72)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(gx + 2, trackY + 5);
-      ctx.lineTo(gx + gw - 2, trackY + trackH - 5);
-      ctx.moveTo(gx + gw - 2, trackY + 5);
-      ctx.lineTo(gx + 2, trackY + trackH - 5);
-      ctx.stroke();
+      if (nextIsCut && gw >= 3) {
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.9)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(gx + 1, trackY + 4);
+        ctx.lineTo(gx + gw - 1, trackY + trackH - 4);
+        ctx.moveTo(gx + gw - 1, trackY + 4);
+        ctx.lineTo(gx + 1, trackY + trackH - 4);
+        ctx.stroke();
+      }
     }
   }
   ctx.textAlign = 'left';
@@ -637,7 +766,7 @@ function drawJumpCut(ctx, w, h, t, state) {
   ctx.stroke();
   ctx.restore();
 
-  drawBadge(ctx, `JUMP CUT · ${active.cutLabel}`, w, h, true);
+  drawBadge(ctx, `JUMP CUT · F${beatIdx + 1}/${count} · ${active.delta}`, w, h, true);
 }
 
 // ============================================================================
@@ -683,8 +812,8 @@ function drawEstablishingShot(ctx, w, h, t, state) {
   const locPhase = smoothstep(0.18, 0.38, (t % 5.5) / 5.5) * (1 - smoothstep(0.86, 0.98, (t % 5.5) / 5.5));
   const showLocator = state.pointer.inside ? 1 : locPhase;
 
-  const targetNX = state.pointer.inside ? clamp(state.pointer.x, 0.14, 0.86) : 0.51;
-  const targetNY = state.pointer.inside ? clamp((state.pointer.y * h - viewY) / viewH, 0.18, 0.82) : 0.44;
+  const targetNX = state.pointer.inside ? clamp(state.pointer.x, 0.14, 0.86) : 0.42;
+  const targetNY = state.pointer.inside ? clamp((state.pointer.y * h - viewY) / viewH, 0.18, 0.82) : 0.56;
   const tx = targetNX * w;
   const ty = viewY + targetNY * viewH;
 
@@ -761,7 +890,7 @@ function drawEstablishingShot(ctx, w, h, t, state) {
   ctx.font = `600 ${compact ? 8 : 9}px ${MONO}`;
   ctx.fillStyle = 'rgba(226, 232, 240, 0.62)';
   ctx.textBaseline = 'middle';
-  ctx.fillText('EXT. TOKYO SKYLINE · BLUE HOUR', 10, barH * 0.5);
+  ctx.fillText('EXT. PIAZZA SAN MARCO, VENICE · DAY', 10, barH * 0.5);
   if (!compact) {
     ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(148, 163, 184, 0.58)';
@@ -774,7 +903,7 @@ function drawEstablishingShot(ctx, w, h, t, state) {
 
 // ============================================================================
 // 5. DUTCH ANGLE
-// Real tilted portrait against stone columns + live digital horizon roll gauge
+// Real tilted Chicago bascule bridge photo + live digital horizon roll gauge
 // ============================================================================
 function drawDutchAngle(ctx, w, h, t, state) {
   const img = state.img;
@@ -782,9 +911,9 @@ function drawDutchAngle(ctx, w, h, t, state) {
   ctx.fillStyle = '#121110';
   ctx.fillRect(0, 0, w, h);
 
-  // The reference photo is natively tilted ~16 deg clockwise.
-  // Rotating the photo by -16 deg restores 0° LEVEL vertical columns!
-  // We smoothly animate from 0° LEVEL -> +18° DUTCH TILT (or pointer X controls 0°..22°).
+  // Marcin Wichary's raised Cermak Rd Bridge photo is natively rolled ~22 deg (horizon rises left->right,
+  // vertical signal pole & brick facade lean ~22 deg counter-clockwise).
+  // Rotating the canvas +22 deg clockwise restores 0° LEVEL verticals; 0 deg canvas rot reveals full +22° DUTCH TILT.
   let dutchDeg;
   if (state.pointer.inside) {
     dutchDeg = lerp(0, 22, state.pointer.x);
@@ -794,35 +923,58 @@ function drawDutchAngle(ctx, w, h, t, state) {
     if (u < 0.22) {
       dutchDeg = 0; // Hold calm level
     } else if (u < 0.52) {
-      dutchDeg = lerp(0, 18, easeInOutCubic((u - 0.22) / 0.30));
+      dutchDeg = lerp(0, 20, easeInOutCubic((u - 0.22) / 0.30));
     } else if (u < 0.78) {
-      dutchDeg = 18 + Math.sin((u - 0.52) * Math.PI * 2) * 0.6; // Tense hold
+      dutchDeg = 20 + Math.sin((u - 0.52) * Math.PI * 2) * 0.6; // Tense hold
     } else {
-      dutchDeg = lerp(18, 0, easeInOutCubic((u - 0.78) / 0.22));
+      dutchDeg = lerp(20, 0, easeInOutCubic((u - 0.78) / 0.22));
     }
   }
 
-  const tension = clamp(dutchDeg / 18, 0, 1);
-  // Canvas rotation relative to photo's native ~16 deg tilt
-  const canvasRotRad = ((dutchDeg - 16) * Math.PI) / 180;
+  const tension = clamp(dutchDeg / 22, 0, 1);
+  const canvasRotRad = ((22 - dutchDeg) * Math.PI) / 180;
 
-  // Render rotated image overscaled so no black corners ever appear
+  // Dynamic trigonometric overscale guarantees zero corner exposure at any aspect ratio & angle
+  const absC = Math.abs(Math.cos(canvasRotRad));
+  const absS = Math.abs(Math.sin(canvasRotRad));
+  const overscale = Math.max(absC + (h / w) * absS, absC + (w / h) * absS) * 1.04;
   ctx.save();
   ctx.translate(w * 0.5, h * 0.5);
   ctx.rotate(canvasRotRad);
-  const overscale = 1.42;
   const dw = w * overscale;
   const dh = h * overscale;
-  if (img) {
-    // Focus on upper/mid portrait + columns (alignY: 0.28)
-    drawImageFit(ctx, img, -dw / 2, -dh / 2, dw, dh, { alignY: 0.28, fit: 'cover' });
+  if (img && (img.naturalWidth || img.width)) {
+    drawImageFit(ctx, img, -dw / 2, -dh / 2, dw, dh, { alignY: 0.48, fit: 'cover' });
+  } else {
+    // Clean architectural elevation fallback when no licensed image is mounted
+    const sky = ctx.createLinearGradient(0, -dh / 2, 0, dh / 2);
+    sky.addColorStop(0, '#1e2430');
+    sky.addColorStop(0.6, '#151820');
+    sky.addColorStop(1, '#0d0e12');
+    ctx.fillStyle = sky;
+    ctx.fillRect(-dw / 2, -dh / 2, dw, dh);
+    ctx.strokeStyle = 'rgba(210, 218, 232, 0.16)';
+    ctx.lineWidth = 1;
+    const step = Math.max(22, Math.round(dw / 14));
+    for (let x = -dw / 2; x <= dw / 2; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, -dh / 2);
+      ctx.lineTo(x, dh / 2);
+      ctx.stroke();
+    }
+    for (let y = -dh / 2; y <= dh / 2; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(-dw / 2, y);
+      ctx.lineTo(dw / 2, y);
+      ctx.stroke();
+    }
   }
   ctx.restore();
 
   // Dynamic psychological tension vignette (deepens as roll increases)
   const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.22, w * 0.5, h * 0.5, w * 0.72);
   vig.addColorStop(0, 'rgba(0,0,0,0)');
-  vig.addColorStop(1, `rgba(10, 8, 8, ${lerp(0.28, 0.62, tension)})`);
+  vig.addColorStop(1, `rgba(10, 8, 8, ${lerp(0.24, 0.56, tension)})`);
   ctx.fillStyle = vig;
   ctx.fillRect(0, 0, w, h);
 
@@ -836,7 +988,7 @@ function drawDutchAngle(ctx, w, h, t, state) {
 
   ctx.save();
   // Fixed true-level 0° reference ticks (left & right)
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
   ctx.lineWidth = 1;
   ctx.setLineDash([4, 4]);
   ctx.beginPath();
@@ -848,7 +1000,7 @@ function drawDutchAngle(ctx, w, h, t, state) {
   ctx.setLineDash([]);
 
   // Protractor arcs (left & right)
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.arc(cx, cy, arcR, -0.45, 0.45);
@@ -857,8 +1009,8 @@ function drawDutchAngle(ctx, w, h, t, state) {
   ctx.arc(cx, cy, arcR, Math.PI - 0.45, Math.PI + 0.45);
   ctx.stroke();
 
-  // Tilted artificial horizon bar
-  const rollRad = (dutchDeg * Math.PI) / 180;
+  // Tilted artificial horizon bar aligned parallel to the bridge road's upward tilt
+  const rollRad = (-dutchDeg * Math.PI) / 180;
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(rollRad);
@@ -1024,101 +1176,71 @@ function drawSmashCut(ctx, w, h, t, state) {
   const impactAge = isImpact ? (u - 0.44) * cycle : 0; // seconds since 0-frame slam
 
   if (!isImpact) {
-    // --- PHASE A: CALM STILLNESS BEAT (atmospheric low-key room + quiet waveform, never dead blank) ---
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#0d1320');
-    bg.addColorStop(0.55, '#131c2e');
-    bg.addColorStop(1, '#090c14');
-    ctx.fillStyle = bg;
+    // --- PHASE A: CALM STILLNESS BEAT — Real Whistler "Nocturne" (left half of diptych, CMA 1941.89, CC0) ---
+    ctx.fillStyle = '#0d1118';
     ctx.fillRect(0, 0, w, h);
+    if (img && img.naturalWidth) {
+      drawImageFit(ctx, img, 0, 0, w, h, { sx: 0.0, sy: 0.0, sw: 0.5, sh: 1.0, fit: 'cover' });
+      ctx.fillStyle = 'rgba(10, 14, 22, 0.36)';
+      ctx.fillRect(0, 0, w, h);
+    }
 
-    // Subtle cool moonlit window pane silhouette to anchor visual depth before the hard slam
-    const winW = w * 0.24;
-    const winH = h * 0.44;
-    const winX = w * 0.14;
-    const winY = h * 0.14;
-    const breath = Math.sin(t * 2.2) * 0.5 + 0.5;
-    const winGrad = ctx.createLinearGradient(winX, winY, winX + winW, winY + winH);
-    winGrad.addColorStop(0, `rgba(148, 197, 255, ${0.22 + breath * 0.06})`);
-    winGrad.addColorStop(1, 'rgba(56, 84, 130, 0.06)');
-    ctx.fillStyle = winGrad;
-    roundRect(ctx, winX, winY, winW, winH, 3);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(148, 197, 255, 0.18)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // Soft radial moonlit haze
-    const rad = ctx.createRadialGradient(w * 0.5, h * 0.52, 4, w * 0.5, h * 0.52, w * 0.56);
-    rad.addColorStop(0, `rgba(96, 138, 198, ${0.18 + breath * 0.07})`);
-    rad.addColorStop(1, 'rgba(9, 10, 13, 0)');
-    ctx.fillStyle = rad;
-    ctx.fillRect(0, 0, w, h);
-
-    // Calm ambient waveform + cut-point countdown rail
+    // Calm low-amplitude ambient waveform + cut-point countdown rail
     ctx.save();
-    ctx.strokeStyle = 'rgba(186, 214, 248, 0.72)';
+    const midY = h * 0.74;
+    ctx.strokeStyle = 'rgba(206, 226, 248, 0.78)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    const midY = h * 0.54;
     for (let x = 24; x <= w - 24; x += 3) {
       const nx = (x - 24) / (w - 48);
       const env = Math.sin(nx * Math.PI);
-      const y = midY + Math.sin(x * 0.09 + t * 3.5) * 4.2 * env;
+      const y = midY + Math.sin(x * 0.09 + t * 3.5) * 3.5 * env;
       if (x === 24) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
 
-    // Cut-marker progress line approaching 0f hard cut
     const calmFrac = clamp(u / 0.44);
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.2)';
-    ctx.fillRect(24, midY + 22, w - 48, 3);
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+    ctx.fillRect(24, midY + 14, w - 48, 3);
     ctx.fillStyle = '#60a5fa';
-    ctx.fillRect(24, midY + 22, (w - 48) * calmFrac, 3);
+    ctx.fillRect(24, midY + 14, (w - 48) * calmFrac, 3);
 
-    // Crisp calm label
-    ctx.font = `600 ${compact ? 9 : 11}px ${MONO}`;
-    ctx.fillStyle = 'rgba(219, 234, 254, 0.88)';
-    ctx.textAlign = 'center';
+    // Top-left Scene A quiet pill
+    ctx.fillStyle = 'rgba(10, 14, 22, 0.76)';
+    roundRect(ctx, 10, 10, compact ? 132 : 176, 19, 4);
+    ctx.fill();
+    ctx.font = `600 ${compact ? 8.5 : 10}px ${MONO}`;
+    ctx.fillStyle = '#dbeafe';
     ctx.textBaseline = 'middle';
-    ctx.fillText('SCENE A · QUIET STILLNESS (-48 dB)', w * 0.5, midY - 22);
-    ctx.textAlign = 'left';
+    ctx.fillText('SCENE A · NOCTURNE (-48 dB)', 16, 19.5);
     ctx.restore();
 
     drawBadge(ctx, 'QUIET BEAT · -48 dB', w, h, true);
     return;
   }
 
-  // --- PHASE B: 0-FRAME SMASH IMPACT INTO RADIANT BACKLIT PHOTO ---
-  // Damped camera micro-shake in first 0.25s
+  // --- PHASE B: 0-FRAME SMASH IMPACT — Real NASA Apollo 11 Saturn V Launch (right half of diptych, PD) ---
   const shakeDecay = Math.exp(-impactAge * 16);
   const shakeX = Math.sin(impactAge * 115) * 5.5 * shakeDecay;
   const shakeY = Math.cos(impactAge * 92) * 3.5 * shakeDecay;
-  // Subtle slow dramatic push-in after impact
   const push = clamp(impactAge / 1.8, 0, 1) * 0.06;
 
   ctx.save();
   ctx.translate(shakeX, shakeY);
   ctx.fillStyle = '#141210';
   ctx.fillRect(-10, -10, w + 20, h + 20);
-
-  if (img) {
-    // Focus on radiant backlit mother & child upper silhouettes (alignY: 0.26)
-    drawImageFit(ctx, img, -8, -8, w + 16, h + 16, {
-      sx: push * 0.5,
-      sy: 0.02 + push * 0.4,
-      sw: 1 - push,
-      sh: 0.72 - push * 0.6,
-      fit: 'cover',
-    });
+  if (img && img.naturalWidth) {
+    const z = 1 + push;
+    const zw = w * z, zh = h * z;
+    drawImageFit(ctx, img, (w - zw) / 2, (h - zh) / 2, zw, zh, { sx: 0.5, sy: 0.0, sw: 0.5, sh: 1.0, fit: 'cover' });
   }
   ctx.restore();
 
-  // 1-frame impact luminance flash (decays instantaneously)
-  if (impactAge < 0.09) {
-    const flash = Math.pow(1 - impactAge / 0.09, 2) * 0.55;
-    ctx.fillStyle = `rgba(255, 250, 238, ${flash})`;
+  // 2-frame white blast flash on 0-frame impact
+  if (impactAge < 0.16 && !state.pointer.inside) {
+    const fl = (1 - impactAge / 0.16) * 0.52;
+    ctx.fillStyle = `rgba(255, 244, 210, ${fl.toFixed(3)})`;
     ctx.fillRect(0, 0, w, h);
   }
 
@@ -1150,18 +1272,18 @@ function drawSmashCut(ctx, w, h, t, state) {
   }
   ctx.restore();
 
-  // Top-left impact badge
+  // Top-left Scene B smash impact pill
   ctx.save();
-  roundRect(ctx, 12, 12, compact ? 74 : 94, 20, 4);
-  ctx.fillStyle = impactAge < 0.25 ? 'rgba(239, 68, 68, 0.92)' : 'rgba(14, 14, 16, 0.74)';
+  ctx.fillStyle = impactAge < 0.25 ? 'rgba(220, 38, 38, 0.90)' : 'rgba(14, 14, 16, 0.78)';
+  roundRect(ctx, 10, 10, compact ? 132 : 178, 19, 4);
   ctx.fill();
-  ctx.font = `700 ${compact ? 9 : 10}px ${MONO}`;
+  ctx.font = `700 ${compact ? 8.5 : 10}px ${MONO}`;
   ctx.fillStyle = '#ffffff';
   ctx.textBaseline = 'middle';
-  ctx.fillText(impactAge < 0.25 ? '0f PEAK 0dB' : 'IMPACT -3dB', 18, 22.5);
+  ctx.fillText('SCENE B · APOLLO 11 (0 dB!)', 16, 19.5);
   ctx.restore();
 
-  drawBadge(ctx, 'SMASH CUT · 0f HARD SLAM', w, h, true);
+  drawBadge(ctx, 'SMASH CUT · 0f IMPACT · 0 dB', w, h, true);
 }
 
 export const DEMOS = {
