@@ -33,7 +33,7 @@ function syncTitlebarInteractiveRegions() {
     }
   }
   try {
-    hana.surface.setInteractiveRegions(regions);
+    Promise.resolve(hana.surface.setInteractiveRegions(regions)).catch(() => {});
   } catch {
     // Ignore on surfaces without translucent titlebar support
   }
@@ -90,9 +90,10 @@ const atlas = createAtlasApp({
         syncTitlebarInteractiveRegions();
       });
     });
+    const isCardSlot = () => hana?.lifecycle?.getSnapshot?.()?.slot === 'card';
     return {
       attach: false,
-      send: typeof hana?.session?.startTurn === 'function',
+      send: typeof hana?.emit === 'function' && isCardSlot(),
     };
   },
   async loadData() {
@@ -125,12 +126,15 @@ const atlas = createAtlasApp({
     const win = window.open(url, '_blank', 'noopener,noreferrer');
     return !!win;
   },
-  async sendToChat(_items, prompt) {
-    if (typeof hana?.session?.startTurn === 'function') {
-      await hana.session.startTurn({ text: prompt });
+  async sendToChat(items, prompt) {
+    if (typeof hana?.emit === 'function' && hana?.lifecycle?.getSnapshot?.()?.slot === 'card') {
+      await hana.emit('terms.rewrite', {
+        slugs: Array.isArray(items) ? items.map((t) => t.slug).slice(0, 32) : [],
+        prompt: String(prompt || '').slice(0, 6000),
+      });
       return;
     }
-    throw new Error('当前页面不支持直发对话');
+    throw new Error('当前整页视图请使用「复制提示词」粘贴到对话，或在卡片槽位使用直发');
   },
 });
 

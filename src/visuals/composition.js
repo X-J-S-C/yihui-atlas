@@ -237,37 +237,36 @@ export const DEMOS = {
     const fStop = lerp(1.4, 11.0, sweep);
     const blurAmt = lerp(7.5, 0.0, smoothstep(0, 0.85, sweep));
 
-    // Draw base sharp image first
+    // Draw base sharp image first — calibrated to Austin Kirk's f/2 pencil tip macro (SD4)
     const map = drawMappedImage(ctx, state.img, w, h, { fit: 'cover' });
-    const fx = map.mx(0.232);
-    const fy = map.my(0.435);
-    const focusR = Math.min(w, h) * lerp(0.22, 0.52, sweep);
+    const fx = map.mx(0.245);
+    const fy = map.my(0.625);
+    const focusR = Math.min(w, h) * lerp(0.18, 0.48, sweep);
 
-    // Optical peripheral blur layer when wide open (f/1.4..f/4)
+    // Subtle peripheral optical blur reinforcement when opening wider than native f/2 -> f/1.4
     if (state.img && blurAmt > 0.35) {
       ctx.save();
       ctx.beginPath();
       ctx.rect(0, 0, w, h);
-      // Punch out soft circular focal plane around the crisp flower center
       ctx.arc(fx, fy, focusR, 0, Math.PI * 2, true);
       ctx.clip('evenodd');
-      ctx.filter = `blur(${blurAmt.toFixed(1)}px)`;
+      ctx.filter = `blur(${(blurAmt * 0.55).toFixed(1)}px)`;
       drawMappedImage(ctx, state.img, w, h, { fit: 'cover' });
       ctx.filter = 'none';
       ctx.restore();
 
-      // Feather transition edge around the focus circle
+      // Soft optical transition ring around the sharp pencil tip focal plane
       const feather = ctx.createRadialGradient(fx, fy, focusR * 0.72, fx, fy, focusR * 1.28);
       feather.addColorStop(0, 'rgba(255, 226, 120, 0)');
-      feather.addColorStop(0.55, `rgba(255, 214, 90, ${(0.08 * (1 - sweep)).toFixed(3)})`);
-      feather.addColorStop(1, 'rgba(18, 14, 6, 0.22)');
+      feather.addColorStop(0.55, `rgba(255, 214, 90, ${(0.07 * (1 - sweep)).toFixed(3)})`);
+      feather.addColorStop(1, 'rgba(18, 14, 6, 0.20)');
       ctx.fillStyle = feather;
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Crisp cinema focus-plane reticle around the Black-eyed Susan flower heart
+    // Crisp cinema focus-plane reticle locked onto the sharp foreground pencil tip
     const pulse = 0.5 + 0.5 * Math.sin(t * 3.2);
-    const retR = Math.min(w, h) * (compact ? 0.13 : 0.115);
+    const retR = Math.min(w, h) * (compact ? 0.12 : 0.105);
     ctx.save();
     // Subtle outer DoF boundary dashed ring
     ctx.beginPath();
@@ -278,7 +277,7 @@ export const DEMOS = {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Active AF lock brackets on flower heart
+    // Active AF lock brackets on pencil tip
     const bSize = retR * 2;
     drawBrackets(
       ctx,
@@ -297,9 +296,9 @@ export const DEMOS = {
     ctx.fillStyle = '#ffd658';
     ctx.fill();
 
-    // Subtle focal distance tag near reticle
+    // Subtle focal distance tag above-right of reticle (never collides with bottom edge)
     if (!compact) {
-      drawPill(ctx, fx + retR + 8, fy - 9, 'FOCUS 0.45m', { dark: true, accent: '#ffd658' });
+      drawPill(ctx, fx + retR + 8, fy - retR - 4, 'FOCUS 0.25m', { dark: true, accent: '#ffd658' });
     }
     ctx.restore();
 
@@ -360,342 +359,117 @@ export const DEMOS = {
     drawBadge(ctx, `f/${fStop.toFixed(1)} · ${modeLabel}`, w, h, true);
   },
 
-  // 2. RULE OF THIRDS — Lone fir tree on snowy ridge (trunk on x=2/3, tree foot at (2/3, 2/3))
+  // The portrait and the grid share a frame: never project thirds across the side margins.
   'rule-of-thirds': (ctx, w, h, t, state) => {
-    const compact = w < 300;
-    ctx.fillStyle = '#181c22';
-    ctx.fillRect(0, 0, w, h);
-
-    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'cover' });
-
-    // Exact 1/3 and 2/3 lines mapped onto the photo's real geometry
-    const x1 = map.mx(1 / 3);
-    const x2 = map.mx(2 / 3);
-    const y1 = map.my(1 / 3);
-    const y2 = map.my(2 / 3);
-
-    // Sequential grid draw-in cycle (5.5s loop, holds cleanly)
-    const cyc = (t % 5.5) / 5.5;
-    const drawProg = state.pointer.inside
-      ? 1
-      : smoothstep(0.0, 0.28, cyc) * (1 - smoothstep(0.92, 1.0, cyc) * 0.25);
-
+    ctx.fillStyle = '#171919'; ctx.fillRect(0, 0, w, h);
+    const m = drawMappedImage(ctx, state.img, w, h, { fit: 'contain' });
+    const u = state.pointer.inside ? state.pointer.x : .5 - .5 * Math.cos(t * 1.45);
     ctx.save();
-    // Subtle golden highlight column along the right third (where the fir tree stands)
-    const colGrad = ctx.createLinearGradient(x2 - 22, 0, x2 + 22, 0);
-    colGrad.addColorStop(0, 'rgba(242, 193, 78, 0)');
-    colGrad.addColorStop(0.5, `rgba(242, 193, 78, ${(0.12 * drawProg).toFixed(3)})`);
-    colGrad.addColorStop(1, 'rgba(242, 193, 78, 0)');
-    ctx.fillStyle = colGrad;
-    ctx.fillRect(x2 - 22, 0, 44, h);
-
-    // Draw the 4 golden 3x3 lines with animated trace
-    const lineAlpha = 0.78 * drawProg;
-    ctx.strokeStyle = `rgba(242, 193, 78, ${lineAlpha.toFixed(3)})`;
-    ctx.lineWidth = compact ? 1.1 : 1.35;
-
-    // Vertical lines
-    const vLen = h * easeOutCubic(clamp(drawProg * 1.15));
+    ctx.globalAlpha = smoothstep(0, .55, u);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#ffe5a8';
     ctx.beginPath();
-    ctx.moveTo(x1, 0); ctx.lineTo(x1, vLen);
-    ctx.moveTo(x2, 0); ctx.lineTo(x2, vLen);
-    ctx.stroke();
-
-    // Horizontal lines
-    const hLen = w * easeOutCubic(clamp((drawProg - 0.1) * 1.15));
-    ctx.beginPath();
-    ctx.moveTo(0, y1); ctx.lineTo(hLen, y1);
-    ctx.moveTo(0, y2); ctx.lineTo(hLen, y2);
-    ctx.stroke();
-
-    // Embolden the active right vertical trunk line
-    ctx.strokeStyle = `rgba(255, 218, 108, ${(0.92 * drawProg).toFixed(3)})`;
-    ctx.lineWidth = compact ? 1.5 : 2.0;
-    ctx.beginPath();
-    ctx.moveTo(x2, map.my(0.08));
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-
-    // 4 Power-point intersection nodes
-    const points = [
-      { x: x1, y: y1, active: false },
-      { x: x1, y: y2, active: false },
-      { x: x2, y: y1, active: true, primary: false }, // upper tree canopy
-      { x: x2, y: y2, active: true, primary: true },  // tree base anchor
-    ];
-
-    const pulse = (t * 0.9) % 1;
-    for (const p of points) {
-      if (p.primary) {
-        // Concentric radar pulse on the primary tree-foot intersection (2/3, 2/3)
-        const rPulse = lerp(6, compact ? 20 : 28, easeOutCubic(pulse));
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, rPulse, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 214, 88, ${(0.85 * (1 - pulse)).toFixed(3)})`;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, compact ? 5.5 : 7, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 214, 88, 0.25)';
-        ctx.fill();
-        ctx.strokeStyle = '#ffd658';
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff';
-        ctx.fill();
-      } else if (p.active) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, compact ? 4.5 : 5.5, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 214, 88, 0.85)';
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffd658';
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
+    for (const f of [1/3, 2/3]) {
+      ctx.moveTo(m.mx(f), m.ry); ctx.lineTo(m.mx(f), m.my(1));
+      ctx.moveTo(m.rx, m.my(f)); ctx.lineTo(m.mx(1), m.my(f));
     }
-
-    // Minimal editorial callout pointing to the primary anchor
-    if (!compact) {
-      drawPill(ctx, x2 - 14, y2 - 24, 'ANCHOR (2/3, 2/3)', {
-        dark: true,
-        accent: '#ffd658',
-        align: 'right',
-      });
-    }
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(m.mx(1/3), m.my(1/3), m.ms(.09 * (1.2-u*.35)), 0, Math.PI*2); ctx.stroke();
     ctx.restore();
-
-    drawBadge(ctx, 'Rule of Thirds · 3×3 Power Point', w, h, true);
   },
 
-  // 3. NEGATIVE SPACE — Lone tree in lower-right of vast Yellowstone snowfield (~14% subject / 86% void)
+  // Change the crop, not the artwork. The diagonal gap between the two birds is the subject.
   'negative-space': (ctx, w, h, t, state) => {
-    const compact = w < 300;
-    ctx.fillStyle = '#dde6ee';
-    ctx.fillRect(0, 0, w, h);
-
-    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'cover' });
-
-    // Exact bounding box of the lone bare tree in negative-space.webp
-    const tx1 = map.mx(0.61);
-    const ty1 = map.my(0.54);
-    const tx2 = map.mx(0.83);
-    const ty2 = map.my(0.865);
-    const tw = tx2 - tx1;
-    const th = ty2 - ty1;
-
-    // Breathing analysis reveal (0..1)
-    const breath = state.pointer.inside
-      ? clamp(state.pointer.x * 1.15)
-      : 0.5 + 0.5 * Math.sin(t * 1.15 - Math.PI / 2);
-    const reveal = smoothstep(0.05, 0.9, breath);
-
-    // Tint the negative space (everything OUTSIDE the tree box) with an ultra-subtle editorial blueprint wash
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, 0, w, h);
-    roundRect(ctx, tx1, ty1, tw, th, 6);
-    ctx.clip('evenodd');
-
-    // Subtle cool breathing wash + faint architectural dot grid
-    ctx.fillStyle = `rgba(38, 108, 178, ${(0.14 * reveal).toFixed(3)})`;
-    ctx.fillRect(0, 0, w, h);
-
-    if (reveal > 0.15) {
-      const step = compact ? 16 : 20;
-      ctx.fillStyle = `rgba(255, 255, 255, ${(0.34 * reveal).toFixed(3)})`;
-      for (let gx = step * 0.5; gx < w; gx += step) {
-        for (let gy = step * 0.5; gy < h; gy += step) {
-          ctx.fillRect(gx - 0.75, gy - 0.75, 1.5, 1.5);
-        }
-      }
-    }
-    ctx.restore();
-
-    // Crisp subject focus box around the lone tree
-    ctx.save();
-    roundRect(ctx, tx1, ty1, tw, th, 4);
-    ctx.strokeStyle = `rgba(232, 93, 63, ${(0.55 + 0.35 * reveal).toFixed(2)})`;
-    ctx.lineWidth = 1.3;
-    ctx.setLineDash([4, 3]);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    drawBrackets(ctx, tx1 - 2, ty1 - 2, tw + 4, th + 4, compact ? 7 : 10, '#e85d3f', 1.8);
-
-    // Curved breathing sightline from the vast quiet snowfield toward the lone tree
-    if (!compact) {
-      const sx = map.mx(0.24);
-      const sy = map.my(0.36);
-      const ex = tx1 - 10;
-      const ey = ty1 + th * 0.45;
-      ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.quadraticCurveTo(map.mx(0.45), map.my(0.42), ex, ey);
-      ctx.strokeStyle = `rgba(28, 42, 62, ${(0.45 * reveal).toFixed(3)})`;
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([4, 4]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Quiet space label in the open snow/sky
-      drawPill(ctx, map.mx(0.26), map.my(0.31), '86% NEGATIVE SPACE', {
-        dark: false,
-        accent: '#266cb2',
-        align: 'center',
-      });
-    }
-
-    // Top-left ratio telemetry bar
-    const barW = compact ? 118 : 156;
-    const barH = compact ? 18 : 22;
-    roundRect(ctx, 10, 10, barW, barH, 6);
-    ctx.fillStyle = 'rgba(246, 243, 236, 0.90)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(28, 26, 23, 0.12)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    const innerX = 16, innerY = 10 + barH / 2 - 3, innerW = barW - 12;
-    // 14% subject coral segment
-    ctx.fillStyle = '#e85d3f';
-    roundRect(ctx, innerX, innerY, innerW * 0.14, 6, 3);
-    ctx.fill();
-    // 86% void blue segment
-    ctx.fillStyle = 'rgba(38, 108, 178, 0.45)';
-    roundRect(ctx, innerX + innerW * 0.16, innerY, innerW * 0.84, 6, 3);
-    ctx.fill();
-    ctx.restore();
-
-    drawBadge(ctx, '14% Subject · 86% Negative Space', w, h, false);
+    ctx.fillStyle = '#242421'; ctx.fillRect(0, 0, w, h);
+    const img = state.img;
+    if (!img?.naturalWidth) return;
+    const u = state.pointer.inside ? state.pointer.x : .5 - .5 * Math.cos(t * 1.2);
+    const crop = 1 - .43 * u;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const rw = Math.min(w, h * iw / ih / crop), rh = rw * ih / iw * crop;
+    ctx.drawImage(img, 0, ih * (1-crop) * .49, iw, ih * crop, (w-rw)/2, (h-rh)/2, rw, rh);
   },
 
   // 4. SAFE AREA — Official 9:16 TikTok safe area template (720x1280) with live danger-zone pulse & subtitle test
   'safe-area': (ctx, w, h, t, state) => {
     const compact = w < 300;
-    // Exact matching warm cream background from safe-area.webp
-    ctx.fillStyle = '#f3efe7';
+    ctx.fillStyle = '#121316';
     ctx.fillRect(0, 0, w, h);
 
+    // 1939 RCA 2F21 broadcast safe-area & overscan calibration test card (4:3, PD-US-no notice)
     const map = drawMappedImage(ctx, state.img, w, h, { fit: 'contain' });
+    const cardL = map.mx(0);
+    const cardR = map.mx(1);
+    const cardT = map.my(0);
+    const cardB = map.my(1);
+    const cardW = cardR - cardL;
+    const cardH = cardB - cardT;
 
-    // Measured normalized coordinates of the 9:16 phone frame inside safe-area.webp (640x400):
-    // Phone frame x: 0.323..0.677 (width 0.354), y: 0..1
-    const phoneL = map.mx(0.323);
-    const phoneR = map.mx(0.677);
-    const phoneW = phoneR - phoneL;
-    const phoneT = map.my(0.0);
-    const phoneB = map.my(1.0);
-    const phoneH = phoneB - phoneT;
+    // Broadcast SMPTE standard safe zones: Action Safe = 90% (5% inset), Title Safe = 80% (10% inset)
+    const actL = cardL + cardW * 0.05;
+    const actT = cardT + cardH * 0.05;
+    const actW = cardW * 0.90;
+    const actH = cardH * 0.90;
 
-    // Exact proportions of 720x1280 template:
-    // Left margin: 80/720, Right margin: 80/720, Top danger: 160/1280, Bottom danger: 440/1280
-    // Right action stack danger: 120/720 inside right edge, height 720/1280 from bottom
-    const safeL = phoneL + phoneW * (80 / 720);
-    const safeRFull = phoneR - phoneW * (80 / 720);
-    const safeRInset = safeRFull - phoneW * (120 / 720);
-    const safeT = phoneT + phoneH * (160 / 1280);
-    const safeB = phoneB - phoneH * (440 / 1280);
-    const rightNotchY = phoneB - phoneH * (720 / 1280);
+    const titL = cardL + cardW * 0.10;
+    const titT = cardT + cardH * 0.10;
+    const titW = cardW * 0.80;
+    const titH = cardH * 0.80;
 
     const dangerPulse = 0.5 + 0.5 * Math.sin(t * 3.0);
 
     ctx.save();
-    // Subtle pulsing crimson highlight on the danger zones (top, bottom, right action stack)
-    ctx.fillStyle = `rgba(220, 48, 68, ${(0.10 + 0.14 * dangerPulse).toFixed(3)})`;
-    // Top bar danger (160px)
-    ctx.fillRect(safeL, phoneT, safeRFull - safeL, safeT - phoneT);
-    // Bottom caption danger (440px)
-    ctx.fillRect(safeL, safeB, safeRFull - safeL, phoneB - safeB);
-    // Right action buttons danger (120px wide, 720px tall)
-    ctx.fillRect(safeRInset, rightNotchY, safeRFull - safeRInset, safeB - rightNotchY);
-
-    // Simulated translucent platform UI ghost overlays in the danger zones (shows WHY they're unsafe)
-    const uiAlpha = 0.35 + 0.35 * dangerPulse;
-    ctx.fillStyle = `rgba(255, 255, 255, ${uiAlpha.toFixed(3)})`;
-    // Right-side like/comment/share circles
-    const iconX = (safeRInset + safeRFull) / 2;
-    const iconR = Math.max(2.5, phoneW * 0.042);
-    for (let i = 0; i < 3; i++) {
-      const iy = rightNotchY + (safeB - rightNotchY) * (0.24 + i * 0.28);
-      ctx.beginPath();
-      ctx.arc(iconX, iy, iconR, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    // Bottom caption bars
-    const capX = safeL + phoneW * 0.05;
-    const capW = (safeRInset - safeL) * 0.85;
-    roundRect(ctx, capX, safeB + phoneH * 0.14, capW * 0.55, Math.max(3, phoneH * 0.018), 2);
-    ctx.fill();
-    roundRect(ctx, capX, safeB + phoneH * 0.18, capW, Math.max(3, phoneH * 0.018), 2);
-    ctx.fill();
-
-    // Glowing emerald Safe Area polygon outline (L-shaped unobstructed center)
+    // Subtle pulsing crimson overscan danger border (outer 5% frame margin)
+    ctx.fillStyle = `rgba(220, 48, 68, ${(0.18 + 0.16 * dangerPulse).toFixed(3)})`;
     ctx.beginPath();
-    ctx.moveTo(safeL, safeT);
-    ctx.lineTo(safeRFull, safeT);
-    ctx.lineTo(safeRFull, rightNotchY);
-    ctx.lineTo(safeRInset, rightNotchY);
-    ctx.lineTo(safeRInset, safeB);
-    ctx.lineTo(safeL, safeB);
-    ctx.closePath();
+    ctx.rect(cardL, cardT, cardW, cardH);
+    ctx.rect(actL, actT, actW, actH);
+    ctx.fill('evenodd');
 
+    // Amber 90% Action Safe frame
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.92)';
+    ctx.lineWidth = compact ? 1.2 : 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.strokeRect(actL, actT, actW, actH);
+
+    // Emerald 80% Title Safe frame
     ctx.strokeStyle = '#18b87a';
-    ctx.lineWidth = compact ? 1.5 : 2.0;
-    ctx.setLineDash([5, 3]);
+    ctx.lineWidth = compact ? 1.6 : 2.0;
+    ctx.setLineDash([6, 3]);
     ctx.lineDashOffset = -t * 16;
-    ctx.stroke();
+    ctx.strokeRect(titL, titT, titW, titH);
     ctx.setLineDash([]);
 
-    // Animated sample subtitle pill testing Safe vs Clipped boundary
+    // Animated sample subtitle pill testing Title Safe (80%) vs Overscan Danger boundary
     const testCycle = (t % 4.6) / 4.6;
-    // Stays cleanly inside safe zone most of the time, briefly dips into bottom red danger zone
     const dip = smoothstep(0.58, 0.72, testCycle) * (1 - smoothstep(0.82, 0.94, testCycle));
     const subY = state.pointer.inside
-      ? clamp(state.pointer.y * h, phoneT + 14, phoneB - 14)
-      : lerp(safeB - phoneH * 0.08, safeB + phoneH * 0.09, dip);
-    const subX = (safeL + safeRInset) / 2;
-    const isSafe = subY > safeT + 6 && subY < safeB - 6;
+      ? clamp(state.pointer.y * h, cardT + 14, cardT + cardH - 14)
+      : lerp(titT + titH - cardH * 0.08, cardT + cardH - cardH * 0.04, dip);
+    const subX = cardL + cardW * 0.5;
+    const isSafe = subY > titT + 8 && subY < titT + titH - 8;
 
-    const pillW = Math.max(48, (safeRInset - safeL) * 0.88);
-    const pillH = compact ? 14 : 18;
+    const pillW = Math.max(82, titW * 0.56);
+    const pillH = compact ? 15 : 19;
     roundRect(ctx, subX - pillW / 2, subY - pillH / 2, pillW, pillH, 4);
-    ctx.fillStyle = isSafe ? 'rgba(24, 184, 122, 0.92)' : 'rgba(225, 52, 68, 0.94)';
+    ctx.fillStyle = isSafe ? 'rgba(24, 184, 122, 0.94)' : 'rgba(225, 52, 68, 0.95)';
     ctx.fill();
 
     ctx.font = `700 ${compact ? 7.5 : 9}px ui-monospace, SFMono-Regular, Menlo, monospace`;
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(isSafe ? '✓ SUBTITLE SAFE' : '✕ UI OCCLUDED', subX, subY + 0.5);
+    ctx.fillText(isSafe ? '✓ TITLE SAFE 80%' : '✕ OVERSCAN CLIP', subX, subY + 0.5);
     ctx.textAlign = 'left';
 
-    // Editorial side annotations on wide view
     if (!compact) {
-      drawPill(ctx, phoneL - 12, safeT + 4, 'SAFE ZONE', {
-        dark: false,
-        accent: '#18b87a',
-        align: 'right',
-      });
-      drawPill(ctx, phoneR + 12, rightNotchY + 6, 'UI DANGER', {
-        dark: false,
-        accent: '#e13444',
-        align: 'left',
-      });
+      drawPill(ctx, titL + 6, titT + 12, 'TITLE 80%', { dark: true, accent: '#18b87a' });
+      drawPill(ctx, actL + actW - 6, actT + 12, 'ACTION 90%', { dark: true, accent: '#f59e0b', align: 'right' });
     }
     ctx.restore();
 
-    drawBadge(ctx, isSafe ? 'Safe Area · 9:16 ✓ Clear' : 'Safe Area · ✕ Occluded', w, h, false);
+    drawBadge(ctx, isSafe ? 'SAFE AREA · 80% / 90% ✓' : 'SAFE AREA · ✕ OVERSCAN', w, h, true);
   },
 
   // 5. LEADING LINES — High-contrast B&W tunnel converging on walking figure at (0.655, 0.70)
@@ -706,18 +480,18 @@ export const DEMOS = {
 
     const map = drawMappedImage(ctx, state.img, w, h, { fit: 'cover' });
 
-    // Measured vanishing point right on the walking figure in leading-lines.webp
-    const vpx = map.mx(0.652);
-    const vpy = map.my(0.705);
+    // Calibrated vanishing point at the center of the Fontainebleau woodland path
+    const vpx = map.mx(0.515);
+    const vpy = map.my(0.525);
 
-    // Real geometric leading lines from the tunnel floor seams & wall bases
+    // Leading lines following the real forest path edges & canopy tree trunks
     const rays = [
-      { sx: map.mx(0.42), sy: map.my(1.0), ex: map.mx(0.455), ey: map.my(0.72), weight: 1.0 },
-      { sx: map.mx(0.48), sy: map.my(1.0), ex: vpx - 10, ey: vpy + 12, weight: 1.3 },
-      { sx: map.mx(0.84), sy: map.my(1.0), ex: vpx + 4, ey: vpy + 14, weight: 1.4 },
-      { sx: map.mx(1.0), sy: map.my(0.86), ex: map.mx(0.85), ey: map.my(0.73), weight: 1.0 },
-      { sx: map.mx(0.36), sy: map.my(0.66), ex: vpx - 22, ey: vpy - 4, weight: 0.75 },
-      { sx: map.mx(0.95), sy: map.my(0.62), ex: vpx + 22, ey: vpy - 4, weight: 0.75 },
+      { sx: map.mx(0.14), sy: map.my(1.0), ex: vpx - 18, ey: vpy + 12, weight: 1.3 },
+      { sx: map.mx(0.32), sy: map.my(1.0), ex: vpx - 6, ey: vpy + 10, weight: 1.4 },
+      { sx: map.mx(0.72), sy: map.my(1.0), ex: vpx + 6, ey: vpy + 10, weight: 1.4 },
+      { sx: map.mx(0.90), sy: map.my(1.0), ex: vpx + 18, ey: vpy + 12, weight: 1.3 },
+      { sx: map.mx(0.08), sy: map.my(0.30), ex: vpx - 22, ey: vpy - 4, weight: 0.75 },
+      { sx: map.mx(0.92), sy: map.my(0.30), ex: vpx + 22, ey: vpy - 4, weight: 0.75 },
     ];
 
     const intensity = state.pointer.inside ? 1.0 : 0.85;
@@ -759,17 +533,7 @@ export const DEMOS = {
       ctx.stroke();
     }
 
-    // Subtle tunnel arch convergence arc
-    ctx.beginPath();
-    ctx.ellipse(map.mx(0.645), map.my(0.62), map.mx(0.86) - map.mx(0.645), map.my(0.62) - map.my(0.295), 0, Math.PI, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(242, 193, 78, 0.32)';
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([6, 5]);
-    ctx.lineDashOffset = -t * 14;
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Concentric vanishing-point reticle around the walking figure
+    // Horizon-depth convergence ring around the distant woodland opening
     const ringPulse = (t * 0.85) % 1;
     const rOuter = lerp(10, compact ? 26 : 36, easeOutCubic(ringPulse));
     ctx.beginPath();
@@ -794,224 +558,148 @@ export const DEMOS = {
     drawBadge(ctx, 'Leading Lines · Vanishing Point', w, h, true);
   },
 
-  // 6. BOKEH — Gold, cobalt-blue & teal night fairy-light bokeh + animated 7-blade aperture iris
+  // 6. BOKEH — Real macro droplet & perforated mesh bokeh (cogdogblog, CC BY 2.0) + optical aperture blur & CoC reticle
   'bokeh': (ctx, w, h, t, state) => {
     const compact = w < 300;
-    ctx.fillStyle = '#090a07';
+    ctx.fillStyle = '#0c0d0f';
     ctx.fillRect(0, 0, w, h);
 
-    // Aperture sweep: 0 = f/1.2 (huge creamy circular bokeh), 1 = f/5.6 (tighter 7-blade heptagonal bokeh)
+    // Aperture sweep: 0 = f/1.4 (creamy wide-open mesh bokeh), 1 = f/8.0 (stopped down, tighter polygonal CoC)
     const raw = state.pointer.inside
       ? clamp(state.pointer.x)
       : 0.5 - 0.5 * Math.cos(t * 0.85);
     const stopped = easeInOutCubic(raw);
-    const fStop = lerp(1.2, 5.6, stopped);
+    const fStop = lerp(1.4, 8.0, stopped);
+    const wideOpen = 1 - stopped;
 
-    // Subtle slow optical breathing on the real photo
-    const zoom = 1.02 + 0.025 * Math.sin(t * 0.6);
-    drawMappedImage(ctx, state.img, w, h, { fit: 'cover', zoom });
+    // 1) Draw base photo cleanly; when wide-open, render blurred background + radial-feathered sharp droplet
+    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'cover', alignX: 0.45, alignY: 0.5 });
 
-    // Shimmering additive bokeh orbs harmonized with the photo's exact gold/blue/teal palette
-    const orbs = [
-      { x: 0.14, y: 0.56, r: 0.055, c: 'rgba(255, 236, 150, ALPHA)', sp: 0.9, ph: 0.0 },
-      { x: 0.34, y: 0.24, r: 0.068, c: 'rgba(255, 224, 128, ALPHA)', sp: 0.7, ph: 1.1 },
-      { x: 0.56, y: 0.55, r: 0.072, c: 'rgba(64, 96, 255, ALPHA)', sp: 1.1, ph: 2.3 },
-      { x: 0.69, y: 0.34, r: 0.062, c: 'rgba(255, 230, 145, ALPHA)', sp: 0.8, ph: 3.5 },
-      { x: 0.82, y: 0.62, r: 0.064, c: 'rgba(38, 198, 186, ALPHA)', sp: 1.0, ph: 4.4 },
-      { x: 0.42, y: 0.74, r: 0.058, c: 'rgba(255, 234, 158, ALPHA)', sp: 0.85, ph: 5.2 },
-      { x: 0.77, y: 0.22, r: 0.050, c: 'rgba(255, 220, 130, ALPHA)', sp: 1.2, ph: 0.6 },
-      { x: 0.61, y: 0.28, r: 0.054, c: 'rgba(92, 118, 255, ALPHA)', sp: 0.95, ph: 1.8 },
-    ];
+    // Real focal subject: hanging water droplet on diagonal dark steel rim
+    const dropX = map.mx(0.328);
+    const dropY = map.my(0.352);
+    const focusR = Math.min(w, h) * lerp(0.16, 0.28, stopped);
 
-    const baseScale = Math.min(w, h) * lerp(1.25, 0.52, stopped);
-    const polyBlend = smoothstep(0.25, 0.95, stopped);
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    for (let i = 0; i < orbs.length; i++) {
-      const o = orbs[i];
-      const ox = o.x * w + Math.sin(t * o.sp + o.ph) * 6;
-      const oy = o.y * h + Math.cos(t * o.sp * 0.8 + o.ph) * 5;
-      const shimmer = 0.55 + 0.45 * Math.sin(t * 1.7 + o.ph);
-      const rr = o.r * baseScale * (0.92 + 0.14 * shimmer);
-      drawBokehDisc(ctx, ox, oy, rr, o.c, 0.52 + 0.28 * shimmer, polyBlend, t * 0.15 + i);
+    // 2) Optical bokeh depth modulation with soft radial feathering (no hard cutout edge)
+    if (state.img && wideOpen > 0.04) {
+      const blurPx = (compact ? 2.8 : 4.2) * wideOpen;
+      if (!state.custom._bokehBuf || state.custom._bokehBuf.width !== w || state.custom._bokehBuf.height !== h) {
+        const buf = document.createElement('canvas');
+        buf.width = w;
+        buf.height = h;
+        state.custom._bokehBuf = buf;
+      }
+      const bctx = state.custom._bokehBuf.getContext('2d');
+      bctx.clearRect(0, 0, w, h);
+      bctx.globalCompositeOperation = 'source-over';
+      bctx.filter = `blur(${blurPx.toFixed(2)}px) brightness(${lerp(1.0, 1.05, wideOpen).toFixed(3)})`;
+      drawMappedImage(bctx, state.img, w, h, { fit: 'cover', alignX: 0.45, alignY: 0.5 });
+      bctx.filter = 'none';
+      // Punch a smooth radially feathered hole over the sharp water droplet & bar rim
+      bctx.globalCompositeOperation = 'destination-out';
+      const feather = bctx.createRadialGradient(dropX, dropY, focusR * 0.42, dropX, dropY, focusR * 1.65);
+      feather.addColorStop(0, 'rgba(0,0,0,1)');
+      feather.addColorStop(0.55, 'rgba(0,0,0,0.85)');
+      feather.addColorStop(1, 'rgba(0,0,0,0)');
+      bctx.fillStyle = feather;
+      bctx.fillRect(0, 0, w, h);
+      bctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(state.custom._bokehBuf, 0, 0);
     }
-    ctx.restore();
 
-    // Technical Circle-of-Confusion callout on one prominent orb
-    const heroOrb = orbs[3];
-    const hx = heroOrb.x * w + Math.sin(t * heroOrb.sp + heroOrb.ph) * 6;
-    const hy = heroOrb.y * h + Math.cos(t * heroOrb.sp * 0.8 + heroOrb.ph) * 5;
-    const hr = heroOrb.r * baseScale;
+    // 3) Subtle Circle-of-Confusion (CoC) optical callouts aligned to 3 REAL mesh bokeh discs in the photo
+    const realDiscs = [
+      { u: 0.192, v: 0.655, r: 0.033, hero: true },
+      { u: 0.408, v: 0.722, r: 0.031, hero: false },
+      { u: 0.240, v: 0.852, r: 0.035, hero: false },
+    ];
+    const polyBlend = smoothstep(0.28, 0.92, stopped);
+    const cocScale = lerp(1.18, 0.62, stopped);
     ctx.save();
-    ctx.beginPath();
-    ctx.arc(hx, hy, hr + 3, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 3]);
-    ctx.stroke();
+    for (const d of realDiscs) {
+      const cx = map.mx(d.u);
+      const cy = map.my(d.v);
+      const rr = Math.min(w, h) * d.r * cocScale;
+      ctx.beginPath();
+      if (polyBlend < 0.15) {
+        ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+      } else {
+        const sides = 7;
+        for (let k = 0; k <= sides; k++) {
+          const a = (k / sides) * Math.PI * 2 - Math.PI / 2;
+          const px = cx + Math.cos(a) * rr;
+          const py = cy + Math.sin(a) * rr;
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      }
+      ctx.strokeStyle = d.hero
+        ? `rgba(255, 244, 210, ${(0.58 + 0.25 * wideOpen).toFixed(3)})`
+        : `rgba(210, 232, 255, ${(0.34 + 0.20 * wideOpen).toFixed(3)})`;
+      ctx.lineWidth = d.hero ? 1.25 : 0.9;
+      ctx.setLineDash(d.hero ? [3, 2.5] : [2, 3]);
+      ctx.stroke();
+    }
     ctx.setLineDash([]);
+
+    // Sharp focus-lock brackets around the real foreground water droplet
+    const bw = Math.max(24, Math.min(w, h) * 0.16);
+    const bh = Math.max(24, Math.min(w, h) * 0.18);
+    drawBrackets(ctx, dropX - bw / 2, dropY - bh / 2, bw, bh, compact ? 6 : 8, 'rgba(255, 226, 152, 0.85)', 1.3);
+    if (!compact) {
+      drawPill(ctx, dropX + bw / 2 + 8, dropY - bh / 2 + 2, 'SHARP FOCUS · DROPLET', {
+        dark: true,
+        accent: '#f5c76e',
+      });
+      const hero = realDiscs[0];
+      drawPill(ctx, map.mx(hero.u) + 18, map.my(hero.v) - 9, polyBlend > 0.5 ? '7-BLADE CoC' : 'CIRCULAR CoC', {
+        dark: true,
+        accent: '#9bd2ff',
+      });
+    }
     ctx.restore();
 
     // Top-right animated 7-blade aperture iris indicator
     const irisR = compact ? 14 : 18;
-    drawApertureIris(ctx, w - irisR - 12, irisR + 12, irisR, 1 - stopped);
+    drawApertureIris(ctx, w - irisR - 12, irisR + 12, irisR, wideOpen);
 
     const shapeLabel = polyBlend > 0.5 ? '7-Blade Polygon' : 'Circular CoC';
     drawBadge(ctx, `Bokeh · f/${fStop.toFixed(1)} · ${shapeLabel}`, w, h, true);
   },
 
-  // 7. ISOMETRIC — Kenney isometric city on #3a7bb6 with animated parallel X/Y/Z axes
+  // Isometric projection: equal unit lengths and three 120-degree axes.
   'isometric': (ctx, w, h, t, state) => {
-    const compact = w < 300;
-    // Exact Kenney steel-blue background so contain blends edge-to-edge seamlessly
-    ctx.fillStyle = '#3a7bb6';
-    ctx.fillRect(0, 0, w, h);
-
-    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'contain' });
-
-    // Classic 2:1 isometric projection angle (~26.565 deg) matches Kenney's city tiles 1-to-1
-    const isoAngle = Math.atan(0.5);
-    const cosA = Math.cos(isoAngle);
-    const sinA = Math.sin(isoAngle);
-
-    // Animated parallel line sweep proving zero perspective convergence
-    const sweep = state.pointer.inside
-      ? clamp(state.pointer.x)
-      : (t * 0.35) % 1;
-    const pulse = 0.55 + 0.45 * Math.sin(t * 2.2);
-
-    ctx.save();
-    // Group 1: Parallel X-axis rays (down-right along city streets & roofs)
-    const xSeeds = [
-      { nx: 0.22, ny: 0.48, len: 0.42 },
-      { nx: 0.32, ny: 0.36, len: 0.44 },
-      { nx: 0.46, ny: 0.22, len: 0.36 },
-    ];
-    for (let i = 0; i < xSeeds.length; i++) {
-      const s = xSeeds[i];
-      const sx = map.mx(s.nx);
-      const sy = map.my(s.ny);
-      const dist = s.len * map.rw;
-      const ex = sx + dist * cosA;
-      const ey = sy + dist * sinA;
-
-      ctx.strokeStyle = 'rgba(130, 240, 255, 0.58)';
-      ctx.lineWidth = compact ? 1.1 : 1.4;
-      ctx.setLineDash([5, 4]);
-      ctx.lineDashOffset = -t * 18;
+    const unit = Math.min(w / 10, h / 7);
+    const u = state.pointer.inside ? state.pointer.x : .5 - .5 * Math.cos(t * 1.35);
+    const point = (x, y, z) => [w/2 + (x-y)*unit*Math.sqrt(3)/2, h*.35 + ((x+y)*.5-z)*unit];
+    ctx.fillStyle = '#f3ecdc'; ctx.fillRect(0, 0, w, h);
+    function face(points, color) {
       ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.lineTo(ex, ey);
-      ctx.stroke();
+      for (const p of points) ctx.lineTo(...point(...p));
+      ctx.closePath(); ctx.fillStyle = color; ctx.fill();
     }
-
-    // Group 2: Parallel Y-axis rays (up-right along perpendicular streets)
-    const ySeeds = [
-      { nx: 0.39, ny: 0.64, len: 0.34 },
-      { nx: 0.50, ny: 0.54, len: 0.32 },
-    ];
-    for (let i = 0; i < ySeeds.length; i++) {
-      const s = ySeeds[i];
-      const sx = map.mx(s.nx);
-      const sy = map.my(s.ny);
-      const dist = s.len * map.rw;
-      const ex = sx + dist * cosA;
-      const ey = sy - dist * sinA;
-
-      ctx.strokeStyle = 'rgba(255, 226, 122, 0.62)';
-      ctx.lineWidth = compact ? 1.1 : 1.4;
-      ctx.setLineDash([5, 4]);
-      ctx.lineDashOffset = -t * 18;
-      ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.lineTo(ex, ey);
-      ctx.stroke();
+    function block(x, y, z, size, height, colors) {
+      const X=x+size, Y=y+size, Z=z+height;
+      face([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]], colors[1]);
+      face([[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]], colors[2]);
+      face([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]], colors[0]);
     }
-    ctx.setLineDash([]);
-
-    // Group 3: Vertical Z-axis elevation highlights on central tall building & left tower
-    const zPosts = [
-      { nx: 0.50, yTop: 0.195, yBot: 0.465 },
-      { nx: 0.218, yTop: 0.255, yBot: 0.505 },
-    ];
-    for (const z of zPosts) {
-      const zx = map.mx(z.nx);
-      const yt = map.my(z.yTop);
-      const yb = map.my(z.yBot);
-      const curY = lerp(yb, yt, smoothstep(0, 1, Math.abs(Math.sin(t * 1.1))));
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(zx, yb);
-      ctx.lineTo(zx, yt);
-      ctx.stroke();
-
-      // Elevation dot
-      ctx.beginPath();
-      ctx.arc(zx, curY, 3, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
+    const red = ['#f39b69','#c64c33','#81352a'];
+    const stone = ['#fff9e6','#c6bd9f','#8e8978'];
+    const sea = ['#bdd2c4','#528783','#2b5557'];
+    block(-.08,-.08,-.26,4.16,.26,sea);
+    for (let x=0;x<4;x++) for (let y=0;y<4;y++) {
+      const accent = x===y && (x===0 || x===3);
+      const rise = accent ? .96 : .10 + (x===3 || y===3 ? .08 : .22) * (1+Math.sin(x*2+y+u*4));
+      block(x+.02,y+.02,0,.96,rise,accent?red:stone);
     }
-
-    // Top-right crisp 3D Isometric Axis Triad Gizmo (X 30° / Y 30° / Z 90°)
-    const gx = w - (compact ? 30 : 42);
-    const gy = compact ? 32 : 44;
-    const gl = compact ? 15 : 22;
-    const floatY = Math.sin(t * 2.0) * 2.5;
-
-    // Backing disc
+    ctx.strokeStyle = '#b45436'; ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.arc(gx, gy + floatY, gl + 9, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(18, 28, 42, 0.62)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    const oy = gy + floatY + 3;
-    // Z axis (up)
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(gx, oy);
-    ctx.lineTo(gx, oy - gl);
-    ctx.stroke();
-    // X axis (down-right 30°)
-    ctx.strokeStyle = '#82f0ff';
-    ctx.beginPath();
-    ctx.moveTo(gx, oy);
-    ctx.lineTo(gx + gl * 0.866, oy + gl * 0.5);
-    ctx.stroke();
-    // Y axis (down-left 30°)
-    ctx.strokeStyle = '#ffe27a';
-    ctx.beginPath();
-    ctx.moveTo(gx, oy);
-    ctx.lineTo(gx - gl * 0.866, oy + gl * 0.5);
-    ctx.stroke();
-
-    if (!compact) {
-      ctx.font = '700 8px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText('Z 90°', gx, oy - gl - 4);
-      ctx.fillStyle = '#82f0ff';
-      ctx.fillText('X', gx + gl * 0.96, oy + gl * 0.62);
-      ctx.fillStyle = '#ffe27a';
-      ctx.fillText('Y', gx - gl * 0.96, oy + gl * 0.62);
-      ctx.textAlign = 'left';
-
-      // Top-left parallel proof pill
-      drawPill(ctx, 10, 10, '∥ NO VANISHING POINT', {
-        dark: true,
-        accent: '#82f0ff',
-      });
+    for (const axis of [[1,0,0],[0,1,0],[0,0,1]]) {
+      ctx.moveTo(...point(0,0,.96)); ctx.lineTo(...point(axis[0],axis[1],.96+axis[2]));
     }
-    ctx.restore();
-
-    // Subtle floating badge (kept compact so it stays clear)
-    drawBadge(ctx, 'Isometric · X 30° · Y 30° · Z 90°', w, h, true);
+    ctx.stroke();
   },
 
   // 8. FRAME WITHIN A FRAME — Portrait sunlit church framed by overarching tree canopy & trunks
@@ -1038,11 +726,11 @@ export const DEMOS = {
     ctx.lineWidth = 1;
     ctx.strokeRect(map.rx + 0.5, map.ry + 0.5, map.rw - 1, map.rh - 1);
 
-    // Inner portal bounds matching the sunlit church & spire inside the natural tree archway
-    const ix = map.mx(0.29);
-    const iy = map.my(0.27);
-    const iw = map.mx(0.71) - ix;
-    const ih = map.my(0.92) - iy;
+    // Inner portal bounds calibrated to CMA 1999.111 sunlit cottage framed inside the stone archway
+    const ix = map.mx(0.365);
+    const iy = map.my(0.395);
+    const iw = map.mx(0.730) - ix;
+    const ih = map.my(0.865) - iy;
 
     // Animated outer-frame darkening & inner-portal spotlight cycle
     const focusAmt = state.pointer.inside
@@ -1106,11 +794,19 @@ export const DEMOS = {
     ctx.fillStyle = '#111214';
     ctx.fillRect(0, 0, w, h);
 
-    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'cover' });
+    if (state.img) {
+      ctx.save();
+      ctx.filter = 'blur(12px) brightness(0.32)';
+      drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover' });
+      ctx.filter = 'none';
+      ctx.restore();
+    }
 
-    // Measured vertical architectural symmetry axis (weathervane -> clock -> center arch)
-    const axisX = map.mx(0.482);
-    const clockY = map.my(0.572);
+    const map = drawMappedImage(ctx, state.img, w, h, { fit: 'contain' });
+
+    // Calibrated vertical architectural symmetry axis down the cathedral arch center
+    const axisX = map.mx(0.505);
+    const clockY = map.my(0.48);
 
     // Symmetric balance caliper sweep (expands outward evenly from center axis)
     const rawSpan = state.pointer.inside
@@ -1236,31 +932,31 @@ export const DEMOS = {
     // Active plane highlight cycle: 0 = FG, 1 = Midground Subject (Glass), 2 = BG (Neon Figure)
     const activePlane = Math.floor((t * 0.55) % 3);
 
-    // Plane 2: Crisp amber iced glass subject box
-    const gx1 = map.mx(0.155);
-    const gy1 = map.my(0.24);
-    const gx2 = map.mx(0.45);
-    const gy2 = map.my(0.81);
+    // Plane 2: Sunlit window portal looking out over Rome (CMA 1978.51)
+    const gx1 = map.mx(0.24);
+    const gy1 = map.my(0.47);
+    const gx2 = map.mx(0.52);
+    const gy2 = map.my(0.73);
     const gw = gx2 - gx1;
     const gh = gy2 - gy1;
 
     const glassAlpha = activePlane === 1 ? 0.95 : 0.42;
     drawBrackets(ctx, gx1, gy1, gw, gh, compact ? 8 : 11, `rgba(255, 198, 92, ${glassAlpha})`, activePlane === 1 ? 2.0 : 1.3);
 
-    // Plane 3: Softly blurred neon background figure contour
-    const bx1 = map.mx(0.49);
-    const by1 = map.my(0.04);
-    const bx2 = map.mx(0.92);
-    const by2 = map.my(0.76);
-    ctx.strokeStyle = `rgba(232, 92, 214, ${activePlane === 2 ? 0.85 : 0.32})`;
+    // Plane 3: Studio interior & artist beside bed
+    const bx1 = map.mx(0.54);
+    const by1 = map.my(0.48);
+    const bx2 = map.mx(0.86);
+    const by2 = map.my(0.84);
+    ctx.strokeStyle = `rgba(232, 168, 112, ${activePlane === 2 ? 0.85 : 0.32})`;
     ctx.lineWidth = activePlane === 2 ? 1.5 : 1.0;
     ctx.setLineDash([4, 4]);
     roundRect(ctx, bx1, by1, bx2 - bx1, by2 - by1, 8);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Plane 1: Foreground table/bar-rail framing band along bottom
-    const railY = map.my(0.815);
+    // Plane 1: Foreground framing table & studio wall band
+    const railY = map.my(0.84);
     ctx.strokeStyle = `rgba(92, 214, 255, ${activePlane === 0 ? 0.9 : 0.38})`;
     ctx.lineWidth = activePlane === 0 ? 1.8 : 1.1;
     ctx.beginPath();
@@ -1268,12 +964,12 @@ export const DEMOS = {
     ctx.lineTo(w, railY);
     ctx.stroke();
 
-    // Top-right 3-Layer Depth Stack HUD (FG / SUBJECT / BG)
+    // Top-right 3-Layer Depth Stack HUD (FG / WINDOW / STUDIO)
     if (!compact) {
       const layers = [
-        { label: '1 · FG FRAME', color: '#5cd6ff', idx: 0 },
-        { label: '2 · SHARP GLASS', color: '#ffc65c', idx: 1 },
-        { label: '3 · BG BOKEH', color: '#e85cd6', idx: 2 },
+        { label: '1 · FG WALL/DESK', color: '#5cd6ff', idx: 0 },
+        { label: '2 · WINDOW VIEW', color: '#ffc65c', idx: 1 },
+        { label: '3 · MID STUDIO', color: '#e8a870', idx: 2 },
       ];
       const sx = w - 10;
       for (let i = 0; i < layers.length; i++) {

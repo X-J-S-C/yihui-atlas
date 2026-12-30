@@ -1,6 +1,5 @@
 // Motion Visual Demos (Part A) — 8 high-craft 60fps Canvas demos for Yihui Atlas.
-// Matches each official reference image 1-to-1 while elevating it with live curves,
-// real physics, cropped reference photography, and subtle pointer interactivity.
+
 
 import {
   clamp,
@@ -8,13 +7,37 @@ import {
   smoothstep,
   easeInOutCubic,
   easeOutCubic,
-  easeInCubic,
-  easeOutBack,
   springEval,
   roundRect,
   drawImageFit,
   drawBadge,
 } from './engine.js';
+import interpolateZoom from './vendor/d3-zoom-interpolator.js';
+import bezier from './vendor/bezier-easing.js';
+import interpolateBasis from './vendor/d3-basis.js';
+
+// Muybridge, Animal Locomotion, Plate 163 (1887): 12 ground-aligned lateral frames (6×2).
+// Phase 1 (u 0..0.46 -> F01..F04): ease-out deceleration holding the deep crouch & backward arm draw.
+// Phase 2 (u 0.46..0.78 -> F04..F08): snappy launch burst through takeoff and airborne apex.
+// Phase 3 (u 0.78..1.00 -> F08..F12): smooth landing absorption and recovery.
+const ANTICIPATE_EASE = bezier(0.25, 0.80, 0.42, 1.0);
+const LAUNCH_EASE = bezier(0.56, 0.0, 0.18, 1.0);
+const SETTLE_EASE = bezier(0.22, 0.55, 0.45, 1.0);
+
+// Measured directly from Plate 163's 12 aligned cells (normalized to cell width/height):
+// Horizontal wrist offset relative to shoulder (negative = drawn back opposite to jump).
+const PLATE163_ARM_SWING = [0.31, 0.01, -0.34, -0.42, 0.27, 0.29, 0.28, 0.42, 0.34, 0.46, 0.37, 0.37];
+// Vertical shoulder position from top of cell (0.17 standing -> 0.48 peak crouch -> 0.25 apex).
+const PLATE163_SHOULDER_Y = [0.17, 0.21, 0.34, 0.48, 0.41, 0.28, 0.25, 0.33, 0.48, 0.62, 0.56, 0.44];
+const armSwingBasis = interpolateBasis(PLATE163_ARM_SWING);
+const shoulderYBasis = interpolateBasis(PLATE163_SHOULDER_Y);
+
+function anticipationFramePos(u) {
+  u = clamp(u, 0, 1);
+  if (u <= 0.46) return 3 * ANTICIPATE_EASE(u / 0.46);
+  if (u <= 0.78) return 3 + 4 * LAUNCH_EASE((u - 0.46) / 0.32);
+  return 7 + 4 * SETTLE_EASE((u - 0.78) / 0.22);
+}
 
 // Exact 1D cubic-bezier solver for CSS timing functions (e.g., ease-in-out: 0.42, 0, 0.58, 1)
 function sampleBezier(a, b, t) {
@@ -78,909 +101,139 @@ function drawCursor(ctx, x, y, scale = 1, pressed = false) {
   ctx.restore();
 }
 
+// The plot and the traveller use the same displacement, including overshoot.
+function drawTravel(ctx, w, h, t, state, spring) {
+  const pos = spring ? u => springEval(1.25 * u, 180, 9)
+    : u => evalCubicBezier(.42, 0, .58, 1, u).y;
+  const u = state.isCleanThumb ? (spring ? .2 : .62) : state.pointer.inside
+    ? clamp((state.pointer.x - .1) / .8) : clamp((t % 3.2) / 2.65);
+  const x = p => w * (.1 + .8 * p);
+  const y = p => h * (.65 - (spring ? .39 : .51) * p);
+  const track = p => w * (.1 + (spring ? .57 : .8) * p);
+  const ink = '#155957', accent = '#c55731';
+  ctx.save();
+  ctx.fillStyle = '#faf6ed';
+  ctx.fillRect(0, 0, w, h);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#dad5c8';
+  ctx.beginPath();
+  for (let i = 0; i <= 8; i++) {
+    ctx.moveTo(x(i / 8), h * .09);
+    ctx.lineTo(x(i / 8), y(0));
+  }
+  for (const v of [0, .5, 1]) {
+    ctx.moveTo(x(0), y(v)); ctx.lineTo(x(1), y(v));
+  }
+  ctx.moveTo(x(0), h * .83); ctx.lineTo(x(1), h * .83);
+  ctx.stroke();
+  ctx.strokeStyle = accent;
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath();
+  ctx.moveTo(x(0), y(1)); ctx.lineTo(x(1), y(1));
+  ctx.moveTo(track(1), h * .75); ctx.lineTo(track(1), h * .91);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.lineWidth = Math.max(2, w / 125);
+  ctx.lineCap = 'round';
+  for (const end of [1, u]) {
+    ctx.strokeStyle = end === u ? ink : '#a1bab2';
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const p = end * i / 120;
+      ctx.lineTo(x(p), y(pos(p)));
+    }
+    ctx.stroke();
+  }
+  ctx.fillStyle = accent;
+  ctx.beginPath(); ctx.arc(x(u), y(pos(u)), h * .029, 0, Math.PI * 2); ctx.fill();
+  // Equal time samples make acceleration visible even on a still cover.
+  for (let i = 0; i <= 12; i++) {
+    ctx.fillStyle = '#15595766';
+    ctx.beginPath(); ctx.arc(track(pos(i / 12)), h * .83, h * .012, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = ink;
+  roundRect(ctx, track(pos(u)) - w * .047, h * .776, w * .094, h * .108, h * .022);
+  ctx.fill();
+  ctx.restore();
+}
+
 export const DEMOS = {
-  // 1. EASE-IN-OUT — MDN S-curve + tangent slope + Linear vs Ease-In-Out race + velocity meter
-  'ease-in-out': (ctx, w, h, t, state) => {
-    const compact = w < 290;
-
-    // Warm MDN editorial paper backdrop
-    ctx.fillStyle = '#f3f0e6';
-    ctx.fillRect(0, 0, w, h);
-
-    // Cycle: 0 -> 1 over 2.4s, brief hold, or direct pointer scrub
-    const cycle = 3.2;
-    const raw = (t % cycle) / 2.2;
-    const u = state.pointer.inside
-      ? clamp((state.pointer.x - 0.14) / 0.48, 0, 1)
-      : raw <= 1
-        ? raw
-        : raw < 1.32
-          ? 1
-          : 1 - smoothstep(1.32, 1.45, raw);
-
-    const { y: eased, slope } = evalCubicBezier(0.42, 0, 0.58, 1, u);
-
-    // Graph area (left ~62%)
-    const gLeft = compact ? Math.round(w * 0.16) : Math.round(w * 0.14);
-    const gTop = compact ? Math.round(h * 0.2) : Math.round(h * 0.18);
-    const gBottom = compact ? h - 34 : h - 42;
-    const gH = Math.max(60, gBottom - gTop);
-    const gW = Math.min(Math.round(w * 0.48), gH * 1.12);
-    const gRight = gLeft + gW;
-
-    // Title matching MDN reference
-    ctx.save();
-    ctx.fillStyle = '#18181b';
-    ctx.font = `600 ${compact ? 11 : 13}px system-ui, -apple-system, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('ease-in-out', gLeft + gW / 2, gTop * 0.52);
-
-    // Dashed upper & right reference bounds (exact MDN style)
-    ctx.setLineDash([5, 5]);
-    ctx.strokeStyle = 'rgba(24, 24, 27, 0.42)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(gLeft, gTop);
-    ctx.lineTo(gRight, gTop);
-    ctx.lineTo(gRight, gBottom);
-    ctx.stroke();
-
-    // Subtle linear diagonal reference (y = x)
-    ctx.setLineDash([3, 4]);
-    ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
-    ctx.beginPath();
-    ctx.moveTo(gLeft, gBottom);
-    ctx.lineTo(gRight, gTop);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Axes (L-shape) + ticks
-    ctx.strokeStyle = '#18181b';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(gLeft, gTop);
-    ctx.lineTo(gLeft, gBottom);
-    ctx.lineTo(gRight, gBottom);
-    // Ticks at 0.5 and 1
-    ctx.moveTo(gLeft - 5, gTop);
-    ctx.lineTo(gLeft, gTop);
-    ctx.moveTo(gLeft - 5, gTop + gH * 0.5);
-    ctx.lineTo(gLeft, gTop + gH * 0.5);
-    ctx.moveTo(gLeft + gW * 0.5, gBottom);
-    ctx.lineTo(gLeft + gW * 0.5, gBottom + 5);
-    ctx.moveTo(gRight, gBottom);
-    ctx.lineTo(gRight, gBottom + 5);
-    ctx.stroke();
-
-    // Axis tick labels
-    ctx.fillStyle = '#27272a';
-    ctx.font = `500 ${compact ? 9 : 10}px ui-monospace, SFMono-Regular, monospace`;
-    ctx.textAlign = 'right';
-    ctx.fillText('1', gLeft - 8, gTop + 1);
-    ctx.fillText('0.5', gLeft - 8, gTop + gH * 0.5 + 1);
-    ctx.fillText('0', gLeft - 8, gBottom + 3);
-    ctx.textAlign = 'center';
-    ctx.fillText('0.5', gLeft + gW * 0.5, gBottom + 13);
-    ctx.fillText('1', gRight, gBottom + 13);
-
-    if (!compact) {
-      ctx.fillStyle = '#3f3f46';
-      ctx.font = '500 10px system-ui, -apple-system, sans-serif';
-      ctx.fillText('Input progress', gLeft + gW / 2, gBottom + 26);
-      ctx.save();
-      ctx.translate(gLeft - 34, gTop + gH / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText('Output progress', 0, 0);
-      ctx.restore();
-    }
-
-    // Full S-curve (ghost track)
-    const steps = 60;
-    ctx.beginPath();
-    for (let i = 0; i <= steps; i++) {
-      const px = i / steps;
-      const py = evalCubicBezier(0.42, 0, 0.58, 1, px).y;
-      const cx = gLeft + px * gW;
-      const cy = gBottom - py * gH;
-      if (i === 0) ctx.moveTo(cx, cy);
-      else ctx.lineTo(cx, cy);
-    }
-    ctx.strokeStyle = 'rgba(20, 40, 216, 0.22)';
-    ctx.lineWidth = 3;
-    ctx.lineCap = 'round';
-    ctx.stroke();
-
-    // Live traced S-curve up to `u`
-    const activeSteps = Math.max(1, Math.round(u * steps));
-    ctx.beginPath();
-    for (let i = 0; i <= activeSteps; i++) {
-      const px = (i / activeSteps) * u;
-      const py = evalCubicBezier(0.42, 0, 0.58, 1, px).y;
-      const cx = gLeft + px * gW;
-      const cy = gBottom - py * gH;
-      if (i === 0) ctx.moveTo(cx, cy);
-      else ctx.lineTo(cx, cy);
-    }
-    ctx.strokeStyle = '#0e1fd9';
-    ctx.lineWidth = compact ? 2.8 : 3.4;
-    ctx.lineCap = 'round';
-    ctx.stroke();
-
-    // Endpoint blue circles (exact MDN look)
-    const epR = compact ? 3.5 : 4.5;
-    ctx.fillStyle = '#0e1fd9';
-    ctx.beginPath();
-    ctx.arc(gLeft, gBottom, epR, 0, Math.PI * 2);
-    ctx.arc(gRight, gTop, epR, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Current dot + tangent slope indicator + projection lines
-    const dotX = gLeft + u * gW;
-    const dotY = gBottom - eased * gH;
-
-    ctx.setLineDash([2, 3]);
-    ctx.strokeStyle = 'rgba(14, 31, 217, 0.35)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(dotX, dotY);
-    ctx.lineTo(dotX, gBottom);
-    ctx.moveTo(dotX, dotY);
-    ctx.lineTo(gLeft, dotY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Tangent slope bar at dot
-    const tanLen = compact ? 14 : 20;
-    const vx = gW;
-    const vy = -slope * gH;
-    const vNorm = Math.hypot(vx, vy) || 1;
-    const tx = (vx / vNorm) * tanLen;
-    const ty = (vy / vNorm) * tanLen;
-    ctx.strokeStyle = '#ea580c';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(dotX - tx, dotY - ty);
-    ctx.lineTo(dotX + tx, dotY + ty);
-    ctx.stroke();
-
-    // Active dot halo + core
-    ctx.fillStyle = 'rgba(14, 31, 217, 0.18)';
-    ctx.beginPath();
-    ctx.arc(dotX, dotY, compact ? 7 : 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#0e1fd9';
-    ctx.beginPath();
-    ctx.arc(dotX, dotY, compact ? 4 : 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(dotX, dotY, compact ? 1.5 : 2, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Right panel: Synced Linear vs Ease-In-Out race + Velocity bar
-    const panelX = gRight + (compact ? 14 : 22);
-    const panelW = w - panelX - (compact ? 10 : 16);
-    if (panelW > 46) {
-      const cardY = gTop;
-      const cardH = gH;
-      roundRect(ctx, panelX, cardY, panelW, cardH, 10);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(24, 24, 27, 0.08)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      const trackTop = cardY + (compact ? 18 : 24);
-      const trackBot = cardY + cardH - (compact ? 26 : 36);
-      const trackH = Math.max(24, trackBot - trackTop);
-
-      const lane1X = panelX + panelW * 0.3;
-      const lane2X = panelX + panelW * 0.7;
-
-      // Lane headers
-      ctx.fillStyle = '#64748b';
-      ctx.font = `600 ${compact ? 8 : 9}px system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText('Linear', lane1X, cardY + (compact ? 10 : 13));
-      ctx.fillStyle = '#0e1fd9';
-      ctx.fillText('Ease', lane2X, cardY + (compact ? 10 : 13));
-
-      // Vertical rails
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.12)';
-      ctx.lineWidth = 2;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(lane1X, trackTop);
-      ctx.lineTo(lane1X, trackBot);
-      ctx.moveTo(lane2X, trackTop);
-      ctx.lineTo(lane2X, trackBot);
-      ctx.stroke();
-
-      // Linear puck
-      const linY = trackBot - u * trackH;
-      ctx.fillStyle = '#64748b';
-      ctx.beginPath();
-      ctx.arc(lane1X, linY, compact ? 4.5 : 5.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Ease-in-out puck with velocity-stretched motion trail
-      const easeY = trackBot - eased * trackH;
-      const trailH = clamp(slope * (compact ? 7 : 10), 0, 22);
-      if (trailH > 1) {
-        const grad = ctx.createLinearGradient(0, easeY, 0, easeY + trailH);
-        grad.addColorStop(0, 'rgba(14, 31, 217, 0.42)');
-        grad.addColorStop(1, 'rgba(14, 31, 217, 0)');
-        ctx.fillStyle = grad;
-        roundRect(ctx, lane2X - (compact ? 4 : 5), easeY, compact ? 8 : 10, trailH + 4, 5);
-        ctx.fill();
-      }
-      ctx.fillStyle = '#0e1fd9';
-      ctx.beginPath();
-      ctx.arc(lane2X, easeY, compact ? 5 : 6.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Bottom velocity bar inside right panel
-      const barX = panelX + 8;
-      const barW = panelW - 16;
-      const barY = cardY + cardH - (compact ? 12 : 16);
-      const barH = 5;
-      roundRect(ctx, barX, barY, barW, barH, 3);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.1)';
-      ctx.fill();
-      const speedNorm = clamp(slope / 1.55, 0, 1);
-      roundRect(ctx, barX, barY, Math.max(3, barW * speedNorm), barH, 3);
-      ctx.fillStyle = '#ea580c';
-      ctx.fill();
-
-      if (!compact) {
-        ctx.fillStyle = '#52525b';
-        ctx.font = '600 8.5px ui-monospace, monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText('VEL', barX, barY - 6);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = '#ea580c';
-        ctx.fillText(`${slope.toFixed(2)}x`, barX + barW, barY - 6);
-      }
-    }
-    ctx.restore();
-
-    drawBadge(ctx, `ease-in-out · v=${slope.toFixed(2)}x`, w, h, false);
-  },
-
-  // 2. OVERSHOOT / SPRING — Apple WWDC damped harmonic spring curve + synced iOS pill
-  'overshoot-spring': (ctx, w, h, t, state) => {
-    const compact = w < 290;
-
-    // Clean Apple Keynote paper-grey background (exact reference tone #eef0ed)
-    ctx.fillStyle = '#eef0ed';
-    ctx.fillRect(0, 0, w, h);
-
-    // Damped spring parameters matching bounce = 50% (zeta ≈ 0.36, peak overshoot ~1.29 or tuned ~1.18)
-    const stiffness = 135;
-    const damping = 8.4; // zeta ≈ 0.36 -> crisp visible overshoot + subtle undershoot + settle
-
-    const cycle = 3.2;
-    const simDur = 1.65; // seconds of spring simulation
-    const u = state.pointer.inside
-      ? clamp((state.pointer.x - 0.08) / 0.62, 0, 1) * simDur
-      : (t % cycle) < 2.5
-        ? clamp(((t % cycle) / 2.2) * simDur, 0, simDur)
-        : simDur;
-
-    const val = springEval(u, stiffness, damping);
-
-    // Graph area (left ~68%)
-    const gLeft = compact ? 16 : 26;
-    const gRight = Math.round(w * (compact ? 0.69 : 0.68));
-    const gW = gRight - gLeft;
-    const baseY = Math.round(h * 0.72);
-    const targetY = Math.round(h * 0.36);
-    const spanY = baseY - targetY;
-
-    ctx.save();
-
-    // Highlight subtle overshoot zone above target line
-    ctx.fillStyle = 'rgba(0, 113, 227, 0.055)';
-    ctx.fillRect(gLeft, targetY - spanY * 0.38, gW, spanY * 0.38);
-
-    // Baseline (0) and Target Line (1.0) matching Apple WWDC slide
-    ctx.strokeStyle = 'rgba(28, 28, 30, 0.22)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(gLeft, baseY);
-    ctx.lineTo(gRight, baseY);
-    ctx.stroke();
-
-    ctx.strokeStyle = 'rgba(28, 28, 30, 0.38)';
-    ctx.lineWidth = 1.1;
-    ctx.beginPath();
-    ctx.moveTo(gLeft, targetY);
-    ctx.lineTo(gRight, targetY);
-    ctx.stroke();
-
-    // Target label
-    ctx.fillStyle = 'rgba(28, 28, 30, 0.5)';
-    ctx.font = `600 ${compact ? 8.5 : 9.5}px ui-monospace, monospace`;
-    ctx.textAlign = 'right';
-    ctx.fillText('TARGET 1.0', gRight, targetY - 6);
-
-    // Ghost full spring curve
-    const samples = 110;
-    let peakX = gLeft;
-    let peakY = targetY;
-    let peakVal = 1;
-    ctx.beginPath();
-    for (let i = 0; i <= samples; i++) {
-      const su = (i / samples) * simDur;
-      const sv = springEval(su, stiffness, damping);
-      const px = gLeft + (i / samples) * gW;
-      const py = baseY - sv * spanY;
-      if (sv > peakVal) {
-        peakVal = sv;
-        peakX = px;
-        peakY = py;
-      }
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.strokeStyle = 'rgba(0, 113, 227, 0.22)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Live animated Apple-blue spring curve up to `u`
-    const curRatio = clamp(u / simDur, 0, 1);
-    const activeN = Math.max(1, Math.round(curRatio * samples));
-    ctx.beginPath();
-    for (let i = 0; i <= activeN; i++) {
-      const su = (i / activeN) * u;
-      const sv = springEval(su, stiffness, damping);
-      const px = gLeft + (su / simDur) * gW;
-      const py = baseY - sv * spanY;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.strokeStyle = '#0071e3';
-    ctx.lineWidth = compact ? 2.2 : 2.8;
-    ctx.lineCap = 'round';
-    ctx.stroke();
-
-    // Overshoot peak callout once playhead passes peak
-    const peakT = ((peakX - gLeft) / gW) * simDur;
-    if (u >= peakT * 0.92) {
-      const alpha = smoothstep(peakT * 0.92, peakT + 0.1, u);
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.setLineDash([2, 2]);
-      ctx.strokeStyle = 'rgba(0, 113, 227, 0.65)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(peakX, peakY);
-      ctx.lineTo(peakX, targetY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#0071e3';
-      ctx.font = `600 ${compact ? 8.5 : 9.5}px ui-monospace, monospace`;
-      ctx.textAlign = 'center';
-      ctx.fillText(`+${Math.round((peakVal - 1) * 100)}% overshoot`, peakX, peakY - 8);
-      ctx.restore();
-    }
-
-    // Current dot on spring curve
-    const dotX = gLeft + curRatio * gW;
-    const dotY = baseY - val * spanY;
-    ctx.fillStyle = 'rgba(0, 113, 227, 0.18)';
-    ctx.beginPath();
-    ctx.arc(dotX, dotY, compact ? 7 : 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#0071e3';
-    ctx.beginPath();
-    ctx.arc(dotX, dotY, compact ? 3.8 : 4.6, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Exact WWDC centered caption below baseline
-    ctx.fillStyle = '#1d1d1f';
-    ctx.font = `500 ${compact ? 10.5 : 12.5}px -apple-system, BlinkMacSystemFont, system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText('bounce = 50%', gLeft + gW / 2, baseY + (compact ? 18 : 22));
-
-    // Right panel: Synced iOS pill/card overshooting past target notch
-    const rx = gRight + (compact ? 12 : 20);
-    const rw = w - rx - (compact ? 10 : 16);
-    if (rw > 40) {
-      const railX = rx + rw / 2;
-      // Vertical track
-      ctx.strokeStyle = 'rgba(28, 28, 30, 0.12)';
-      ctx.lineWidth = 2;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(railX, targetY - spanY * 0.34);
-      ctx.lineTo(railX, baseY);
-      ctx.stroke();
-
-      // Target notch on rail
-      ctx.strokeStyle = 'rgba(0, 113, 227, 0.55)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(rx + 4, targetY);
-      ctx.lineTo(rx + rw - 4, targetY);
-      ctx.stroke();
-
-      // Springing iOS pill
-      const pillW = Math.min(rw - 4, compact ? 46 : 74);
-      const pillH = compact ? 22 : 28;
-      const pillX = railX - pillW / 2;
-      const pillY = dotY - pillH / 2;
-
-      ctx.save();
-      ctx.shadowColor = 'rgba(0, 113, 227, 0.25)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 4;
-      roundRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
-      ctx.fillStyle = val > 1.01 ? '#0a84ff' : '#0071e3';
-      ctx.fill();
-      ctx.restore();
-
-      // Subtle inner highlight
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `600 ${compact ? 8.5 : 10}px -apple-system, system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(val > 1.01 ? 'SPRING' : 'SETTLE', railX, dotY + 0.5);
-    }
-
-    ctx.restore();
-
-    drawBadge(ctx, `spring(bounce: 0.50) · y=${val.toFixed(2)}`, w, h, false);
-  },
-
-  // 3. STAGGER — GSAP 5 colorful rounded blocks rotating & emerging left-to-right + mini timeline
+  'ease-in-out': (ctx, w, h, t, state) => drawTravel(ctx, w, h, t, state, false),
+  'overshoot-spring': (ctx, w, h, t, state) => drawTravel(ctx, w, h, t, state, true),
   'stagger': (ctx, w, h, t, state) => {
-    const compact = w < 290;
-
-    // Deep charcoal GSAP stage (#111214)
-    ctx.fillStyle = '#111214';
-    ctx.fillRect(0, 0, w, h);
-
-    // Exact 5 GSAP gradient palettes from stagger.webp
-    const palettes = [
-      ['#00e65b', '#b5ff9d'], // Green -> Lime
-      ['#ffd1f7', '#4a5cff'], // Pink-lavender -> Periwinkle
-      ['#ff7a00', '#ffc2f5'], // Orange -> Soft Pink
-      ['#f5c6ff', '#4558ff'], // Lavender -> Indigo
-      ['#00df66', '#9dff8a'], // Emerald -> Lime
-    ];
-
-    const count = 5;
-    const staggerStep = 0.12;
-    const itemDur = 0.58;
-    const totalIn = (count - 1) * staggerStep + itemDur; // ~1.06s
-    const cycle = 2.8;
-
-    const rawT = state.pointer.inside
-      ? clamp((state.pointer.x - 0.08) / 0.84, 0, 1) * (totalIn + 0.35)
-      : t % cycle;
-
-    // Map cycle time to entrance -> hold -> smooth staggered exit
-    let playT = rawT;
-    let exiting = false;
-    if (!state.pointer.inside && rawT > 1.85) {
-      exiting = true;
-      playT = (rawT - 1.85) * 1.15;
-    }
-
-    // Upper hero stage: 5 rotating rounded squares
-    const padX = compact ? 18 : 30;
-    const availW = w - padX * 2;
-    const gap = compact ? 10 : 16;
-    const boxSize = Math.min(compact ? 34 : 56, (availW - gap * (count - 1)) / count);
-    const totalRowW = boxSize * count + gap * (count - 1);
-    const startX = (w - totalRowW) / 2;
-    const rowCY = Math.round(h * (compact ? 0.38 : 0.36));
-
+    const u = state.isCleanThumb ? .67 : state.pointer.inside
+      ? clamp((state.pointer.x - .08) / .84) : clamp((t % 3.4) / 2.6);
     ctx.save();
-    for (let i = 0; i < count; i++) {
-      const delay = i * staggerStep;
-      let p;
-      let alpha;
-      let rot;
-      let scale;
-      let dy;
-
-      if (!exiting) {
-        const local = clamp((playT - delay) / itemDur, 0, 1);
-        p = easeOutBack(local, 1.35);
-        alpha = smoothstep(0, 0.35, local);
-        rot = lerp(-0.95, 0, easeOutCubic(local));
-        scale = lerp(0.58, 1.0, p);
-        dy = lerp(10, 0, easeOutCubic(local));
-      } else {
-        const local = clamp((playT - delay * 0.7) / 0.42, 0, 1);
-        alpha = 1 - smoothstep(0, 0.85, local);
-        rot = lerp(0, 0.55, easeInCubic(local));
-        scale = lerp(1.0, 0.65, easeInCubic(local));
-        dy = lerp(0, -8, easeInCubic(local));
-      }
-
-      const cx = startX + i * (boxSize + gap) + boxSize / 2;
-      const cy = rowCY + dy;
-
-      // Subtle resting slot outline
+    ctx.fillStyle = '#f6f0e3'; ctx.fillRect(0, 0, w, h);
+    const colors = ['#19484c', '#ad462d', '#47716a', '#b18e52'];
+    colors.forEach((color, i) => {
+      const p = easeInOutCubic(clamp((u - i * .19) / .43));
+      const size = w * .185, left = w * (.08 + i * .218);
+      const top = h * (.45 - .27 * p);
+      ctx.fillStyle = '#ded6c5';
+      roundRect(ctx, left, h * .18, size, size, 4); ctx.fill();
       ctx.save();
-      roundRect(ctx, cx - boxSize / 2, rowCY - boxSize / 2, boxSize, boxSize, boxSize * 0.22);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      ctx.globalAlpha = p;
+      roundRect(ctx, left, top, size, size, 4); ctx.clip();
+      ctx.fillStyle = color; ctx.fill();
+      ctx.strokeStyle = '#fff2d6'; ctx.lineWidth = size * .025;
+      for (let k = 0; k < 8; k++) {
+        ctx.beginPath(); ctx.arc(left + size * (.25 + i * .18), top + size * .75,
+          size * (.12 + k * .09), 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.restore();
-
-      if (alpha > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.translate(cx, cy);
-        ctx.rotate(rot);
-        ctx.scale(scale, scale);
-
-        const hs = boxSize / 2;
-        const grad = ctx.createLinearGradient(-hs, -hs, hs, hs);
-        grad.addColorStop(0, palettes[i][0]);
-        grad.addColorStop(1, palettes[i][1]);
-
-        ctx.shadowColor = palettes[i][0];
-        ctx.shadowBlur = compact ? 8 : 14;
-        ctx.shadowOffsetY = 2;
-
-        roundRect(ctx, -hs, -hs, boxSize, boxSize, boxSize * 0.22);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    // Crisp horizontal hairline divider (matching reference strip aesthetic)
-    const divY = Math.round(h * (compact ? 0.61 : 0.58));
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(padX * 0.7, divY);
-    ctx.lineTo(w - padX * 0.7, divY);
-    ctx.stroke();
-
-    // Lower mini Stagger Timeline (5 offset bars + sweeping playhead)
-    const tlLeft = padX + (compact ? 8 : 26);
-    const tlRight = w - padX;
-    const tlW = tlRight - tlLeft;
-    const tlTop = divY + (compact ? 7 : 10);
-    const tlBot = h - (compact ? 32 : 38);
-    const rowStep = (tlBot - tlTop) / count;
-    const barH = Math.max(3.5, Math.min(6, rowStep * 0.55));
-    const maxTime = totalIn + 0.2;
-
-    for (let i = 0; i < count; i++) {
-      const delay = i * staggerStep;
-      const by = tlTop + i * rowStep + (rowStep - barH) / 2;
-      const bx = tlLeft + (delay / maxTime) * tlW;
-      const bw = (itemDur / maxTime) * tlW;
-
-      // Track background
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-      roundRect(ctx, tlLeft, by, tlW, barH, barH / 2);
-      ctx.fill();
-
-      // Stagger bar
-      const barGrad = ctx.createLinearGradient(bx, 0, bx + bw, 0);
-      barGrad.addColorStop(0, palettes[i][0]);
-      barGrad.addColorStop(1, palettes[i][1]);
-      ctx.fillStyle = barGrad;
-      ctx.globalAlpha = exiting ? 0.4 : 0.92;
-      roundRect(ctx, bx, by, bw, barH, barH / 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-
-      // Delay label on left (non-compact)
-      if (!compact) {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-        ctx.font = '500 8px ui-monospace, monospace';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(`+${(delay).toFixed(2)}s`, tlLeft - 6, by + barH / 2 + 0.5);
-      }
-    }
-
-    // Live playhead sweeping across the stagger timeline
-    const headNorm = clamp((exiting ? maxTime : playT) / maxTime, 0, 1);
-    const headX = tlLeft + headNorm * tlW;
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(headX, tlTop - 3);
-    ctx.lineTo(headX, tlBot + 2);
-    ctx.stroke();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(headX, tlTop - 3, 2.5, 0, Math.PI * 2);
-    ctx.fill();
-
+      const start = w * (.08 + .84 * i * .19), row = h * (.67 + i * .066);
+      ctx.fillStyle = '#ded6c5'; ctx.fillRect(start, row, w * .84 * .43, h * .024);
+      ctx.fillStyle = color; ctx.fillRect(start, row, w * .84 * clamp(u - i * .19, 0, .43), h * .024);
+    });
+    ctx.fillStyle = '#342e28'; ctx.fillRect(w * (.08 + .84 * u), h * .63, 1.5, h * .3);
     ctx.restore();
-
-    drawBadge(ctx, `stagger: +${staggerStep.toFixed(2)}s · 5 items`, w, h, true);
   },
 
-  // 4. SHARED ELEMENT TRANSITION — Android Compose Cupcake List ⇄ Detail with REAL cropped cupcake photo!
-  'shared-element-transition': (ctx, w, h, t, state) => {
-    const compact = w < 290;
-
-    // Warm editorial studio backdrop (matching reference beige margin #f2eee6)
-    ctx.fillStyle = '#f2eee6';
-    ctx.fillRect(0, 0, w, h);
-
-    // Smooth List (0) <-> Detail (1) transition with comfortable holds at both ends
-    const cycle = 4.4;
-    const ct = t % cycle;
-    let p;
-    if (state.pointer.inside) {
-      p = clamp((state.pointer.x - 0.15) / 0.7, 0, 1);
-    } else if (ct < 0.85) {
-      p = 0;
-    } else if (ct < 2.05) {
-      p = easeInOutCubic((ct - 0.85) / 1.2);
-    } else if (ct < 3.0) {
-      p = 1;
-    } else if (ct < 4.1) {
-      p = 1 - easeInOutCubic((ct - 3.0) / 1.1);
-    } else {
-      p = 0;
-    }
-
-    // Centered crisp Android Material phone frame
-    const phoneH = Math.min(h - (compact ? 18 : 26), compact ? 132 : 232);
-    const phoneW = Math.round(phoneH * 0.68);
-    const px = Math.round((w - phoneW) / 2);
-    const py = Math.round((h - phoneH) / 2) - (compact ? 2 : 0);
-
-    // Subtle side state indicators when wide enough (List on left, Detail on right)
-    if (!compact && w > phoneW + 130) {
-      const sideY = py + phoneH * 0.42;
-      ctx.save();
-      ctx.font = '600 10px ui-monospace, monospace';
-      ctx.textBaseline = 'middle';
-
-      // Left: LIST indicator
+  // The same canvas image travels from its catalogue slot to the lightbox.
+  'shared-element-transition': (ctx, w, h, t, { img, pointer }) => {
+    ctx.fillStyle = '#eee7d8'; ctx.fillRect(0, 0, w, h);
+    if (!img?.naturalWidth) return;
+    const u = t % 5.4;
+    const p = pointer.inside ? pointer.x : smoothstep(.55, 2.15, u) - smoothstep(3.35, 4.95, u);
+    // Catalogue crops in the 340 × 420 study's coordinates.
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const unit = ih / 420, fishX = iw * 154 / 340, fishY = unit * 127;
+    const tileH = Math.min(h * .62, w * .39), tileW = tileH * .64;
+    const step = tileW * 1.12, cx = w / 2, cy = h / 2, rowY = h * .55;
+    const margin = cx - step - tileW / 2;
+    ctx.save();
+    if (p < 1) {
+      ctx.fillStyle = '#51483d';
+      ctx.font = '600 ' + Math.max(10, tileH * .095) + 'px Georgia,serif';
+      ctx.fillText('CHARDIN', margin, h * .163);
       ctx.textAlign = 'right';
-      ctx.fillStyle = p < 0.5 ? '#18181b' : 'rgba(24, 24, 27, 0.35)';
-      ctx.fillText('LIST VIEW', px - 18, sideY);
-      ctx.font = '500 9px system-ui, sans-serif';
-      ctx.fillStyle = p < 0.5 ? '#52525b' : 'rgba(24, 24, 27, 0.25)';
-      ctx.fillText('Small avatar', px - 18, sideY + 14);
-
-      // Right: DETAIL indicator
-      ctx.font = '600 10px ui-monospace, monospace';
-      ctx.textAlign = 'left';
-      ctx.fillStyle = p >= 0.5 ? '#18181b' : 'rgba(24, 24, 27, 0.35)';
-      ctx.fillText('DETAIL VIEW', px + phoneW + 18, sideY);
-      ctx.font = '500 9px system-ui, sans-serif';
-      ctx.fillStyle = p >= 0.5 ? '#52525b' : 'rgba(24, 24, 27, 0.25)';
-      ctx.fillText('Expanded hero', px + phoneW + 18, sideY + 14);
-      ctx.restore();
+      ctx.font = 'italic ' + Math.max(10, tileH * .095) + 'px Georgia,serif';
+      ctx.fillText('Nature morte', w - margin, h * .163);
+      const detail = (x, y, height, center) => {
+        const sh = unit * height, sw = sh * tileW / tileH;
+        ctx.drawImage(img, iw * x / 340 - sw / 2, unit * y - sh / 2, sw, sh,
+          center - tileW / 2, rowY - tileH / 2, tileW, tileH);
+      };
+      detail(65, 260, 180, cx);
+      detail(240, 236, 200, cx + step);
     }
+    ctx.globalAlpha = p; ctx.fillStyle = '#171a19'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
 
-    // Phone drop shadow & body
-    ctx.save();
-    ctx.shadowColor = 'rgba(24, 24, 27, 0.16)';
-    ctx.shadowBlur = 20;
-    ctx.shadowOffsetY = 8;
-    roundRect(ctx, px, py, phoneW, phoneH, compact ? 10 : 14);
-    ctx.fillStyle = '#faf9fc';
-    ctx.fill();
+    // D3 views describe the screen centre and width relative to the hanging fish.
+    const start = tileH / (240 * unit), fit = Math.min(w * .9 / iw, h * .9 / ih);
+    const [vx, vy, span] = interpolateZoom(
+      [step / start, (cy - rowY) / start, w / start],
+      [iw / 2 - fishX, ih / 2 - fishY, w / fit]
+    )(p);
+    const scale = w / span;
+    const sx = (fishX - tileW / (2 * start)) * (1 - p);
+    const sy = (fishY - tileH / (2 * start)) * (1 - p);
+    const sw = lerp(tileW / start, iw, p), sh = lerp(tileH / start, ih, p);
+    ctx.shadowColor = '#17120b77'; ctx.shadowBlur = 12*p; ctx.shadowOffsetY = 5*p;
+    ctx.drawImage(img, sx, sy, sw, sh,
+      cx + (sx - fishX - vx) * scale, cy + (sy - fishY - vy) * scale, sw * scale, sh * scale);
     ctx.restore();
-
-    // Clip to phone interior
-    ctx.save();
-    roundRect(ctx, px, py, phoneW, phoneH, compact ? 10 : 14);
-    ctx.clip();
-
-    // Phone screen background
-    ctx.fillStyle = '#faf9fc';
-    ctx.fillRect(px, py, phoneW, phoneH);
-
-    // Exact Android Material status bar (#757575, "10:10", "3G", signal/battery)
-    const sbH = Math.max(11, Math.round(phoneH * 0.068));
-    ctx.fillStyle = '#757575';
-    ctx.fillRect(px, py, phoneW, sbH);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = `600 ${Math.max(7, Math.round(sbH * 0.62))}px system-ui, sans-serif`;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('10:10', px + 6, py + sbH / 2 + 0.5);
-
-    // Right status icons (3G + triangle + battery)
-    ctx.textAlign = 'right';
-    ctx.fillText('3G', px + phoneW - 22, py + sbH / 2 + 0.5);
-    ctx.fillRect(px + phoneW - 10, py + sbH * 0.28, 4.5, sbH * 0.44);
-    ctx.beginPath();
-    ctx.moveTo(px + phoneW - 19, py + sbH * 0.72);
-    ctx.lineTo(px + phoneW - 13, py + sbH * 0.72);
-    ctx.lineTo(px + phoneW - 13, py + sbH * 0.28);
-    ctx.closePath();
-    ctx.fill();
-
-    // Screen content rect below status bar
-    const sx0 = px;
-    const sy0 = py + sbH;
-    const sw = phoneW;
-    const sh = phoneH - sbH;
-
-    // Subtle sibling list items (visible in List View, fade out during transition)
-    const listAlpha = 1 - smoothstep(0.0, 0.35, p);
-    if (listAlpha > 0.02) {
-      ctx.save();
-      ctx.globalAlpha = listAlpha * 0.55;
-      for (let row = 1; row <= 2; row++) {
-        const ry = sy0 + 6 + row * (sh * 0.23);
-        const rw = sw * 0.54;
-        const rh = sh * 0.195;
-        roundRect(ctx, sx0 + 6, ry, rw, rh, 5);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-
-        // Placeholder mini circle + line
-        const mr = rh * 0.34;
-        ctx.fillStyle = '#e5e7eb';
-        ctx.beginPath();
-        ctx.arc(sx0 + 6 + mr + 5, ry + rh / 2, mr, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillRect(sx0 + 6 + mr * 2 + 10, ry + rh * 0.32, rw * 0.34, 4);
-      }
-      ctx.restore();
-    }
-
-    // Geometry for State A (List card at top-left) & State B (Detail card filling lower area)
-    const cardA = { x: sx0 + 6, y: sy0 + 6, w: sw * 0.54, h: sh * 0.21 };
-    const cardB = { x: sx0 + 6, y: sy0 + sh * 0.35, w: sw - 12, h: sh * 0.62 };
-
-    const curCard = {
-      x: lerp(cardA.x, cardB.x, p),
-      y: lerp(cardA.y, cardB.y, p),
-      w: lerp(cardA.w, cardB.w, p),
-      h: lerp(cardA.h, cardB.h, p),
-    };
-
-    // Shared circular Cupcake photo center & radius
-    const rA = Math.min(cardA.h * 0.39, sw * 0.13);
-    const cxA = cardA.x + rA + 5;
-    const cyA = cardA.y + cardA.h * 0.5;
-
-    const rB = Math.min(cardB.w * 0.27, cardB.h * 0.28);
-    const cxB = cardB.x + rB + 8;
-    const cyB = cardB.y + rB + 8;
-
-    // Curved arc path for shared element motion (subtle outward bow)
-    const arcLift = Math.sin(p * Math.PI) * sw * 0.08;
-    const curCX = lerp(cxA, cxB, p) + arcLift;
-    const curCY = lerp(cyA, cyB, p);
-    const curR = lerp(rA, rB, p);
-
-    // Subtle dashed motion arc + ghost endpoints showing shared-element continuity
-    ctx.save();
-    ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
-    ctx.lineWidth = 1.1;
-    ctx.beginPath();
-    ctx.moveTo(cxA, cyA);
-    ctx.quadraticCurveTo((cxA + cxB) / 2 + sw * 0.16, (cyA + cyB) / 2, cxB, cyB);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Ghost start/end circles
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.26)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(cxA, cyA, rA, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cxB, cyB, rB, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-
-    // Shared Card Container
-    roundRect(ctx, curCard.x, curCard.y, curCard.w, curCard.h, 6);
-    ctx.fillStyle = '#ffffff';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(24, 24, 27, 0.16)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // Shared Circular Cupcake Photo — cropped directly from Frame 3 of shared-element-transition.webp!
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(curCX, curCY, curR, 0, Math.PI * 2);
-    ctx.closePath();
-    ctx.clip();
-
-    if (state.img && state.img.naturalWidth) {
-      // Measured exact Frame 3 circular cupcake photo in 640x400 reference:
-      // x: 444..544 (0.694..0.850, sw=0.156), y: 172..272 (0.430..0.680, sh=0.250)
-      drawImageFit(ctx, state.img, curCX - curR, curCY - curR, curR * 2, curR * 2, {
-        sx: 0.694,
-        sy: 0.43,
-        sw: 0.156,
-        sh: 0.25,
-        fit: 'cover',
-      });
-    } else {
-      // Graceful fallback matching the pastel mint-blue cupcake photo palette
-      ctx.fillStyle = '#c9ebee';
-      ctx.fillRect(curCX - curR, curCY - curR, curR * 2, curR * 2);
-      ctx.fillStyle = '#f3d8e3';
-      ctx.fillRect(curCX - curR, curCY + curR * 0.38, curR * 2, curR * 0.62);
-      ctx.fillStyle = '#c48352';
-      ctx.beginPath();
-      ctx.arc(curCX, curCY + curR * 0.22, curR * 0.36, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#8ad9d2';
-      ctx.beginPath();
-      ctx.arc(curCX, curCY + curR * 0.02, curR * 0.34, Math.PI, 0);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // Subtle crisp ring around active shared photo
-    ctx.strokeStyle = 'rgba(14, 165, 233, 0.32)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.arc(curCX, curCY, curR, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Shared "Cupcake" Title interpolating smoothly from top-right of small circle -> below large circle
-    const titleAX = cxA + rA + 5;
-    const titleAY = cardA.y + (compact ? 9 : 13);
-    const titleBX = cardB.x + 8;
-    const titleBY = cyB + rB + (compact ? 10 : 14);
-    const curTX = lerp(titleAX, titleBX, p);
-    const curTY = lerp(titleAY, titleBY, p);
-    const titleSize = lerp(compact ? 7.5 : 9.5, compact ? 10 : 13.5, p);
-
-    ctx.fillStyle = '#1f2937';
-    ctx.font = `500 ${titleSize.toFixed(1)}px system-ui, -apple-system, sans-serif`;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Cupcake', curTX, curTY);
-
-    // Detail View body paragraph fading & sliding in cleanly as p -> 1
-    const bodyAlpha = smoothstep(0.55, 0.96, p);
-    if (bodyAlpha > 0.02) {
-      ctx.save();
-      ctx.globalAlpha = bodyAlpha;
-      const bodyY0 = titleBY + (compact ? 9 : 13) + (1 - bodyAlpha) * 6;
-      const lineH = compact ? 6.5 : 9;
-      ctx.fillStyle = '#4b5563';
-      ctx.font = `400 ${compact ? 5.6 : 7.3}px system-ui, -apple-system, sans-serif`;
-      const lines = [
-        'Lorem ipsum dolor sit amet, consectetur',
-        'adipiscing elit. Curabitur sit amet lobortis',
-        'velit. Lorem ipsum dolor sit amet, elit.',
-        'Curabitur sagittis, lectus posuere massa.',
-      ];
-      const maxLines = compact ? 3 : 4;
-      for (let i = 0; i < maxLines; i++) {
-        if (bodyY0 + i * lineH < curCard.y + curCard.h - 4) {
-          ctx.fillText(lines[i], cardB.x + 8, bodyY0 + i * lineH);
-        }
-      }
-      ctx.restore();
-    }
-
-    // Phone outer bezel stroke
-    ctx.restore();
-    roundRect(ctx, px, py, phoneW, phoneH, compact ? 10 : 14);
-    ctx.strokeStyle = 'rgba(24, 24, 27, 0.16)';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-
-    const pct = Math.round(p * 100);
-    drawBadge(ctx, `SharedElement · List ⇄ Detail · ${pct}%`, w, h, false);
   },
 
   // 5. SKELETON SCREEN — MUI 3-column video grid with shimmer sweep -> zero-CLS content reveal
@@ -1170,195 +423,259 @@ export const DEMOS = {
     }
 
     const phaseText = revealGlobal < 0.5 ? 'Shimmer Loading…' : 'Loaded (CLS 0.00)';
-    drawBadge(ctx, `Skeleton · ${phaseText}`, w, h, false);
+    if (!state.isCleanThumb) drawBadge(ctx, `Skeleton · ${phaseText}`, w, h, false);
   },
 
-  // 6. ANTICIPATION — Real 1887 Muybridge standing broad jump (Crouch wind-up -> Explosive launch!)
+  // Muybridge Plate 163 (1887): 12 lateral frames of a standing broad jump.
+  // Locked camera framing; bezier-easing paces crouch hold -> explosive launch;
+  // d3-interpolate basis spline plots the measured backward-to-forward arm drive.
   'anticipation': (ctx, w, h, t, state) => {
-    const compact = w < 290;
-
-    // Deep archival darkroom charcoal backdrop
-    ctx.fillStyle = '#141311';
+    const { img } = state;
+    ctx.fillStyle = '#1d1a16';
     ctx.fillRect(0, 0, w, h);
-
-    // Cycle: long coiled anticipation hold (0..1.45s) -> explosive launch (1.45..2.65s) -> reset
-    const cycle = 2.85;
-    const ct = t % cycle;
-    let phase; // 0 = wind-up crouch, 1 = launch
-    let windupEnergy = 0;
-    let launchBlend = 0;
-
-    if (state.pointer.inside) {
-      launchBlend = smoothstep(0.42, 0.58, state.pointer.x);
-      windupEnergy = clamp(state.pointer.x / 0.45, 0, 1) * (1 - launchBlend);
-      phase = launchBlend > 0.5 ? 1 : 0;
-    } else if (ct < 1.45) {
-      phase = 0;
-      windupEnergy = smoothstep(0.15, 1.25, ct);
-      launchBlend = 0;
-    } else if (ct < 1.68) {
-      phase = 1;
-      launchBlend = easeOutCubic((ct - 1.45) / 0.23);
-      windupEnergy = 1 - launchBlend;
-    } else if (ct < 2.6) {
-      phase = 1;
-      launchBlend = 1;
-      windupEnergy = 0;
-    } else {
-      phase = 0;
-      launchBlend = 1 - smoothstep(2.6, 2.85, ct);
-      windupEnergy = 0;
+    if (!img?.naturalWidth) return;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    if (iw !== 1680 || ih !== 736) {
+      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'contain' });
+      return;
     }
 
-    // Main film viewport rect
-    const padX = compact ? 12 : 20;
-    const padTop = compact ? 10 : 14;
-    const padBot = compact ? 34 : 40;
-    const fw = w - padX * 2;
-    const fh = h - padTop - padBot;
+    const compact = w < 320;
+    const period = 3.6;
+    const u = state.isCleanThumb ? 0.34 : state.pointer.inside ? clamp(state.pointer.x, 0, 1) : (t % period) / period;
+    const framePos = anticipationFramePos(u);
+    const frameIdx = Math.max(0, Math.min(11, Math.round(framePos)));
+    const phase = frameIdx <= 3 ? 0 : frameIdx <= 7 ? 1 : 2;
+    const phaseColor = phase === 0 ? '#df7a52' : phase === 1 ? '#7bc2a2' : '#b7ab96';
+
+    const pad = compact ? 7 : 12;
+    const gap = compact ? 7 : 12;
+    const barH = compact ? 22 : 28;
+    const topH = h - barH - pad * 2;
+    const cellAspect = 280 / 368;
+    const stageW = Math.min(Math.round(topH * cellAspect), Math.round(w * 0.43));
+    const stageH = Math.min(topH, Math.round(stageW / cellAspect));
+    const stageX = pad;
+    const stageY = pad + Math.round((topH - stageH) / 2);
+
+    const drawCell = (idx, dx, dy, dw, dh) => {
+      const col = idx % 6, row = Math.floor(idx / 6);
+      const inset = 0.004;
+      ctx.drawImage(
+        img,
+        (col + inset) * 280, (row + inset) * 368, (1 - 2 * inset) * 280, (1 - 2 * inset) * 368,
+        dx, dy, dw, dh
+      );
+    };
 
     ctx.save();
-    roundRect(ctx, padX, padTop, fw, fh, 8);
-    ctx.fillStyle = '#1c1a17';
-    ctx.fill();
+    // 1. Main locked-camera stage showing the live real Muybridge photograph
+    roundRect(ctx, stageX, stageY, stageW, stageH, 4);
+    ctx.save();
     ctx.clip();
+    drawCell(frameIdx, stageX, stageY, stageW, stageH);
 
-    if (state.img && state.img.naturalWidth) {
-      // Frame 1 (left half of anticipation.webp): crouched, arms pulled far back
-      // Frame 2 (right half of anticipation.webp): fully extended, leaping forward/up
-      const crouchRect = { sx: 0.004, sy: 0.01, sw: 0.486, sh: 0.98, fit: 'cover' };
-      const launchRect = { sx: 0.508, sy: 0.01, sw: 0.486, sh: 0.98, fit: 'cover' };
-
-      // Slight downward coil compression during wind-up
-      const coilDY = windupEnergy * (compact ? 2.5 : 4);
-      const launchDX = launchBlend * (compact ? 3 : 5);
-      const launchDY = -launchBlend * (compact ? 2 : 3.5);
-
-      if (launchBlend < 0.99) {
-        ctx.save();
-        ctx.globalAlpha = 1 - launchBlend * 0.82;
-        ctx.translate(0, coilDY);
-        drawImageFit(ctx, state.img, padX, padTop, fw, fh, crouchRect);
-        ctx.restore();
-      }
-
-      if (launchBlend > 0.01) {
-        ctx.save();
-        ctx.globalAlpha = launchBlend;
-        ctx.translate(launchDX, launchDY);
-        drawImageFit(ctx, state.img, padX, padTop, fw, fh, launchRect);
-        ctx.restore();
-      }
-    } else {
-      // Fallback archival grid
-      ctx.strokeStyle = 'rgba(255, 245, 225, 0.12)';
-      for (let y = padTop; y < padTop + fh; y += 8) {
-        ctx.beginPath();
-        ctx.moveTo(padX, y);
-        ctx.lineTo(padX + fw, y);
-        ctx.stroke();
-      }
-    }
-
-    // Warm archival vignette
-    const vig = ctx.createRadialGradient(
-      padX + fw * 0.5,
-      padTop + fh * 0.5,
-      Math.min(fw, fh) * 0.25,
-      padX + fw * 0.5,
-      padTop + fh * 0.5,
-      Math.max(fw, fh) * 0.72
-    );
-    vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    vig.addColorStop(1, 'rgba(12, 10, 8, 0.48)');
-    ctx.fillStyle = vig;
-    ctx.fillRect(padX, padTop, fw, fh);
-
-    // Kinetic vector overlay: Amber coiled backward arrow during Wind-up; Bright forward arc on Launch
-    if (launchBlend < 0.5) {
-      const a = 0.45 + 0.55 * windupEnergy;
-      ctx.save();
-      ctx.globalAlpha = a * (1 - launchBlend * 2);
-      const ax1 = padX + fw * 0.36;
-      const ay1 = padTop + fh * 0.52;
-      const pull = (compact ? 18 : 28) * (0.5 + 0.5 * windupEnergy);
-      const ax2 = ax1 - pull;
-      const ay2 = ay1 - pull * 0.35;
-
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = compact ? 2 : 2.5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(ax1, ay1);
-      ctx.lineTo(ax2, ay2);
-      ctx.stroke();
-
-      // Arrowhead pointing back-up along arms
-      const ang = Math.atan2(ay2 - ay1, ax2 - ax1);
-      ctx.beginPath();
-      ctx.moveTo(ax2, ay2);
-      ctx.lineTo(ax2 - Math.cos(ang - 0.5) * 7, ay2 - Math.sin(ang - 0.5) * 7);
-      ctx.moveTo(ax2, ay2);
-      ctx.lineTo(ax2 - Math.cos(ang + 0.5) * 7, ay2 - Math.sin(ang + 0.5) * 7);
-      ctx.stroke();
-
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = `600 ${compact ? 8.5 : 10}px ui-monospace, monospace`;
-      ctx.textAlign = 'left';
-      ctx.fillText('← COIL / WIND-UP', padX + 10, padTop + 16);
-      ctx.restore();
-    } else {
-      ctx.save();
-      ctx.globalAlpha = smoothstep(0.5, 0.9, launchBlend);
-      const sx = padX + fw * 0.25;
-      const sy = padTop + fh * 0.78;
-      const ex = padX + fw * 0.82;
-      const ey = padTop + fh * 0.22;
-
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = compact ? 1.8 : 2.2;
-      ctx.beginPath();
-      ctx.moveTo(sx, sy);
-      ctx.quadraticCurveTo(padX + fw * 0.55, padTop + fh * 0.35, ex, ey);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = `600 ${compact ? 8.5 : 10}px ui-monospace, monospace`;
-      ctx.textAlign = 'right';
-      ctx.fillText('EXPLOSIVE LAUNCH ↗', padX + fw - 10, padTop + 16);
-      ctx.restore();
-    }
-
+    // Subtle standing-shoulder reference tick & live crouch depth indicator on left margin
+    const standY = stageY + PLATE163_SHOULDER_Y[0] * stageH;
+    const curY = stageY + shoulderYBasis(framePos / 11) * stageH;
+    ctx.strokeStyle = 'rgba(247, 238, 215, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 2]);
+    ctx.beginPath();
+    ctx.moveTo(stageX + 2, standY);
+    ctx.lineTo(stageX + (compact ? 14 : 22), standY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = phaseColor;
+    ctx.lineWidth = compact ? 1.5 : 2;
+    ctx.beginPath();
+    ctx.moveTo(stageX + 5, standY);
+    ctx.lineTo(stageX + 5, curY);
+    ctx.stroke();
+    ctx.fillStyle = phaseColor;
+    ctx.beginPath();
+    ctx.arc(stageX + 5, curY, compact ? 2.2 : 3, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
 
-    // Film border
-    roundRect(ctx, padX, padTop, fw, fh, 8);
-    ctx.strokeStyle = 'rgba(255, 245, 230, 0.16)';
+    roundRect(ctx, stageX, stageY, stageW, stageH, 4);
+    ctx.strokeStyle = phaseColor;
+    ctx.lineWidth = compact ? 1.2 : 1.6;
+    ctx.stroke();
+
+    // 2. Right study panel: 3 real keyframe anchors (top) + measured B-spline curve (bottom)
+    const rightX = stageX + stageW + gap;
+    const rightW = w - rightX - pad;
+    const stripGap = compact ? 4 : 7;
+    const keyW = Math.floor((rightW - stripGap * 2) / 3);
+    const keyH = Math.min(Math.round(keyW / cellAspect), Math.round(topH * 0.50));
+    const keyWFit = Math.round(keyH * cellAspect);
+    const keysTotalW = keyWFit * 3 + stripGap * 2;
+    const keysStartX = rightX + Math.round((rightW - keysTotalW) / 2);
+    const keyDefs = [
+      { idx: 0, label: '01 起势', match: frameIdx <= 1, color: '#c4b8a2' },
+      { idx: 3, label: '04 预备', match: frameIdx >= 2 && frameIdx <= 3, color: '#df7a52' },
+      { idx: 6, label: '07 腾空', match: frameIdx >= 4 && frameIdx <= 7, color: '#7bc2a2' },
+    ];
+    for (let k = 0; k < 3; k++) {
+      const kd = keyDefs[k];
+      const kx = keysStartX + k * (keyWFit + stripGap);
+      const ky = stageY;
+      ctx.save();
+      roundRect(ctx, kx, ky, keyWFit, keyH, 3);
+      ctx.clip();
+      drawCell(kd.idx, kx, ky, keyWFit, keyH);
+      if (!kd.match) {
+        ctx.fillStyle = 'rgba(20, 17, 13, 0.44)';
+        ctx.fillRect(kx, ky, keyWFit, keyH);
+      }
+      if (!compact) {
+        ctx.fillStyle = 'rgba(20, 17, 13, 0.72)';
+        ctx.fillRect(kx, ky + keyH - 15, keyWFit, 15);
+        ctx.fillStyle = kd.match ? kd.color : '#cfc5b4';
+        ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(kd.label, kx + keyWFit / 2, ky + keyH - 7.5);
+      }
+      ctx.restore();
+      roundRect(ctx, kx, ky, keyWFit, keyH, 3);
+      ctx.strokeStyle = kd.match ? kd.color : 'rgba(240, 232, 214, 0.18)';
+      ctx.lineWidth = kd.match ? 1.5 : 1;
+      ctx.stroke();
+    }
+
+    // 3. Measured B-spline arm-swing curve (negative trough = anticipation wind-up, positive = main action)
+    const plotY = stageY + keyH + (compact ? 6 : 10);
+    const plotH = Math.max(28, stageY + stageH - plotY);
+    roundRect(ctx, rightX, plotY, rightW, plotH, 4);
+    ctx.fillStyle = '#25211c';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(240, 232, 214, 0.12)';
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    // Subtle 2-phase progress bar at top-right (never overlaps bottom-right tabs)
-    const pillW = compact ? 90 : 126;
-    const pillH = 6;
-    const pillX = padX + fw - pillW - 8;
-    const pillY = padTop + fh - 12;
-    roundRect(ctx, pillX, pillY, pillW, pillH, 3);
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    const px0 = rightX + (compact ? 6 : 10);
+    const px1 = rightX + rightW - (compact ? 6 : 10);
+    const pyTop = plotY + (compact ? 7 : 14);
+    const pyBot = plotY + plotH - (compact ? 6 : 12);
+    const valToY = (v) => lerp(pyBot, pyTop, (v + 0.5) / 1.05);
+    const zeroY = valToY(0);
+    const uToX = (p) => lerp(px0, px1, p);
+
+    // Phase boundary vertical hairlines (u = 0.46 launch, u = 0.78 settle)
+    ctx.strokeStyle = 'rgba(240, 232, 214, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(uToX(0.46), plotY + 3); ctx.lineTo(uToX(0.46), plotY + plotH - 3);
+    ctx.moveTo(uToX(0.78), plotY + 3); ctx.lineTo(uToX(0.78), plotY + plotH - 3);
+    ctx.stroke();
+
+    // Dashed zero baseline (arms vertical)
+    ctx.strokeStyle = 'rgba(240, 232, 214, 0.34)';
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.moveTo(px0, zeroY);
+    ctx.lineTo(px1, zeroY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Shaded negative anticipation trough (< 0) and positive forward drive (> 0)
+    const SAMPLES = 80;
+    const pts = [];
+    for (let i = 0; i <= SAMPLES; i++) {
+      const p = i / SAMPLES;
+      const v = armSwingBasis(anticipationFramePos(p) / 11);
+      pts.push([uToX(p), valToY(v), v]);
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(px0, zeroY, px1 - px0, plotY + plotH - zeroY);
+    ctx.clip();
+    ctx.beginPath();
+    ctx.moveTo(px0, zeroY);
+    for (const [x, y] of pts) ctx.lineTo(x, y);
+    ctx.lineTo(px1, zeroY);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(223, 122, 82, 0.28)';
     ctx.fill();
-    const prog = state.pointer.inside ? state.pointer.x : clamp(ct / 2.6, 0, 1);
-    roundRect(ctx, pillX, pillY, Math.max(4, pillW * prog), pillH, 3);
-    ctx.fillStyle = phase === 0 ? '#f59e0b' : '#38bdf8';
+    ctx.restore();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(px0, plotY, px1 - px0, zeroY - plotY);
+    ctx.clip();
+    ctx.beginPath();
+    ctx.moveTo(px0, zeroY);
+    for (const [x, y] of pts) ctx.lineTo(x, y);
+    ctx.lineTo(px1, zeroY);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(123, 194, 162, 0.18)';
+    ctx.fill();
+    ctx.restore();
+
+    // Stroke continuous B-spline trajectory
+    ctx.strokeStyle = '#ece2cc';
+    ctx.lineWidth = compact ? 1.4 : 1.8;
+    ctx.beginPath();
+    for (let i = 0; i <= SAMPLES; i++) {
+      if (i === 0) ctx.moveTo(pts[i][0], pts[i][1]);
+      else ctx.lineTo(pts[i][0], pts[i][1]);
+    }
+    ctx.stroke();
+
+    // Live playhead & dot
+    const curVal = armSwingBasis(framePos / 11);
+    const curX = uToX(u), curPlotY = valToY(curVal);
+    ctx.strokeStyle = phaseColor;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(curX, plotY + 2);
+    ctx.lineTo(curX, plotY + plotH - 2);
+    ctx.stroke();
+    ctx.fillStyle = phaseColor;
+    ctx.beginPath();
+    ctx.arc(curX, curPlotY, compact ? 2.6 : 3.4, 0, Math.PI * 2);
     ctx.fill();
 
-    drawBadge(
-      ctx,
-      phase === 0 ? '1. 蹲低蓄力 Wind-up' : '2. 蹬地跃起 Launch',
-      w,
-      h,
-      true
-    );
+    if (!compact) {
+      ctx.font = '600 8.5px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(123, 194, 162, 0.88)';
+      ctx.fillText('前摆爆发 +', px0 + 2, plotY + 4);
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = 'rgba(223, 122, 82, 0.92)';
+      ctx.fillText('后摆蓄力 −', px0 + 2, plotY + plotH - 3);
+    }
+
+    // 4. Bottom 12-frame phase bar
+    const barY = h - barH;
+    ctx.fillStyle = '#15120f';
+    ctx.fillRect(0, barY, w, barH);
+    const labelReserve = compact ? 48 : 96;
+    const trackX = pad;
+    const trackW = w - pad * 2 - labelReserve;
+    const segGap = compact ? 2 : 3;
+    const segW = (trackW - segGap * 11) / 12;
+    const segH = compact ? 6 : 8;
+    const segY = barY + (barH - segH) / 2;
+    for (let i = 0; i < 12; i++) {
+      const sx = trackX + i * (segW + segGap);
+      const isAct = i === frameIdx;
+      const baseCol = i <= 3 ? '#945136' : i <= 7 ? '#4a7d67' : '#655e53';
+      ctx.fillStyle = isAct ? '#fff3d4' : baseCol;
+      ctx.fillRect(sx, isAct ? segY - 1.5 : segY, segW, isAct ? segH + 3 : segH);
+    }
+
+    const fLabel = 'F' + String(frameIdx + 1).padStart(2, '0') + '/12';
+    const phaseText = compact ? fLabel : fLabel + (phase === 0 ? ' 预备' : phase === 1 ? ' 爆发' : ' 缓冲');
+    ctx.font = compact ? '600 9.5px ui-monospace, monospace' : '600 10.5px ui-monospace, monospace';
+    ctx.fillStyle = phaseColor;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(phaseText, w - pad, barY + barH / 2 + 0.5);
+    ctx.restore();
   },
 
   // 7. MICRO-INTERACTION — Bootstrap Switch (OFF grey left <-> ON blue right) with pointer tap, squash & ripple
@@ -1377,7 +694,7 @@ export const DEMOS = {
     if (custom.lastClick !== state.clickCount) {
       custom.lastClick = state.clickCount;
       custom.manualMode = true;
-      custom.manualOn = !custom.manualOn;
+      custom.on = !custom.on;
       custom.toggleT = t;
     }
 
@@ -1387,7 +704,7 @@ export const DEMOS = {
     let springP = 0;
     let cursorX = w * 0.65;
     let cursorY = h * 0.72;
-    let showCursor = !custom.manualMode;
+    const showCursor = !state.isCleanThumb && !custom.manualMode;
 
     const swW = compact ? 86 : 126;
     const swH = compact ? 44 : 62;
@@ -1398,7 +715,7 @@ export const DEMOS = {
 
     if (custom.manualMode) {
       const dt = Math.max(0, t - (custom.toggleT || 0));
-      isOn = !!custom.manualOn;
+      isOn = custom.on;
       const sp = springEval(dt, 280, 18);
       springP = isOn ? sp : 1 - sp;
       rippleAge = dt;
@@ -1444,6 +761,7 @@ export const DEMOS = {
     }
 
     const pClamped = clamp(springP, 0, 1);
+    if (!custom.manualMode) custom.on = pClamped > 0.5;
 
     ctx.save();
 
@@ -1513,7 +831,7 @@ export const DEMOS = {
 
     ctx.restore();
 
-    drawBadge(
+    if (!state.isCleanThumb) drawBadge(
       ctx,
       custom.manualMode
         ? `Switch · ${pClamped > 0.5 ? 'ON' : 'OFF'} (click to toggle)`
@@ -1524,7 +842,7 @@ export const DEMOS = {
     );
   },
 
-  // 8. SCROLL-DRIVEN ANIMATION — Chrome Polar Bear article scrolling 1:1 with bright RED top progress bar
+  // 8. SCROLL-DRIVEN ANIMATION — Ferry journal with a reading progress bar
   'scroll-driven-animation': (ctx, w, h, t, state) => {
     const compact = w < 290;
 
@@ -1551,7 +869,7 @@ export const DEMOS = {
     // Mini browser viewport centered
     const padX = compact ? 12 : 22;
     const padTop = compact ? 10 : 14;
-    const padBot = compact ? 34 : 38;
+    const padBot = state.isCleanThumb ? padTop : compact ? 34 : 38;
     const vx = padX;
     const vy = padTop;
     const vw = w - padX * 2;
@@ -1576,14 +894,14 @@ export const DEMOS = {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(vx, vy, vw, vh);
 
-    // Pinned RED reading progress bar at the very top (exact Chrome Polar Bear demo!)
+    // Pinned RED reading progress bar at the very top
     const barH = compact ? 5 : 7;
     ctx.fillStyle = '#f3f4f6';
     ctx.fillRect(vx, vy, vw, barH);
     ctx.fillStyle = '#e61919';
     ctx.fillRect(vx, vy, Math.max(2, vw * progress), barH);
 
-    // Scrollable Polar Bear Wikipedia-style article content (clipped below the red bar)
+    // Scrollable journal content (clipped below the red bar)
     const contentTop = vy + barH;
     const contentH = vh - barH;
     const scrollBarW = compact ? 7 : 10;
@@ -1604,29 +922,29 @@ export const DEMOS = {
 
     const sections = [
       {
-        heading: 'Naming and etymology',
+        heading: 'The last ferry',
         lines: [
-          'Constantine John Phipps was the first to describe the polar',
-          'bear as a distinct species in 1774 in his report about his',
-          '1773 expedition towards the North Pole. He chose the name',
-          'Ursus maritimus, the Latin for "maritime bear".',
+          'At six the deckhand folded the wet rope into a coil.',
+          'We stood by the rail and watched the landing stage',
+          'drift away. A bicycle bell rang on the far bank.',
+          'From here it sounded like a spoon in a cup.',
         ],
       },
       {
-        heading: 'Taxonomy and evolution',
+        heading: 'Midstream',
         lines: [
-          'The bear family, Ursidae, is thought to have split from',
-          'other carnivorans about 38 million years ago. The oldest',
-          'known polar bear fossil is a 130,000 to 110,000-year-old',
-          'jaw bone found on Prince Charles Foreland in 2004.',
+          'Halfway across, the engine fell quiet for a breath.',
+          'A narrow wake passed under the bow. In its folds',
+          'each lamp on the quay broke into a handful of coins',
+          'and came together again behind us.',
         ],
       },
       {
-        heading: 'Habitat and distribution',
+        heading: 'The east bank',
         lines: [
-          'Polar bears are classified as marine mammals because they',
-          'spend most of their lives on the sea ice of the Arctic',
-          'Ocean, depending on the ocean for their food and habitat.',
+          'The ramp met the stones with a hollow knock.',
+          'I waited for the bicycles to pass, then walked up',
+          'the hill with the sound of water still in my ears.',
         ],
       },
     ];
@@ -1636,7 +954,7 @@ export const DEMOS = {
     const lineH = compact ? 10.5 : 14.5;
 
     for (const sec of sections) {
-      // Serif heading (exact reference typography!)
+      // Serif heading
       ctx.fillStyle = '#09090b';
       ctx.font = `700 ${hSize}px Georgia, "Times New Roman", serif`;
       ctx.textAlign = 'left';
@@ -1658,7 +976,7 @@ export const DEMOS = {
       ctx.font = `400 ${pSize}px system-ui, -apple-system, sans-serif`;
       for (const line of sec.lines) {
         if (cy > contentTop - 16 && cy < vy + vh + 16) {
-          ctx.fillText(line, artX, cy);
+          ctx.fillText(line, artX, cy, artW);
         }
         cy += lineH;
       }
@@ -1700,6 +1018,6 @@ export const DEMOS = {
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    drawBadge(ctx, `scroll() · progress ${Math.round(progress * 100)}%`, w, h, false);
+    if (!state.isCleanThumb) drawBadge(ctx, `scroll() · progress ${Math.round(progress * 100)}%`, w, h, false);
   },
 };

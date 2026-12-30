@@ -42,7 +42,7 @@
       --atlas-shadow-paper: 0 18px 50px rgba(0, 0, 0, .42);
     }
 
-    /* MCP Apps host live theme variables (Antigravity / Claude Desktop) */
+    /* MCP Apps host live theme variables (Antigravity) */
     :root.mcp-host {
       --atlas-bg: var(--color-background-primary, #f3efe6);
       --atlas-bg-elev: var(--color-background-secondary, color-mix(in srgb, var(--atlas-bg) 93%, var(--atlas-text-1) 7%));
@@ -69,6 +69,41 @@
       --atlas-shadow-paper: 0 18px 50px rgba(0, 0, 0, .44);
     }
 
+    /* Alma offline loopback web host theme variables */
+    :root.alma-host {
+      --atlas-bg: #f3efe6;
+      --atlas-bg-elev: #fbf8f1;
+      --atlas-frame: #e8e1d5;
+      --atlas-frame-hover: #ded5c7;
+      --atlas-text-1: #211d18;
+      --atlas-text-2: #70685d;
+      --atlas-text-3: #9a9285;
+      --atlas-border: rgba(45, 37, 29, .13);
+      --atlas-border-strong: rgba(45, 37, 29, .28);
+      --atlas-accent: #a9472d;
+      --atlas-accent-soft: rgba(169, 71, 45, .11);
+      --atlas-on-accent: #fff7ea;
+      --atlas-danger: #c83e32;
+      --atlas-shadow-paper: 0 18px 50px rgba(63, 47, 31, .14);
+    }
+    :root.alma-host[data-color-scheme="dark"],
+    :root.alma-host[data-theme="dark"] {
+      --atlas-bg: #181715;
+      --atlas-bg-elev: #22201d;
+      --atlas-frame: #2b2824;
+      --atlas-frame-hover: #36312c;
+      --atlas-text-1: #eee8dc;
+      --atlas-text-2: #afa79a;
+      --atlas-text-3: #837b70;
+      --atlas-border: rgba(238, 232, 220, .14);
+      --atlas-border-strong: rgba(238, 232, 220, .30);
+      --atlas-accent: #e07655;
+      --atlas-accent-soft: rgba(224, 118, 85, .17);
+      --atlas-on-accent: #1b1613;
+      --atlas-danger: #e2786d;
+      --atlas-shadow-paper: 0 18px 50px rgba(0, 0, 0, .42);
+    }
+
     /* Hana App v2 live theme variables */
     :root.hana-host {
       --atlas-bg: var(--bg, #f3efe6);
@@ -87,9 +122,21 @@
       --atlas-shadow-paper: 0 18px 50px var(--shadow, rgba(0, 0, 0, .24));
       --atlas-sans: var(--font-ui, var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif));
     }
+    :root.hana-host[data-color-scheme="dark"],
+    :root.hana-host[data-theme="dark"] {
+      --atlas-bg: var(--bg, #181715);
+      --atlas-text-1: var(--text, #eee8dc);
+      --atlas-text-2: var(--text-light, var(--text-muted, #afa79a));
+      --atlas-text-3: var(--text-faint, var(--text-muted, #837b70));
+      --atlas-accent: var(--accent, #e07655);
+      --atlas-on-accent: var(--on-accent, #1b1613);
+      --atlas-danger: var(--danger, #e2786d);
+      --atlas-shadow-paper: 0 18px 50px var(--shadow, rgba(0, 0, 0, .44));
+    }
 
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html, body {
       margin: 0;
       padding: 0;
@@ -117,7 +164,14 @@
       flex-wrap: nowrap;
     }
     :root.hana-host .topbar {
-      padding-right: 142px;
+      padding-top: 52px;
+    }
+    :root.hana-host .sidebar {
+      top: 114px;
+      max-height: calc(100vh - 130px);
+    }
+    :root.hana-host .drawer-panel {
+      padding-top: 56px;
     }
 
     .brand {
@@ -245,29 +299,49 @@
     }
 
     .sidebar {
-      width: 152px;
+      width: 168px;
       flex-shrink: 0;
       position: sticky;
       top: 72px;
+      max-height: calc(100vh - 88px);
+      overflow-y: auto;
+      scrollbar-width: thin;
       display: flex;
       flex-direction: column;
       gap: 3px;
+      padding-right: 2px;
     }
+
+    .nav-group-label {
+      padding: 10px 11px 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--atlas-text-3);
+      user-select: none;
+    }
+    .nav-group-label:first-of-type { padding-top: 7px; }
 
     .nav-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 11px;
+      gap: 6px;
+      padding: 6.5px 11px;
       border-radius: 9px;
       border: 1.5px solid transparent;
       background: transparent;
       color: var(--atlas-text-2);
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       font-family: inherit;
       text-align: left;
       transition: color .15s, background .15s, border-color .15s;
+    }
+    .nav-item > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .nav-item:hover { color: var(--atlas-text-1); background: var(--atlas-frame); }
     .nav-item.active {
@@ -416,6 +490,51 @@
       object-fit: cover;
       border-radius: 0;
     }
+    .card-img-skeleton {
+      position: absolute;
+      inset: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--atlas-frame) 25%, var(--atlas-bg-elev) 50%, var(--atlas-frame) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s linear infinite;
+      pointer-events: none;
+    }
+    .card-frame.fit-cover .card-img-skeleton,
+    .drawer-visual-wrap.fit-cover .card-img-skeleton {
+      inset: 0;
+      border-radius: 0;
+    }
+    .card-img.is-lazy {
+      opacity: 0;
+      transition: opacity .24s ease, transform .36s cubic-bezier(.22, 1, .36, 1);
+    }
+    .card-img.is-lazy.is-loaded {
+      opacity: 1;
+    }
+    .drawer-img-loading {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .drawer-img-loading-txt {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      color: var(--atlas-text-3);
+    }
+    .load-more-sentinel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 12px 6px;
+      color: var(--atlas-text-3);
+      font-size: 12px;
+      letter-spacing: .03em;
+      cursor: pointer;
+    }
+    .load-more-sentinel:hover { color: var(--atlas-text-2); }
 
     /* Editorial Gallery Masthead (scrolls away naturally) */
     .masthead {
@@ -764,6 +883,9 @@
       font-size: 13px;
     }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .modal-foot-split { justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .modal-foot-actions { display: flex; gap: 8px; margin-left: auto; }
+    .modal-version { font-size: 11.5px; color: var(--atlas-text-3); letter-spacing: .02em; }
 
     /* Toast */
     .toast {
@@ -1423,7 +1545,8 @@
     @media (max-width: 680px) { .mast-title { font-size: 28px; } .mast-seal { display: none; } .brand h1::after { display: none; } }
 
     /* Visual refinement v3.1 — editorial atlas system */
-    :root.hana-host .topbar { padding-right: 142px; }
+    :root.hana-host .topbar { padding-top: 52px; }
+    :root.hana-host .drawer-panel { padding-top: 56px; }
     .topbar { min-height: 58px; padding: 10px clamp(14px, 2.2vw, 28px); gap: 14px; background: color-mix(in srgb, var(--atlas-bg) 94%, transparent); border-bottom-color: var(--atlas-border-strong); }
     .brand { gap: 10px; }
     .brand-mark { border-radius: 2px; background: var(--atlas-accent); color: var(--atlas-on-accent); box-shadow: 2px 2px 0 var(--atlas-text-1); }
@@ -1509,7 +1632,7 @@
     :root.claude-desktop-host .btn-primary { background: var(--atlas-text-1); color: var(--atlas-bg); border-color: var(--atlas-text-1); }
     :root.claude-desktop-host .btn-accent { background: var(--atlas-accent); color: var(--atlas-on-accent); border-color: var(--atlas-accent); }
     :root.claude-desktop-host .layout { max-width: 1180px; padding: 18px 20px 76px; gap: 24px; }
-    :root.claude-desktop-host .sidebar { width: 142px; top: 66px; }
+    :root.claude-desktop-host .sidebar { width: 158px; top: 66px; }
     :root.claude-desktop-host .nav-item { border-radius: 8px; border-width: 1px; }
     :root.claude-desktop-host .nav-item.active { border: 1px solid var(--atlas-border); background: var(--atlas-accent-soft); }
     :root.claude-desktop-host .content { gap: 28px; }
@@ -1604,17 +1727,23 @@
         <div class="form-row">
           <label>分类
             <select name="category">
-              <option value="custom">11 我的私有词</option>
+              <option value="custom">17 我的私有词</option>
               <option value="motion">01 动效节奏</option>
               <option value="camera">02 镜头与剪辑</option>
-              <option value="lighting">03 光线</option>
+              <option value="lighting">03 光线与影调</option>
               <option value="composition">04 构图与景深</option>
-              <option value="typography">05 排版与风格</option>
-              <option value="code">06 写代码</option>
-              <option value="product">07 做产品</option>
-              <option value="ai">08 跟 AI 协作</option>
-              <option value="audio">09 声音与配乐</option>
-              <option value="architecture">10 建筑与空间</option>
+              <option value="color">05 色彩与调色</option>
+              <option value="material">06 材质与肌理</option>
+              <option value="artcraft">07 绘画与艺术技法</option>
+              <option value="animation">08 动画与表演法则</option>
+              <option value="narrative">09 叙事与节奏结构</option>
+              <option value="typography">10 排版与风格</option>
+              <option value="audio">11 声音与配乐</option>
+              <option value="architecture">12 建筑与空间</option>
+              <option value="industrial">13 工业与器物造型</option>
+              <option value="product">14 产品与交互</option>
+              <option value="code">15 代码与系统美学</option>
+              <option value="ai">16 AI 与智能体协作</option>
             </select>
           </label>
           <label>大白话别名（逗号分隔）<input name="aliases" placeholder="卡通渲染, 二次元质感" /></label>
@@ -1635,7 +1764,7 @@
       <div class="drawer-head" style="margin-bottom:10px">
         <div>
           <h3 style="margin:0">给 AI 读 · 新手一键入门</h3>
-          <div style="font-size:12px;color:var(--text-3);margin-top:2px">不需要背术语，复制下面一句话发给 AI，它会按 160 个专业词库自动帮你改写需求</div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:2px">不需要背术语，复制下面一句话发给 AI，它会按本地意会图鉴专业词库自动帮你改写需求</div>
         </div>
         <button type="button" id="ai-read-close" class="icon-close" title="关闭">✕</button>
       </div>
@@ -1646,10 +1775,10 @@
       </div>
       <div class="ai-prompt-card">
         <div class="ai-prompt-head">
-          <div>本地直调口令<span class="tag">零延迟 · 160 词全库</span></div>
+          <div>本地直调口令<span class="tag">零延迟 · 本地全库</span></div>
           <button type="button" class="btn btn-primary" style="padding:3px 10px;font-size:11.5px" data-copy-ai="local">复制口令</button>
         </div>
-        <pre class="ai-prompt-text" id="ai-prompt-local">请调用本地 match_yihui_terms 工具检索 意会图鉴（160 词库），帮我找出下面这个任务最该用的专业词，并按词条里的隐性规范和提示词帮我改写：____</pre>
+        <pre class="ai-prompt-text" id="ai-prompt-local">请调用本地 match_yihui_terms 工具检索本地意会图鉴词库，帮我找出下面这个任务最该用的专业词，并按词条里的隐性规范和提示词帮我改写：____</pre>
       </div>
       <div class="ai-prompt-card">
         <div class="ai-prompt-head">
@@ -1684,14 +1813,20 @@
             <select name="category">
               <option value="01 动效节奏">01 动效节奏</option>
               <option value="02 镜头与剪辑">02 镜头与剪辑</option>
-              <option value="03 光线">03 光线</option>
+              <option value="03 光线与影调">03 光线与影调</option>
               <option value="04 构图与景深">04 构图与景深</option>
-              <option value="05 排版与风格">05 排版与风格</option>
-              <option value="06 写代码">06 写代码</option>
-              <option value="07 做产品">07 做产品</option>
-              <option value="08 跟 AI 协作">08 跟 AI 协作</option>
-              <option value="09 声音与配乐">09 声音与配乐</option>
-              <option value="10 建筑与空间">10 建筑与空间</option>
+              <option value="05 色彩与调色">05 色彩与调色</option>
+              <option value="06 材质与肌理">06 材质与肌理</option>
+              <option value="07 绘画与艺术技法">07 绘画与艺术技法</option>
+              <option value="08 动画与表演法则">08 动画与表演法则</option>
+              <option value="09 叙事与节奏结构">09 叙事与节奏结构</option>
+              <option value="10 排版与风格">10 排版与风格</option>
+              <option value="11 声音与配乐">11 声音与配乐</option>
+              <option value="12 建筑与空间">12 建筑与空间</option>
+              <option value="13 工业与器物造型">13 工业与器物造型</option>
+              <option value="14 产品与交互">14 产品与交互</option>
+              <option value="15 代码与系统美学">15 代码与系统美学</option>
+              <option value="16 AI 与智能体协作">16 AI 与智能体协作</option>
               <option value="其他 / 待定">其他 / 待定</option>
             </select>
           </label>
@@ -1717,9 +1852,12 @@
         <label>详细说明<textarea name="detail" rows="4" placeholder="描述你看到的情况、复现步骤或希望怎么改。"></textarea></label>
       </form>
       <div class="modal-note">本应用保持纯离线运行，不会后台上传任何数据。</div>
-      <div class="modal-foot">
-        <button type="button" id="fb-copy-btn" class="btn">复制反馈内容</button>
-        <button type="button" id="fb-github-btn" class="btn btn-primary">前往 GitHub 提交</button>
+      <div class="modal-foot modal-foot-split">
+        <span id="fb-version-label" class="modal-version"></span>
+        <div class="modal-foot-actions">
+          <button type="button" id="fb-copy-btn" class="btn">复制反馈内容</button>
+          <button type="button" id="fb-github-btn" class="btn btn-primary">前往 GitHub 提交</button>
+        </div>
       </div>
     </div>
   </div>

@@ -118,26 +118,11 @@ function drawExposedConcrete(ctx, w, h, t, state) {
     ? clamp(state.pointer.x)
     : 0.5 + 0.46 * Math.sin(t * 0.65);
 
-  const crossX = map.x(0.485);
-  const crossY = map.y(0.382);
-
-  // 1) Volumetric cruciform daylight bloom pulsing gently
-  const pulse = 0.78 + 0.22 * Math.sin(t * 1.15);
+  // 1) Diagonal grazing sunlight beam sweeping across the raw board-formed concrete facade
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-
-  // Soft radial halo from the cross intersection
-  const haloR = Math.max(w, h) * 0.42;
-  const halo = ctx.createRadialGradient(crossX, crossY, 2, crossX, crossY, haloR);
-  halo.addColorStop(0, `rgba(255, 250, 238, ${0.34 * pulse})`);
-  halo.addColorStop(0.28, `rgba(220, 232, 245, ${0.14 * pulse})`);
-  halo.addColorStop(1, 'rgba(200, 215, 230, 0)');
-  ctx.fillStyle = halo;
-  ctx.fillRect(0, 0, w, h);
-
-  // Diagonal grazing sunlight beam sweeping across the raw concrete walls
   const beamX = lerp(w * 0.08, w * 0.92, sweep);
-  const beamW = w * 0.34;
+  const beamW = w * 0.32;
   const gBeam = ctx.createLinearGradient(beamX - beamW, 0, beamX + beamW, h * 0.45);
   gBeam.addColorStop(0, 'rgba(255, 246, 224, 0)');
   gBeam.addColorStop(0.45, 'rgba(255, 248, 230, 0.16)');
@@ -157,9 +142,9 @@ function drawExposedConcrete(ctx, w, h, t, state) {
   ctx.fillRect(0, 0, w, h);
   ctx.restore();
 
-  // 3) Architectural formwork panel seam & P-cone tie-hole grid reveal where grazing light hits
-  const tieCols = [0.275, 0.34, 0.405, 0.565, 0.63, 0.695];
-  const tieRows = [0.16, 0.27, 0.46, 0.57];
+  // 3) Architectural formwork panel seam & P-cone tie-hole grid highlight where grazing light hits
+  const tieCols = [0.22, 0.36, 0.50, 0.64, 0.78];
+  const tieRows = [0.34, 0.48, 0.62];
   ctx.save();
   for (const cu of tieCols) {
     for (const cv of tieRows) {
@@ -169,49 +154,26 @@ function drawExposedConcrete(ctx, w, h, t, state) {
       const vis = clamp(1 - dist);
       if (vis <= 0.05) continue;
 
-      // Tiny crisp tie-hole ring highlight
       ctx.beginPath();
-      ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 245, 220, ${0.52 * vis})`;
+      ctx.arc(px, py, 3.0, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255, 245, 220, ${0.48 * vis})`;
       ctx.lineWidth = 0.9;
       ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(px, py, 1.1, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 245, 220, ${0.7 * vis})`;
-      ctx.fill();
     }
   }
 
-  // Subtle formwork seam tick line on the concrete wall
   if (w > 280) {
-    const seamY = map.y(0.378);
-    const leftX = map.x(0.245);
-    const midLeftX = map.x(0.45);
-    ctx.strokeStyle = 'rgba(255, 248, 232, 0.22)';
-    ctx.setLineDash([3, 3]);
-    ctx.lineWidth = 0.8;
+    const seamY = map.y(0.48);
+    ctx.strokeStyle = 'rgba(255, 248, 232, 0.26)';
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 0.9;
     ctx.beginPath();
-    ctx.moveTo(leftX, seamY - map.ry(0.14));
-    ctx.lineTo(midLeftX, seamY - map.ry(0.14));
+    ctx.moveTo(w * 0.12, seamY);
+    ctx.lineTo(w * 0.88, seamY);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Minimal callout on left wall
-    const tagVis = smoothstep(0.1, 0.55, 1 - Math.abs(sweep - 0.35));
-    if (tagVis > 0.15) {
-      ctx.globalAlpha = 0.55 + 0.45 * tagVis;
-      const hx = map.x(0.34);
-      const hy = map.y(0.27);
-      ctx.strokeStyle = 'rgba(255, 245, 220, 0.65)';
-      ctx.lineWidth = 0.9;
-      ctx.beginPath();
-      ctx.moveTo(hx, hy);
-      ctx.lineTo(hx - 14, hy - 14);
-      ctx.lineTo(hx - 24, hy - 14);
-      ctx.stroke();
-      drawPill(ctx, hx - 26, hy - 14, 'P-CONE TIE-HOLE', { align: 'right', fontSize: 8.5 });
-    }
+    drawPill(ctx, w * 0.16, seamY - 14, 'FORMWORK SEAM', { align: 'left', fontSize: 8.5 });
   }
   ctx.restore();
 
@@ -263,14 +225,11 @@ function drawBrutalism(ctx, w, h, t, state) {
   ctx.fillRect(0, 0, w, h);
   ctx.restore();
 
-  // Animated monolithic cantilever edge wireframe highlights on Habitat 67 blocks
+  // Animated monolithic raw-concrete structural bay highlights on Concrete on Bloor facade
   const blocks = [
-    // Upper-left cantilevered concrete module
-    { pts: [[0.24, 0.34], [0.275, 0.31], [0.41, 0.35], [0.41, 0.44], [0.275, 0.40], [0.24, 0.42]], label: 'CANTILEVER' },
-    // Upper-right cantilevered concrete module
-    { pts: [[0.59, 0.30], [0.64, 0.27], [0.735, 0.33], [0.735, 0.41], [0.64, 0.38], [0.59, 0.40]], label: 'MODULAR MASS' },
-    // Center lower bridge cantilever
-    { pts: [[0.47, 0.56], [0.53, 0.53], [0.60, 0.56], [0.60, 0.63], [0.53, 0.64], [0.47, 0.63]], label: 'SHADOW VOID' },
+    { pts: [[0.10, 0.24], [0.34, 0.24], [0.34, 0.48], [0.10, 0.48]], label: 'RAW CONCRETE BAY' },
+    { pts: [[0.38, 0.24], [0.62, 0.24], [0.62, 0.48], [0.38, 0.48]], label: 'MODULAR GRID' },
+    { pts: [[0.66, 0.48], [0.90, 0.48], [0.90, 0.72], [0.66, 0.72]], label: 'DEEP SHADOW VOID' },
   ];
 
   const activeIdx = Math.floor((t * 0.45) % blocks.length);
@@ -355,11 +314,11 @@ function drawBriseSoleil(ctx, w, h, t, state) {
   const mm = String(totalMins % 60).padStart(2, '0');
   const az = Math.round(lerp(102, 248, prog));
 
-  // 1) Celestial sun-azimuth arc over the dome sky
-  const arcCx = map.x(0.49);
-  const arcCy = map.y(0.46);
-  const arcRx = map.rx(0.42);
-  const arcRy = map.ry(0.36);
+  // 1) Celestial sun-azimuth arc across top of the brise-soleil concrete louver facade
+  const arcCx = w * 0.5;
+  const arcCy = h * 0.40;
+  const arcRx = w * 0.38;
+  const arcRy = h * 0.28;
   const sunTheta = lerp(Math.PI * 0.88, Math.PI * 0.12, prog);
   const sunX = arcCx + Math.cos(sunTheta) * arcRx;
   const sunY = arcCy - Math.sin(sunTheta) * arcRy;
@@ -373,7 +332,6 @@ function drawBriseSoleil(ctx, w, h, t, state) {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Glowing solar disc
   const sg = ctx.createRadialGradient(sunX, sunY, 1, sunX, sunY, 22);
   sg.addColorStop(0, 'rgba(255, 252, 232, 0.96)');
   sg.addColorStop(0.28, 'rgba(255, 234, 168, 0.55)');
@@ -388,62 +346,20 @@ function drawBriseSoleil(ctx, w, h, t, state) {
   ctx.fillStyle = '#fff9df';
   ctx.fill();
 
-  // 2) "Rain of Light" — perforated dome light shafts filtering down into the pavilion & water
-  ctx.globalCompositeOperation = 'screen';
-  const rayCount = 9;
-  const tilt = lerp(0.18, -0.18, prog);
-  for (let i = 0; i < rayCount; i++) {
-    const f = i / (rayCount - 1);
-    const topX = map.x(lerp(0.16, 0.72, f));
-    const topY = map.y(0.44 - Math.sin(f * Math.PI) * 0.06);
-    const botX = topX + tilt * w * 0.45;
-    const botY = map.y(0.76);
-    const rayW = w * 0.018;
-    const shimmer = 0.55 + 0.45 * Math.sin(t * 1.6 + i * 1.1);
-
-    const rg = ctx.createLinearGradient(topX, topY, botX, botY);
-    rg.addColorStop(0, `rgba(255, 248, 224, ${0.22 * shimmer})`);
-    rg.addColorStop(0.65, `rgba(235, 248, 255, ${0.10 * shimmer})`);
-    rg.addColorStop(1, 'rgba(235, 248, 255, 0)');
-
-    ctx.fillStyle = rg;
-    ctx.beginPath();
-    ctx.moveTo(topX - rayW * 0.5, topY);
-    ctx.lineTo(topX + rayW * 0.5, topY);
-    ctx.lineTo(botX + rayW * 1.8, botY);
-    ctx.lineTo(botX - rayW * 1.8, botY);
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  // 3) Dynamic geometric louver shadow-stripes drifting across the sunlit white right wall
+  // 2) Dynamic diagonal shadow-stripes drifting across the repeating louver bays as sun azimuth moves
   ctx.globalCompositeOperation = 'multiply';
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(map.x(0.62), map.y(0.36), map.rx(0.38), map.ry(0.38));
-  ctx.clip();
+  const tilt = lerp(0.22, -0.22, prog);
   const stripeOffset = lerp(-w * 0.14, w * 0.14, prog);
-  const stripeGap = Math.max(8, w * 0.032);
-  ctx.fillStyle = 'rgba(72, 92, 114, 0.16)';
-  for (let x = map.x(0.55) + stripeOffset; x < w + 40; x += stripeGap) {
+  const stripeGap = Math.max(12, w * 0.055);
+  ctx.fillStyle = 'rgba(32, 46, 68, 0.18)';
+  for (let x = -w * 0.2 + stripeOffset; x < w * 1.2; x += stripeGap) {
     ctx.beginPath();
-    ctx.moveTo(x, map.y(0.36));
-    ctx.lineTo(x + stripeGap * 0.44, map.y(0.36));
-    ctx.lineTo(x + stripeGap * 0.44 + tilt * 36, map.y(0.75));
-    ctx.lineTo(x + tilt * 36, map.y(0.75));
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x + stripeGap * 0.38, 0);
+    ctx.lineTo(x + stripeGap * 0.38 + tilt * h * 0.6, h);
+    ctx.lineTo(x + tilt * h * 0.6, h);
     ctx.closePath();
     ctx.fill();
-  }
-  ctx.restore();
-
-  // Subtle turquoise water specular shimmer
-  ctx.globalCompositeOperation = 'screen';
-  for (let i = 0; i < 6; i++) {
-    const wy = map.y(0.76 + i * 0.038);
-    const wx = map.x(0.36 + 0.28 * Math.sin(t * 0.9 + i * 1.7) + (prog - 0.5) * 0.12);
-    const rw = w * (0.04 + 0.02 * Math.sin(t * 1.3 + i));
-    ctx.fillStyle = 'rgba(210, 250, 255, 0.14)';
-    ctx.fillRect(wx - rw, wy, rw * 2, 1.4);
   }
   ctx.restore();
 
@@ -451,50 +367,38 @@ function drawBriseSoleil(ctx, w, h, t, state) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. DOUBLE-HEIGHT — Sunlit Multi-Story Library Atrium
-// Vertical section-cut elevation scale (1F 3.2m + 2F 6.8m VOID) & daylight shaft
+// 4. DOUBLE-HEIGHT — Multi-Story Skylit Brick & Iron Atrium
+// Vertical section-cut elevation scale (1F → VOID) & skylight daylight shaft
 // ---------------------------------------------------------------------------
 function drawDoubleHeight(ctx, w, h, t, state) {
-  // Architectural warm charcoal drafting backdrop
   ctx.fillStyle = '#151412';
   ctx.fillRect(0, 0, w, h);
 
   const img = state.img;
-  const padY = 8;
-  const rect = containRect(img, 0, padY, w, h - padY * 2);
+  const compact = w < 290;
+  const padX = compact ? 0 : 8;
+  const padY = compact ? 0 : 8;
+  const rect = compact ? { x: 0, y: 0, w, h } : { x: padX, y: padY, w: w - padX * 2, h: h - padY * 2 };
 
-  // Subtle architectural grid lines in the dark side margins
-  ctx.save();
-  ctx.strokeStyle = 'rgba(246, 243, 236, 0.06)';
-  ctx.lineWidth = 1;
-  const step = Math.max(18, Math.round(h / 10));
-  for (let y = padY; y < h - padY; y += step) {
-    ctx.beginPath();
-    ctx.moveTo(10, y);
-    ctx.lineTo(w - 10, y);
-    ctx.stroke();
-  }
-  ctx.restore();
-
-  // Draw the real portrait atrium photograph cleanly framed
+  // Draw the real multi-story glazed atrium photograph cleanly
   if (img) {
     ctx.save();
-    roundRect(ctx, rect.x, rect.y, rect.w, rect.h, 5);
+    roundRect(ctx, rect.x, rect.y, rect.w, rect.h, compact ? 0 : 5);
     ctx.clip();
-    ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
+    drawImageFit(ctx, img, rect.x, rect.y, rect.w, rect.h, { fit: 'cover', alignY: 0.35 });
 
-    // Animated drifting warm daylight shafts pouring from skylight truss
+    // Animated drifting warm daylight shafts pouring from the glazed skylight roof
     const drift = state.pointer.inside
-      ? (state.pointer.x - 0.5) * 0.35
-      : Math.sin(t * 0.55) * 0.18;
+      ? (state.pointer.x - 0.5) * 0.30
+      : Math.sin(t * 0.55) * 0.16;
 
     ctx.globalCompositeOperation = 'screen';
     for (let i = 0; i < 3; i++) {
-      const topX = rect.x + rect.w * (0.28 + i * 0.24 + drift * 0.3);
-      const botX = rect.x + rect.w * (0.14 + i * 0.28 + drift);
-      const beamW = rect.w * 0.18;
-      const g = ctx.createLinearGradient(topX, rect.y, botX, rect.y + rect.h * 0.92);
-      g.addColorStop(0, 'rgba(255, 246, 214, 0.24)');
+      const topX = rect.x + rect.w * (0.34 + i * 0.16 + drift * 0.25);
+      const botX = rect.x + rect.w * (0.20 + i * 0.24 + drift);
+      const beamW = rect.w * 0.16;
+      const g = ctx.createLinearGradient(topX, rect.y, botX, rect.y + rect.h * 0.95);
+      g.addColorStop(0, 'rgba(255, 246, 214, 0.26)');
       g.addColorStop(0.55, 'rgba(255, 238, 196, 0.10)');
       g.addColorStop(1, 'rgba(255, 238, 196, 0)');
       ctx.fillStyle = g;
@@ -509,20 +413,20 @@ function drawDoubleHeight(ctx, w, h, t, state) {
 
     // Gentle floating sunlit dust motes inside the atrium void
     for (let i = 0; i < 12; i++) {
-      const mx = rect.x + rect.w * ((0.18 + i * 0.067 + Math.sin(t * 0.4 + i) * 0.03) % 0.9);
-      const my = rect.y + rect.h * ((0.16 + ((t * 0.035 + i * 0.13) % 0.68)));
+      const mx = rect.x + rect.w * ((0.22 + i * 0.058 + Math.sin(t * 0.4 + i) * 0.03) % 0.85);
+      const my = rect.y + rect.h * ((0.14 + ((t * 0.035 + i * 0.13) % 0.72)));
       const a = 0.25 + 0.35 * Math.sin(t * 1.8 + i * 2.1);
       ctx.fillStyle = `rgba(255, 248, 224, ${a})`;
       ctx.beginPath();
-      ctx.arc(mx, my, 1.2, 0, Math.PI * 2);
+      ctx.arc(mx, my, 1.3, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Subtle horizontal level datum hairlines across the atrium
+    // Subtle horizontal level datum hairlines aligned to mezzanine floors & skylight
     ctx.globalCompositeOperation = 'source-over';
-    const y1F = rect.y + rect.h * 0.56;
-    const y2F = rect.y + rect.h * 0.15;
-    ctx.strokeStyle = 'rgba(255, 232, 168, 0.42)';
+    const y1F = rect.y + rect.h * 0.64;
+    const y2F = rect.y + rect.h * 0.24;
+    ctx.strokeStyle = 'rgba(255, 232, 168, 0.46)';
     ctx.setLineDash([3, 3]);
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -534,27 +438,32 @@ function drawDoubleHeight(ctx, w, h, t, state) {
     ctx.setLineDash([]);
     ctx.restore();
 
-    // Crisp subtle frame around photo
-    roundRect(ctx, rect.x, rect.y, rect.w, rect.h, 5);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
+    if (!compact) {
+      roundRect(ctx, rect.x, rect.y, rect.w, rect.h, 5);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
   }
 
-  // Animated vertical section-cut elevation dimension ruler in the left margin (or overlay if tight)
-  const floorY = rect.y + rect.h * 0.92;
-  const level1Y = rect.y + rect.h * 0.56;
-  const voidTopY = rect.y + rect.h * 0.15;
+  // Animated vertical section-cut elevation dimension ruler inset neatly on left
+  const floorY = rect.y + rect.h * 0.88;
+  const level1Y = rect.y + rect.h * 0.64;
+  const voidTopY = rect.y + rect.h * 0.20;
   const animH = easeInOutCubic(0.5 + 0.5 * Math.sin(t * 0.85));
   const curTopY = lerp(level1Y, voidTopY, state.pointer.inside ? clamp(1 - state.pointer.y) : animH);
 
-  const hasWideMargin = rect.x > 64;
-  const dimX = hasWideMargin ? rect.x - 16 : rect.x + 14;
+  const dimX = rect.x + (compact ? 14 : 22);
 
   ctx.save();
+  // Soft dark backing strip for ruler legibility
+  ctx.fillStyle = 'rgba(14, 13, 12, 0.52)';
+  roundRect(ctx, dimX - 9, voidTopY - 12, 18, floorY - voidTopY + 24, 5);
+  ctx.fill();
+
   // Full vertical axis line
-  ctx.strokeStyle = 'rgba(255, 232, 168, 0.85)';
-  ctx.lineWidth = 1.3;
+  ctx.strokeStyle = 'rgba(255, 232, 168, 0.90)';
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(dimX, floorY);
   ctx.lineTo(dimX, curTopY);
@@ -576,48 +485,48 @@ function drawDoubleHeight(ctx, w, h, t, state) {
   ctx.lineTo(dimX + 3.5, curTopY + 5);
   ctx.stroke();
 
-  // Elevation callout labels in left/right margins when drawer-sized
-  if (hasWideMargin) {
-    drawPill(ctx, dimX - 9, floorY, '0.0m', { align: 'right', fontSize: 8.5 });
-    drawPill(ctx, dimX - 9, level1Y, '1F 3.2m', { align: 'right', fontSize: 8.5 });
-    const meters = lerp(3.2, 6.8, clamp((level1Y - curTopY) / Math.max(1, level1Y - voidTopY)));
-    drawPill(ctx, dimX - 9, curTopY, `VOID ${meters.toFixed(1)}m`, {
-      align: 'right',
+  // Elevation callout labels cleanly to the right of the ruler
+  if (!compact) {
+    drawPill(ctx, dimX + 12, floorY, '0.0m', { align: 'left', fontSize: 8.5 });
+    drawPill(ctx, dimX + 12, level1Y, '1F 3.2m', { align: 'left', fontSize: 8.5 });
+    const meters = lerp(3.2, 9.6, clamp((level1Y - curTopY) / Math.max(1, level1Y - voidTopY)));
+    drawPill(ctx, dimX + 12, curTopY, `VOID ${meters.toFixed(1)}m`, {
+      align: 'left',
       fontSize: 8.5,
-      accent: 'rgba(255, 224, 140, 0.55)',
+      accent: 'rgba(255, 224, 140, 0.60)',
     });
 
-    // Right margin section-cut diagram miniature
-    const rightSpace = w - (rect.x + rect.w);
-    if (rightSpace > 68) {
-      const sx = rect.x + rect.w + 16;
-      const sw = Math.min(54, rightSpace - 26);
-      const sh = rect.h * 0.52;
-      const sy = rect.y + rect.h * 0.18;
-      ctx.strokeStyle = 'rgba(246, 243, 236, 0.35)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(sx, sy, sw, sh);
-      // 1F slab
-      ctx.beginPath();
-      ctx.moveTo(sx, sy + sh * 0.52);
-      ctx.lineTo(sx + sw * 0.35, sy + sh * 0.52);
-      ctx.moveTo(sx + sw * 0.65, sy + sh * 0.52);
-      ctx.lineTo(sx + sw, sy + sh * 0.52);
-      ctx.stroke();
-      // Highlighted void opening
-      ctx.fillStyle = 'rgba(255, 224, 140, 0.16)';
-      ctx.fillRect(sx + sw * 0.35, sy + 2, sw * 0.30, sh - 4);
-      ctx.fillStyle = 'rgba(255, 232, 168, 0.8)';
-      ctx.font = '600 8px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('VOID', sx + sw * 0.5, sy + sh * 0.45);
-      ctx.fillStyle = 'rgba(246, 243, 236, 0.55)';
-      ctx.fillText('SECTION', sx + sw * 0.5, sy - 6);
-    }
+    // Top-right compact section-cut miniature diagram
+    const sw = 48;
+    const sh = 62;
+    const sx = rect.x + rect.w - sw - 12;
+    const sy = rect.y + 14;
+    ctx.fillStyle = 'rgba(14, 13, 12, 0.68)';
+    roundRect(ctx, sx - 6, sy - 6, sw + 12, sh + 18, 5);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(246, 243, 236, 0.45)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(sx, sy + 8, sw, sh - 8);
+    // Mezzanine floor slabs
+    ctx.beginPath();
+    ctx.moveTo(sx, sy + 8 + (sh - 8) * 0.56);
+    ctx.lineTo(sx + sw * 0.34, sy + 8 + (sh - 8) * 0.56);
+    ctx.moveTo(sx + sw * 0.66, sy + 8 + (sh - 8) * 0.56);
+    ctx.lineTo(sx + sw, sy + 8 + (sh - 8) * 0.56);
+    ctx.stroke();
+    // Highlighted void opening
+    ctx.fillStyle = 'rgba(255, 224, 140, 0.22)';
+    ctx.fillRect(sx + sw * 0.34, sy + 10, sw * 0.32, sh - 12);
+    ctx.fillStyle = 'rgba(255, 232, 168, 0.90)';
+    ctx.font = '600 8px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('VOID', sx + sw * 0.5, sy + 8 + (sh - 8) * 0.50);
+    ctx.fillStyle = 'rgba(246, 243, 236, 0.72)';
+    ctx.fillText('SECTION', sx + sw * 0.5, sy + 4);
   }
   ctx.restore();
 
-  drawBadge(ctx, 'DOUBLE-HEIGHT · 1F 3.2m + 2F 6.8m VOID', w, h, true);
+  drawBadge(ctx, 'DOUBLE-HEIGHT · ATRIUM VOID', w, h, true);
 }
 
 // ---------------------------------------------------------------------------
@@ -649,32 +558,27 @@ function drawExplodedAxonometric(ctx, w, h, t, state) {
   const autoExp = rawCycle < 1 ? easeInOutCubic(rawCycle) : easeInOutCubic(2 - rawCycle);
   const exp = state.pointer.inside ? clamp(state.pointer.x) : autoExp;
 
-  // 1) Animated dashed 30° isometric assembly projection lines aligned with the real gear pump axes
-  const axis1A = { x: rect.x + rect.w * 0.14, y: rect.y + rect.h * 0.62 };
-  const axis1B = { x: rect.x + rect.w * 0.88, y: rect.y + rect.h * 0.10 };
-  const axis2A = { x: rect.x + rect.w * 0.19, y: rect.y + rect.h * 0.78 };
-  const axis2B = { x: rect.x + rect.w * 0.62, y: rect.y + rect.h * 0.48 };
+  // 1) Animated dashed assembly projection rail aligned along NASA AB5-K8 Gas Bearing Assembly
+  const axis1A = { x: rect.x + rect.w * 0.08, y: rect.y + rect.h * 0.62 };
+  const axis1B = { x: rect.x + rect.w * 0.93, y: rect.y + rect.h * 0.34 };
 
   ctx.save();
-  ctx.strokeStyle = 'rgba(20, 118, 210, 0.58)';
-  ctx.lineWidth = 1.3;
+  ctx.strokeStyle = 'rgba(20, 118, 210, 0.62)';
+  ctx.lineWidth = 1.4;
   ctx.setLineDash([5, 4]);
   ctx.lineDashOffset = -t * 28;
   ctx.beginPath();
   ctx.moveTo(axis1A.x, axis1A.y);
   ctx.lineTo(axis1B.x, axis1B.y);
-  ctx.moveTo(axis2A.x, axis2A.y);
-  ctx.lineTo(axis2B.x, axis2B.y);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Animated assembly stage pulse beads traveling along the primary shaft axis
+  // Animated assembly stage pulse beads matching the 4 NASA exploded components
   const stages = [
-    { u: 0.16, label: '01 COVER' },
-    { u: 0.34, label: '02 SEAL' },
-    { u: 0.48, label: '03 GEARS' },
-    { u: 0.67, label: '04 CASE' },
-    { u: 0.87, label: '05 SHAFT' },
+    { u: 0.05, label: '01 ENDPLATE' },
+    { u: 0.28, label: '02 SLEEVE' },
+    { u: 0.62, label: '03 CYLINDER' },
+    { u: 0.95, label: '04 ENDPLATE' },
   ];
   const activeStage = Math.floor((t * 0.8) % stages.length);
   stages.forEach((s, idx) => {
@@ -786,22 +690,22 @@ function drawMassing(ctx, w, h, t, state) {
   ctx.fillRect(0, 0, w, h);
   ctx.restore();
 
-  // 2) Architectural massing volume decomposition wireframe highlights
+  // 2) Architectural massing volume decomposition wireframe highlights on Bauhaus Dessau
   const volumes = [
     {
-      name: 'CORE TOWER',
-      pts: [[0.18, 0.34], [0.25, 0.28], [0.25, 0.90], [0.18, 0.90]],
-      tag: [0.20, 0.22],
+      name: 'WORKSHOP WING',
+      pts: [[0.04, 0.48], [0.46, 0.25], [0.46, 0.78], [0.04, 0.78]],
+      tag: [0.25, 0.22],
     },
     {
-      name: 'UPPER MASS',
-      pts: [[0.26, 0.32], [0.415, 0.13], [0.64, 0.34], [0.64, 0.59], [0.415, 0.46], [0.26, 0.58]],
-      tag: [0.43, 0.09],
+      name: 'SIGNAGE BLOCK',
+      pts: [[0.46, 0.25], [0.64, 0.33], [0.64, 0.79], [0.46, 0.78]],
+      tag: [0.55, 0.20],
     },
     {
-      name: 'PODIUM BASE',
-      pts: [[0.26, 0.58], [0.415, 0.46], [0.76, 0.65], [0.76, 0.84], [0.415, 0.84], [0.26, 0.84]],
-      tag: [0.67, 0.56],
+      name: 'STUDIO WING',
+      pts: [[0.66, 0.54], [0.89, 0.54], [0.89, 0.79], [0.66, 0.79]],
+      tag: [0.77, 0.48],
     },
   ];
 
@@ -1042,149 +946,75 @@ function drawRoughnessMap(ctx, w, h, t, state) {
 // Orbiting point light + live tangent-space XYZ->RGB normal vector inspector in top-right!
 // ---------------------------------------------------------------------------
 function drawNormalMap(ctx, w, h, t, state) {
-  // Exact deep navy-to-burgundy studio gradient matching the reference image
-  const bg = ctx.createLinearGradient(0, 0, 0, h);
-  bg.addColorStop(0, '#0a315e');
-  bg.addColorStop(0.42, '#0c2f57');
-  bg.addColorStop(0.56, '#481b23');
-  bg.addColorStop(1, '#4c1c23');
-  ctx.fillStyle = bg;
+  ctx.fillStyle = '#12151f';
   ctx.fillRect(0, 0, w, h);
 
   const img = state.img;
-  const rect = containRect(img, 4, 4, w - 8, h - 10);
+  const rect = containRect(img, 6, 6, w - 12, h - 18);
   if (img) {
     ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
   }
 
-  // Orbiting point light around head (d) (or steered by pointer)
+  // Orbiting directional light around the central shaded sphere in Normals60DegreesCropped.png
   const angle = state.pointer.inside
-    ? Math.atan2(state.pointer.y - 0.65, state.pointer.x - 0.5)
+    ? Math.atan2(state.pointer.y - 0.5, state.pointer.x - 0.5)
     : t * 1.15;
   const lxDir = Math.cos(angle);
   const lyDir = Math.sin(angle);
 
-  // Position of head (b), (c), (d) centers in the reference image
-  const headB = { x: rect.x + rect.w * 0.155, y: rect.y + rect.h * 0.66 };
-  const headC = { x: rect.x + rect.w * 0.495, y: rect.y + rect.h * 0.66 };
-  const headD = { x: rect.x + rect.w * 0.825, y: rect.y + rect.h * 0.66 };
-  const headR = rect.w * 0.145;
+  const sphereC = { x: rect.x + rect.w * 0.50, y: rect.y + rect.h * 0.66 };
+  const sphereR = rect.w * 0.16;
 
-  // 1) Cast shifting dynamic specular highlight across (b), (c), (d) from the orbiting light
+  // Dynamic specular lobe preview moving across the central normal-mapped sphere
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
-  [headB, headC, headD].forEach((hd, idx) => {
-    const sx = hd.x + lxDir * headR * 0.42;
-    const sy = hd.y + lyDir * headR * 0.35;
-    const intensity = idx === 1 ? 0.16 : 0.28; // (c) flat faceted vs (b)/(d) crisp normal shading
-    const rg = ctx.createRadialGradient(sx, sy, 1, sx, sy, headR * 0.88);
-    rg.addColorStop(0, `rgba(255, 248, 224, ${intensity})`);
-    rg.addColorStop(0.55, `rgba(180, 215, 255, ${intensity * 0.32})`);
-    rg.addColorStop(1, 'rgba(180, 215, 255, 0)');
-    ctx.fillStyle = rg;
-    ctx.beginPath();
-    ctx.arc(hd.x, hd.y, headR * 1.05, 0, Math.PI * 2);
-    ctx.fill();
-  });
+  const sx = sphereC.x + lxDir * sphereR * 0.45;
+  const sy = sphereC.y + lyDir * sphereR * 0.45;
+  const rg = ctx.createRadialGradient(sx, sy, 2, sx, sy, sphereR * 0.95);
+  rg.addColorStop(0, 'rgba(255, 252, 232, 0.42)');
+  rg.addColorStop(0.55, 'rgba(180, 220, 255, 0.16)');
+  rg.addColorStop(1, 'rgba(180, 220, 255, 0)');
+  ctx.fillStyle = rg;
+  ctx.beginPath();
+  ctx.arc(sphereC.x, sphereC.y, sphereR * 1.05, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
 
-  // 2) Orbiting Point Light icon around head (d)
-  const orbitR = headR * 1.08;
-  const lightX = headD.x + lxDir * orbitR;
-  const lightY = headD.y + lyDir * orbitR * 0.72;
+  // Orbiting point light marker
+  const orbitR = sphereR * 1.18;
+  const lightX = sphereC.x + lxDir * orbitR;
+  const lightY = sphereC.y + lyDir * orbitR;
   ctx.save();
-  ctx.strokeStyle = 'rgba(255, 232, 165, 0.28)';
+  ctx.strokeStyle = 'rgba(255, 236, 175, 0.52)';
   ctx.setLineDash([3, 3]);
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.ellipse(headD.x, headD.y, orbitR, orbitR * 0.72, 0, 0, Math.PI * 2);
+  ctx.arc(sphereC.x, sphereC.y, orbitR, 0, Math.PI * 2);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  const lg = ctx.createRadialGradient(lightX, lightY, 1, lightX, lightY, 12);
-  lg.addColorStop(0, 'rgba(255, 252, 225, 0.96)');
-  lg.addColorStop(0.45, 'rgba(255, 220, 120, 0.45)');
-  lg.addColorStop(1, 'rgba(255, 220, 120, 0)');
-  ctx.fillStyle = lg;
   ctx.beginPath();
-  ctx.arc(lightX, lightY, 12, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.arc(lightX, lightY, 3, 0, Math.PI * 2);
+  ctx.arc(lightX, lightY, 3.6, 0, Math.PI * 2);
   ctx.fillStyle = '#fff9d6';
   ctx.fill();
-
-  // 3) Animated tangent-data flow curve from (a) UV Normal Map -> (d) Result
-  const mapA = { x: rect.x + rect.w * 0.32, y: rect.y + rect.h * 0.25 };
-  ctx.strokeStyle = 'rgba(128, 225, 255, 0.55)';
+  ctx.strokeStyle = '#181c28';
   ctx.lineWidth = 1.2;
-  ctx.setLineDash([4, 4]);
-  ctx.lineDashOffset = -t * 24;
-  ctx.beginPath();
-  ctx.moveTo(mapA.x, mapA.y);
-  ctx.quadraticCurveTo(rect.x + rect.w * 0.62, rect.y + rect.h * 0.34, headD.x, headD.y - headR * 0.9);
   ctx.stroke();
-  ctx.setLineDash([]);
 
-  // 4) Live XYZ -> RGB Tangent-Space Normal Inspector in the open top-right navy area!
-  const nx = Math.round(lerp(128, 255, (lxDir + 1) * 0.5));
-  const ny = Math.round(lerp(128, 255, (lyDir + 1) * 0.5));
-  const nz = Math.round(lerp(195, 255, 0.5 + 0.5 * Math.sin(t * 1.15)));
+  // Live XYZ -> RGB Tangent-Space Normal readout pill in top-right
+  const nx = Math.round(lerp(0, 255, (lxDir + 1) * 0.5));
+  const ny = Math.round(lerp(0, 255, (lyDir + 1) * 0.5));
+  const nz = Math.round(lerp(185, 255, 0.5 + 0.5 * Math.sin(t * 1.15)));
   if (w > 240) {
-    const boxW = Math.min(114, rect.w * 0.44);
-    const boxH = Math.min(54, rect.h * 0.26);
-    const bx = rect.x + rect.w * 0.52;
-    const by = rect.y + rect.h * 0.08;
-
-    roundRect(ctx, bx, by, boxW, boxH, 6);
-    ctx.fillStyle = 'rgba(8, 22, 44, 0.72)';
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(128, 196, 255, 0.32)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // Mini RGB normal sphere preview
-    const sr = Math.min(14, boxH * 0.32);
-    const scx = bx + sr + 10;
-    const scy = by + boxH * 0.5;
-    const sg = ctx.createRadialGradient(
-      scx + lxDir * sr * 0.35,
-      scy + lyDir * sr * 0.35,
-      1,
-      scx,
-      scy,
-      sr
-    );
-    sg.addColorStop(0, `rgb(${nx}, ${ny}, ${nz})`);
-    sg.addColorStop(0.6, 'rgb(128, 128, 255)');
-    sg.addColorStop(1, 'rgb(68, 60, 165)');
-    ctx.beginPath();
-    ctx.arc(scx, scy, sr, 0, Math.PI * 2);
-    ctx.fillStyle = sg;
-    ctx.fill();
-
-    // Tangent normal arrow
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(scx, scy);
-    ctx.lineTo(scx + lxDir * sr * 0.85, scy + lyDir * sr * 0.85);
-    ctx.stroke();
-
-    // Readout text
-    const tx = scx + sr + 8;
-    ctx.fillStyle = 'rgba(180, 224, 255, 0.92)';
-    ctx.font = '600 8px ui-monospace, monospace';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('XYZ → RGB', tx, by + boxH * 0.33);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-    ctx.fillText(`${nx},${ny},${nz}`, tx, by + boxH * 0.68);
+    drawPill(ctx, w - 10, 18, `RGB(${nx},${ny},${nz}) → N`, {
+      align: 'right',
+      fontSize: 8.5,
+      accent: 'rgba(148, 168, 255, 0.65)',
+    });
   }
   ctx.restore();
 
-  drawBadge(ctx, 'NORMAL MAP · (a)+(c) → (d)', w, h, true);
+  drawBadge(ctx, 'NORMAL MAP · TANGENT XYZ → RGB', w, h, true);
 }
 
 // ---------------------------------------------------------------------------
@@ -1351,24 +1181,24 @@ function drawTerrazzoMicrocement(ctx, w, h, t, state) {
     ? clamp(state.pointer.x)
     : 0.5 + 0.45 * Math.sin(t * 0.62);
 
-  // 1) Smooth diagonal grazing sheen sweep gliding across the polished terrazzo wedges
+  // 1) Smooth diagonal grazing sheen sweep gliding across the inlaid terrazzo floor
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
   const sx = lerp(-w * 0.1, w * 1.1, sweep);
   const bandW = w * 0.24;
-  const gSheen = ctx.createLinearGradient(sx - bandW, h * 0.25, sx + bandW, h * 0.95);
+  const gSheen = ctx.createLinearGradient(sx - bandW, 0, sx + bandW, h);
   gSheen.addColorStop(0, 'rgba(255, 248, 232, 0)');
   gSheen.addColorStop(0.45, 'rgba(255, 248, 232, 0.16)');
   gSheen.addColorStop(0.52, 'rgba(255, 252, 244, 0.28)');
   gSheen.addColorStop(0.60, 'rgba(255, 248, 232, 0.14)');
   gSheen.addColorStop(1, 'rgba(255, 248, 232, 0)');
   ctx.fillStyle = gSheen;
-  ctx.fillRect(0, h * 0.22, w, h * 0.78);
+  ctx.fillRect(0, 0, w, h);
 
-  // Subtle mineral aggregate micro-glints sparkling as the sheen passes over the terrazzo wedges
-  for (let i = 0; i < 22; i++) {
-    const u = 0.16 + ((i * 0.173) % 0.72);
-    const v = 0.42 + ((i * 0.219) % 0.48);
+  // Subtle mineral aggregate micro-glints sparkling across the full terrazzo surface
+  for (let i = 0; i < 24; i++) {
+    const u = 0.12 + ((i * 0.173) % 0.76);
+    const v = 0.16 + ((i * 0.219) % 0.68);
     const px = map.x(u);
     const py = map.y(v);
     const dist = Math.abs(px - sx) / (w * 0.15);
@@ -1382,21 +1212,21 @@ function drawTerrazzoMicrocement(ctx, w, h, t, state) {
   }
   ctx.restore();
 
-  // 2) Architectural material inspection loupe comparing Terrazzo Aggregate vs Matte Slate Cement
-  const loupeX = lerp(map.x(0.32), map.x(0.72), sweep);
-  const loupeY = map.y(0.68);
+  // 2) Architectural material inspection loupe comparing fine cement inlay vs coarse marble aggregate
+  const loupeX = lerp(map.x(0.24), map.x(0.76), sweep);
+  const loupeY = map.y(0.50);
   const loupeR = Math.min(24, Math.min(w, h) * 0.12);
-  const isTerrazzo = Math.abs(sweep - 0.5) < 0.24 || sweep < 0.28;
+  const isFineMatrix = Math.abs(sweep - 0.5) < 0.20;
 
   ctx.save();
   ctx.beginPath();
   ctx.arc(loupeX, loupeY, loupeR, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255, 244, 214, 0.85)';
-  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = 'rgba(255, 244, 214, 0.88)';
+  ctx.lineWidth = 1.5;
   ctx.stroke();
 
   // Crosshair ticks inside loupe
-  ctx.strokeStyle = 'rgba(255, 244, 214, 0.45)';
+  ctx.strokeStyle = 'rgba(255, 244, 214, 0.48)';
   ctx.lineWidth = 0.9;
   ctx.beginPath();
   ctx.moveTo(loupeX - loupeR - 4, loupeY);
@@ -1410,11 +1240,11 @@ function drawTerrazzoMicrocement(ctx, w, h, t, state) {
       ctx,
       loupeX,
       loupeY - loupeR - 11,
-      isTerrazzo ? 'TERRAZZO · AGGREGATE' : 'MICROCEMENT · MATTE',
+      isFineMatrix ? 'FINE MATRIX · INLAY' : 'TERRAZZO · AGGREGATE',
       {
         align: 'center',
         fontSize: 8.5,
-        accent: 'rgba(255, 232, 180, 0.55)',
+        accent: 'rgba(255, 232, 180, 0.58)',
       }
     );
   }
@@ -1436,15 +1266,15 @@ function drawKaresansui(ctx, w, h, t, state) {
   if (img) drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover' });
   const map = coverMapper(img, w, h);
 
-  // Real moss-ringed stone island coordinates in karesansui.webp
+  // Calibrated moss-ringed stone islands in Ryōan-ji CC0 photo (Ryoanji7753)
   const stones = [
-    { u: 0.665, v: 0.815, ru: 0.165, rv: 0.085, rings: 3 }, // Large foreground stone island
-    { u: 0.398, v: 0.635, ru: 0.058, rv: 0.028, rings: 2 }, // Midground left stone
-    { u: 0.585, v: 0.638, ru: 0.056, rv: 0.024, rings: 2 }, // Midground right stone
+    { u: 0.625, v: 0.805, ru: 0.165, rv: 0.085, rings: 3 }, // Large foreground mossy stone island
+    { u: 0.215, v: 0.695, ru: 0.095, rv: 0.042, rings: 2 }, // Left midground stone cluster
+    { u: 0.515, v: 0.685, ru: 0.075, rv: 0.032, rings: 2 }, // Center midground stone cluster
   ];
 
   // Clip animated gravel ripples strictly to the raked white gravel sea (below the earthen wall)
-  const gravelTop = map.y(0.545);
+  const gravelTop = map.y(0.615);
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, gravelTop, w, h - gravelTop);

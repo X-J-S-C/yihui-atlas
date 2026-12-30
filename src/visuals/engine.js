@@ -1,6 +1,9 @@
 // High-craft 60fps Canvas / SVG visual engine core for Yihui Atlas.
 // Handles HiDPI scaling, ResizeObserver, reference image caching, easing/spring math,
-// crisp editorial HUD helpers, and clean lifecycle teardown.
+// crisp editorial HUD helpers, clean lifecycle teardown, and v4 art primitives re-export.
+
+export * from './art_primitives.js';
+export * from './photo_fx.js';
 
 const imgCache = new Map();
 
@@ -166,10 +169,10 @@ export function mountCanvas(container, refImgUrl, drawFn, opts = {}) {
   };
 
   let rafId = 0;
-  let running = !isCard;
+  let running = !isCard && !reduced;
   let disposed = false;
   let startTime = performance.now();
-  let lastT = 0;
+  let lastT = running ? 0 : (opts.staticTime ?? 1.2);
   let w = 320, h = 200;
 
   function resize() {
@@ -200,13 +203,11 @@ export function mountCanvas(container, refImgUrl, drawFn, opts = {}) {
     if (disposed || !running) return;
     lastT = (now - startTime) / 1000;
     renderFrame(lastT);
-    if (!reduced) {
-      rafId = requestAnimationFrame(loop);
-    }
+    rafId = requestAnimationFrame(loop);
   }
 
   function start() {
-    if (disposed || running) return;
+    if (disposed || running || reduced) return;
     running = true;
     startTime = performance.now() - lastT * 1000;
     rafId = requestAnimationFrame(loop);
@@ -233,6 +234,7 @@ export function mountCanvas(container, refImgUrl, drawFn, opts = {}) {
   const onPointerLeave = () => {
     state.pointer.inside = false;
     state.pointer.down = false;
+    if (reduced) renderFrame(lastT);
   };
   const onPointerDown = (e) => {
     state.pointer.down = true;
@@ -269,11 +271,7 @@ export function mountCanvas(container, refImgUrl, drawFn, opts = {}) {
   }
 
   resize();
-  if (running && !reduced) {
-    rafId = requestAnimationFrame(loop);
-  } else {
-    renderFrame(opts.staticTime ?? 1.2);
-  }
+  if (running) rafId = requestAnimationFrame(loop);
 
   return () => {
     disposed = true;

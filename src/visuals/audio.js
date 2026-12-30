@@ -66,191 +66,68 @@ export const DEMOS = {
   // 1. SIDECHAIN DUCKING: SSL console backdrop + Kick trigger -> Pad/BGM gain-reduction ducking
   'sidechain-ducking': (ctx, w, h, t, state) => {
     const compact = w < 300;
-    drawStudioBackdrop(ctx, w, h, state.img, 0.76);
+    ctx.fillStyle = '#0b0e15';
+    ctx.fillRect(0, 0, w, h);
 
-    const pad = compact ? 10 : 14;
+    const pad = compact ? 8 : 12;
     const grW = compact ? 22 : 30;
     const mainW = w - pad * 2 - grW - 8;
-    const topH = (h - pad * 2 - 36) * 0.34;
-    const botH = (h - pad * 2 - 36) * 0.66;
+    const mainH = h - pad * 2 - 26;
     const topY = pad;
-    const botY = topY + topH + 8;
 
-    // Interactive duck depth when pointer hovered
-    const duckDepthDb = state.pointer.inside ? lerp(4, 18, state.pointer.y) : 12;
-    const duckRatio = clamp(duckDepthDb / 18, 0.2, 0.92);
+    // Playhead sweeps left->right across factual A/B audio recording:
+    // Left half (0..0.5): DRY (no sidechain); Right half (0.5..1.0): SIDECHAIN DUCKING ACTIVE
+    const prog = state.pointer.inside
+      ? clamp((state.pointer.x * w - pad) / Math.max(1, mainW), 0, 1)
+      : (t * 0.22) % 1;
+    const isWet = prog >= 0.5;
 
-    const beatSec = 0.5; // 120 BPM
-    const speed = 0.28; // screen widths per second
+    // Rhythmic 4-on-the-floor ducking meter aligned to real right-half pumping beats (~138 BPM)
+    const beatPhase = ((prog - 0.5) * 20) % 1;
+    const duckEnv = isWet ? (0.18 + 0.78 * Math.exp(-Math.max(0, beatPhase) * 2.1)) : 0.03;
+    const curDb = isWet ? -(duckEnv * 14.0) : 0.0;
 
-    // Helper: kick & duck envelope at a given audio time `at`
-    const kickEnvAt = (at) => {
-      const ph = ((at % beatSec) + beatSec) % beatSec;
-      const norm = ph / beatSec;
-      if (norm < 0.04) return norm / 0.04;
-      return Math.exp(-(norm - 0.04) * 14);
-    };
-    const duckEnvAt = (at) => {
-      const ph = ((at % beatSec) + beatSec) % beatSec;
-      const norm = ph / beatSec;
-      // Fast 10ms attack, smooth exponential release
-      const attack = smoothstep(0, 0.035, norm);
-      const release = Math.exp(-Math.max(0, norm - 0.035) * 4.2);
-      return attack * release * duckRatio;
-    };
-
-    const nowKick = kickEnvAt(t);
-    const nowDuck = duckEnvAt(t);
-    const curDb = -(nowDuck / duckRatio) * duckDepthDb;
-
-    // Top Lane: KICK / VOX TRIGGER
-    drawDspPanel(ctx, pad, topY, mainW, topH, 7);
+    // Frame the real CC BY 3.0 A/B factual waveform + magma spectrogram cleanly
+    drawDspPanel(ctx, pad, topY, mainW, mainH, 7);
     ctx.save();
-    roundRect(ctx, pad, topY, mainW, topH, 7);
+    roundRect(ctx, pad, topY, mainW, mainH, 7);
     ctx.clip();
-
-    const kMid = topY + topH * 0.56;
-    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(pad, kMid);
-    ctx.lineTo(pad + mainW, kMid);
-    ctx.stroke();
-
-    // Draw scrolling kick waveform
-    const playX = pad + mainW * 0.78;
-    ctx.beginPath();
-    for (let i = 0; i <= mainW; i += 2) {
-      const at = t - (playX - (pad + i)) / (mainW * speed);
-      const env = kickEnvAt(at);
-      const ph = ((at % beatSec) + beatSec) % beatSec;
-      const osc = Math.sin(ph * 180 * Math.exp(-ph * 8));
-      const amp = env * topH * 0.38 * osc;
-      if (i === 0) ctx.moveTo(pad + i, kMid + amp);
-      else ctx.lineTo(pad + i, kMid + amp);
+    if (state.img && state.img.naturalWidth) {
+      drawImageFit(ctx, state.img, pad, topY, mainW, mainH, { fit: 'cover' });
     }
-    ctx.strokeStyle = '#ff6b4a';
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
 
-    // Label
+    // Subtle dark header strip for crisp A/B zone labels
+    ctx.fillStyle = 'rgba(8, 11, 18, 0.72)';
+    ctx.fillRect(pad, topY, mainW, 18);
     ctx.font = MONO_SM;
-    ctx.fillStyle = 'rgba(255, 132, 102, 0.92)';
-    ctx.fillText('KEY INPUT · KICK', pad + 8, topY + 12);
-    ctx.restore();
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = isWet ? 'rgba(180, 198, 220, 0.65)' : '#7dd3fc';
+    ctx.fillText('A · DRY (NO SIDECHAIN)', pad + 8, topY + 9);
+    ctx.fillStyle = isWet ? '#ffbe3d' : 'rgba(255, 190, 61, 0.55)';
+    ctx.fillText('B · SIDECHAIN DUCKING', pad + mainW * 0.5 + 8, topY + 9);
 
-    // Bottom Lane: PAD / BGM DUCKED
-    drawDspPanel(ctx, pad, botY, mainW, botH, 7);
-    ctx.save();
-    roundRect(ctx, pad, botY, mainW, botH, 7);
-    ctx.clip();
-
-    const bMid = botY + botH * 0.55;
-    const maxAmp = botH * 0.38;
-
-    // Grid lines
-    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-    ctx.lineWidth = 1;
-    for (let g = 1; g < 4; g++) {
-      const gy = botY + (botH / 4) * g;
-      ctx.beginPath();
-      ctx.moveTo(pad, gy);
-      ctx.lineTo(pad + mainW, gy);
-      ctx.stroke();
-    }
-
-    // Ghost unducked pad envelope
+    // Live sweeping playhead across real spectrogram & waveform
+    const playX = pad + prog * mainW;
+    ctx.strokeStyle = isWet ? '#ffbe3d' : '#ffffff';
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    for (let i = 0; i <= mainW; i += 3) {
-      const at = t - (playX - (pad + i)) / (mainW * speed);
-      const raw = (0.68 + 0.25 * Math.abs(fbmWave(at * 3.5, 0))) * maxAmp;
-      if (i === 0) ctx.moveTo(pad + i, bMid - raw);
-      else ctx.lineTo(pad + i, bMid - raw);
-    }
-    for (let i = mainW; i >= 0; i -= 3) {
-      const at = t - (playX - (pad + i)) / (mainW * speed);
-      const raw = (0.68 + 0.25 * Math.abs(fbmWave(at * 3.5, 0))) * maxAmp;
-      ctx.lineTo(pad + i, bMid + raw);
-    }
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(72, 198, 255, 0.10)';
-    ctx.fill();
-
-    // Ducked BGM waveform (filled cyan body)
-    ctx.beginPath();
-    for (let i = 0; i <= mainW; i += 2) {
-      const at = t - (playX - (pad + i)) / (mainW * speed);
-      const duck = duckEnvAt(at);
-      const gain = 1 - duck;
-      const raw = (0.68 + 0.26 * Math.abs(fbmWave(at * 5.2, 0.4))) * maxAmp * gain;
-      if (i === 0) ctx.moveTo(pad + i, bMid - raw);
-      else ctx.lineTo(pad + i, bMid - raw);
-    }
-    for (let i = mainW; i >= 0; i -= 2) {
-      const at = t - (playX - (pad + i)) / (mainW * speed);
-      const duck = duckEnvAt(at);
-      const gain = 1 - duck;
-      const raw = (0.68 + 0.26 * Math.abs(fbmWave(at * 5.2, 0.4))) * maxAmp * gain;
-      ctx.lineTo(pad + i, bMid + raw);
-    }
-    ctx.closePath();
-    const grad = ctx.createLinearGradient(0, botY, 0, botY + botH);
-    grad.addColorStop(0, 'rgba(56, 214, 255, 0.72)');
-    grad.addColorStop(0.5, 'rgba(34, 156, 235, 0.42)');
-    grad.addColorStop(1, 'rgba(56, 214, 255, 0.72)');
-    ctx.fillStyle = grad;
-    ctx.fill();
-
-    // Gain Reduction Envelope Curve (amber/coral top trace)
-    ctx.beginPath();
-    for (let i = 0; i <= mainW; i += 2) {
-      const at = t - (playX - (pad + i)) / (mainW * speed);
-      const duck = duckEnvAt(at);
-      const gy = botY + 14 + duck * (botH * 0.56);
-      if (i === 0) ctx.moveTo(pad + i, gy);
-      else ctx.lineTo(pad + i, gy);
-    }
-    ctx.strokeStyle = '#ffbe3d';
-    ctx.lineWidth = 2;
+    ctx.moveTo(playX, topY + 18);
+    ctx.lineTo(playX, topY + mainH);
     ctx.stroke();
 
-    // Playhead line
-    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-    ctx.lineWidth = 1.2;
+    // Glowing indicator dot on spectrogram transition boundary
     ctx.beginPath();
-    ctx.moveTo(playX, botY);
-    ctx.lineTo(playX, botY + botH);
-    ctx.stroke();
-
-    // Glowing dot on GR envelope at playhead
-    const dotY = botY + 14 + nowDuck * (botH * 0.56);
-    ctx.beginPath();
-    ctx.arc(playX, dotY, 4 + nowKick * 2, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffbe3d';
+    ctx.arc(playX, topY + mainH * 0.30, 3.8 + duckEnv * 2.2, 0, Math.PI * 2);
+    ctx.fillStyle = isWet ? '#ffbe3d' : '#38bdf8';
     ctx.fill();
-
-    ctx.font = MONO_SM;
-    ctx.fillStyle = 'rgba(110, 224, 255, 0.92)';
-    ctx.fillText('PAD / BGM · DUCKED', pad + 8, botY + 12);
     ctx.restore();
 
-    // Vertical connector arrow from Kick playhead to Pad playhead
-    ctx.save();
-    ctx.strokeStyle = `rgba(255, 190, 61, ${0.35 + nowKick * 0.65})`;
-    ctx.lineWidth = 1.4;
-    ctx.setLineDash([3, 2]);
-    ctx.beginPath();
-    ctx.moveTo(playX, topY + topH);
-    ctx.lineTo(playX, botY);
-    ctx.stroke();
-    ctx.restore();
-
-    // Right-side Gain Reduction (GR) Meter
+    // Right-side Gain Reduction (GR) Meter synced to A/B half
     const grX = pad + mainW + 8;
-    const grH = topH + botH + 8;
+    const grH = mainH;
     drawDspPanel(ctx, grX, topY, grW, grH, 6);
     const barPad = 4;
-    const barH = (grH - 22) * clamp(nowDuck / 0.95, 0, 1);
+    const barH = (grH - 22) * clamp(duckEnv, 0, 1);
     const grGrad = ctx.createLinearGradient(0, topY + 16, 0, topY + grH);
     grGrad.addColorStop(0, '#ffbe3d');
     grGrad.addColorStop(1, '#ff5349');
@@ -264,7 +141,13 @@ export const DEMOS = {
     ctx.fillText('GR', grX + grW / 2, topY + 11);
     ctx.textAlign = 'left';
 
-    drawBadge(ctx, `SIDECHAIN · ${curDb.toFixed(1)} dB DUCK`, w, h, true);
+    drawBadge(
+      ctx,
+      isWet ? `SIDECHAIN · ${curDb.toFixed(1)} dB DUCK` : 'DRY TRACK · 0.0 dB GR',
+      w,
+      h,
+      true
+    );
   },
 
   // 2. LOW-PASS FILTER: Graphic EQ hardware rack backdrop + FabFilter Pro-Q3 sweeping LPF curve
@@ -429,11 +312,11 @@ export const DEMOS = {
     const cycle = 2.6;
     const ph = t % cycle;
 
-    // 3 physical impact events: heavy drop, first bounce, settle
+    // 3 real water-Foley studio cues: pour, splash, glass settle (Neumann TLM 170R)
     const hits = [
-      { time: 0.35, amp: 1.0, label: 'IMPACT' },
-      { time: 1.08, amp: 0.56, label: 'BOUNCE' },
-      { time: 1.68, amp: 0.28, label: 'SETTLE' },
+      { time: 0.35, amp: 1.0, label: 'POUR' },
+      { time: 1.08, amp: 0.62, label: 'SPLASH' },
+      { time: 1.68, amp: 0.34, label: 'GLASS' },
     ];
 
     let activeShock = 0;
@@ -449,52 +332,46 @@ export const DEMOS = {
       }
     }
 
-    // Subtle micro camera shake on heavy bowling-ball impact
-    const shakeX = activeShock * Math.sin(t * 75) * 3.2;
-    const shakeY = activeShock * Math.cos(t * 62) * 2.6;
-
     ctx.save();
     ctx.fillStyle = '#111012';
     ctx.fillRect(0, 0, w, h);
     if (state.img && state.img.naturalWidth) {
-      ctx.translate(shakeX, shakeY);
-      drawImageFit(ctx, state.img, -4, -4, w + 8, h + 8, { fit: 'cover', alignY: 0.62 });
-      // Subtle cinema grade vignette
+      drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover', alignY: 0.35 });
       const grd = ctx.createLinearGradient(0, 0, 0, h);
-      grd.addColorStop(0, 'rgba(12, 11, 14, 0.22)');
-      grd.addColorStop(0.58, 'rgba(12, 11, 14, 0.14)');
+      grd.addColorStop(0, 'rgba(12, 11, 14, 0.16)');
+      grd.addColorStop(0.55, 'rgba(12, 11, 14, 0.12)');
       grd.addColorStop(1, 'rgba(10, 10, 14, 0.88)');
       ctx.fillStyle = grd;
-      ctx.fillRect(-4, -4, w + 8, h + 8);
+      ctx.fillRect(0, 0, w, h);
     }
     ctx.restore();
 
-    // Acoustic pressure rings expanding from concrete pit & mic position
-    const impactX = w * 0.46;
-    const impactY = h * 0.54;
+    // Acoustic pressure rings expanding from real pouring water glass (u=0.39, v=0.34)
+    const impactX = w * 0.39;
+    const impactY = h * 0.34;
     for (const hit of hits) {
       const dt = ph - hit.time;
       if (dt >= 0 && dt < 0.7) {
         const p = dt / 0.7;
-        const r = lerp(8, Math.min(w, h) * 0.44 * hit.amp, easeOutCubic(p));
+        const r = lerp(8, Math.min(w, h) * 0.38 * hit.amp, easeOutCubic(p));
         ctx.save();
         ctx.beginPath();
         ctx.arc(impactX, impactY, r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 198, 92, ${(1 - p) * 0.85 * hit.amp})`;
-        ctx.lineWidth = 2.2 * (1 - p) + 0.6;
+        ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - p) * 0.85 * hit.amp})`;
+        ctx.lineWidth = 2.0 * (1 - p) + 0.6;
         ctx.stroke();
         ctx.restore();
       }
     }
 
-    // Mic pickup reticle near condenser mic
-    const micX = w * 0.59;
-    const micY = h * 0.56;
+    // Mic pickup reticle anchored directly onto the Neumann TLM 170R capsule (u=0.56, v=0.32)
+    const micX = w * 0.56;
+    const micY = h * 0.32;
     ctx.save();
     ctx.beginPath();
-    ctx.arc(micX, micY, 5 + activeShock * 4, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(80, 232, 185, ${0.45 + activeShock * 0.55})`;
-    ctx.lineWidth = 1.5;
+    ctx.arc(micX, micY, 6 + activeShock * 4.5, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(80, 232, 185, ${0.50 + activeShock * 0.50})`;
+    ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.restore();
 
@@ -692,19 +569,19 @@ export const DEMOS = {
     drawBadge(ctx, roomToneOn ? 'ROOM TONE · -54 dB CONTINUOUS' : 'NO ROOM TONE · VACUUM CUT', w, h, true);
   },
 
-  // 5. RISER SFX: Vintage Moog synth backdrop + accelerating exponential pitch/filter sweep -> DROP flash
+  // 5. RISER SFX: Real 20 Hz->20 kHz logarithmic sine sweep spectrogram (William Boles, CC0) + live frequency playhead & DROP
   'riser-sfx': (ctx, w, h, t, state) => {
     const compact = w < 300;
-    drawStudioBackdrop(ctx, w, h, state.img, 0.72);
+    ctx.fillStyle = '#09090d';
+    ctx.fillRect(0, 0, w, h);
 
     const cycle = 3.2;
     const u = state.pointer.inside ? clamp(state.pointer.x, 0.02, 0.99) : (t % cycle) / cycle;
     const isDrop = u > 0.87;
     const buildU = clamp(u / 0.87, 0, 1);
     const dropP = isDrop ? (u - 0.87) / 0.13 : 0;
-    const tension = easeInCubic(buildU);
 
-    const pad = compact ? 10 : 14;
+    const pad = compact ? 6 : 10;
     const px = pad;
     const py = pad;
     const pw = w - pad * 2;
@@ -715,107 +592,60 @@ export const DEMOS = {
     roundRect(ctx, px, py, pw, ph, 8);
     ctx.clip();
 
-    // Rising tension spectrogram shimmer behind curve
-    const cols = compact ? 34 : 52;
-    const cw = pw / cols;
-    const activeCol = Math.floor(buildU * cols);
-    for (let i = 0; i <= activeCol && i < cols; i++) {
-      const cu = i / cols;
-      const ct = easeInCubic(cu);
-      const barH = (0.14 + ct * 0.78) * ph;
-      const hue = lerp(200, 36, ct);
-      const alpha = isDrop ? (1 - dropP) * 0.35 : 0.12 + ct * 0.34;
-      ctx.fillStyle = `hsla(${hue}, 95%, 60%, ${alpha})`;
-      ctx.fillRect(px + i * cw + 1, py + ph - barH, cw - 2, barH);
+    if (state.img && state.img.naturalWidth) {
+      drawImageFit(ctx, state.img, px, py, pw, ph, {
+        fit: 'cover',
+        sx: 0.068,
+        sy: 0.065,
+        sw: 0.860,
+        sh: 0.865,
+      });
     }
 
-    // Accelerating harmonic pitch wave following the riser trajectory
-    const curX = px + buildU * (pw * 0.92);
-    ctx.beginPath();
-    for (let i = 0; i <= pw * 0.92; i += 2) {
-      const nu = i / (pw * 0.92);
-      if (nu > buildU && !isDrop) break;
-      const curveY = py + ph - 14 - easeInCubic(nu) * (ph - 30);
-      const freq = 10 + nu * nu * 95;
-      const amp = (2 + nu * 11) * (isDrop ? 1 - dropP : 1);
-      const wy = curveY + Math.sin(nu * freq - t * 18) * amp;
-      if (i === 0) ctx.moveTo(px + i, wy);
-      else ctx.lineTo(px + i, wy);
-    }
-    ctx.strokeStyle = isDrop ? `rgba(255, 240, 200, ${1 - dropP})` : '#5ee7ff';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Main exponential pitch/filter sweep spine
-    ctx.beginPath();
-    for (let i = 0; i <= pw * 0.92; i += 2) {
-      const nu = i / (pw * 0.92);
-      const cy = py + ph - 14 - easeInCubic(nu) * (ph - 30);
-      if (i === 0) ctx.moveTo(px + i, cy);
-      else ctx.lineTo(px + i, cy);
-    }
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.beginPath();
-    const limitX = isDrop ? pw * 0.92 : buildU * pw * 0.92;
-    for (let i = 0; i <= limitX; i += 2) {
-      const nu = i / (pw * 0.92);
-      const cy = py + ph - 14 - easeInCubic(nu) * (ph - 30);
-      if (i === 0) ctx.moveTo(px + i, cy);
-      else ctx.lineTo(px + i, cy);
-    }
-    const lineGrad = ctx.createLinearGradient(px, py + ph, px + pw, py);
-    lineGrad.addColorStop(0, '#38d6ff');
-    lineGrad.addColorStop(0.65, '#ffbe3d');
-    lineGrad.addColorStop(1, '#ff4d6d');
-    ctx.strokeStyle = lineGrad;
-    ctx.lineWidth = 2.6;
-    ctx.stroke();
-
-    // Apex DROP marker line
-    const apexX = px + pw * 0.92;
-    ctx.strokeStyle = isDrop ? '#ffffff' : 'rgba(255, 95, 115, 0.45)';
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath();
-    ctx.moveTo(apexX, py);
-    ctx.lineTo(apexX, py + ph);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Glowing head orb
-    const headY = py + ph - 14 - tension * (ph - 30);
+    const playX = px + (isDrop ? 0.98 : buildU * 0.96) * pw;
     if (!isDrop) {
-      ctx.beginPath();
-      ctx.arc(curX, headY, 5 + tension * 5, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 210, 110, ${0.25 + tension * 0.4})`;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(curX, headY, 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#fff5d6';
-      ctx.fill();
-    } else {
-      // Explosive drop flash & shock ring!
-      const flash = Math.pow(1 - dropP, 2);
-      ctx.fillStyle = `rgba(255, 245, 220, ${flash * 0.55})`;
-      ctx.fillRect(px, py, pw, ph);
-      ctx.beginPath();
-      ctx.arc(apexX, py + 16, lerp(6, pw * 0.55, easeOutCubic(dropP)), 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 210, 120, ${flash})`;
-      ctx.lineWidth = 3;
-      ctx.stroke();
+      ctx.fillStyle = 'rgba(6, 8, 14, 0.42)';
+      ctx.fillRect(playX, py, px + pw - playX, ph);
     }
 
+    const freqHz = Math.round(20 * Math.pow(1000, isDrop ? 1 : buildU));
+    const headY = py + ph * (1 - (isDrop ? 0.96 : buildU * 0.93) - 0.03);
+
+    ctx.strokeStyle = isDrop ? '#ff5f73' : 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = isDrop ? 2.0 : 1.4;
+    ctx.beginPath();
+    ctx.moveTo(playX, py);
+    ctx.lineTo(playX, py + ph);
+    ctx.stroke();
+
+    const gDot = ctx.createRadialGradient(playX, headY, 2, playX, headY, compact ? 16 : 24);
+    gDot.addColorStop(0, isDrop ? 'rgba(255, 110, 130, 0.95)' : 'rgba(180, 255, 160, 0.92)');
+    gDot.addColorStop(1, 'rgba(120, 220, 255, 0)');
+    ctx.fillStyle = gDot;
+    ctx.beginPath();
+    ctx.arc(playX, headY, compact ? 16 : 24, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(playX, headY, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+
+    if (isDrop) {
+      ctx.fillStyle = `rgba(255, 255, 255, ${((1 - dropP) * 0.42).toFixed(3)})`;
+      ctx.fillRect(px, py, pw, ph);
+    }
+
+    const freqTxt = freqHz >= 1000 ? `${(freqHz / 1000).toFixed(1)} kHz` : `${freqHz} Hz`;
+    ctx.fillStyle = 'rgba(10, 12, 18, 0.80)';
+    roundRect(ctx, px + 8, py + 8, compact ? 96 : 136, 18, 4);
+    ctx.fill();
     ctx.font = MONO_SM;
-    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-    ctx.fillText('200 Hz', px + 8, py + ph - 6);
-    ctx.fillStyle = isDrop ? '#fff' : '#ff9eb0';
-    ctx.fillText('DROP', apexX - 28, py + 13);
+    ctx.fillStyle = isDrop ? '#ff7c8e' : '#8ef8b8';
+    ctx.fillText(isDrop ? 'DROP · 20 kHz PEAK' : `SWEEP · ${freqTxt}`, px + 13, py + 20);
     ctx.restore();
 
-    const curHz = Math.round(lerp(200, 12400, tension));
-    drawBadge(ctx, isDrop ? 'RISER · IMPACT DROP!' : `RISER · ${curHz} Hz ↑`, w, h, true);
+    drawBadge(ctx, isDrop ? 'RISER · IMPACT DROP!' : `RISER · ${freqTxt} ↑`, w, h, true);
   },
 
   // 6. SUB DROP: Bravox subwoofer cone pulsing + seismic 90Hz->38Hz downward pitch-drop sine & shockwaves
@@ -1039,70 +869,123 @@ export const DEMOS = {
     ctx.restore();
 
     const mode = widthPct < 15 ? 'MONO' : widthPct > 110 ? 'WIDE STEREO' : 'STEREO';
-    drawBadge(ctx, `${mode} · ${widthPct}%`, w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, `${mode} · ${widthPct}%`, w, h, true);
   },
 
-  // 8. REVERB SPACE: Grand concert hall engraving + spatial reflection rays & RT60 exponential IR decay
+  // 8. REVERB SPACE: Karl Friedrich Schinkel "Interior of St. Stephen's Cathedral in Vienna" (CMA 1998.8, CC0)
+  // Full vertical Gothic nave preserved via contain frame + nave-vault reflection rays & RT60 IR decay
   'reverb-space': (ctx, w, h, t, state) => {
     const compact = w < 300;
-    drawStudioBackdrop(ctx, w, h, state.img, 0.56);
+    ctx.fillStyle = '#0e0e11';
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle blurred cover backdrop behind the full framed vertical cathedral engraving
+    const pad = compact ? 10 : 14;
+    const irH = compact ? 42 : 52;
+    const irY = h - irH - 28;
+    const img = state.img;
+    let rx = 0, ry = 0, rw = w, rh = irY - 6;
+    if (img && (img.naturalWidth || img.width)) {
+      ctx.save();
+      ctx.filter = 'blur(12px) brightness(0.28)';
+      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover' });
+      ctx.filter = 'none';
+      ctx.restore();
+
+      const availW = w - (compact ? 12 : 20);
+      const availH = Math.max(40, irY - (compact ? 6 : 8));
+      const sc = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
+      rw = img.naturalWidth * sc;
+      rh = img.naturalHeight * sc;
+      rx = (w - rw) / 2;
+      ry = Math.max(3, (irY - rh) / 2 - 1);
+      ctx.drawImage(img, rx, ry, rw, rh);
+
+      // Gentle atmospheric darkening over the engraving so golden acoustic rays read crisply
+      ctx.fillStyle = 'rgba(12, 13, 18, 0.24)';
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeStyle = 'rgba(255, 240, 210, 0.24)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(rx + 0.5, ry + 0.5, rw - 1, rh - 1);
+    }
 
     const cycle = 3.0;
     const ph = t % cycle;
-    const rt60 = state.pointer.inside ? lerp(0.6, 3.8, state.pointer.x) : 2.4;
+    const rt60 = state.pointer.inside ? lerp(0.8, 4.2, state.pointer.x) : 2.8;
 
-    // Acoustic reflection rings & wall bounce rays across the concert hall stage & dome
-    const stageX = w * 0.5;
-    const stageY = h * 0.44;
+    // Acoustic impulse source on the central nave floor in front of the choir altar (Schinkel CMA 1998.8)
+    const stageX = rx + rw * 0.46;
+    const stageY = ry + rh * 0.78;
+    // Calibrated reflection anchors on the real Gothic piers, side clerestory & high star-ribbed vault
     const wallPts = [
-      [w * 0.14, h * 0.34],
-      [w * 0.86, h * 0.34],
-      [w * 0.24, h * 0.14],
-      [w * 0.76, h * 0.14],
-      [w * 0.50, h * 0.08],
+      [rx + rw * 0.22, ry + rh * 0.56], // Left nave pier
+      [rx + rw * 0.68, ry + rh * 0.52], // Right massive Gothic pier
+      [rx + rw * 0.28, ry + rh * 0.24], // Left upper clerestory rib
+      [rx + rw * 0.60, ry + rh * 0.22], // Right upper vault rib
+      [rx + rw * 0.43, ry + rh * 0.12], // High central Gothic vault apex
     ];
 
-    // Expanding acoustic wave from center stage
+    // Expanding acoustic wave fronts + lingering RT60 diffuse cathedral vault glow
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(rx, ry, rw, rh);
+    ctx.clip();
+
+    // Diffuse RT60 reverberation tail glowing softly inside the high stone vault throughout the decay window
+    const tailDecay = Math.exp(-(ph / Math.max(0.6, rt60)) * 2.1);
+    if (tailDecay > 0.04) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const vaultX = rx + rw * 0.46 + Math.sin(t * 2.3) * rw * 0.04;
+      const vaultY = ry + rh * 0.28;
+      const vg = ctx.createRadialGradient(vaultX, vaultY, 2, vaultX, vaultY, rh * 0.56);
+      vg.addColorStop(0, `rgba(116, 206, 255, ${(0.34 * tailDecay).toFixed(3)})`);
+      vg.addColorStop(0.55, `rgba(255, 214, 146, ${(0.18 * tailDecay).toFixed(3)})`);
+      vg.addColorStop(1, 'rgba(90, 160, 220, 0)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.restore();
+    }
+
     for (let k = 0; k < 4; k++) {
-      const wp = clamp((ph - k * 0.18) / (rt60 * 0.65), 0, 1);
+      const wp = clamp((ph - k * 0.18) / (rt60 * 0.72), 0, 1);
       if (wp > 0 && wp < 1) {
-        const r = lerp(6, Math.max(w, h) * 0.52, easeOutCubic(wp));
-        ctx.save();
+        const r = lerp(5, Math.max(rw, rh) * 0.76, easeOutCubic(wp));
         ctx.beginPath();
-        ctx.arc(stageX, stageY, r, Math.PI * 1.05, Math.PI * 1.95);
-        ctx.strokeStyle = `rgba(255, 206, 120, ${(1 - wp) * 0.55})`;
-        ctx.lineWidth = 1.6;
+        ctx.arc(stageX, stageY, r, Math.PI * 1.08, Math.PI * 1.92);
+        ctx.strokeStyle = `rgba(255, 214, 132, ${((1 - wp) * 0.68).toFixed(3)})`;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.restore();
       }
     }
 
-    // Early reflection ray flashes hitting balconies & dome
-    ctx.save();
+    // Early reflection rays striking piers & vaulted ribs
     for (let i = 0; i < wallPts.length; i++) {
       const [wx, wy] = wallPts[i];
-      const arrival = 0.12 + i * 0.07;
+      const arrival = 0.12 + i * 0.08;
       const dt = ph - arrival;
-      if (dt >= 0 && dt < 0.85) {
-        const a = Math.exp(-dt * 3.8);
-        ctx.strokeStyle = `rgba(120, 224, 255, ${a * 0.55})`;
-        ctx.lineWidth = 1.1;
+      if (dt >= 0 && dt < 1.35) {
+        const a = Math.exp(-dt * 2.4);
+        ctx.strokeStyle = `rgba(125, 224, 255, ${(a * 0.68).toFixed(3)})`;
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
         ctx.moveTo(stageX, stageY);
         ctx.lineTo(wx, wy);
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(wx, wy, 3.5 + (1 - a) * 4, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 215, 130, ${a * 0.85})`;
+        ctx.arc(wx, wy, 3.0 + (1 - a) * 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 218, 138, ${(a * 0.9).toFixed(3)})`;
         ctx.fill();
       }
     }
+    // Source marker dot on nave floor
+    ctx.beginPath();
+    ctx.arc(stageX, stageY, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff6dc';
+    ctx.fill();
     ctx.restore();
 
     // Bottom Impulse Response (IR) Decay Panel
-    const pad = compact ? 10 : 14;
-    const irH = compact ? 52 : 66;
-    const irY = h - irH - 36;
     const irW = w - pad * 2;
     drawDspPanel(ctx, pad, irY, irW, irH, 8);
 
@@ -1180,7 +1063,7 @@ export const DEMOS = {
   'dynamic-compression': (ctx, w, h, t, state) => {
     const compact = w < 300;
     // Crop the rich warm VU + Distressor middle section of the tall rack photo
-    drawStudioBackdrop(ctx, w, h, state.img, 0.78, { sy: 0.18, sh: 0.54 });
+    drawStudioBackdrop(ctx, w, h, null);
 
     const pad = compact ? 10 : 14;
     const panelH = h - pad * 2 - 26;
@@ -1327,7 +1210,7 @@ export const DEMOS = {
     ctx.fillText('GR', grX + grW / 2, pad + 11);
     ctx.textAlign = 'left';
 
-    drawBadge(ctx, `COMP ${ratio}:1 · GR ${curGr.toFixed(1)} dB`, w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, `COMP ${ratio}:1 · GR ${curGr.toFixed(1)} dB`, w, h, true);
   },
 
   // 10. DE-ESSING: REAL vocal spectrogram + live sweeping playhead dynamically notching 5-8kHz "S" bursts
@@ -1543,7 +1426,7 @@ export const DEMOS = {
 
     ctx.restore();
 
-    drawBadge(
+    if (!state.isCleanThumb) drawBadge(
       ctx,
       inDrop ? 'DROPOUT · -∞ dB SILENCE' : slamFlash > 0.2 ? 'SLAM IN · IMPACT!' : 'FULL MIX · ACTIVE',
       w,
@@ -1555,7 +1438,7 @@ export const DEMOS = {
   // 12. BPM GRID: Producer DAW studio backdrop + razor-sharp 128 BPM 4/4 quantized grid (1.1 - 1.4 & 1/16)
   'bpm-grid': (ctx, w, h, t, state) => {
     const compact = w < 300;
-    drawStudioBackdrop(ctx, w, h, state.img, 0.78);
+    drawStudioBackdrop(ctx, w, h, null, 0.78);
 
     const bpm = 128;
     const barSec = (60 / bpm) * 4; // 1.875s per 4/4 bar
@@ -1669,6 +1552,6 @@ export const DEMOS = {
 
     ctx.restore();
 
-    drawBadge(ctx, `${bpm} BPM · BAR 1.${beatIdx + 1} · 1/16`, w, h, true);
+    if (!state.isCleanThumb) drawBadge(ctx, `${bpm} BPM · BAR 1.${beatIdx + 1} · 1/16`, w, h, true);
   },
 };

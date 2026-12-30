@@ -2,25 +2,15 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineApp } from "./sdk/app-contract/server-client.js";
+import { CATEGORIES, CATEGORY_GROUPS } from "./shared/categories.js";
 
 export const name = "yihui-atlas";
 
 const APP_DIR = dirname(fileURLToPath(import.meta.url));
 const BASE_TERMS_PATH = join(APP_DIR, "data", "terms.json");
-
-const CATEGORIES = [
-  { id: "motion", label: "01 动效节奏", en: "Motion" },
-  { id: "camera", label: "02 镜头与剪辑", en: "Camera & Editing" },
-  { id: "lighting", label: "03 光线", en: "Lighting" },
-  { id: "composition", label: "04 构图与景深", en: "Composition" },
-  { id: "typography", label: "05 排版与风格", en: "Typography & Style" },
-  { id: "code", label: "06 写代码", en: "Code" },
-  { id: "product", label: "07 做产品", en: "Product" },
-  { id: "ai", label: "08 跟 AI 协作", en: "Working with AI" },
-  { id: "audio", label: "09 声音与配乐", en: "Sound & Music" },
-  { id: "architecture", label: "10 建筑与空间", en: "Architecture & Space" },
-  { id: "custom", label: "11 我的私有词", en: "Custom" },
-];
+const manifest = JSON.parse(readFileSync(join(APP_DIR, "manifest.json"), "utf8"));
+const matchTool = manifest.activation?.tools?.find((tool) => tool.name === "match_yihui_terms");
+if (!matchTool) throw new Error("manifest.json: missing activation.tools entry for match_yihui_terms");
 
 function readJsonFile(filePath, fallback = []) {
   try {
@@ -106,32 +96,18 @@ async function buildPayload(sdk) {
   const state = await readState(sdk);
   return {
     categories: CATEGORIES,
+    categoryGroups: CATEGORY_GROUPS,
     terms: getAllTerms(state),
     favorites: state.favorites,
   };
 }
 
 export default defineApp(async (sdk) => {
-  await sdk.logger.info("yihui-atlas v3.1.1 App loaded");
+  await sdk.logger.info(`yihui-atlas v${manifest.version} App loaded`);
 
   // 1. Model-callable lightweight term matcher
   await sdk.tools.register({
-    name: "match_yihui_terms",
-    description:
-      "Search the local Yihui Atlas (160 curated terms across motion, camera, lighting, composition, typography, code, product, ai, audio, and architecture) by plain-language description or keyword, returning precise terminology and prompt templates.",
-    sessionPermission: { readOnly: true },
-    parameters: {
-      type: "object",
-      properties: {
-        query: { type: "string", description: "Plain-language description or keyword to match" },
-        category: {
-          type: "string",
-          description: "Optional category: motion, camera, lighting, composition, typography, code, product, ai, audio, architecture, custom",
-        },
-        limit: { type: "integer", minimum: 1, maximum: 15, description: "Max results (default 6)" },
-      },
-      required: ["query"],
-    },
+    ...matchTool,
     execute: async (args) => {
       const state = await readState(sdk);
       const terms = getAllTerms(state);

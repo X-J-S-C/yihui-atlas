@@ -842,58 +842,94 @@ export const DEMOS = {
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Foreground deep walnut architectural window/eave perspective frame with parallax
-    const pillarW = isSmall ? 18 : 38;
-    const eaveH = isSmall ? 20 : 40;
-    const sillH = isSmall ? 18 : 34;
-    const woodDark = '#241b16';
-    const woodMid = '#3b2d24';
-    const woodRim = 'rgba(244, 224, 198, 0.14)';
+    // When a real Shugakuin shakkei photograph is mounted, preserve its genuine Rinuntei pavilion eave
+    // and avoid heavy artificial mullions; add a delicate parallax sightline frame + 3-depth plane tags.
+    if (state.img && state.img.naturalWidth > 0) {
+      const borderW = isSmall ? 8 : 14;
+      ctx.fillStyle = '#1e1712';
+      ctx.fillRect(0, 0, w, borderW);
+      ctx.fillRect(0, h - borderW, w, borderW);
+      ctx.fillRect(0, 0, borderW, h);
+      ctx.fillRect(w - borderW, 0, borderW, h);
+      ctx.strokeStyle = 'rgba(244, 224, 198, 0.20)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(borderW + 0.5, borderW + 0.5, w - borderW * 2 - 1, h - borderW * 2 - 1);
 
-    // Subtle interior shadow cast under the deep top eave
-    const eaveShadow = ctx.createLinearGradient(0, eaveH, 0, eaveH + (isSmall ? 16 : 28));
-    eaveShadow.addColorStop(0, 'rgba(18, 14, 10, 0.42)');
-    eaveShadow.addColorStop(1, 'rgba(18, 14, 10, 0)');
-    ctx.fillStyle = eaveShadow;
-    ctx.fillRect(0, eaveH, w, isSmall ? 16 : 28);
+      if (!isSmall) {
+        // Subtle 3-layer shakkei depth callouts: Foreground Eave -> Midground Garden -> Borrowed Mountain
+        const planes = [
+          { x: w * 0.78 + fgShift * 0.4, y: h * 0.14, label: '1· EAVE FRAME', color: '#f3d5a5' },
+          { x: w * 0.24 + bgShift * 0.25, y: h * 0.66, label: '2· GARDEN POND', color: '#a7f3d0' },
+          { x: w * 0.26 + bgShift * 0.55, y: h * 0.36, label: '3· BORROWED HILLS', color: '#bae6fd' },
+        ];
+        ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textBaseline = 'middle';
+        for (const pl of planes) {
+          const tw = ctx.measureText(pl.label).width;
+          const pw = tw + 14;
+          const ph = 18;
+          const px = clamp(pl.x - pw / 2, borderW + 6, w - borderW - pw - 6);
+          const py = clamp(pl.y - ph / 2, borderW + 6, h - borderW - ph - 26);
+          ctx.fillStyle = 'rgba(18, 15, 12, 0.72)';
+          roundRect(ctx, px, py, pw, ph, 4);
+          ctx.fill();
+          ctx.strokeStyle = pl.color;
+          ctx.globalAlpha = 0.55;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = pl.color;
+          ctx.fillText(pl.label, px + 7, py + ph / 2);
+        }
+      }
+    } else {
+      // Fallback procedural walnut architectural window/eave perspective frame with parallax
+      const pillarW = isSmall ? 18 : 38;
+      const eaveH = isSmall ? 20 : 40;
+      const sillH = isSmall ? 18 : 34;
+      const woodDark = '#241b16';
+      const woodMid = '#3b2d24';
+      const woodRim = 'rgba(244, 224, 198, 0.14)';
 
-    // Subtle perspective timber mullions shifting with foreground parallax
-    const mullionW = isSmall ? 3 : 5;
-    ctx.fillStyle = 'rgba(36, 27, 22, 0.72)';
-    const m1 = w * 0.33 + fgShift * 0.65;
-    const m2 = w * 0.67 + fgShift * 0.65;
-    ctx.fillRect(m1, eaveH, mullionW, Math.max(0, h - eaveH - sillH));
-    ctx.fillRect(m2, eaveH, mullionW, Math.max(0, h - eaveH - sillH));
-    ctx.fillStyle = woodRim;
-    ctx.fillRect(m1 + mullionW - 1, eaveH, 1, Math.max(0, h - eaveH - sillH));
-    ctx.fillRect(m2, eaveH, 1, Math.max(0, h - eaveH - sillH));
+      const eaveShadow = ctx.createLinearGradient(0, eaveH, 0, eaveH + (isSmall ? 16 : 28));
+      eaveShadow.addColorStop(0, 'rgba(18, 14, 10, 0.42)');
+      eaveShadow.addColorStop(1, 'rgba(18, 14, 10, 0)');
+      ctx.fillStyle = eaveShadow;
+      ctx.fillRect(0, eaveH, w, isSmall ? 16 : 28);
 
-    // Top eave
-    ctx.fillStyle = woodDark;
-    ctx.fillRect(0, 0, w, eaveH);
-    ctx.fillStyle = woodMid;
-    ctx.fillRect(0, eaveH - 4, w, 4);
-    ctx.fillStyle = woodRim;
-    ctx.fillRect(0, eaveH - 1, w, 1);
+      const mullionW = isSmall ? 3 : 5;
+      ctx.fillStyle = 'rgba(36, 27, 22, 0.72)';
+      const m1 = w * 0.33 + fgShift * 0.65;
+      const m2 = w * 0.67 + fgShift * 0.65;
+      ctx.fillRect(m1, eaveH, mullionW, Math.max(0, h - eaveH - sillH));
+      ctx.fillRect(m2, eaveH, mullionW, Math.max(0, h - eaveH - sillH));
+      ctx.fillStyle = woodRim;
+      ctx.fillRect(m1 + mullionW - 1, eaveH, 1, Math.max(0, h - eaveH - sillH));
+      ctx.fillRect(m2, eaveH, 1, Math.max(0, h - eaveH - sillH));
 
-    // Bottom engawa sill
-    ctx.fillStyle = woodDark;
-    ctx.fillRect(0, h - sillH, w, sillH);
-    ctx.fillStyle = '#4c3a2f';
-    ctx.fillRect(0, h - sillH, w, 4);
-    ctx.fillStyle = woodRim;
-    ctx.fillRect(0, h - sillH, w, 1);
+      ctx.fillStyle = woodDark;
+      ctx.fillRect(0, 0, w, eaveH);
+      ctx.fillStyle = woodMid;
+      ctx.fillRect(0, eaveH - 4, w, 4);
+      ctx.fillStyle = woodRim;
+      ctx.fillRect(0, eaveH - 1, w, 1);
 
-    // Left & right structural walnut pillars
-    ctx.fillStyle = woodDark;
-    ctx.fillRect(0, 0, pillarW, h);
-    ctx.fillRect(w - pillarW, 0, pillarW, h);
-    ctx.fillStyle = woodMid;
-    ctx.fillRect(pillarW - 4, 0, 4, h);
-    ctx.fillRect(w - pillarW, 0, 4, h);
-    ctx.fillStyle = woodRim;
-    ctx.fillRect(pillarW - 1, eaveH, 1, Math.max(0, h - eaveH - sillH));
-    ctx.fillRect(w - pillarW, eaveH, 1, Math.max(0, h - eaveH - sillH));
+      ctx.fillStyle = woodDark;
+      ctx.fillRect(0, h - sillH, w, sillH);
+      ctx.fillStyle = '#4c3a2f';
+      ctx.fillRect(0, h - sillH, w, 4);
+      ctx.fillStyle = woodRim;
+      ctx.fillRect(0, h - sillH, w, 1);
+
+      ctx.fillStyle = woodDark;
+      ctx.fillRect(0, 0, pillarW, h);
+      ctx.fillRect(w - pillarW, 0, pillarW, h);
+      ctx.fillStyle = woodMid;
+      ctx.fillRect(pillarW - 4, 0, 4, h);
+      ctx.fillRect(w - pillarW, 0, 4, h);
+      ctx.fillStyle = woodRim;
+      ctx.fillRect(pillarW - 1, eaveH, 1, Math.max(0, h - eaveH - sillH));
+      ctx.fillRect(w - pillarW, eaveH, 1, Math.max(0, h - eaveH - sillH));
+    }
 
     if (!isSmall) {
       drawBadge(ctx, state.img ? 'SHAKKEI · 借景实拍 · PARALLAX' : 'SHAKKEI · 借景构景 · PARALLAX', w, h, true);

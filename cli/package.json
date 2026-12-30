@@ -1,0 +1,17 @@
+{
+  "name": "yihui-atlas-cli",
+  "version": "3.2.0",
+  "description": "Portable offline read-only CLI for Yihui Atlas via local stdio MCP (zero runtime dependencies, no catalog duplication).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "yihui": "./bin/yihui.mjs"
+  },
+  "scripts": {
+    "yihui": "node ./bin/yihui.mjs",
+    "test": "node ./tests/run-tests.mjs"
+  }
+}

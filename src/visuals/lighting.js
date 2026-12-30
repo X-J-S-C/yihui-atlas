@@ -151,24 +151,24 @@ export const DEMOS = {
     const triAlpha = smoothstep(0.25, 0.95, sweetSpot);
 
     if (img) {
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.52, alignY: 0.44 });
+      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.36 });
     }
 
-    // Exact anchor points on Rembrandt's 1659 portrait (640x400)
-    // Viewer-right cheek is brightly lit; viewer-left eye/cheek holds the Rembrandt triangle.
-    const triTop = coverCoord(img, w, h, 0.468, 0.445, 0.52, 0.44);
-    const triLeft = coverCoord(img, w, h, 0.446, 0.528, 0.52, 0.44);
-    const triRight = coverCoord(img, w, h, 0.494, 0.515, 0.52, 0.44);
-    const noseBridge = coverCoord(img, w, h, 0.518, 0.465, 0.52, 0.44);
+    // Calibrated anchor points on CMA 1942.644 (628x840):
+    // Key light enters from upper-left; viewer-right cheek holds the classic Rembrandt triangle.
+    const triTop = coverCoord(img, w, h, 0.556, 0.352, 0.5, 0.36);
+    const triLeft = coverCoord(img, w, h, 0.532, 0.406, 0.5, 0.36);
+    const triRight = coverCoord(img, w, h, 0.585, 0.394, 0.5, 0.36);
+    const noseBridge = coverCoord(img, w, h, 0.502, 0.355, 0.5, 0.36);
 
-    // Directional key light position from upper-right
-    const lampX = w * lerp(0.96, 0.78, rawPhase);
+    // Directional key light position from upper-left
+    const lampX = w * lerp(0.06, 0.24, rawPhase);
     const lampY = h * lerp(0.10, 0.26, rawPhase);
 
-    // Sculpt shadow side & illuminate key side dynamically
+    // Sculpt shadow side (right) & illuminate key side (left) dynamically
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    const shadowGrad = ctx.createLinearGradient(w * 0.72, h * 0.2, w * 0.12, h * 0.75);
+    const shadowGrad = ctx.createLinearGradient(w * 0.28, h * 0.2, w * 0.88, h * 0.75);
     shadowGrad.addColorStop(0, 'rgba(255,255,255,1)');
     shadowGrad.addColorStop(0.58, `rgba(185,165,140,${lerp(0.92, 0.72, sweetSpot)})`);
     shadowGrad.addColorStop(1, `rgba(60,45,32,${lerp(0.82, 0.62, sweetSpot)})`);
@@ -244,9 +244,9 @@ export const DEMOS = {
     drawBadge(ctx, `KEY ${keyDeg}° · REMBRANDT`, w, h, true);
   },
 
-  // 2. Rim Light — Backlit Two Girls Oil Painting + Golden Hair-Edge Halo & Dust Motes
+  // 2. Rim Light — Backlit Bengal Tigress (Kandukuru Nagarjun, CC BY 2.0) + Golden Fur-Edge Halo & Dust Motes
   'rim-light': (ctx, w, h, t, state) => {
-    drawDarkBackdrop(ctx, w, h, '#1b1610');
+    drawDarkBackdrop(ctx, w, h, '#14130f');
     const img = state.img;
 
     const power = state.pointer.inside
@@ -254,81 +254,88 @@ export const DEMOS = {
       : 0.55 + 0.45 * Math.sin(t * 1.15 - 0.6);
 
     if (img) {
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.5 });
+      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.46, alignY: 0.46 });
     }
 
-    // Keep faces softly shadowed while rim brightens
+    // Deepen dark forest foliage & tiger shadow side slightly so golden backlight rim pops cleanly
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    const faceShadow = ctx.createRadialGradient(w * 0.5, h * 0.55, w * 0.1, w * 0.5, h * 0.55, w * 0.7);
-    faceShadow.addColorStop(0, `rgba(218, 206, 194, ${lerp(0.82, 0.94, power)})`);
-    faceShadow.addColorStop(1, `rgba(145, 132, 118, ${lerp(0.75, 0.88, power)})`);
-    ctx.fillStyle = faceShadow;
+    const shade = ctx.createRadialGradient(w * 0.46, h * 0.40, w * 0.12, w * 0.46, h * 0.46, w * 0.72);
+    shade.addColorStop(0, `rgba(235, 226, 210, ${lerp(0.84, 0.96, power).toFixed(3)})`);
+    shade.addColorStop(1, `rgba(148, 138, 122, ${lerp(0.72, 0.86, power).toFixed(3)})`);
+    ctx.fillStyle = shade;
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
 
-    // Anchor coordinates for the two girls' backlit hair crowns (640x400)
-    const g1 = coverCoord(img, w, h, 0.295, 0.36, 0.5, 0.5);
-    const g2 = coverCoord(img, w, h, 0.765, 0.38, 0.5, 0.5);
-    const r1 = Math.min(w, h) * 0.25;
-    const r2 = Math.min(w, h) * 0.24;
+    // Calibrated coordinates on Backlit tigress (840x473): ears, crown, sunlit back-shoulder arch & cheek whiskers
+    const earL = coverCoord(img, w, h, 0.432, 0.242, 0.46, 0.46);
+    const earR = coverCoord(img, w, h, 0.525, 0.244, 0.46, 0.46);
+    const back = coverCoord(img, w, h, 0.365, 0.285, 0.46, 0.46);
+    const headC = coverCoord(img, w, h, 0.478, 0.335, 0.46, 0.46);
+    const rad = Math.min(w, h) * 0.24;
 
-    // Golden backlight flare behind their silhouettes
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    for (const [cx, cy, rad, phase] of [
-      [g1.x + r1 * 0.18, g1.y - r1 * 0.55, r1 * 1.45, 0],
-      [g2.x, g2.y - r2 * 0.58, r2 * 1.45, 1.3],
+    // Golden backlight bloom radiating behind the tigress's head & sunlit back edge
+    for (const [cx, cy, r0, ph] of [
+      [headC.x + rad * 0.12, headC.y - rad * 0.32, rad * 1.35, 0],
+      [back.x, back.y - rad * 0.10, rad * 1.05, 1.4],
     ]) {
-      const shimmer = 0.85 + 0.15 * Math.sin(t * 2.4 + phase);
-      const glow = ctx.createRadialGradient(cx, cy, rad * 0.08, cx, cy, rad);
-      glow.addColorStop(0, `rgba(255, 232, 148, ${(0.52 * power * shimmer).toFixed(3)})`);
-      glow.addColorStop(0.45, `rgba(255, 198, 86, ${(0.24 * power * shimmer).toFixed(3)})`);
+      const shimmer = 0.86 + 0.14 * Math.sin(t * 2.2 + ph);
+      const glow = ctx.createRadialGradient(cx, cy, r0 * 0.08, cx, cy, r0);
+      glow.addColorStop(0, `rgba(255, 232, 152, ${(0.44 * power * shimmer).toFixed(3)})`);
+      glow.addColorStop(0.45, `rgba(255, 198, 86, ${(0.18 * power * shimmer).toFixed(3)})`);
       glow.addColorStop(1, 'rgba(255, 180, 60, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Luminous rim-arc highlight tracing both girls' golden hair outlines
-    const drawRimArc = (cx, cy, rx, ry, startA, endA, phase) => {
-      const sweep = (t * 0.55 + phase) % 1;
-      const midA = lerp(startA, endA, sweep);
+    // Luminous rim contour tracing ear rims, right cheek whiskers & sunlit back ridge
+    const sweep = (t * 0.55) % 1;
+    const drawRimCurve = (pts, phase) => {
       ctx.save();
       ctx.lineCap = 'round';
-      // Base soft golden rim
       ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, 0, startA, endA);
-      ctx.strokeStyle = `rgba(255, 224, 118, ${(0.38 * power).toFixed(3)})`;
-      ctx.lineWidth = Math.max(2.5, w * 0.008);
+      pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      ctx.strokeStyle = `rgba(255, 224, 130, ${(0.20 * power).toFixed(3)})`;
+      ctx.lineWidth = Math.max(2.2, w * 0.0065);
       ctx.stroke();
 
-      // Traveling specular rim pulse
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, 0, Math.max(startA, midA - 0.55), Math.min(endA, midA + 0.55));
-      ctx.strokeStyle = `rgba(255, 248, 205, ${(0.78 * power).toFixed(3)})`;
-      ctx.lineWidth = Math.max(1.8, w * 0.0045);
+      const pulse = 0.5 + 0.5 * Math.sin((sweep + phase) * Math.PI * 2);
+      ctx.strokeStyle = `rgba(255, 246, 200, ${(0.22 + 0.24 * pulse) * power})`;
+      ctx.lineWidth = Math.max(1.0, w * 0.0028);
       ctx.stroke();
       ctx.restore();
     };
 
-    drawRimArc(g1.x + r1 * 0.02, g1.y + r1 * 0.08, r1 * 0.66, r1 * 0.72, -Math.PI * 0.82, -Math.PI * 0.02, 0);
-    drawRimArc(g2.x, g2.y + r2 * 0.06, r2 * 0.62, r2 * 0.68, -Math.PI * 0.92, -Math.PI * 0.08, 0.45);
+    drawRimCurve([
+      [back.x - rad * 0.22, back.y + rad * 0.42],
+      [back.x - rad * 0.14, back.y + rad * 0.06],
+      [back.x + rad * 0.06, back.y - rad * 0.12],
+      [earL.x, earL.y - rad * 0.08],
+    ], 0);
+    drawRimCurve([
+      [earR.x - rad * 0.06, earR.y - rad * 0.08],
+      [earR.x + rad * 0.09, earR.y + rad * 0.16],
+      [headC.x + rad * 0.26, headC.y + rad * 0.26],
+      [headC.x + rad * 0.14, headC.y + rad * 0.52],
+    ], 0.38);
 
-    // Sunlit backlit dust motes drifting across the warm air
-    for (let i = 0; i < 18; i++) {
+    // Sunlit backlit forest dust motes
+    for (let i = 0; i < 16; i++) {
       const seed = i * 37.3;
-      const mx = ((seed * 19.1 + t * (8 + (i % 5) * 3)) % (w + 20)) - 10;
-      const my = ((seed * 11.7 + Math.sin(t * 0.9 + i) * 14) % (h * 0.78)) + h * 0.04;
-      const alpha = (0.18 + 0.35 * Math.abs(Math.sin(t * 1.8 + i))) * power;
+      const mx = ((seed * 19.1 + t * (7 + (i % 5) * 2.6)) % (w + 20)) - 10;
+      const my = ((seed * 11.7 + Math.sin(t * 0.9 + i) * 12) % (h * 0.80)) + h * 0.05;
+      const alpha = (0.16 + 0.30 * Math.abs(Math.sin(t * 1.8 + i))) * power;
       ctx.beginPath();
-      ctx.arc(mx, my, 1 + (i % 3) * 0.55, 0, Math.PI * 2);
+      ctx.arc(mx, my, 1 + (i % 3) * 0.5, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(255, 236, 170, ${alpha.toFixed(3)})`;
       ctx.fill();
     }
     ctx.restore();
 
     const ev = (0.4 + power * 2.4).toFixed(1);
-    drawVignette(ctx, w, h, 0.25);
+    drawVignette(ctx, w, h, 0.24);
     drawBadge(ctx, `RIM BACKLIGHT · +${ev} EV`, w, h, true);
   },
 
@@ -539,7 +546,7 @@ export const DEMOS = {
 
   // 4. Butterfly Lighting — Marlene Dietrich Glamour Portrait + Overhead Key & Nose Butterfly Shadow
   'butterfly-lighting': (ctx, w, h, t, state) => {
-    drawDarkBackdrop(ctx, w, h, '#141414');
+    drawDarkBackdrop(ctx, w, h, '#141416');
     const img = state.img;
 
     const elevNorm = state.pointer.inside
@@ -548,50 +555,71 @@ export const DEMOS = {
     const elevDeg = Math.round(lerp(18, 58, elevNorm));
     const sweet = 1 - clamp(Math.abs(elevDeg - 45) / 20, 0, 1);
 
-    if (img) {
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.48 });
+    // Portrait Roman marble bust (651x893, CMA 1925.943): frame with contain so crown & chin never crop,
+    // and feather vertical edges seamlessly into the studio charcoal backdrop.
+    let bx = w * 0.25, by = 0, bwImg = w * 0.5, bhImg = h;
+    if (img && img.naturalWidth > 0) {
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      const sc = Math.min(w / iw, h / ih);
+      bwImg = iw * sc;
+      bhImg = ih * sc;
+      bx = (w - bwImg) * 0.5;
+      by = (h - bhImg) * 0.5;
+      ctx.drawImage(img, bx, by, bwImg, bhImg);
+      // Soft side feather masks so museum studio frame melts smoothly into canvas backdrop
+      const featherW = Math.max(12, bwImg * 0.14);
+      const gl = ctx.createLinearGradient(bx, 0, bx + featherW, 0);
+      gl.addColorStop(0, '#141416');
+      gl.addColorStop(1, 'rgba(20, 20, 22, 0)');
+      ctx.fillStyle = gl;
+      ctx.fillRect(bx - 1, by, featherW + 2, bhImg);
+      const gr = ctx.createLinearGradient(bx + bwImg - featherW, 0, bx + bwImg, 0);
+      gr.addColorStop(0, 'rgba(20, 20, 22, 0)');
+      gr.addColorStop(1, '#141416');
+      ctx.fillStyle = gr;
+      ctx.fillRect(bx + bwImg - featherW - 1, by, featherW + 2, bhImg);
     }
 
-    // Exact nose bridge & under-nose butterfly shadow coordinates (640x400)
-    const forehead = coverCoord(img, w, h, 0.445, 0.32, 0.5, 0.48);
-    const noseTip = coverCoord(img, w, h, 0.434, 0.625, 0.5, 0.48);
-    const butterflyPt = coverCoord(img, w, h, 0.435, 0.665, 0.5, 0.48);
+    // Calibrated facial symmetry axis & under-nose butterfly shadow on Empress Claudia Octavia bust
+    const forehead = { x: bx + bwImg * 0.515, y: by + bhImg * 0.28 };
+    const noseTip = { x: bx + bwImg * 0.518, y: by + bhImg * 0.405 };
+    const butterflyPt = { x: bx + bwImg * 0.518, y: by + bhImg * 0.436 };
 
-    // Overhead glamour key-light cone along center axis
+    // Overhead glamour key-light cone focused cleanly on the marble face
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     const topX = forehead.x;
-    const topY = h * lerp(0.18, 0.03, elevNorm);
+    const topY = by + bhImg * lerp(0.11, 0.03, elevNorm);
     const spot = ctx.createRadialGradient(
       forehead.x,
-      lerp(forehead.y, noseTip.y, 0.45),
-      4,
+      lerp(forehead.y, noseTip.y, 0.38),
+      3,
       forehead.x,
-      forehead.y + h * 0.14,
-      Math.max(w, h) * 0.55
+      forehead.y + bhImg * 0.12,
+      bwImg * 0.44
     );
-    spot.addColorStop(0, `rgba(255, 255, 255, ${(0.18 + 0.18 * elevNorm).toFixed(3)})`);
-    spot.addColorStop(0.5, `rgba(235, 235, 240, ${(0.06 + 0.08 * elevNorm).toFixed(3)})`);
+    spot.addColorStop(0, `rgba(255, 250, 240, ${(0.12 + 0.13 * elevNorm).toFixed(3)})`);
+    spot.addColorStop(0.55, `rgba(235, 232, 228, ${(0.04 + 0.05 * elevNorm).toFixed(3)})`);
     spot.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.fillStyle = spot;
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
 
-    // Subtle cheekbone & under-chin sculptural falloff
+    // Subtle sculptural cheekbone & studio edge falloff
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    const vig = ctx.createRadialGradient(forehead.x, noseTip.y * 0.82, w * 0.14, forehead.x, h * 0.5, w * 0.68);
+    const vig = ctx.createRadialGradient(forehead.x, noseTip.y * 0.9, w * 0.14, forehead.x, h * 0.5, w * 0.68);
     vig.addColorStop(0, 'rgba(255,255,255,1)');
-    vig.addColorStop(1, `rgba(120,120,125,${lerp(0.85, 0.68, elevNorm)})`);
+    vig.addColorStop(1, `rgba(128,128,134,${lerp(0.86, 0.70, elevNorm)})`);
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
 
     // Editorial symmetry axis + butterfly shadow bracket callout
     ctx.save();
-    // Vertical overhead light axis
     ctx.setLineDash([3, 4]);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+    ctx.strokeStyle = 'rgba(255, 248, 230, 0.36)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(topX, topY + 8);
@@ -600,22 +628,22 @@ export const DEMOS = {
     ctx.setLineDash([]);
 
     // Overhead lamp icon
-    drawLampNode(ctx, topX, topY + 6, noseTip.x, noseTip.y, 'rgba(245,245,250,ALPHA)', 0.9, 5);
+    drawLampNode(ctx, topX, topY + 6, noseTip.x, noseTip.y, 'rgba(255,244,218,ALPHA)', 0.92, 5);
 
-    // Delicate butterfly shadow callout bracket under the nose
-    const bw = Math.max(18, w * 0.062);
-    const bh = Math.max(9, h * 0.048);
+    // Delicate butterfly shadow callout bracket directly under the nose
+    const bw = Math.max(16, bwImg * 0.16);
+    const bh = Math.max(8, bhImg * 0.042);
     const pulse = 0.75 + 0.25 * Math.sin(t * 3.0);
-    ctx.strokeStyle = `rgba(255, 255, 255, ${(0.42 + 0.5 * sweet * pulse).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(255, 248, 232, ${(0.46 + 0.48 * sweet * pulse).toFixed(3)})`;
     ctx.lineWidth = 1.25;
     roundRect(ctx, butterflyPt.x - bw / 2, butterflyPt.y - bh / 2, bw, bh, 4);
     ctx.stroke();
 
-    // Small butterfly wing symmetry ticks
+    // Small butterfly wing symmetry arc
     ctx.beginPath();
     ctx.moveTo(butterflyPt.x - bw * 0.34, butterflyPt.y);
     ctx.quadraticCurveTo(butterflyPt.x, butterflyPt.y + bh * 0.35, butterflyPt.x + bw * 0.34, butterflyPt.y);
-    ctx.strokeStyle = `rgba(255, 232, 180, ${(0.35 + 0.55 * sweet).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(255, 232, 180, ${(0.40 + 0.52 * sweet).toFixed(3)})`;
     ctx.lineWidth = 1.1;
     ctx.stroke();
     ctx.restore();
@@ -731,7 +759,7 @@ export const DEMOS = {
 
   // 6. Volumetric Light (God Rays) — Misty Forest & Castle Spire + Animated Tyndall Beams & Mist
   'volumetric-light': (ctx, w, h, t, state) => {
-    drawDarkBackdrop(ctx, w, h, '#1a1916');
+    drawDarkBackdrop(ctx, w, h, '#151310');
     const img = state.img;
 
     const scatter = state.pointer.inside
@@ -740,11 +768,11 @@ export const DEMOS = {
     const angleShift = state.pointer.inside ? (state.pointer.x - 0.5) * 0.14 : Math.sin(t * 0.45) * 0.05;
 
     if (img) {
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.5 });
+      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.44 });
     }
 
-    // Align volumetric shafts with the real sunbeams slicing past the ridge & castle spire (640x400)
-    const spire = coverCoord(img, w, h, 0.475, 0.40, 0.5, 0.5);
+    // Align volumetric shafts with the high sunlit cathedral windows slicing down-right into the nave
+    const spire = coverCoord(img, w, h, 0.42, 0.36, 0.5, 0.44);
 
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
@@ -812,78 +840,22 @@ export const DEMOS = {
     drawBadge(ctx, `TYNDALL SCATTER · MIST ${pct}%`, w, h, true);
   },
 
-  // 7. Low-Key Lighting — Georges de La Tour Oil Lamp + Organic Candle Flicker & Shadow Ratio
+  // Reveal how a lifted black point changes the low-key balance without moving the highlights.
   'low-key-lighting': (ctx, w, h, t, state) => {
-    drawDarkBackdrop(ctx, w, h, '#0c0907');
+    drawDarkBackdrop(ctx, w, h, '#100e0b');
     const img = state.img;
-
-    // Interactive darkness ratio (left = extreme low-key 14:1, right = lifted fill 3:1)
-    const darkness = state.pointer.inside
-      ? clamp(1 - state.pointer.x * 0.75, 0.25, 1)
-      : 0.78 + 0.18 * Math.sin(t * 0.75);
-
-    if (img) {
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.5 });
-    }
-
-    // Exact oil-lamp flame center on La Tour's painting (640x400)
-    const flame = coverCoord(img, w, h, 0.658, 0.53, 0.5, 0.5);
-    const flicker =
-      0.92 +
-      0.045 * Math.sin(t * 7.3) +
-      0.03 * Math.sin(t * 13.7 + 1.2) +
-      0.02 * Math.cos(t * 21.1);
-
-    // Crushing velvety low-key shadow vignette centered on the lamp + face
-    ctx.save();
-    ctx.globalCompositeOperation = 'multiply';
-    const focusX = lerp(flame.x, w * 0.45, 0.36);
-    const focusY = flame.y;
-    const shadow = ctx.createRadialGradient(
-      focusX,
-      focusY,
-      Math.min(w, h) * 0.16,
-      focusX,
-      focusY,
-      Math.max(w, h) * 0.72
-    );
-    shadow.addColorStop(0, 'rgba(255, 252, 245, 1)');
-    shadow.addColorStop(0.55, `rgba(165, 130, 102, ${lerp(0.95, 0.62, darkness)})`);
-    shadow.addColorStop(1, `rgba(18, 12, 9, ${lerp(0.55, 0.94, darkness)})`);
-    ctx.fillStyle = shadow;
-    ctx.fillRect(0, 0, w, h);
-    ctx.restore();
-
-    // Warm candlelight radial bloom & delicate rising smoke wisp
+    if (!img?.naturalWidth) return;
+    const u = state.pointer.inside ? state.pointer.x : .5 - .5 * Math.cos(t * 1.37);
+    const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+    const rw = img.naturalWidth * scale, rh = img.naturalHeight * scale;
+    const x = (w-rw)/2, y = (h-rh)/2;
+    ctx.drawImage(img, x, y, rw, rh);
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    const r = Math.min(w, h) * 0.52 * flicker;
-    const glow = ctx.createRadialGradient(flame.x, flame.y, 2, flame.x, flame.y, r);
-    glow.addColorStop(0, `rgba(255, 240, 190, ${(0.55 * flicker).toFixed(3)})`);
-    glow.addColorStop(0.22, `rgba(255, 168, 66, ${(0.28 * flicker).toFixed(3)})`);
-    glow.addColorStop(0.6, `rgba(215, 96, 28, ${(0.10 * flicker).toFixed(3)})`);
-    glow.addColorStop(1, 'rgba(215, 96, 28, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle curled smoke filament rising from the flame tip
-    ctx.beginPath();
-    const tipY = flame.y - h * 0.08;
-    ctx.moveTo(flame.x, tipY);
-    for (let i = 1; i <= 14; i++) {
-      const p = i / 14;
-      const sx = flame.x + Math.sin(t * 2.2 - p * 4.5) * (3 + p * 8);
-      const sy = tipY - p * h * 0.34;
-      ctx.lineTo(sx, sy);
-    }
-    ctx.strokeStyle = 'rgba(230, 210, 185, 0.14)';
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
+    ctx.globalAlpha = .32 * u;
+    ctx.fillStyle = '#f8ebdc';
+    ctx.fillRect(x, y, rw, rh);
     ctx.restore();
-
-    const ratio = Math.round(lerp(3, 14, darkness));
-    const shadowPct = Math.round(lerp(48, 82, darkness));
-    drawBadge(ctx, `LOW-KEY · ${ratio}:1 · ${shadowPct}% SHADOW`, w, h, true);
   },
 
   // 8. Chiaroscuro — Caravaggio's Calling of Saint Matthew + Diagonal Tenebrist Light Wedge
@@ -965,74 +937,87 @@ export const DEMOS = {
 
   // 9. Practical Lighting — Edward Hopper's Nighthawks + Fluorescent Diner Source & 1/d² Spill
   'practical-lighting': (ctx, w, h, t, state) => {
-    drawDarkBackdrop(ctx, w, h, '#0e1414');
+    drawDarkBackdrop(ctx, w, h, '#0e0b08');
     const img = state.img;
 
-    // Practical light dimmer: interactive with pointer.x, or smooth breathing hum
-    const hum = 0.97 + 0.03 * Math.sin(t * 28) * Math.sin(t * 3.1);
+    // Practical lantern dimmer: interactive with pointer.x, or smooth candle flicker
+    const hum = 0.96 + 0.04 * Math.sin(t * 17) * Math.sin(t * 3.7);
     const power = state.pointer.inside
       ? clamp(state.pointer.x, 0.12, 1) * hum
       : (0.72 + 0.26 * Math.sin(t * 0.9)) * hum;
 
-    if (img) {
-      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.56, alignY: 0.5 });
+    // Preserve full vertical composition (glowing lantern at bottom-left + lit face at top-right)
+    let rx = 0, ry = 0, rw = w, rh = h;
+    if (img && img.naturalWidth && img.naturalHeight) {
+      const sc = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+      rw = img.naturalWidth * sc;
+      rh = img.naturalHeight * sc;
+      rx = (w - rw) / 2;
+      ry = (h - rh) / 2;
+      ctx.save();
+      ctx.filter = 'blur(12px) brightness(0.32)';
+      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover' });
+      ctx.filter = 'none';
+      ctx.restore();
+      ctx.drawImage(img, rx, ry, rw, rh);
     }
 
-    // Center of the glowing fluorescent diner interior in Nighthawks (560x306)
-    const diner = coverCoord(img, w, h, 0.72, 0.44, 0.56, 0.5);
+    // Calibrated lantern center in Saint Peter Repentant (bottom-left practical lamp)
+    const lampX = rx + rw * 0.105;
+    const lampY = ry + rh * 0.735;
 
-    // Dim the night street proportionally when practical diner light dims
+    // Dim the room proportionally when practical lantern dims
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
     const nightAmt = 1 - power;
     if (nightAmt > 0.02) {
-      ctx.fillStyle = `rgba(18, 28, 32, ${(nightAmt * 0.82).toFixed(3)})`;
+      ctx.fillStyle = `rgba(22, 16, 12, ${(nightAmt * 0.84).toFixed(3)})`;
       ctx.fillRect(0, 0, w, h);
     }
     ctx.restore();
 
-    // Practical fluorescent glow inside the diner + turquoise-yellow spill onto sidewalk
+    // Warm candlelight practical glow radiating from the lantern toward hands & face
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     const halo = ctx.createRadialGradient(
-      diner.x,
-      diner.y,
-      6,
-      diner.x,
-      diner.y,
-      Math.max(w, h) * 0.75
+      lampX,
+      lampY,
+      4,
+      lampX,
+      lampY,
+      Math.max(rw, rh) * 0.95
     );
-    halo.addColorStop(0, `rgba(248, 255, 198, ${(0.36 * power).toFixed(3)})`);
-    halo.addColorStop(0.32, `rgba(190, 236, 178, ${(0.18 * power).toFixed(3)})`);
-    halo.addColorStop(0.68, `rgba(92, 178, 162, ${(0.08 * power).toFixed(3)})`);
-    halo.addColorStop(1, 'rgba(40, 90, 90, 0)');
+    halo.addColorStop(0, `rgba(255, 232, 172, ${(0.42 * power).toFixed(3)})`);
+    halo.addColorStop(0.32, `rgba(242, 178, 96, ${(0.20 * power).toFixed(3)})`);
+    halo.addColorStop(0.68, `rgba(182, 98, 42, ${(0.08 * power).toFixed(3)})`);
+    halo.addColorStop(1, 'rgba(60, 30, 12, 0)');
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
 
-    // Animated inverse-square (1/d²) spill falloff rings radiating out from the diner window
+    // Animated inverse-square (1/d²) spill falloff arcs rising from lantern toward Saint Peter
     ctx.save();
     for (let i = 0; i < 3; i++) {
       const p = ((t * 0.36 + i / 3) % 1);
-      const rad = lerp(w * 0.08, w * 0.62, easeOutCubic(p));
-      const a = (1 - p) * 0.28 * power;
+      const rad = lerp(rw * 0.10, rh * 0.72, easeOutCubic(p));
+      const a = (1 - p) * 0.32 * power;
       ctx.beginPath();
-      ctx.arc(diner.x, diner.y, rad, Math.PI * 0.58, Math.PI * 1.18);
-      ctx.strokeStyle = `rgba(225, 252, 185, ${a.toFixed(3)})`;
-      ctx.lineWidth = 1.15;
+      ctx.arc(lampX, lampY, rad, -Math.PI * 0.45, Math.PI * 0.05);
+      ctx.strokeStyle = `rgba(255, 224, 152, ${a.toFixed(3)})`;
+      ctx.lineWidth = 1.2;
       ctx.stroke();
     }
 
-    // Small practical-source anchor ring inside diner ceiling
+    // Practical-source anchor dot on the lantern flame
     ctx.beginPath();
-    ctx.arc(diner.x, diner.y - h * 0.14, 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255, 255, 210, ${(0.6 + 0.4 * power).toFixed(3)})`;
+    ctx.arc(lampX, lampY, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 240, 190, ${(0.65 + 0.35 * power).toFixed(3)})`;
     ctx.fill();
     ctx.restore();
 
     const pct = Math.round(power * 100);
     drawVignette(ctx, w, h, 0.25);
-    drawBadge(ctx, `PRACTICAL · DINER ${pct}% · 1/d²`, w, h, true);
+    drawBadge(ctx, `PRACTICAL · LANTERN ${pct}% · 1/d²`, w, h, true);
   },
 
   // 10. Ambient Occlusion — Exact 3-Pass Compositing Wipe (Direct | AO Pass | Multiplied Final)
@@ -1040,88 +1025,57 @@ export const DEMOS = {
     drawDarkBackdrop(ctx, w, h, '#191a1c');
     const img = state.img;
 
-    // Exact 3 vertical bands of ambient-occlusion.webp (560x1260):
-    // Top = Standard/Direct lighting, Middle = Pure AO Pass, Bottom = Multiplied Final
-    const bandDirect = { sx: 0, sy: 0.005, sw: 1, sh: 0.324, fit: 'cover', alignX: 0.5, alignY: 0.58 };
-    const bandAO = { sx: 0, sy: 0.338, sw: 1, sh: 0.324, fit: 'cover', alignX: 0.5, alignY: 0.58 };
-    const bandFinal = { sx: 0, sy: 0.671, sw: 1, sh: 0.324, fit: 'cover', alignX: 0.5, alignY: 0.58 };
-
-    // Animated dual-curtain wipe (or interactive pointer wipe between Direct -> AO -> Final)
-    let split1, split2;
-    if (state.pointer.inside) {
-      const px = clamp(state.pointer.x, 0.08, 0.92);
-      split1 = clamp(px - 0.18, 0.04, 0.86);
-      split2 = clamp(px + 0.18, 0.14, 0.96);
-    } else {
-      const sweep = 0.5 + 0.36 * Math.sin(t * 0.78);
-      split1 = clamp(sweep - 0.22, 0.08, 0.74);
-      split2 = clamp(sweep + 0.22, 0.26, 0.92);
-    }
-
-    const x1 = Math.round(w * split1);
-    const x2 = Math.round(w * split2);
+    const split = state.pointer.inside
+      ? clamp(state.pointer.x, 0.14, 0.86)
+      : 0.5 + 0.32 * Math.sin(t * 0.82);
+    const sx = Math.round(w * split);
 
     if (img) {
-      // Zone 1: Left — Direct Shading (no AO)
+      // Left zone: Flat Ambient (lifted crevices, weakened contact shadows)
       ctx.save();
       ctx.beginPath();
-      ctx.rect(0, 0, x1, h);
+      ctx.rect(0, 0, sx, h);
       ctx.clip();
-      drawImageFit(ctx, img, 0, 0, w, h, bandDirect);
+      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.5 });
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = 'rgba(210, 198, 178, 0.34)';
+      ctx.fillRect(0, 0, sx, h);
       ctx.restore();
 
-      // Zone 2: Middle — Pure Ambient Occlusion Pass
+      // Right zone: Real Architectural AO (deep recessed coffer corner shadows)
       ctx.save();
       ctx.beginPath();
-      ctx.rect(x1, 0, x2 - x1, h);
+      ctx.rect(sx, 0, w - sx, h);
       ctx.clip();
-      drawImageFit(ctx, img, 0, 0, w, h, bandAO);
-      ctx.restore();
-
-      // Zone 3: Right — Multiplied Final (Direct × AO)
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(x2, 0, w - x2, h);
-      ctx.clip();
-      drawImageFit(ctx, img, 0, 0, w, h, bandFinal);
+      drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.5 });
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = 'rgba(218, 206, 190, 0.92)';
+      ctx.fillRect(sx, 0, w - sx, h);
       ctx.restore();
     }
 
-    // Crisp wipe dividers & handle dots
+    // Crisp wipe divider & center handle
     ctx.save();
-    for (const sx of [x1, x2]) {
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(sx + 0.5, 0);
-      ctx.lineTo(sx + 0.5, h);
-      ctx.stroke();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(sx + 0.5, 0);
+    ctx.lineTo(sx + 0.5, h);
+    ctx.stroke();
 
-      // Subtle shadow beside divider
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(sx + 2, 0);
-      ctx.lineTo(sx + 2, h);
-      ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(sx + 0.5, h * 0.5, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fbf9f5';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(20, 20, 22, 0.65)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
 
-      // Center grip knob
-      ctx.beginPath();
-      ctx.arc(sx + 0.5, h * 0.5, 5, 0, Math.PI * 2);
-      ctx.fillStyle = '#fbf9f5';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(20, 20, 22, 0.65)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-    }
-
-    // Top zone micro-labels (only show when each zone is wide enough)
-    if (x1 > 56) drawPillTag(ctx, Math.min(10, x1 - 54), 10, 'DIRECT', { dark: true });
-    if (x2 - x1 > 62) drawPillTag(ctx, (x1 + x2) / 2, 10, 'AO PASS', { dark: false, align: 'center' });
-    if (w - x2 > 68) drawPillTag(ctx, w - 10, 10, 'FINAL × AO', { dark: true, align: 'right' });
+    if (sx > 72) drawPillTag(ctx, 10, 10, 'FLAT AMBIENT', { dark: true });
+    if (w - sx > 78) drawPillTag(ctx, w - 10, 10, 'CREVICE AO', { dark: false, align: 'right' });
     ctx.restore();
 
-    drawBadge(ctx, 'DIRECT × AO · CONTACT SHADOW', w, h, true);
+    drawBadge(ctx, 'AMBIENT OCCLUSION · COFFER CREVICES', w, h, true);
   },
 
   // 11. Subsurface Scattering — Backlit Hand/Fingers + Interactive Ruby Translucent Scatter Glow
@@ -1260,10 +1214,10 @@ export const DEMOS = {
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
 
-    // Real billboard & umbrella neon blooms (560x349)
-    const cyanSign = coverCoord(img, w, h, 0.08, 0.22, 0.5, 0.52);
-    const tealUmbrella = coverCoord(img, w, h, 0.34, 0.54, 0.5, 0.52);
-    const magentaCluster = coverCoord(img, w, h, 0.72, 0.32, 0.5, 0.52);
+    // Real Wan Chai Hong Kong neon sign clusters (Stewart Road CC0 photo)
+    const magentaSign = coverCoord(img, w, h, 0.38, 0.24, 0.5, 0.52);
+    const cyanCluster = coverCoord(img, w, h, 0.62, 0.56, 0.5, 0.52);
+    const amberShop = coverCoord(img, w, h, 0.16, 0.72, 0.5, 0.52);
 
     const cyanFlicker = 0.82 + 0.18 * Math.sin(t * 4.7) * Math.cos(t * 1.9);
     const magFlicker = 0.8 + 0.2 * Math.sin(t * 3.8 + 1.5);
@@ -1271,35 +1225,28 @@ export const DEMOS = {
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
 
-    // Cyan neon pulse (left billboard + translucent umbrella)
-    const cPower = lerp(0.55, 0.22, balance) * cyanFlicker;
-    for (const [pt, rad] of [
-      [cyanSign, w * 0.34],
-      [tealUmbrella, w * 0.26],
+    // Emerald-cyan neon pulse on the overhanging mahjong signboard
+    const cPower = lerp(0.46, 0.18, balance) * cyanFlicker;
+    const cg = ctx.createRadialGradient(cyanCluster.x, cyanCluster.y, 2, cyanCluster.x, cyanCluster.y, w * 0.30);
+    cg.addColorStop(0, `rgba(0, 240, 225, ${(cPower * 0.75).toFixed(3)})`);
+    cg.addColorStop(0.5, `rgba(0, 185, 215, ${(cPower * 0.26).toFixed(3)})`);
+    cg.addColorStop(1, 'rgba(0, 150, 220, 0)');
+    ctx.fillStyle = cg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Crimson / magenta vertical neon pulse on upper-left overhanging sign + warm street bounce
+    const mPower = lerp(0.20, 0.48, balance) * magFlicker;
+    for (const [pt, rad, rgba0] of [
+      [magentaSign, w * 0.28, `rgba(255, 48, 122, ${(mPower * 0.72).toFixed(3)})`],
+      [amberShop, w * 0.22, `rgba(255, 138, 64, ${(mPower * 0.42).toFixed(3)})`],
     ]) {
-      const g = ctx.createRadialGradient(pt.x, pt.y, 2, pt.x, pt.y, rad);
-      g.addColorStop(0, `rgba(0, 240, 255, ${(cPower * 0.85).toFixed(3)})`);
-      g.addColorStop(0.5, `rgba(0, 175, 235, ${(cPower * 0.32).toFixed(3)})`);
-      g.addColorStop(1, 'rgba(0, 150, 220, 0)');
-      ctx.fillStyle = g;
+      const mg = ctx.createRadialGradient(pt.x, pt.y, 2, pt.x, pt.y, rad);
+      mg.addColorStop(0, rgba0);
+      mg.addColorStop(0.5, `rgba(255, 72, 148, ${(mPower * 0.20).toFixed(3)})`);
+      mg.addColorStop(1, 'rgba(255, 42, 133, 0)');
+      ctx.fillStyle = mg;
       ctx.fillRect(0, 0, w, h);
     }
-
-    // Magenta / warm-neon pulse (right signs & crowd rim)
-    const mPower = lerp(0.24, 0.58, balance) * magFlicker;
-    const mg = ctx.createRadialGradient(
-      magentaCluster.x,
-      magentaCluster.y,
-      2,
-      magentaCluster.x,
-      magentaCluster.y,
-      w * 0.42
-    );
-    mg.addColorStop(0, `rgba(255, 48, 138, ${(mPower * 0.75).toFixed(3)})`);
-    mg.addColorStop(0.45, `rgba(255, 92, 168, ${(mPower * 0.26).toFixed(3)})`);
-    mg.addColorStop(1, 'rgba(255, 42, 133, 0)');
-    ctx.fillStyle = mg;
-    ctx.fillRect(0, 0, w, h);
 
     // Wet asphalt neon reflection shimmer along bottom edge
     for (let i = 0; i < 6; i++) {
@@ -1371,11 +1318,11 @@ export const DEMOS = {
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
 
-    // 4-point star-glints flashing as the specular band crosses the curved red hood & fender ridge
+    // 4-point star-glints calibrated to glass rim, goblet bowl & fruit highlights on CMA 1962.292
     const glints = [
-      { pt: coverCoord(img, w, h, 0.265, 0.52, 0.5, 0.55), trigger: 0.27 },
-      { pt: coverCoord(img, w, h, 0.485, 0.46, 0.5, 0.55), trigger: 0.50 },
-      { pt: coverCoord(img, w, h, 0.68, 0.29, 0.5, 0.55), trigger: 0.70 },
+      { pt: coverCoord(img, w, h, 0.46, 0.38, 0.5, 0.55), trigger: 0.34 },
+      { pt: coverCoord(img, w, h, 0.49, 0.53, 0.5, 0.55), trigger: 0.52 },
+      { pt: coverCoord(img, w, h, 0.62, 0.64, 0.5, 0.55), trigger: 0.72 },
     ];
     for (const gl of glints) {
       const dist = Math.abs(sweep - gl.trigger);

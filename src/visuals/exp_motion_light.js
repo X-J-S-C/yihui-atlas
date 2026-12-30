@@ -7,8 +7,7 @@ import {
   lerp,
   smoothstep,
   easeInOutCubic,
-  easeOutCubic,
-  springEval,
+
   roundRect,
   drawBadge,
   drawImageFit,
@@ -64,13 +63,6 @@ function drawMagneticHover(ctx, w, h, t, state) {
   ctx.fillStyle = '#efe9de';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle photographic magnetic iron-filings field texture if reference image loaded
-  if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover' });
-    ctx.restore();
-  }
 
   // Editorial warm vignette
   const bgVig = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
@@ -271,7 +263,7 @@ function drawParallaxTilt(ctx, w, h, t, state) {
   roundRect(ctx, cardX, cardY, cw, ch, 10);
   ctx.clip();
 
-  // Warm paper base + subtle lenticular reference photo sheen
+  // Warm paper base beneath the moving texture
   const surfGrad = ctx.createLinearGradient(cardX, cardY, cardX + cw, cardY + ch);
   surfGrad.addColorStop(0, '#f3eadb');
   surfGrad.addColorStop(0.5, '#e7dbc6');
@@ -279,12 +271,6 @@ function drawParallaxTilt(ctx, w, h, t, state) {
   ctx.fillStyle = surfGrad;
   ctx.fillRect(cardX, cardY, cw, ch);
 
-  if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    ctx.save();
-    ctx.globalAlpha = 0.22;
-    drawImageFit(ctx, state.img, cardX - 10 + nx * 10, cardY - 6 + ny * 6, cw + 20, ch + 12, { fit: 'cover' });
-    ctx.restore();
-  }
 
   // Layer 1 (mid depth): fine architectural diagonal texture shifting with tilt
   ctx.strokeStyle = 'rgba(42, 34, 28, 0.09)';
@@ -367,28 +353,12 @@ function drawInertiaScroll(ctx, w, h, t, state) {
   const listX = pad;
   const listY = pad;
 
-  // Cycle 5.6s: flick launch -> inertial glide -> overscroll rubber-band stretch -> spring settle
-  const cycle = 5.6;
-  const u = ((t + 0.6) % cycle) / cycle;
-  let scroll = 0;
-  let stretch = 0;
-  let vel = 0;
-  if (u < 0.52) {
-    const p = u / 0.52;
-    scroll = 138 * easeOutCubic(p);
-    vel = Math.pow(1 - p, 1.8);
-  } else if (u < 0.72) {
-    const p = (u - 0.52) / 0.20;
-    const band = Math.sin(p * Math.PI);
-    scroll = 138 + band * 24;
-    stretch = band * 1.0;
-    vel = Math.cos(p * Math.PI) * 0.45;
-  } else {
-    const p = (u - 0.72) / 0.28;
-    const sp = springEval(p * 1.4, 150, 14);
-    scroll = lerp(138, 0, clamp(sp, 0, 1.12));
-    vel = -Math.sin(p * Math.PI) * 0.65;
-  }
+  const u = state.pointer.inside ? state.pointer.x : ((t + .6) % 5.6) / 5.6;
+  // Position and velocity are one underdamped step response and its derivative.
+  const decay = 5.8, frequency = 9;
+  const distance = s => 1 - Math.exp(-decay*s) * (Math.cos(frequency*s) + decay/frequency * Math.sin(frequency*s));
+  const velocityY = s => Math.exp(-decay*s) * Math.sin(frequency*s) * .58 * listH;
+  const stretch = clamp((distance(u) - 1) * 8);
 
   // Phone/viewport frame
   ctx.save();
@@ -416,11 +386,12 @@ function drawInertiaScroll(ctx, w, h, t, state) {
   ctx.save();
   roundRect(ctx, listX + 2, listY + 2, listW - 4, listH - 4, 8);
   ctx.clip();
-  const rowH = compact ? 32 : 38;
   const rowGap = compact ? 6 : 8;
+  const rowH = Math.max(compact ? 32 : 38, (listH - 20 - 3 * rowGap) / 4);
+  const limit = items.length * (rowH + rowGap) - rowGap + 20 - listH;
+  const scroll = limit * distance(u);
   items.forEach((it, i) => {
-    const gapBoost = stretch * (i * 2.2);
-    const ry = listY + 10 + i * (rowH + rowGap) + gapBoost - scroll;
+    const ry = listY + 10 + i * (rowH + rowGap) - scroll;
     roundRect(ctx, listX + 9, ry, listW - 22, rowH, 6);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
@@ -444,7 +415,7 @@ function drawInertiaScroll(ctx, w, h, t, state) {
 
   // Scrollbar thumb
   const thumbH = Math.max(18, listH * 0.32 - stretch * 8);
-  const thumbY = listY + 8 + clamp(scroll / 145) * (listH - thumbH - 16);
+  const thumbY = listY + 8 + clamp(scroll / limit) * (listH - thumbH - 16);
   roundRect(ctx, listX + listW - 7, thumbY, 3.5, thumbH, 2);
   ctx.fillStyle = stretch > 0.1 ? VERMILION : 'rgba(28, 26, 23, 0.32)';
   ctx.fill();
@@ -476,8 +447,7 @@ function drawInertiaScroll(ctx, w, h, t, state) {
   for (let i = 0; i <= steps; i++) {
     const s = i / steps;
     const px = gx + s * gw;
-    const decay = Math.exp(-s * 3.1) * Math.cos(s * 9.5 - u * 6.5);
-    const py = gMidY - decay * (listH * 0.28);
+    const py = gMidY - velocityY(s);
     if (i === 0) ctx.moveTo(px, py);
     else ctx.lineTo(px, py);
   }
@@ -485,7 +455,7 @@ function drawInertiaScroll(ctx, w, h, t, state) {
 
   // Live velocity dot
   const dotX = gx + u * gw;
-  const dotY = gMidY - vel * (listH * 0.25);
+  const dotY = gMidY - velocityY(u);
   ctx.beginPath();
   ctx.arc(dotX, dotY, 4, 0, TAU);
   ctx.fillStyle = VERMILION;
@@ -493,7 +463,7 @@ function drawInertiaScroll(ctx, w, h, t, state) {
 
   ctx.font = `600 ${compact ? 8 : 9.5}px ui-monospace, monospace`;
   ctx.fillStyle = stretch > 0.1 ? VERMILION : '#5c5248';
-  ctx.fillText(stretch > 0.1 ? 'RUBBER-BAND' : `DAMP ζ=0.82`, gx, listY + listH - 22);
+  ctx.fillText(stretch > 0.1 ? 'RUBBER-BAND' : 'DAMPED', gx, listY + listH - 22);
 
   if (!compact) {
     drawBadge(ctx, stretch > 0.1 ? 'OVERSCROLL · RUBBER-BAND' : 'INERTIA · EXPONENTIAL DAMP', w, h, false);
@@ -501,22 +471,90 @@ function drawInertiaScroll(ctx, w, h, t, state) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Caustics — 焦散光影 (Integrates real glass caustics photo + refractive web!)
+// 4. Caustics — 焦散光影 (Real cobalt glass caustics photo Caustic7 + photo-anchored refractive shimmer & cusps)
 // ---------------------------------------------------------------------------
 function drawCaustics(ctx, w, h, t, state) {
   const compact = isCompact(state, w);
-  const p = getPointer(state, w, h, t + 0.5, 0.25, 0.18, 0.72, 0.54);
+  const p = getPointer(state, w, h, t + 0.5, 0.22, 0.16, 0.65, 0.48);
+  const sweep = state.pointer.inside ? clamp(state.pointer.x, 0, 1) : 0.5 + 0.5 * Math.sin(t * 0.9);
+  const shiftX = (sweep - 0.5) * (compact ? 6 : 11);
+  const shiftY = ((p.y / h) - 0.5) * (compact ? 4 : 7);
 
-  // Base: real glass/water caustics photograph when available, else rich deep aqua pool
+  // 1) Base: real cobalt-blue glass vase caustics photo rendered cleanly without muddy wash
   if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover' });
-    // Subtle dark amber-teal cinema grade so animated caustic filaments pop cleanly
-    const grade = ctx.createLinearGradient(0, 0, w, h);
-    grade.addColorStop(0, 'rgba(18, 22, 24, 0.36)');
-    grade.addColorStop(0.55, 'rgba(20, 32, 34, 0.24)');
-    grade.addColorStop(1, 'rgba(12, 16, 18, 0.48)');
-    ctx.fillStyle = grade;
-    ctx.fillRect(0, 0, w, h);
+    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover', alignX: 0.46, alignY: 0.5 });
+
+    // 2) Optical caustic-envelope shimmer derived directly from the real photo's bright refracted web (left wall zone)
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(w * 0.58, 0);
+    ctx.lineTo(w * 0.48, h * 0.54);
+    ctx.lineTo(w * 0.34, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.clip();
+
+    const pulse = 0.55 + 0.45 * Math.sin(t * 1.85);
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = 0.22 + 0.18 * pulse;
+    ctx.filter = `contrast(1.45) brightness(1.18) blur(${compact ? 0.8 : 1.3}px)`;
+    drawImageFit(ctx, state.img, shiftX, shiftY, w, h, { fit: 'cover', alignX: 0.46, alignY: 0.5 });
+    ctx.filter = 'none';
+    ctx.restore();
+
+    // 3) Calibrated glass-rim refraction rays & bright caustic cusp callouts anchored to Caustic7 geometry
+    const rimPts = [
+      { x: w * 0.48, y: h * 0.55 },
+      { x: w * 0.56, y: h * 0.49 },
+      { x: w * 0.40, y: h * 0.65 },
+    ];
+    const cusps = [
+      { x: w * 0.275 + shiftX * 0.55, y: h * 0.355 + shiftY * 0.55, label: 'CUSP A' },
+      { x: w * 0.165 + shiftX * 0.70, y: h * 0.625 + shiftY * 0.60, label: 'CUSP B' },
+      { x: w * 0.405 + shiftX * 0.40, y: h * 0.615 + shiftY * 0.45, label: 'FOCAL WEB' },
+    ];
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < cusps.length; i++) {
+      const c = cusps[i];
+      const r0 = rimPts[i];
+      const glow = 0.52 + 0.48 * Math.sin(t * 2.1 + i * 1.9);
+
+      // Subtle refracted light ray from curved cobalt glass rim to caustic focal cusp
+      const rayGrad = ctx.createLinearGradient(r0.x, r0.y, c.x, c.y);
+      rayGrad.addColorStop(0, `rgba(116, 178, 255, ${(0.28 * glow).toFixed(3)})`);
+      rayGrad.addColorStop(1, `rgba(255, 240, 198, ${(0.42 * glow).toFixed(3)})`);
+      ctx.strokeStyle = rayGrad;
+      ctx.lineWidth = compact ? 0.9 : 1.15;
+      ctx.setLineDash([4, 4]);
+      ctx.lineDashOffset = -t * 18;
+      ctx.beginPath();
+      ctx.moveTo(r0.x, r0.y);
+      ctx.lineTo(c.x, c.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Focused caustic cusp convergence bloom
+      const rad = (compact ? 11 : 17) * (0.88 + 0.22 * glow);
+      const cg = ctx.createRadialGradient(c.x, c.y, 0.5, c.x, c.y, rad);
+      cg.addColorStop(0, `rgba(255, 252, 232, ${(0.62 * glow).toFixed(3)})`);
+      cg.addColorStop(0.45, `rgba(165, 212, 255, ${(0.22 * glow).toFixed(3)})`);
+      cg.addColorStop(1, 'rgba(120, 180, 255, 0)');
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, rad, 0, TAU);
+      ctx.fill();
+
+      // Tiny crisp reticle ring on the cusp peak
+      ctx.strokeStyle = `rgba(255, 246, 215, ${(0.35 + 0.35 * glow).toFixed(3)})`;
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, compact ? 4 : 6, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.restore();
   } else {
     const bg = ctx.createLinearGradient(0, 0, w, h);
     bg.addColorStop(0, '#163842');
@@ -526,49 +564,8 @@ function drawCaustics(ctx, w, h, t, state) {
     ctx.fillRect(0, 0, w, h);
   }
 
-  // Animated refractive caustic web (additive screen blend)
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  const shiftX = (p.x / w - 0.5) * 28;
-  const shiftY = (p.y / h - 0.5) * 18;
-
-  // Intersecting dual-wave refractive filaments
-  const lines = compact ? 10 : 14;
-  for (let k = 0; k < lines; k++) {
-    const baseY = h * (0.08 + (k / (lines - 1)) * 0.84);
-    ctx.beginPath();
-    for (let x = -12; x <= w + 12; x += 6) {
-      const w1 = Math.sin(x * 0.022 + t * 1.35 + k * 0.85) * 11;
-      const w2 = Math.cos(x * 0.048 - t * 0.92 + k * 1.4) * 6;
-      const y = baseY + w1 + w2 + shiftY * 0.4;
-      if (x === -12) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    const warm = k % 3 === 0;
-    ctx.strokeStyle = warm ? 'rgba(255, 226, 168, 0.24)' : 'rgba(168, 244, 238, 0.20)';
-    ctx.lineWidth = warm ? 1.8 : 1.2;
-    ctx.stroke();
-  }
-
-  // Shimmering focused caustic nodes (high-intensity convergence spots)
-  const nodes = compact ? 6 : 10;
-  for (let i = 0; i < nodes; i++) {
-    const nx = ((i * 0.37 + 0.14) % 0.84 + 0.08) * w + Math.sin(t * 1.2 + i * 2.1) * 18 + shiftX * 0.5;
-    const ny = ((i * 0.53 + 0.18) % 0.72 + 0.14) * h + Math.cos(t * 0.95 + i * 1.7) * 12 + shiftY * 0.5;
-    const r = (compact ? 16 : 26) + Math.sin(t * 2.4 + i) * 6;
-    const g = ctx.createRadialGradient(nx, ny, 0.5, nx, ny, Math.max(2, r));
-    g.addColorStop(0, 'rgba(255, 250, 224, 0.55)');
-    g.addColorStop(0.35, 'rgba(255, 214, 146, 0.22)');
-    g.addColorStop(1, 'rgba(255, 214, 146, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(nx, ny, r, 0, TAU);
-    ctx.fill();
-  }
-  ctx.restore();
-
   if (!compact) {
-    drawBadge(ctx, 'CAUSTICS · REFRACTED LIGHT WEB', w, h, true);
+    drawBadge(ctx, 'CAUSTICS · GLASS REFRACTION CUSPS', w, h, true);
   }
 }
 
@@ -581,20 +578,11 @@ function drawGoboShadow(ctx, w, h, t, state) {
   const sunNorm = clamp(p.x / w, 0.08, 0.92);
   const azDeg = Math.round(lerp(22, 68, sunNorm));
 
-  if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    // Draw authentic sunlit breeze-block gobo facade with subtle parallax shift
-    const shift = (sunNorm - 0.5) * 18;
-    drawImageFit(ctx, state.img, -12 + shift, -6, w + 24, h + 12, { fit: 'cover' });
-    // Deepen moody wall shadows so gobo slats carve cleanly
-    ctx.fillStyle = 'rgba(18, 14, 10, 0.34)';
-    ctx.fillRect(0, 0, w, h);
-  } else {
-    const bg = ctx.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, '#362d24');
-    bg.addColorStop(1, '#1a1612');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-  }
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, '#362d24');
+  bg.addColorStop(1, '#1a1612');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
 
   // Animated diagonal Venetian-louver gobo light/shadow bars gliding across the facade
   const angle = lerp(-0.46, -0.18, sunNorm);
@@ -654,7 +642,7 @@ function drawSplitLighting(ctx, w, h, t, state) {
   ctx.fillRect(0, 0, w, h);
 
   if (state?.img && (state.img.naturalWidth || state.img.width)) {
-    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover' });
+    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover', alignX: 0.5, alignY: 0.24 });
   } else {
     // Sculpted 3D sphere fallback
     const cx = w * 0.5, cy = h * 0.5, r = Math.min(w, h) * 0.3;

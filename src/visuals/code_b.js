@@ -318,7 +318,7 @@ function drawCommit(ctx, w, h, t, state) {
     ctx.fillText(r.txt, pad + (compact ? 60 : 76), ry);
   });
 
-  if (!compact) {
+  if (!compact && !state.isCleanThumb) {
     drawBadge(ctx, phase >= 0.42 ? 'git commit · SHA a3f9c1 locked' : 'git add · staging diff...', w, h, true);
   }
 }
@@ -479,7 +479,7 @@ function drawRevert(ctx, w, h, t, state) {
   ctx.textAlign = 'right';
   ctx.fillText(`${countVal}`, w - pad - 10, cy + 0.5);
 
-  if (!compact) {
+  if (!compact && !state.isCleanThumb) {
     drawBadge(ctx, phase >= 0.48 ? 'git revert c3 · 34 → 26 (history intact)' : 'HEAD at c3 · bug detected', w, h, true);
   }
 }
@@ -636,7 +636,7 @@ function drawDeploy(ctx, w, h, t, state) {
   ctx.fillStyle = liveReady ? C.emerald : C.muted;
   ctx.fillText(liveReady ? 'HTTP 200 OK · LIVE' : 'DEPLOYING...', w - pad - 10, py);
 
-  if (!compact) {
+  if (!compact && !state.isCleanThumb) {
     drawBadge(ctx, liveReady ? 'EDGE LIVE · HTTP 200' : 'CI/CD Pipeline · pushing...', w, h, true);
   }
 }
@@ -829,7 +829,7 @@ function drawOptimisticUI(ctx, w, h, t, state) {
         : '确认成功 · 状态已同步 ✓';
   ctx.fillText(statusMsg, pad + 10, barY + barH / 2);
 
-  if (!compact) {
+  if (!compact && !state.isCleanThumb) {
     drawBadge(
       ctx,
       !settled ? '0ms UI update · awaiting server' : isFailCycle ? '500 ERR → rolled back ☆' : '200 OK · optimistic confirmed ✓',
@@ -1022,8 +1022,8 @@ function drawIdempotency(ctx, w, h, t, state) {
   ctx.textBaseline = 'top';
   ctx.fillText('3× RETRIES · Idempotency-Key: k_89', pad, compact ? 7 : 10);
 
-  if (!compact) {
-    drawBadge(ctx, `Key: k_89 · exec 1× (-$10) · dedup ${dedupCount}×`, w, h, true);
+  if (!compact && !state.isCleanThumb) {
+    drawBadge(ctx, `Key: k_89 · ${charged ? 'exec 1× (-$10)' : 'pending'} · dedup ${dedupCount}×`, w, h, true);
   }
 }
 
@@ -1185,7 +1185,7 @@ function drawDebounceThrottle(ctx, w, h, t, state) {
   ctx.fillStyle = C.amber;
   ctx.fill();
 
-  if (!compact) {
+  if (!compact && !state.isCleanThumb) {
     drawBadge(ctx, `Debounce: ${debCount} call | Throttle: ${thrCount} ticks`, w, h, true);
   }
 }
@@ -1343,7 +1343,7 @@ function drawFSM(ctx, w, h, t, state) {
     ctx.fillText(nd.label, nd.x, nd.y + 0.5);
   });
 
-  if (!compact) {
+  if (!compact && !state.isCleanThumb) {
     drawBadge(ctx, `FSM · ${curStep.from} → ${curStep.to} (${activeEdge.label})`, w, h, true);
   }
 }
@@ -1534,8 +1534,8 @@ function drawBackpressure(ctx, w, h, t, state) {
   ctx.fillStyle = C.emerald;
   ctx.fillText('200/s · OK', consX + nodeW / 2, cy + (compact ? 9 : 12));
 
-  if (!compact) {
-    drawBadge(ctx, paused ? 'Queue 4/4 · PAUSE ◀── No OOM' : `Queue ${filledSlots}/4 · steady flow`, w, h, true);
+  if (!compact && !state.isCleanThumb) {
+    drawBadge(ctx, `Queue ${filledSlots}/4 · ${paused ? 'PAUSE' : 'steady flow'}`, w, h, true);
   }
 }
 
@@ -1685,7 +1685,7 @@ function drawAtomicWrite(ctx, w, h, t, state) {
     rdY + rdH / 2
   );
 
-  if (!compact) {
+  if (!compact && !state.isCleanThumb) {
     drawBadge(ctx, swapped ? 'atomic rename() · inode #42 → #43' : 'staging write(state.tmp)...', w, h, true);
   }
 }
@@ -1817,7 +1817,7 @@ function drawUnidirectionalIsolation(ctx, w, h, t, state) {
     ctx.fillText('✕ BLOCKED', legX + legW / 2, cy + (compact ? 16 : 21));
   }
 
-  if (!compact) {
+  if (!compact && !state.isCleanThumb) {
     drawBadge(ctx, 'Outer → Inner ✓ | Reverse Import ✕', w, h, true);
   }
 }

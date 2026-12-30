@@ -371,8 +371,8 @@ function drawVisualHierarchy(ctx, w, h, t, state) {
 }
 
 // ============================================================================
-// 3. LINE HEIGHT — Side-by-side Hitchhiker's Guide serif specimen + live morph
-// Ref: Left cramped paragraph vs Right airy paragraph ("Far out in the uncharted...")
+// 3. LINE HEIGHT — Side-by-side ferry journal specimen + live morph
+// Compare the same passage at two line heights.
 // ============================================================================
 function drawLineHeight(ctx, w, h, t, state) {
   const compact = w < 290;
@@ -381,20 +381,14 @@ function drawLineHeight(ctx, w, h, t, state) {
   ctx.fillRect(0, 0, w, h);
 
   const lines = compact
-    ? [
-        'Far out in the',
-        'uncharted back-',
-        'waters of the',
-        'western spiral',
-        'arm lies a sun.',
-      ]
+    ? ['At dusk the', 'last ferry', 'leaves a blue', 'seam across', 'the river.']
     : [
-        'Far out in the uncharted',
-        'backwaters of the',
-        'unfashionable end of the',
-        'western spiral arm of the',
-        'Galaxy lies a small',
-        'unregarded yellow sun.',
+        'At dusk the last ferry',
+        'leaves a blue seam',
+        'across the river.',
+        'For a minute the town',
+        'has two rows of lamps,',
+        'one on either bank.',
       ];
 
   // Center hairline divider
@@ -518,7 +512,7 @@ function drawLineHeight(ctx, w, h, t, state) {
   ctx.restore();
 
   const status = lh < 1.3 ? 'CRAMPED' : lh > 1.85 ? 'LOOSE' : 'OPTIMAL';
-  drawBadge(ctx, `LEADING ${lh.toFixed(2)}× · ${status}`, w, h, false);
+  if (!state.isCleanThumb) drawBadge(ctx, `LEADING ${lh.toFixed(2)}× · ${status}`, w, h, false);
 }
 
 // ============================================================================
@@ -732,173 +726,86 @@ function drawBentoGrid(ctx, w, h, t, state) {
 }
 
 // ============================================================================
-// 5. GLASSMORPHISM — Frosted acrylic menu straddling white window & vibrant bokeh
-// Ref: Windows 11 frosted context menu half over white window, half over pink/cyan wallpaper
+// 5. GLASSMORPHISM — Real CC0 translucent frosted glass specimen + live specular refraction sweep
 // ============================================================================
 function drawGlassmorphism(ctx, w, h, t, state) {
   const compact = w < 290;
+  const img = state.img;
 
-  // Helper to paint the vibrant background scene (called sharp, then diffused inside glass)
-  function paintBackdrop(targetCtx, blurred = false) {
-    // Rich magenta-pink & electric cyan gradient matching reference wallpaper
-    const bgGrad = targetCtx.createLinearGradient(0, h, w, 0);
-    bgGrad.addColorStop(0, '#0ea5e9');
-    bgGrad.addColorStop(0.45, '#a855f7');
-    bgGrad.addColorStop(0.75, '#ec4899');
-    bgGrad.addColorStop(1, '#f43f5e');
-    targetCtx.fillStyle = bgGrad;
-    targetCtx.fillRect(0, 0, w, h);
+  // Harmonious pastel violet-indigo studio backdrop matching CC0 glassmorphism.webp
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, '#6d5ce7');
+  bg.addColorStop(0.5, '#9b7cf6');
+  bg.addColorStop(1, '#d8c4ff');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
 
-    // Drifting vibrant bokeh orbs
-    const orbs = [
-      { bx: 0.72 + Math.sin(t * 0.7) * 0.08, by: 0.28 + Math.cos(t * 0.6) * 0.08, r: 0.34, c: 'rgba(255, 45, 117, 0.85)' },
-      { bx: 0.82 + Math.cos(t * 0.5) * 0.07, by: 0.76 + Math.sin(t * 0.8) * 0.06, r: 0.32, c: 'rgba(244, 114, 182, 0.8)' },
-      { bx: 0.24 + Math.sin(t * 0.6) * 0.06, by: 0.86 + Math.cos(t * 0.5) * 0.05, r: 0.3, c: 'rgba(56, 189, 248, 0.85)' },
-      { bx: 0.58 + Math.cos(t * 0.9) * 0.06, by: 0.52 + Math.sin(t * 0.7) * 0.07, r: 0.22, c: 'rgba(251, 146, 60, 0.65)' },
-    ];
-    for (const o of orbs) {
-      const gx = o.bx * w;
-      const gy = o.by * h;
-      const gr = o.r * Math.min(w, h) * (blurred ? 1.35 : 1.0);
-      const rg = targetCtx.createRadialGradient(gx, gy, 0, gx, gy, gr);
-      rg.addColorStop(0, o.c);
-      rg.addColorStop(1, 'rgba(255,255,255,0)');
-      targetCtx.fillStyle = rg;
-      targetCtx.fillRect(0, 0, w, h);
-    }
-
-    // Left white Explorer window (matching ref's white left half!)
-    const winW = w * 0.56;
-    const winH = h * 0.84;
-    targetCtx.save();
-    if (!blurred) {
-      targetCtx.shadowColor = 'rgba(15, 23, 42, 0.22)';
-      targetCtx.shadowBlur = 20;
-      targetCtx.shadowOffsetY = 6;
-    }
-    roundRect(targetCtx, -8, -8, winW + 8, winH + 8, 8);
-    targetCtx.fillStyle = blurred ? 'rgba(255, 255, 255, 0.82)' : '#ffffff';
-    targetCtx.fill();
-    targetCtx.restore();
-
-    // Subtle window chrome lines on the white window
-    if (!blurred) {
-      drawLine(targetCtx, 0, 26, winW, 26, 'rgba(15,23,42,0.08)', 1);
-      targetCtx.fillStyle = 'rgba(15,23,42,0.12)';
-      roundRect(targetCtx, 14, 9, winW * 0.42, 9, 4);
-      targetCtx.fill();
-      targetCtx.fillStyle = 'rgba(15,23,42,0.07)';
-      roundRect(targetCtx, 14, 38, winW * 0.55, 10, 3);
-      targetCtx.fill();
-      roundRect(targetCtx, 14, 56, winW * 0.36, 10, 3);
-      targetCtx.fill();
-    }
+  // Draw real CC0 square glassmorphism artwork cleanly centered (no cropping of frosted card)
+  let gx = 0, gy = 0, gw = w, gh = h;
+  if (img && img.naturalWidth > 0) {
+    const sc = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+    gw = img.naturalWidth * sc;
+    gh = img.naturalHeight * sc;
+    gx = (w - gw) * 0.5;
+    gy = (h - gh) * 0.5;
+    // Soft full-bleed blurred background fill on side wings
+    ctx.save();
+    ctx.filter = 'blur(18px) saturate(115%)';
+    drawImageFit(ctx, img, -16, -16, w + 32, h + 32, { fit: 'cover' });
+    ctx.restore();
+    ctx.drawImage(img, gx, gy, gw, gh);
   }
 
-  // 1. Sharp backdrop
-  paintBackdrop(ctx, false);
+  // Locate the real frosted glass square inside glassmorphism.webp (u: 0.17..0.82, v: 0.18..0.82)
+  const cardX = gx + gw * 0.175;
+  const cardY = gy + gh * 0.18;
+  const cardW = gw * 0.645;
+  const cardH = gh * 0.645;
+  const sweep = state.pointer.inside
+    ? clamp(state.pointer.x, 0, 1)
+    : 0.5 + 0.45 * Math.sin(t * 0.95);
+  const blurPx = Math.round(lerp(8, 24, sweep));
 
-  // 2. Floating frosted-glass menu card straddling the window edge (x = 0.56w)
-  const cardW = clamp(w * 0.44, 118, 195);
-  const cardH = clamp(h * 0.62, 98, 162);
-  const driftX = state.pointer.inside
-    ? clamp(state.pointer.x * w - cardW / 2, w * 0.14, w - cardW - 14)
-    : w * 0.36 + Math.sin(t * 0.9) * (w * 0.12);
-  const driftY = state.pointer.inside
-    ? clamp(state.pointer.y * h - cardH / 2, 16, h - cardH - 22)
-    : (h - cardH) / 2 + Math.cos(t * 0.7) * 5;
-
-  // Drop shadow behind glass card
+  // Diagonal animated glass specular sheen sweeping across the real frosted panel
   ctx.save();
-  ctx.shadowColor = 'rgba(15, 23, 42, 0.24)';
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetY = 10;
-  roundRect(ctx, driftX, driftY, cardW, cardH, 11);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
-  ctx.fill();
-  ctx.restore();
-
-  // Clip to glass card and render simulated frosted backdrop blur
-  ctx.save();
-  roundRect(ctx, driftX, driftY, cardW, cardH, 11);
+  roundRect(ctx, cardX, cardY, cardW, cardH, 8);
   ctx.clip();
-
-  // Softened backdrop inside glass (multi-offset diffusion for true frost feel)
-  ctx.save();
-  ctx.filter = 'blur(14px) saturate(135%)';
-  paintBackdrop(ctx, true);
-  ctx.restore();
-
-  // Milky frosted translucent glaze
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.54)';
-  ctx.fillRect(driftX, driftY, cardW, cardH);
-
-  // Diagonal specular light sheen across glass surface
-  const sheenShift = state.pointer.inside ? (state.pointer.x - 0.5) * 60 : Math.sin(t * 1.1) * 35;
-  const sheen = ctx.createLinearGradient(
-    driftX + sheenShift,
-    driftY,
-    driftX + cardW + sheenShift,
-    driftY + cardH
-  );
-  sheen.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
-  sheen.addColorStop(0.42, 'rgba(255, 255, 255, 0.04)');
-  sheen.addColorStop(0.6, 'rgba(255, 255, 255, 0.18)');
-  sheen.addColorStop(1, 'rgba(255, 255, 255, 0.02)');
+  const sx = lerp(cardX - cardW * 0.4, cardX + cardW * 1.4, sweep);
+  const sheen = ctx.createLinearGradient(sx - cardW * 0.28, cardY, sx + cardW * 0.28, cardY + cardH);
+  sheen.addColorStop(0, 'rgba(255, 255, 255, 0)');
+  sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.12)');
+  sheen.addColorStop(0.52, 'rgba(255, 255, 255, 0.34)');
+  sheen.addColorStop(0.60, 'rgba(255, 255, 255, 0.10)');
+  sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = sheen;
-  ctx.fillRect(driftX, driftY, cardW, cardH);
-
-  // Crisp menu rows matching Windows 11 ref ("View", "Sort by", "Group by", "Properties")
-  const items = [
-    { label: 'View', hint: '›' },
-    { label: 'Sort by', hint: '›' },
-    { label: 'Group by', hint: '›' },
-    { label: 'Properties', hint: 'Alt+↵' },
-  ];
-  const rowH = (cardH - 16) / items.length;
-  const activeRow = Math.floor((t * 0.9) % items.length);
-
-  for (let i = 0; i < items.length; i++) {
-    const ry = driftY + 8 + i * rowH;
-    if (i === activeRow) {
-      roundRect(ctx, driftX + 6, ry + 1, cardW - 12, rowH - 2, 5);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.52)';
-      ctx.fill();
-    }
-    // Small dot/icon
-    ctx.beginPath();
-    ctx.arc(driftX + 16, ry + rowH / 2, 2.6, 0, Math.PI * 2);
-    ctx.fillStyle = i === activeRow ? '#db2777' : 'rgba(30, 41, 59, 0.45)';
-    ctx.fill();
-
-    ctx.font = `500 ${compact ? 9.5 : 11}px ${FONT_SANS}`;
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    ctx.fillText(items[i].label, driftX + 26, ry + rowH / 2 + 0.5);
-
-    if (!compact) {
-      ctx.font = `500 9px ${FONT_MONO}`;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
-      ctx.textAlign = 'right';
-      ctx.fillText(items[i].hint, driftX + cardW - 12, ry + rowH / 2 + 0.5);
-    }
-  }
+  ctx.fillRect(cardX, cardY, cardW, cardH);
   ctx.restore();
 
-  // Crisp 1px specular glass border highlight
+  // Crisp luminous 1px specular glass rim highlight pulsing softly along top-left & bottom-right edge
   ctx.save();
-  roundRect(ctx, driftX, driftY, cardW, cardH, 11);
-  const borderGrad = ctx.createLinearGradient(driftX, driftY, driftX + cardW, driftY + cardH);
-  borderGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
-  borderGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.32)');
-  borderGrad.addColorStop(1, 'rgba(255, 255, 255, 0.72)');
+  roundRect(ctx, cardX, cardY, cardW, cardH, 8);
+  const borderGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+  borderGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.65 + 0.3 * sweep).toFixed(2)})`);
+  borderGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.22)');
+  borderGrad.addColorStop(1, `rgba(255, 255, 255, ${(0.85 - 0.25 * sweep).toFixed(2)})`);
   ctx.strokeStyle = borderGrad;
-  ctx.lineWidth = 1.25;
+  ctx.lineWidth = 1.4;
   ctx.stroke();
   ctx.restore();
 
-  drawBadge(ctx, 'BACKDROP-BLUR 14px · α 0.54', w, h, true);
+  if (!compact) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(18, 16, 32, 0.62)';
+    roundRect(ctx, 10, 10, 128, 19, 4);
+    ctx.fill();
+    ctx.font = `600 9px ${FONT_MONO}`;
+    ctx.fillStyle = '#f8fafc';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`GLASS · BLUR ${blurPx}px`, 17, 19.5);
+    ctx.restore();
+  }
+
+  drawBadge(ctx, `BACKDROP-BLUR ${blurPx}px · 1px RIM`, w, h, true);
 }
 
 // ============================================================================
@@ -909,15 +816,23 @@ function drawColor603010(ctx, w, h, t, state) {
   const img = state.img;
   const compact = w < 290;
 
-  ctx.fillStyle = '#161514';
+  ctx.fillStyle = '#181715';
   ctx.fillRect(0, 0, w, h);
 
-  // Draw real living room reference photo
-  if (img && img.naturalWidth) {
-    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover' });
+  // Preserve full square Mondrian painting cleanly with contain fit
+  let rx0 = 0, ry0 = 0, rw0 = w, rh0 = h;
+  if (img && img.naturalWidth && img.naturalHeight) {
+    const padTop = compact ? 28 : 34;
+    const availH = Math.max(40, h - padTop - 22);
+    const sc = Math.min((w - 20) / img.naturalWidth, availH / img.naturalHeight);
+    rw0 = img.naturalWidth * sc;
+    rh0 = img.naturalHeight * sc;
+    rx0 = (w - rw0) / 2;
+    ry0 = padTop + (availH - rh0) / 2;
+    ctx.drawImage(img, rx0, ry0, rw0, rh0);
   }
 
-  // 4 phases: 0 = Overview, 1 = 60% Base (Wall/Sofa), 2 = 30% Secondary (Wood Table), 3 = 10% Accent (Pillows)
+  // 4 phases: 0 = Overview, 1 = 60% Neutral White Canvas, 2 = 30% Black Grid & Red Block, 3 = 10% Blue/Yellow Accent
   let phase = Math.floor((t / 2.2) % 4);
   if (state.pointer.inside) {
     if (state.pointer.x < 0.6) phase = 1;
@@ -925,37 +840,35 @@ function drawColor603010(ctx, w, h, t, state) {
     else phase = 3;
   }
 
-  // Spotlight mask regions matching exact living room composition
+  // Spotlight mask regions calibrated to Mondrian CMA 1967.215 composition
   const regions = {
-    1: { x: 0.04, y: 0.14, rw: 0.54, rh: 0.72, color: '#e6e4df', label: '60% BASE · 墙面与沙发' },
-    2: { x: 0.54, y: 0.60, rw: 0.44, rh: 0.38, color: '#c4863c', label: '30% SECOND · 木质茶几' },
-    3: { x: 0.44, y: 0.06, rw: 0.54, rh: 0.38, color: '#eab308', label: '10% ACCENT · 姜黄抱枕' },
+    1: { x: 0.24, y: 0.24, rw: 0.68, rh: 0.64, color: '#ece8df', label: '60% BASE · 留白米白画布' },
+    2: { x: 0.04, y: 0.04, rw: 0.20, rh: 0.42, color: '#d03c2a', label: '30% SECOND · 朱红与墨线' },
+    3: { x: 0.14, y: 0.87, rw: 0.48, rh: 0.10, color: '#265196', label: '10% ACCENT · 蓝黄点睛块' },
   };
 
   if (phase > 0) {
     const r = regions[phase];
-    const rx = r.x * w;
-    const ry = r.y * h;
-    const rw = r.rw * w;
-    const rh = r.rh * h;
+    const rx = rx0 + r.x * rw0;
+    const ry = ry0 + r.y * rh0;
+    const rw = r.rw * rw0;
+    const rh = r.rh * rh0;
 
-    // Gentle vignette outside highlighted color zone
     ctx.save();
-    ctx.fillStyle = 'rgba(14, 13, 12, 0.42)';
+    ctx.fillStyle = 'rgba(14, 13, 12, 0.46)';
     ctx.beginPath();
-    ctx.rect(0, 0, w, h);
+    ctx.rect(rx0, ry0, rw0, rh0);
     ctx.rect(rx, ry, rw, rh);
     ctx.fill('evenodd');
 
-    // Crisp illuminated architectural frame around active color zone
-    roundRect(ctx, rx, ry, rw, rh, 8);
+    roundRect(ctx, rx, ry, rw, rh, 4);
     ctx.strokeStyle = r.color;
     ctx.lineWidth = 2;
     ctx.stroke();
 
     if (!compact) {
-      drawPill(ctx, r.label, rx + 8, Math.max(42, ry + 8), {
-        bg: 'rgba(18, 17, 15, 0.82)',
+      drawPill(ctx, r.label, Math.min(w - 148, Math.max(12, rx + 4)), Math.max(38, ry - 20), {
+        bg: 'rgba(18, 17, 15, 0.86)',
         fg: '#fbf9f5',
         border: r.color,
         fontSize: 9,
@@ -963,19 +876,18 @@ function drawColor603010(ctx, w, h, t, state) {
     }
     ctx.restore();
   } else {
-    // Overview subtle callout dots on all 3 zones
     const pins = [
-      { x: 0.24, y: 0.52, c: '#e6e4df', txt: '60%' },
-      { x: 0.76, y: 0.78, c: '#c4863c', txt: '30%' },
-      { x: 0.60, y: 0.26, c: '#eab308', txt: '10%' },
+      { x: 0.58, y: 0.54, c: '#ece8df', txt: '60%' },
+      { x: 0.14, y: 0.24, c: '#d03c2a', txt: '30%' },
+      { x: 0.36, y: 0.92, c: '#eab308', txt: '10%' },
     ];
     for (const p of pins) {
-      const px = p.x * w;
-      const py = p.y * h;
+      const px = rx0 + p.x * rw0;
+      const py = ry0 + p.y * rh0;
       ctx.save();
       ctx.beginPath();
       ctx.arc(px, py, 11, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(18, 17, 15, 0.72)';
+      ctx.fillStyle = 'rgba(18, 17, 15, 0.78)';
       ctx.fill();
       ctx.strokeStyle = p.c;
       ctx.lineWidth = 1.8;
@@ -1000,9 +912,9 @@ function drawColor603010(ctx, w, h, t, state) {
   ctx.clip();
 
   const segs = [
-    { frac: 0.6, bg: '#e6e4df', fg: '#1c1a17', text: '60% BASE', id: 1 },
-    { frac: 0.3, bg: '#b87d3b', fg: '#ffffff', text: '30%', id: 2 },
-    { frac: 0.1, bg: '#e0a500', fg: '#1c1a17', text: '10%', id: 3 },
+    { frac: 0.6, bg: '#ece8df', fg: '#1c1a17', text: '60% BASE', id: 1 },
+    { frac: 0.3, bg: '#c83a28', fg: '#ffffff', text: '30%', id: 2 },
+    { frac: 0.1, bg: '#255298', fg: '#ffffff', text: '10%', id: 3 },
   ];
 
   let curX = barX;
@@ -1030,18 +942,17 @@ function drawColor603010(ctx, w, h, t, state) {
 
   const badgeText =
     phase === 1
-      ? '60% BASE · NEUTRAL'
+      ? '60% BASE · CANVAS'
       : phase === 2
-      ? '30% SECONDARY · WOOD'
+      ? '30% SECOND · RED/INK'
       : phase === 3
-      ? '10% ACCENT · MUSTARD'
-      : '60-30-10 · COLOR BALANCE';
+      ? '10% ACCENT · BLUE/YELLOW'
+      : '60-30-10 · MONDRIAN BALANCE';
   drawBadge(ctx, badgeText, w, h, true);
 }
 
 // ============================================================================
-// 7. LETTER SPACING — Live MDN "letter spacing" tracking morph + gap calipers
-// Ref: 4 stacked rows of "letter spacing" at tight / normal / wide / extra-wide
+// 7. LETTER SPACING — Ferry title, tracking and gap calipers
 // ============================================================================
 function drawLetterSpacing(ctx, w, h, t, state) {
   const compact = w < 290;
@@ -1103,7 +1014,8 @@ function drawLetterSpacing(ctx, w, h, t, state) {
   const heroSize = clamp(w * 0.068, 16, 26);
   const heroY = h * 0.34;
   drawLine(ctx, 16, heroY + 2, w - 16, heroY + 2, 'rgba(28, 26, 23, 0.1)', 1);
-  drawTracked('letter spacing', 18, heroY, heroSize, trackEm, '#181614', true);
+  const sample = 'Last Ferry';
+  drawTracked(sample, 18, heroY, heroSize, trackEm, '#181614', true);
 
   // Divider between live hero and MDN reference stack
   drawLine(ctx, 16, h * 0.45, w - 16, h * 0.45, 'rgba(28, 26, 23, 0.08)', 1, [3, 3]);
@@ -1138,7 +1050,7 @@ function drawLetterSpacing(ctx, w, h, t, state) {
     }
 
     drawTracked(
-      'letter spacing',
+      sample,
       compact ? 28 : 78,
       ry,
       refSize,
@@ -1149,12 +1061,12 @@ function drawLetterSpacing(ctx, w, h, t, state) {
   }
 
   const sign = trackEm >= 0 ? '+' : '';
-  drawBadge(ctx, `TRACKING ${sign}${trackEm.toFixed(2)}em`, w, h, false);
+  if (!state.isCleanThumb) drawBadge(ctx, `TRACKING ${sign}${trackEm.toFixed(2)}em`, w, h, false);
 }
 
 // ============================================================================
-// 8. CEL SHADING — Smooth 3D vs Stepped Toon Astronaut live split-curtain wipe
-// Ref: Exact side-by-side 3D orange astronaut (left: smooth PBR, right: cel-shaded + ink)
+// 8. CEL SHADING — 4-Pass Real Toon Render Pipeline (Donnie DeBoer, PD-self)
+// Ref 2x2 grid: TL=Normals, TR=Sobel Edges, BL=Flat Cel Fill, BR=Final Cel + Ink Outline
 // ============================================================================
 function drawCelShading(ctx, w, h, t, state) {
   const img = state.img;
@@ -1163,90 +1075,74 @@ function drawCelShading(ctx, w, h, t, state) {
   ctx.fillStyle = '#1b1a19';
   ctx.fillRect(0, 0, w, h);
 
-  // Split curtain position 0..1 (pointer-interactive or smooth breathing sweep)
-  const splitP = state.pointer.inside
-    ? clamp(state.pointer.x, 0.08, 0.92)
-    : lerp(0.14, 0.86, (Math.sin(t * 1.05 - Math.PI / 2) + 1) / 2);
-  const splitX = Math.round(w * splitP);
+  const passes = [
+    { name: '01 NORMALS', sx: 0.0, sy: 0.0, sw: 0.5, sh: 0.5, accent: '#a78bfa' },
+    { name: '02 INK EDGES', sx: 0.5, sy: 0.0, sw: 0.5, sh: 0.5, accent: '#e2e8f0' },
+    { name: '03 TOON BANDS', sx: 0.0, sy: 0.5, sw: 0.5, sh: 0.5, accent: '#fbbf24' },
+    { name: '04 FINAL CEL+INK', sx: 0.5, sy: 0.5, sw: 0.5, sh: 0.5, accent: '#34d399' },
+  ];
+
+  const pos = state.pointer.inside
+    ? clamp(state.pointer.x, 0.001, 0.999) * 3.0
+    : ((t * 0.55) % 3.0);
+  const idxA = Math.min(2, Math.floor(pos));
+  const idxB = idxA + 1;
+  const splitP = pos - idxA;
+  const splitX = Math.round(w * (1 - splitP));
+  const passA = passes[idxA];
+  const passB = passes[idxB];
 
   if (img && img.naturalWidth) {
-    // Left side of split: Smooth 3D astronaut (cropped from left half of ref)
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, 0, splitX, h);
     ctx.clip();
-    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', sx: 0.0, sy: 0.0, sw: 0.5, sh: 1.0 });
+    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', sx: passA.sx, sy: passA.sy, sw: passA.sw, sh: passA.sh });
     ctx.restore();
 
-    // Right side of split: Cel-Shaded Toon astronaut (cropped from right half of ref)
     ctx.save();
     ctx.beginPath();
     ctx.rect(splitX, 0, w - splitX, h);
     ctx.clip();
-    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', sx: 0.5, sy: 0.0, sw: 0.5, sh: 1.0 });
+    drawImageFit(ctx, img, 0, 0, w, h, { fit: 'cover', sx: passB.sx, sy: passB.sy, sw: passB.sw, sh: passB.sh });
     ctx.restore();
   }
 
-  // Crisp glowing vertical split curtain + handle
   ctx.save();
   ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
   ctx.shadowBlur = 8;
   drawLine(ctx, splitX, 0, splitX, h, '#ffffff', 1.8);
   ctx.restore();
 
-  // Center circular drag handle on split line
   const hy = h * 0.5;
   ctx.save();
   ctx.beginPath();
-  ctx.arc(splitX, hy, compact ? 10 : 12, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(20, 19, 18, 0.84)';
+  ctx.arc(splitX, hy, compact ? 9 : 11, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(20, 19, 18, 0.86)';
   ctx.fill();
   ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = 1.5;
+  ctx.lineWidth = 1.4;
   ctx.stroke();
-
-  ctx.font = `700 ${compact ? 8 : 9}px ${FONT_MONO}`;
+  ctx.font = `700 ${compact ? 7.5 : 8.5}px ${FONT_MONO}`;
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('◄►', splitX, hy + 0.5);
   ctx.restore();
 
-  // Top-left "SMOOTH 3D" pill + smooth luminance ramp
-  drawPill(ctx, 'SMOOTH 3D', 10, 10, {
-    bg: 'rgba(18, 17, 15, 0.72)',
-    fg: '#f5f2eb',
-  });
-  if (!compact) {
-    const g = ctx.createLinearGradient(10, 0, 68, 0);
-    g.addColorStop(0, '#3a1a0a');
-    g.addColorStop(0.5, '#b85624');
-    g.addColorStop(1, '#f3a066');
-    roundRect(ctx, 10, 31, 58, 5, 2.5);
-    ctx.fillStyle = g;
-    ctx.fill();
-  }
-
-  // Top-right "CEL / TOON" pill + stepped 3-band quantized ramp
-  drawPill(ctx, 'CEL / TOON', w - 10, 10, {
-    align: 'right',
+  drawPill(ctx, passA.name, 10, 10, {
     bg: 'rgba(18, 17, 15, 0.78)',
-    fg: '#ffd4a3',
-    border: 'rgba(245, 158, 11, 0.45)',
+    fg: '#f5f2eb',
+    border: passA.accent,
   });
-  if (!compact) {
-    const bands = ['#4a2310', '#a84f22', '#e07a3b'];
-    const bx = w - 68;
-    for (let i = 0; i < 3; i++) {
-      ctx.fillStyle = bands[i];
-      ctx.fillRect(bx + i * 19.3, 31, 19.3, 5);
-    }
-    ctx.strokeStyle = 'rgba(0,0,0,0.6)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(bx, 31, 58, 5);
-  }
+  drawPill(ctx, passB.name, w - 10, 10, {
+    align: 'right',
+    bg: 'rgba(18, 17, 15, 0.82)',
+    fg: passB.accent,
+    border: passB.accent,
+  });
 
-  drawBadge(ctx, '3-BAND QUANTIZED + INK OUTLINE', w, h, true);
+  drawBadge(ctx, `CEL PIPELINE · ${passA.name} → ${passB.name}`, w, h, true);
 }
 
 // ============================================================================
@@ -1367,12 +1263,12 @@ function drawWoodblockPrint(ctx, w, h, t, state) {
   ctx.stroke();
   ctx.restore();
 
-  // Top-left 4 traditional pigment swatches lighting up per plate
+  // Top-left 4 traditional ukiyo-e pigment swatches matching Red Fuji (CMA 1930.189)
   const pigments = [
     { c: '#201e1c', on: true },
-    { c: '#174270', on: stage >= 1 },
-    { c: '#6da39f', on: stage >= 1 },
-    { c: '#c8a66e', on: stage >= 2 },
+    { c: '#2d5d88', on: stage >= 1 },
+    { c: '#385f46', on: stage >= 1 },
+    { c: '#b55036', on: stage >= 2 },
   ];
   for (let i = 0; i < pigments.length; i++) {
     const sx = pad + 8 + i * 15;
