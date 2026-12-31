@@ -12,7 +12,7 @@ and host SDK runtime files included with **Yihui Atlas (`yihui-atlas`)**.
 
 ## 1. Reference Images & Multi-Frame Sequence Sheets (`data/refs/`, `data/frames/`)
 
-Each bundled reference image (`438` items) and multi-frame sequence sheet (`16`
+Each bundled reference image (`439` items) and multi-frame sequence sheet (`18`
 items) is governed by its respective verified open license (`CC0 1.0`,
 `Public Domain`, `CC BY 2.0` / `2.5` / `3.0` / `4.0`, `MIT`, `Apache-2.0`, or
 project-authored offline renders).
@@ -22,7 +22,7 @@ project-authored offline renders).
   and `alma-web/data/terms.json`) and displayed with one-click attribution copy
   in the term detail drawer.
 - Terms whose visual references are awaiting license verification
-  (`ref.status: "withheld"`, currently `dogfooding` and `snorricam`) bundle
+  (`ref.status: "withheld"`, currently `dogfooding`) bundle
   **zero** image files.
 
 ---

@@ -11,6 +11,8 @@ export const CURATED_BATCH12_DEMOS = {
 
 export const CURATED_BATCH12_META = {
   'dolly-in-out': { goldenTime: 2.0, frameSheet: true },
+  'dolly-zoom': { goldenTime: 2.2, frameSheet: true },
+  'snorricam': { goldenTime: 1.6, frameSheet: true },
   'responsive-layout': { goldenTime: 2.1, frameSheet: false },
   'bento-grid': { goldenTime: 1.8, frameSheet: false },
   'wireframe': { goldenTime: 1.5, frameSheet: false },

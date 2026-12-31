@@ -231,9 +231,17 @@ try {
     assert.equal(jOk.data.term.ref.available, true);
     assert.equal(jOk.data.term.ref.src, 'refs/whip-pan');
 
+    const rSnorri = runNodeCli(['show', 'snorricam', '--bundle-dir', bundleDir, '--json']);
+    assert.equal(rSnorri.status, 0);
+    assert.equal(rSnorri.stderr, '');
+    const jSnorri = JSON.parse(rSnorri.stdout);
+    assert.equal(jSnorri.data.term.slug, 'snorricam');
+    assert.equal(jSnorri.data.term.refStatus, 'ok');
+    assert.equal(jSnorri.data.term.ref.available, true);
+    assert.equal(jSnorri.data.term.ref.src, 'refs/snorricam');
+
     const withheldCheckSlugs = expectedWithheldSlugs.slice(0, 5);
     assert.ok(withheldCheckSlugs.includes('dogfooding'), 'expected dogfooding to be withheld');
-    assert.ok(withheldCheckSlugs.includes('snorricam'), 'expected snorricam to be withheld');
     for (const wSlug of withheldCheckSlugs) {
       const rW = runNodeCli(['show', wSlug, '--bundle-dir', bundleDir, '--json']);
       assert.equal(rW.status, 0);
@@ -278,7 +286,6 @@ try {
     assert.equal(jWithheld.data.returned, expectedWithheldSlugs.length);
     assert.ok(jWithheld.data.items.every((i) => i.refStatus === 'withheld'));
     assert.ok(jWithheld.data.items.some((i) => i.slug === 'dogfooding'));
-    assert.ok(jWithheld.data.items.some((i) => i.slug === 'snorricam'));
 
     const rPaged = runNodeCli(['list', '--category', 'camera', '--limit', '5', '--offset', '2', '--bundle-dir', bundleDir, '--json']);
     assert.equal(rPaged.status, 0);

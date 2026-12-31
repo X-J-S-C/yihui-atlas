@@ -931,7 +931,7 @@
     "demo": {
       "type": "animation",
       "src": "demos/dolly-zoom.js",
-      "caption": "盯住相机机身的宽度，再看后排柱子之间的距离。"
+      "caption": "横移指针逐帧拖动《迷魂记 Vertigo》(1958) 原版预告片 130.42s–132.04s 实拍 12 帧：看前景屋檐宽度保持锁定、中央楼间峡谷却被急剧拉远。"
     },
     "related": [
       "dolly-in-out",
@@ -946,14 +946,19 @@
     "ref": {
       "status": "ok",
       "src": "refs/dolly-zoom",
-      "fit": "contain",
-      "alt": "朱红色球体悬在连续的拱门前。",
-      "look": "横向移动指针，看拱门尺寸变化时，红球直径是否改变。",
-      "author": "意会图鉴",
-      "license": "自制",
-      "source": "src/visuals/camera_a.js#dolly-zoom",
+      "fit": "cover",
+      "frameSheet": true,
+      "title": "Vertigo (1958) Original Theatrical Trailer (130.42s–132.04s rooftop dolly zoom)",
+      "alt": "希区柯克《迷魂记》(1958) 原版公版预告片俯视楼间峡谷希区柯克变焦实录四阶段（2×2 封面 / 4×3 十二帧）：前景建筑边缘基本锁在同宽，随着反推变焦推进，深处街道与两侧窗格被剧烈向内压缩拉深，瞬间制造眩晕感。",
+      "look": "对照四格画面的左右边缘与中央楼间深渊：前景宽度几乎不变，但两侧窗格不断涌入、深处街道急速远离，这就是影史首个希区柯克变焦。",
       "layout": "intrinsic",
-      "strategy": "procedural_art"
+      "author": "Alfred Hitchcock / Paramount Pictures (1958 original theatrical trailer)",
+      "date": "1958",
+      "license": "Public domain (US pre-1978 theatrical trailer without copyright notice, Wikimedia Commons)",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Vertigo_theatrical_trailer.webm",
+      "source": "https://commons.wikimedia.org/wiki/File:Vertigo_theatrical_trailer.webm",
+      "fetched": "2026-12-31",
+      "strategy": "curated_photo"
     },
     "definition": "摄影机后退时加长焦距，前推时缩短焦距，让主体大小大致固定，背景相对主体的比例明显变化。"
   },
@@ -6330,14 +6335,22 @@
     "ref": {
       "status": "ok",
       "src": "refs/anamorphic-flare",
-      "fit": "contain",
-      "alt": "宽银幕中的点光源向左右拉出蓝色光带。",
-      "look": "移动光源，看横向亮线和次级光斑如何移动。",
-      "author": "意会图鉴",
-      "license": "自制",
-      "source": "src/visuals/exp_frame_type.js#anamorphic-flare",
+      "fit": "cover",
+      "title": "Lake Point Tower Flare (Anamorphic)",
+      "alt": "2× 变形宽银幕镜头实拍芝加哥湖景大厦（Lake Point Tower）：右侧冬日太阳穿透枯枝直冲镜头，经柱面镜片折射后，在左侧暗色玻璃幕墙上拉出纤细锐利的钴蓝色水平拉丝眩光与竖直椭圆形次级鬼影。",
+      "look": "看右侧强光源与左侧横贯暗部玻璃幕墙的钴蓝水平光带，以及画面左上方轻微竖向拉伸的椭圆形光斑——这是变形宽银幕柱面光学的典型特征。",
       "layout": "intrinsic",
-      "strategy": "procedural_art"
+      "author": "smaedli (Flickr)",
+      "license": "CC BY 2.0 (Flickr / Openverse)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://www.flickr.com/photos/75264768@N00/14929131291",
+      "fetched": "2026-12-31",
+      "strategy": "curated_photo"
+    },
+    "demo": {
+      "type": "animation",
+      "src": "demos/anamorphic-flare.js",
+      "caption": "横移指针沿真实 2× 变形宽银幕镜头光学主轴扫视：观察右侧太阳强点光源经柱面镜片在左侧暗部玻璃幕墙上拉出的钴蓝横向条状眩光与竖椭圆鬼影。"
     }
   },
   {
@@ -6365,7 +6378,25 @@
       "kinetic-blur"
     ],
     "ref": {
-      "status": "withheld"
+      "status": "ok",
+      "src": "refs/snorricam",
+      "fit": "cover",
+      "frameSheet": true,
+      "title": "DIY SnorriCam | Hangover Simulator | No Post Stabilization",
+      "alt": "真实胸挂刚性支架（SnorriCam）2.39:1 宽银幕三幕实拍（无后期稳定）：三段不同房间与卧倒动作中，演员头部与肩部始终锁定在画幅中央同一位置，身后天花板、电视墙与床铺则大幅倾斜翻滚。",
+      "look": "对比上下三格里人物面部在画框中的固定坐标，再看身后墙线与天花板从向右急倾、向左翻斜到侧倒的剧烈变化，体会刚性胸挂机位的眩晕压迫感。",
+      "layout": "intrinsic",
+      "author": "Matthew Kalamane",
+      "license": "CC BY 3.0 (YouTube Creative Commons Attribution)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://www.youtube.com/watch?v=S4VApVxK0ZQ",
+      "fetched": "2026-12-31",
+      "strategy": "curated_photo"
+    },
+    "demo": {
+      "type": "animation",
+      "src": "demos/snorricam.js",
+      "caption": "横移指针切换真实胸挂支架三幕实拍：人物面部始终钉在中央锁定框内，四周墙壁、天花板与床铺随躯干摆动剧烈倾倒翻滚。"
     }
   },
   {

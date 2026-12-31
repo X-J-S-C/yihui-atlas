@@ -198,245 +198,152 @@ function drawDiptych(ctx, w, h, t, state) {
   ctx.restore();
 }
 
-// 3. Anamorphic Lens Flare — 变形宽银幕眩光
+// 3. Anamorphic Lens Flare — 变形宽银幕眩光 (Real 2x Anamorphic Cinema Photograph + Interactive Optical Axis Study)
 function drawAnamorphicFlare(ctx, w, h, t, state) {
   const isCard = Boolean(state?.isCard) || w < 290;
   fillInk(ctx, w, h);
 
-  // Restrained 2.39:1 scope bars
-  const scopeH = Math.min(h * 0.78, w / 2.39);
-  const barH = Math.max(isCard ? 8 : 16, (h - scopeH) / 2);
-  const innerH = Math.max(1, h - barH * 2);
-  const cx = w * 0.5;
-  const cy = h * 0.5;
-
-  // Light source follows pointer or gently sweeps horizontally
+  const hasImg = Boolean(state?.img && (state.img.naturalWidth || state.img.width));
   const hasPointer = Boolean(state?.pointer?.inside);
-  const px = hasPointer
-    ? clamp(state.pointer.x, 0.08, 0.92) * w
-    : w * (0.5 + 0.34 * Math.sin(t * 0.72));
-  const py = hasPointer
-    ? clamp(state.pointer.y, 0.25, 0.75) * h
-    : h * (0.5 + 0.035 * Math.cos(t * 0.82));
-  const dx = px - cx;
-  const dy = py - cy;
-  const breath = 0.92 + 0.08 * Math.sin(t * 1.9);
+  const sweep = hasPointer
+    ? clamp(state.pointer.x, 0.06, 0.94)
+    : 0.5 + 0.36 * Math.sin(t * 0.78);
+  const breath = 0.88 + 0.12 * Math.sin(t * 2.1);
 
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, barH, w, innerH);
-  ctx.clip();
+  if (hasImg) {
+    // Render the authentic 2x anamorphic photograph cleanly across the stage
+    drawImageFit(ctx, state.img, 0, 0, w, h, { fit: 'cover' });
 
-  const bg = ctx.createLinearGradient(0, barH, 0, barH + innerH);
-  bg.addColorStop(0, '#090c12');
-  bg.addColorStop(0.55, '#0e131c');
-  bg.addColorStop(1, '#08090c');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, barH, w, innerH);
-
-  // Subtle ambient cyan/cobalt optical scatter
-  const hazeR = Math.max(1, w * 0.52);
-  const haze = ctx.createRadialGradient(px, py, 1, px, py, hazeR);
-  haze.addColorStop(0, `rgba(116, 192, 255, ${0.26 * breath})`);
-  haze.addColorStop(0.28, `rgba(56, 118, 204, ${0.12 * breath})`);
-  haze.addColorStop(0.65, 'rgba(30, 58, 108, 0.04)');
-  haze.addColorStop(1, 'rgba(8, 10, 14, 0)');
-  ctx.fillStyle = haze;
-  ctx.fillRect(0, barH, w, innerH);
-
-  // Additive optical layers
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-
-  // Wide soft horizontal wash band
-  const washHalfW = w * 0.78;
-  const washH = isCard ? 16 : 28;
-  const washGrad = ctx.createLinearGradient(px - washHalfW, py, px + washHalfW, py);
-  washGrad.addColorStop(0, 'rgba(42, 112, 224, 0)');
-  washGrad.addColorStop(0.32, `rgba(68, 148, 248, ${0.09 * breath})`);
-  washGrad.addColorStop(0.5, `rgba(128, 208, 255, ${0.22 * breath})`);
-  washGrad.addColorStop(0.68, `rgba(68, 148, 248, ${0.09 * breath})`);
-  washGrad.addColorStop(1, 'rgba(42, 112, 224, 0)');
-  ctx.fillStyle = washGrad;
-  ctx.fillRect(px - washHalfW, py - washH / 2, washHalfW * 2, washH);
-
-  // Primary cold-blue anamorphic streak
-  const streakHalfW = w * 0.72;
-  const streakH = isCard ? 4.2 : 6.0;
-  const streakGrad = ctx.createLinearGradient(px - streakHalfW, py, px + streakHalfW, py);
-  streakGrad.addColorStop(0, 'rgba(54, 132, 255, 0)');
-  streakGrad.addColorStop(0.28, `rgba(76, 162, 255, ${0.22 * breath})`);
-  streakGrad.addColorStop(0.45, `rgba(164, 220, 255, ${0.68 * breath})`);
-  streakGrad.addColorStop(0.5, 'rgba(248, 252, 255, 0.96)');
-  streakGrad.addColorStop(0.55, `rgba(164, 220, 255, ${0.68 * breath})`);
-  streakGrad.addColorStop(0.72, `rgba(76, 162, 255, ${0.22 * breath})`);
-  streakGrad.addColorStop(1, 'rgba(54, 132, 255, 0)');
-  ctx.fillStyle = streakGrad;
-  ctx.fillRect(px - streakHalfW, py - streakH / 2, streakHalfW * 2, streakH);
-
-  // Razor-thin cyan-white center filament
-  const thinHalfW = w * 0.88;
-  const thinGrad = ctx.createLinearGradient(px - thinHalfW, py, px + thinHalfW, py);
-  thinGrad.addColorStop(0, 'rgba(130, 214, 255, 0)');
-  thinGrad.addColorStop(0.42, `rgba(168, 228, 255, ${0.44 * breath})`);
-  thinGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.98)');
-  thinGrad.addColorStop(0.58, `rgba(168, 228, 255, ${0.44 * breath})`);
-  thinGrad.addColorStop(1, 'rgba(130, 214, 255, 0)');
-  ctx.fillStyle = thinGrad;
-  ctx.fillRect(px - thinHalfW, py - 0.75, thinHalfW * 2, 1.5);
-
-  // Subtle iridescent/amber secondary micro-filament
-  const amberY = py + (isCard ? 1.2 : 1.8);
-  const amberHalfW = w * 0.44;
-  const amberGrad = ctx.createLinearGradient(px - amberHalfW, amberY, px + amberHalfW, amberY);
-  amberGrad.addColorStop(0, 'rgba(232, 152, 78, 0)');
-  amberGrad.addColorStop(0.45, `rgba(246, 188, 118, ${0.28 * breath})`);
-  amberGrad.addColorStop(0.5, `rgba(255, 224, 178, ${0.42 * breath})`);
-  amberGrad.addColorStop(0.55, `rgba(182, 128, 240, ${0.22 * breath})`);
-  amberGrad.addColorStop(1, 'rgba(140, 110, 232, 0)');
-  ctx.fillStyle = amberGrad;
-  ctx.fillRect(px - amberHalfW, amberY - 0.65, amberHalfW * 2, 1.3);
-
-  // Elliptical anamorphic ghost bokeh chain mirrored across optical center
-  const ghosts = [
-    { f: -0.34, rx: 0.032, ry: 0.072, c: 'rgba(110, 186, 255, 0.12)', ring: 'rgba(168, 220, 255, 0.18)' },
-    { f: 0.28, rx: 0.024, ry: 0.056, c: 'rgba(92, 206, 220, 0.10)', ring: '' },
-    { f: 0.58, rx: 0.048, ry: 0.108, c: 'rgba(104, 168, 248, 0.11)', ring: 'rgba(160, 212, 255, 0.16)' },
-    { f: 0.86, rx: 0.022, ry: 0.05, c: 'rgba(224, 148, 96, 0.12)', ring: '' },
-    { f: 1.12, rx: 0.056, ry: 0.128, c: 'rgba(118, 182, 255, 0.09)', ring: 'rgba(188, 222, 255, 0.12)' },
-  ];
-  const baseUnit = Math.min(w, h);
-  for (let i = 0; i < ghosts.length; i++) {
-    const g = ghosts[i];
-    const gx = cx - dx * g.f;
-    const gy = cy - dy * g.f;
-    const grx = Math.max(2, baseUnit * g.rx * (isCard ? 0.9 : 1.05));
-    const gry = Math.max(3, baseUnit * g.ry * (isCard ? 0.9 : 1.05));
+    // Subtle real-time optical flare modulation synchronized with the real sun/cobalt streak axis
+    const streakY = h * 0.505;
+    const sunX = lerp(w * 0.76, w * 0.84, sweep);
     ctx.save();
-    ctx.translate(gx, gy);
-    ctx.scale(grx, gry);
-    const gg = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1);
-    gg.addColorStop(0, g.c);
-    gg.addColorStop(0.76, g.ring || 'rgba(0, 0, 0, 0)');
-    gg.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = gg;
-    ctx.beginPath();
-    ctx.arc(0, 0, 1, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.globalCompositeOperation = 'screen';
+
+    // Gentle cobalt cylindrical-element shimmer along the real horizontal streak plane
+    const bandH = isCard ? 10 : 16;
+    const streakGrad = ctx.createLinearGradient(0, streakY, w, streakY);
+    streakGrad.addColorStop(0, `rgba(62, 168, 255, ${0.20 * breath * sweep})`);
+    streakGrad.addColorStop(0.28, `rgba(92, 192, 255, ${0.14 * breath})`);
+    streakGrad.addColorStop(0.55, `rgba(120, 206, 255, ${0.09 * breath})`);
+    streakGrad.addColorStop(0.80, `rgba(218, 240, 255, ${0.24 * breath})`);
+    streakGrad.addColorStop(1, `rgba(90, 178, 255, ${0.12 * breath})`);
+    ctx.fillStyle = streakGrad;
+    ctx.fillRect(0, streakY - bandH / 2, w, bandH);
+
+    // Subtle moving optical inspection highlight tracking pointer / gentle wave
+    const lx = w * sweep;
+    const glowR = Math.max(12, w * 0.18);
+    const glow = ctx.createRadialGradient(lx, streakY, 1, lx, streakY, glowR);
+    glow.addColorStop(0, `rgba(176, 228, 255, ${0.24 * breath})`);
+    glow.addColorStop(0.45, `rgba(74, 162, 255, ${0.10 * breath})`);
+    glow.addColorStop(1, 'rgba(30, 80, 180, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(lx - glowR, streakY - glowR * 0.4, glowR * 2, glowR * 0.8);
     ctx.restore();
+
+    if (!isCard && w >= 320) {
+      // Restrained optical axis guide marking sun source -> horizontal cylindrical streak
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 212, 255, 0.36)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(14, streakY);
+      ctx.lineTo(w - 14, streakY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.arc(sunX, streakY, 5, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 244, 214, 0.72)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.fillStyle = 'rgba(202, 228, 255, 0.78)';
+      ctx.textBaseline = 'top';
+      ctx.fillText('2× ANAMORPHIC · CYLINDRICAL STREAK AXIS', 14, 12);
+      ctx.restore();
+      drawBadge(ctx, '变形宽银幕 · 实拍柱面横向眩光', w, h, true);
+    }
+    return;
   }
 
-  // Primary bright lens core with soft halo
-  const coreOuterR = Math.max(1, isCard ? 28 : 44);
-  const core = ctx.createRadialGradient(px, py, 1, px, py, coreOuterR);
-  core.addColorStop(0, 'rgba(255, 254, 250, 1)');
-  core.addColorStop(0.16, 'rgba(226, 244, 255, 0.86)');
-  core.addColorStop(0.42, 'rgba(98, 178, 255, 0.34)');
-  core.addColorStop(1, 'rgba(48, 118, 224, 0)');
-  ctx.fillStyle = core;
-  ctx.beginPath();
-  ctx.arc(px, py, coreOuterR, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.restore(); // end lighter blend
-
-  // Restrained optical vignette inside the 2.39:1 frame
-  const vig = ctx.createRadialGradient(cx, cy, Math.max(1, w * 0.24), cx, cy, Math.max(2, w * 0.68));
-  vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
-  vig.addColorStop(1, 'rgba(4, 5, 8, 0.56)');
-  ctx.fillStyle = vig;
-  ctx.fillRect(0, barH, w, innerH);
-  ctx.restore();
-
-  // 2.39:1 matte letterbox bars
+  // Fallback only when image has not loaded yet
+  const barH = Math.max(isCard ? 8 : 16, (h - Math.min(h * 0.78, w / 2.39)) / 2);
   ctx.fillStyle = '#09090b';
   ctx.fillRect(0, 0, w, barH);
   ctx.fillRect(0, h - barH, w, barH);
-
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(0, barH + 0.5);
-  ctx.lineTo(w, barH + 0.5);
-  ctx.moveTo(0, h - barH - 0.5);
-  ctx.lineTo(w, h - barH - 0.5);
-  ctx.stroke();
-
-  if (!isCard && w >= 320) {
-    ctx.save();
-    ctx.font = '500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    ctx.fillStyle = 'rgba(182, 214, 248, 0.52)';
-    ctx.textBaseline = 'top';
-    ctx.fillText('ANAMORPHIC · 2.39:1', 16, barH + 10);
-    ctx.restore();
-    drawBadge(ctx, '变形宽银幕 · 2.39:1 光学眩光', w, h, true);
-  }
 }
 
-// 4. SnorriCam — 胸挂锁定镜头 (Real Set Photo Rolling World + Rock-Steady Locked Center Subject)
+// 4. SnorriCam — 胸挂锁定镜头 (Real 3-Shot Body-Mounted Rig Sequence + Rigid Subject Lock Axis)
 function drawSnorricam(ctx, w, h, t, state) {
   const isCard = Boolean(state?.isCard) || w < 290;
   fillInk(ctx, w, h);
 
-  const cx = w * 0.5;
-  const cy = h * 0.5;
-  const pace = t * 5.0;
-  const roll = Math.sin(pace * 0.5) * 0.18 + Math.sin(pace * 1.1) * 0.04;
-  const rollDeg = Math.round((roll * 180) / Math.PI);
-  const swayX = Math.sin(pace * 0.5) * (isCard ? 16 : 26);
-  const bobY = Math.abs(Math.sin(pace * 0.5)) * (isCard ? 10 : 18);
-  const hasImg = Boolean(state?.img && (state.img.naturalWidth || state.img.width));
+  const img = state?.img;
+  const hasImg = Boolean(img && (img.naturalWidth || img.width));
+  const isStrip = hasImg && (img.naturalWidth / Math.max(1, img.naturalHeight)) > 4.0;
+  const totalFrames = isStrip ? 3 : 1;
 
-  // LAYER 1: Violently swaying & rolling outer environment world
+  const period = 5.4;
+  const phase = state?.pointer?.inside
+    ? clamp(state.pointer.x, 0, 0.999) * totalFrames
+    : (((t % period) + period) % period / period) * totalFrames;
+  const idx0 = Math.floor(phase) % totalFrames;
+  const idx1 = (idx0 + 1) % totalFrames;
+  const frac = phase - Math.floor(phase);
+  const blend = smoothstep(0.76, 0.96, frac);
+
+  const stageH = isCard ? h : h - 30;
+  const cx = w * 0.52;
+  const cy = stageH * 0.48;
+  // Subtle micro body-rig vibration while subject stays anchored at exact screen center
+  const microX = Math.sin(t * 7.2) * (isCard ? 0.6 : 1.0);
+  const microY = Math.cos(t * 9.6) * (isCard ? 0.8 : 1.3);
+
+  const drawShot = (idx, alpha) => {
+    if (!hasImg || alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = clamp(alpha);
+    if (isStrip) {
+      drawImageFit(ctx, img, microX, microY, w, stageH, {
+        sx: idx / 3,
+        sy: 0,
+        sw: 1 / 3,
+        sh: 1,
+        fit: 'cover',
+      });
+    } else {
+      drawImageFit(ctx, img, microX, microY, w, stageH, { fit: 'cover' });
+    }
+    ctx.restore();
+  };
+
   ctx.save();
-  ctx.translate(cx + swayX, cy + bobY);
-  ctx.rotate(roll);
-  const overscan = Math.max(w, h) * 0.28;
-  if (hasImg) {
-    drawImageFit(ctx, state.img, -w * 0.5 - overscan, -h * 0.5 - overscan, w + overscan * 2, h + overscan * 2, { fit: 'cover' });
-    ctx.fillStyle = 'rgba(10, 14, 20, 0.42)';
-    ctx.fillRect(-w * 0.5 - overscan, -h * 0.5 - overscan, w + overscan * 2, h + overscan * 2);
-  }
-  ctx.strokeStyle = 'rgba(180, 224, 255, 0.22)';
-  ctx.lineWidth = 1.2;
-  for (let i = 0; i < 16; i++) {
-    const ang = (i / 16) * Math.PI * 2 + roll * 0.4;
-    const r0 = Math.min(w, h) * 0.34;
-    const r1 = Math.max(w, h) * 0.72;
-    ctx.beginPath();
-    ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0);
-    ctx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
-    ctx.stroke();
-  }
-  ctx.restore();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, stageH);
+  ctx.clip();
+  drawShot(idx0, 1);
+  if (totalFrames > 1 && blend > 0.01) drawShot(idx1, blend);
 
-  // LAYER 2: Rock-steady locked center subject portal (anchored rigidly to chest rig!)
-  const lockW = Math.min(w * 0.46, isCard ? 112 : 176);
-  const lockH = Math.min(h * 0.74, isCard ? 116 : 168);
+  // Subtle editorial vignette
+  const vig = ctx.createRadialGradient(cx, cy, Math.min(w, stageH) * 0.28, cx, cy, Math.max(w, stageH) * 0.72);
+  vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  vig.addColorStop(1, 'rgba(8, 10, 14, 0.42)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, w, stageH);
+
+  // Restrained crimson subject-lock reticle proving face stays pinned to rig center across tilted rooms
+  const lockW = Math.min(w * 0.30, isCard ? 74 : 118);
+  const lockH = Math.min(stageH * 0.56, isCard ? 82 : 124);
   const lx = cx - lockW / 2;
   const ly = cy - lockH / 2;
+  const bl = isCard ? 8 : 12;
 
-  ctx.save();
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.78)';
-  ctx.shadowBlur = 24;
-  roundRect(ctx, lx, ly, lockW, lockH, 6);
-  ctx.fillStyle = '#0d1014';
-  ctx.fill();
-  ctx.restore();
-
-  ctx.save();
-  roundRect(ctx, lx, ly, lockW, lockH, 6);
-  ctx.clip();
-  if (hasImg) {
-    const microY = Math.cos(pace) * 0.8;
-    drawImageFit(ctx, state.img, lx, ly + microY, lockW, lockH, { sx: 0.26, sy: 0.14, sw: 0.48, sh: 0.72, fit: 'cover' });
-  }
-  ctx.restore();
-
-  ctx.save();
-  ctx.strokeStyle = 'rgba(216, 90, 71, 0.92)';
-  ctx.lineWidth = 1.8;
-  const bl = isCard ? 10 : 14;
+  ctx.strokeStyle = 'rgba(224, 90, 71, 0.88)';
+  ctx.lineWidth = isCard ? 1.4 : 1.7;
   ctx.beginPath();
   ctx.moveTo(lx, ly + bl); ctx.lineTo(lx, ly); ctx.lineTo(lx + bl, ly);
   ctx.moveTo(lx + lockW - bl, ly); ctx.lineTo(lx + lockW, ly); ctx.lineTo(lx + lockW, ly + bl);
@@ -445,19 +352,33 @@ function drawSnorricam(ctx, w, h, t, state) {
   ctx.stroke();
 
   if (!isCard) {
-    ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    ctx.fillStyle = '#fca5a5';
+    ctx.font = '600 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.fillStyle = 'rgba(252, 180, 168, 0.92)';
     ctx.textAlign = 'center';
-    ctx.fillText('RIG LOCKED · 0°', cx, ly - 7);
-
-    ctx.fillStyle = 'rgba(214, 228, 244, 0.76)';
-    ctx.textAlign = 'right';
-    ctx.fillText(`BG ROLL ${rollDeg >= 0 ? '+' : ''}${rollDeg}°`, w - 12, 18);
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('RIG LOCKED · SUBJECT AXIS', cx, ly - 5);
   }
   ctx.restore();
 
-  if (!isCard && w >= 320) {
-    drawBadge(ctx, `SNORRICAM · SUBJECT LOCKED | BG ${rollDeg >= 0 ? '+' : ''}${rollDeg}°`, w, h, true);
+  if (!isCard) {
+    // Clean bottom shot strip
+    ctx.fillStyle = '#0d0e11';
+    ctx.fillRect(0, stageH, w, h - stageH);
+    const labels = ['ROOM A · RIGHT TILT', 'ROOM B · LEFT TILT', 'BED · SIDEWAYS ROLL'];
+    const active = blend > 0.5 ? idx1 : idx0;
+    const padL = Math.min(w * 0.52, 188);
+    const barW = Math.max(48, w - padL - 12);
+    const gap = 4;
+    const cw = (barW - gap * 2) / 3;
+    const barY = stageH + Math.round((h - stageH - 8) / 2);
+    for (let i = 0; i < 3; i++) {
+      roundRect(ctx, padL + i * (cw + gap), barY, cw, 8, 2);
+      ctx.fillStyle = i === active ? '#e05a47' : 'rgba(255,255,255,0.16)';
+      ctx.fill();
+    }
+    if (w >= 320) {
+      drawBadge(ctx, `SNORRICAM · ${labels[active]}`, w, h, true);
+    }
   }
 }
 

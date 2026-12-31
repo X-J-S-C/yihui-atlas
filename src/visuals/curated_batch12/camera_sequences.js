@@ -345,8 +345,74 @@ function drawMatchCut(ctx, w, h, t, state) {
   drawBadge(ctx, `MATCH CUT · F${String(fIdx + 1).padStart(2, '0')}/${grid.total}`, w, h, true);
 }
 
+// ── 5. DOLLY ZOOM (希区柯克变焦) ───────────────────────────────────────────
+// Real 12-frame sequence from Alfred Hitchcock's "Vertigo" (1958) Public Domain theatrical trailer (130.42s–132.04s).
+function drawDollyZoom(ctx, w, h, t, state) {
+  const img = state.img;
+  if (!img?.naturalWidth) return drawSlate(ctx, w, h, 'DOLLY ZOOM');
+  const compact = state.isCard || w < 280;
+  const grid = detectGrid(img, 2.31);
+
+  const period = 6.2;
+  const raw = ((t % period) + period) % period / period;
+  const half = raw < 0.5 ? raw * 2 : (1 - raw) * 2;
+  const u = state.pointer.inside ? clamp(state.pointer.x) : CINEMA_EASE(clamp((half - 0.08) / 0.84));
+
+  const stageH = compact ? h : h - 32;
+  ctx.fillStyle = DARK_BG;
+  ctx.fillRect(0, 0, w, h);
+
+  const pos = u * (grid.total - 1);
+  const f0 = Math.min(grid.total - 1, Math.floor(pos));
+  const f1 = Math.min(grid.total - 1, f0 + 1);
+  const mix = smoothstep(0.14, 0.86, pos - f0);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, stageH);
+  ctx.clip();
+  drawSheetFrame(ctx, img, f0, grid.cols, grid.rows, 0, 0, w, stageH, 1, 'cover');
+  if (f1 !== f0 && mix > 0.02) drawSheetFrame(ctx, img, f1, grid.cols, grid.rows, 0, 0, w, stageH, mix, 'cover');
+  drawVignette(ctx, w, stageH, 0.30);
+
+  if (!compact) {
+    // Subtle foreground-anchor bracket (constant width) vs converging abyss guides
+    const lockY = stageH * 0.54;
+    const inset = lerp(w * 0.06, w * 0.19, u);
+    ctx.strokeStyle = 'rgba(232, 168, 72, 0.55)';
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(inset, stageH * 0.16);
+    ctx.lineTo(inset, stageH * 0.86);
+    ctx.moveTo(w - inset, stageH * 0.16);
+    ctx.lineTo(w - inset, stageH * 0.86);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.24, lockY);
+    ctx.lineTo(w * 0.30, lockY);
+    ctx.moveTo(w * 0.70, lockY);
+    ctx.lineTo(w * 0.76, lockY);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  if (!compact) drawFrameStrip(ctx, w, stageH, h, Math.round(pos), grid.total, AMBER);
+  const focalMm = Math.round(lerp(28, 85, u));
+  drawTopPill(ctx, compact ? 8 : 12, compact ? 8 : 10, `VERTIGO (1958) · ~${focalMm}mm`, {
+    dotColor: AMBER,
+    fontSize: compact ? 9 : 10,
+  });
+  drawBadge(ctx, `DOLLY ZOOM · F${String(Math.round(pos) + 1).padStart(2, '0')}/${grid.total}`, w, h, true);
+}
+
 export const CAMERA_SEQUENCE_DEMOS = {
   'dolly-in-out': drawDollyInOut,
+  'dolly-zoom': drawDollyZoom,
   'rack-focus': drawRackFocus,
   'long-take': drawLongTake,
   'match-cut': drawMatchCut,
